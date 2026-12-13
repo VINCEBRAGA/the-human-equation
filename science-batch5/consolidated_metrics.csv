@@ -1,0 +1,97 @@
+week,metric,value,limitation,source,type
+1,SD of utility for identical mean outcome vector,0.0168291278238139,"Linear utility, not observed happiness",science-execution/results.csv,
+7,Mean nondominated alternatives,3.389,Four selected outcomes only,science-execution/results.csv,
+9,P90 minus P10 daily hours,2.912495150857356,Not all hours discretionary,science-execution/results.csv,
+10,Mean daily released hours AI-first year 10,1.2770417540367014,Allocation fixed 35/35/30,science-execution/results.csv,
+13,Share alternatives with nonpositive time saving,0.5318333333333334,Overhead treated as daily; fees excluded,science-execution/results.csv,
+16,Between-quartile share of digital variance,0.0920427915425702,"Descriptive grouping, not causal",science-execution/results.csv,
+17,Maximum approximate betweenness,0.0095567450058763,"Structural bridge, not actual opportunity impact",science-execution/results.csv,
+22,Largest component fraction after removing top 10% degree,1.0,Static network targeted removal,science-execution/results.csv,
+23,Median standardized RMS distance from mean profile,0.9756995317503564,Feature selection affects distance,science-execution/results.csv,
+25,Native independent capability below human share,0.422,"Paired modeled outcomes, not treatment effect in real world",science-execution/results.csv,
+32,Native assisted minus independent mean,0.0246725790837298,Model-defined assisted boost,science-execution/results.csv,
+35,Median minimum mean skill shortfall,0.0970447933289581,Random synthetic occupation requirements; not career advice,science-execution/results.csv,
+37,Mean loss for failed decisions,33.87552925795143,"Synthetic loss units, not realized accounting",science-execution/results.csv,
+38,Forecast Brier score,0.2353453743930853,Generated forecast; not independently trained,science-execution/results.csv,
+38,Constant 0.5 Brier score,0.25,Fixed benchmark,science-execution/results.csv,
+41,Best tested initial rejection count,4.0,In-sample policy selection; no recall; forced final offer,science-execution/results.csv,
+41,Best tested success rate,0.397,In-sample; needs held-out test,science-execution/results.csv,
+38,generated forecast held-out Brier,0.2357475942199982,Held-out people; synthetic outcome generator,science-validation/validation_results.csv,
+38,trained logistic held-out Brier,0.227761752757676,Held-out people; synthetic outcome generator,science-validation/validation_results.csv,
+38,training prevalence held-out Brier,0.249956362670068,Held-out people; synthetic outcome generator,science-validation/validation_results.csv,
+43,forecast threshold accuracy,0.6177777777777778,Held-out people; no distribution shift tested,science-validation/validation_results.csv,
+43,logistic threshold accuracy,0.6210277777777777,Held-out people; no distribution shift tested,science-validation/validation_results.csv,
+43,always majority accuracy,0.5163611111111112,Held-out people; no distribution shift tested,science-validation/validation_results.csv,
+43,evidence sign accuracy,0.6207777777777778,Held-out people; no distribution shift tested,science-validation/validation_results.csv,
+41,Training selected rejection count,5.0,700 people,science-validation/validation_results.csv,
+41,Held-out success,0.4033333333333333,300 people; forced final choice,science-validation/validation_results.csv,
+41,First offer success,0.0933333333333333,Same held-out people,science-validation/validation_results.csv,
+13,"Nonpositive saving, setup amortized 1 days",0.5318333333333334,Verification daily; fees excluded,science-validation/validation_results.csv,
+13,"Nonpositive saving, setup amortized 5 days",0.22175,Verification daily; fees excluded,science-validation/validation_results.csv,
+13,"Nonpositive saving, setup amortized 20 days",0.1521666666666666,Verification daily; fees excluded,science-validation/validation_results.csv,
+13,"Nonpositive saving, setup amortized 100 days",0.1346666666666666,Verification daily; fees excluded,science-validation/validation_results.csv,
+25,Native minus human mean,0.0004769473986653,Synthetic paired contrast,science-validation/validation_results.csv,
+25,Bootstrap mean lower 2.5%,-0.0006385281484493,Conditional on fixed generator; ignores network dependence,science-validation/validation_results.csv,
+25,Bootstrap mean upper 97.5%,0.0016028372218252,Conditional on fixed generator; ignores network dependence,science-validation/validation_results.csv,
+5,Weakest dimension differs from highest utility gain,0.841,Equal feasible 0.1 improvement; not intervention efficacy,science-batch3/results.csv,counterfactual
+8,Mean gain ratio targeted vs equal allocation,2.107484594562697,Linear utility; equal total normalized improvement budget,science-batch3/results.csv,counterfactual
+20,Nearest profile in different community,0.965,"Similarity in seven proxies, not interpersonal compatibility",science-batch3/results.csv,descriptive
+45,Correlation privacy preference and modeled privacy cost,0.6002809134953933,Cost is explicitly generated from privacy; not revealed preference,science-batch3/results.csv,descriptive
+50,Mean daily time gain forgone with privacy ceiling 0.1,0.3640091787084366,Arbitrary privacy ceiling; setup spread over 20 days; fees excluded,science-batch3/results.csv,counterfactual
+51,Share selecting multiple modes across activities,0.235,Time-only separable optimization; no longitudinal feedback or monetary cost,science-batch3/results.csv,counterfactual
+39,Mean absolute belief update,0.2153705191242776,Assumed log likelihood ratio equals evidence; not calibrated likelihood,science-batch3/results.csv,demonstration
+42,Mean payoff improvement from right to decline,0.9626362435542476,Immediate accept versus decline; not priced real option; no waiting cost,science-batch3/results.csv,counterfactual
+49,Share of different recommended dimensions,0.829,Agent uses population average weights; hypothetical equal increments,science-batch3/results.csv,counterfactual
+11,Mean daily minus weekly practice capability,-0.0028126461262847,Assumed linear practice response; 53 weekly sessions vs 365 daily; no forgetting,science-batch3/results.csv,demonstration
+4,Mean largest first-order Sobol index,0.4526791658466286,"Independent uniform normalized outcomes; analytic additive utility, not generator parameter sensitivity",science-batch3/results.csv,demonstration
+6,Median optimal number of goals,2.0,Unit budget; concave response; 0.08 overhead per goal,science-batch4/results.csv,assumption-driven demonstration
+12,Mean total delay batch 1,12.48300714785697,Illustrative tandem queue; faster first stage; batch release policy; not observed tasks,science-batch4/results.csv,assumption-driven demonstration
+12,Mean total delay batch 5,15.10458318939689,Illustrative tandem queue; faster first stage; batch release policy; not observed tasks,science-batch4/results.csv,assumption-driven demonstration
+12,Mean total delay batch 10,19.360913864838707,Illustrative tandem queue; faster first stage; batch release policy; not observed tasks,science-batch4/results.csv,assumption-driven demonstration
+18,Reach fraction transmission 0.03,0.02,Single bond-percolation draw; hypothetical transmission; no timing or observed offers,science-batch4/results.csv,assumption-driven demonstration
+18,Reach fraction transmission 0.1,0.493,Single bond-percolation draw; hypothetical transmission; no timing or observed offers,science-batch4/results.csv,assumption-driven demonstration
+18,Reach fraction transmission 0.2,0.929,Single bond-percolation draw; hypothetical transmission; no timing or observed offers,science-batch4/results.csv,assumption-driven demonstration
+30,Weakest skill maximizes marginal gain,0.997,Equal exponent geometric production function makes result structural; not empirical,science-batch4/results.csv,assumption-driven demonstration
+31,Capability after training rate 0.12,0.8768457447122112,12 sessions; assumed acquisition and decay,science-batch4/results.csv,assumption-driven demonstration
+31,Capability after retention rate 0.12,0.4173087028669736,12 periods without practice; assumed decay,science-batch4/results.csv,assumption-driven demonstration
+31,Capability after training rate 0.06,0.7282362042157363,12 sessions; assumed acquisition and decay,science-batch4/results.csv,assumption-driven demonstration
+31,Capability after retention rate 0.06,0.5714591282772392,12 periods without practice; assumed decay,science-batch4/results.csv,assumption-driven demonstration
+34,Share of pairs with one person better at both tasks,0.348,Random pairing; first two alphabetical skill proxies as productivity,science-batch4/results.csv,assumption-driven demonstration
+34,Share of pairs with different comparative advantage,0.496,Relative productivity ratio; illustrative only,science-batch4/results.csv,assumption-driven demonstration
+44,Mean best net offer less search cost 1,16.220345554610514,All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload,science-batch4/results.csv,assumption-driven demonstration
+44,Mean best net offer less search cost 3,31.780333704449703,All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload,science-batch4/results.csv,assumption-driven demonstration
+44,Mean best net offer less search cost 6,43.64679076836581,All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload,science-batch4/results.csv,assumption-driven demonstration
+44,Mean best net offer less search cost 12,55.011865269615726,All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload,science-batch4/results.csv,assumption-driven demonstration
+48,Net modeled utility change from transfers,6.718430276850312,Resource transfer with square-root utility; no observed giving; fixed network,science-batch4/results.csv,assumption-driven demonstration
+2,Median individual P90-P10 final net wealth in monthly income units,2.800000000000003,200 paths; fixed income and expense; simplified financial model,science-batch5/results.csv,
+3,low health mean marginal money utility,0.0357978309055002,Assumed multiplicative saturating utility; not fitted satisfaction,science-batch5/results.csv,
+3,high health mean marginal money utility,0.0859314859571728,Assumed multiplicative saturating utility; not fitted satisfaction,science-batch5/results.csv,
+14,Mean released hours active outage=0,0.5760957370555327,Annual snapshots; outage imposed by generator; no recovery duration,science-batch5/results.csv,
+14,Mean released hours active outage=1,0.0,Annual snapshots; outage imposed by generator; no recovery duration,science-batch5/results.csv,
+15,Median productive fraction under weighted objective,0.26,Hypothetical two-use schedule; not actual productivity,science-batch5/results.csv,
+19,Median maximizing mediation intensity,0.37,Assumed inverted U; connection proxy not loneliness,science-batch5/results.csv,
+21,Mean factorial interaction,-0.0011989521278149,Assumed synergy and ceiling; not observed collaboration,science-batch5/results.csv,
+24,Mean confidence minus accuracy,0.0696394159498961,Generated forecasts; confidence proxy; not self-reported confidence,science-batch5/results.csv,
+26,Overhead digital slope q=0.1,0.0,Overhead fixed by mode in generator; not fatigue; pooled task rows,science-batch5/results.csv,
+26,Overhead digital slope q=0.5,0.0,Overhead fixed by mode in generator; not fatigue; pooled task rows,science-batch5/results.csv,
+26,Overhead digital slope q=0.9,0.0,Overhead fixed by mode in generator; not fatigue; pooled task rows,science-batch5/results.csv,
+27,Expected months to adaptation prior experience=0,6.442440696740665,Two-state absorbing chain; assumed transition probabilities,science-batch5/results.csv,
+27,Expected months to adaptation prior experience=1,3.219394574042998,Two-state absorbing chain; assumed transition probabilities,science-batch5/results.csv,
+28,Share changing highest priority,0.292,Hypothetical life-stage weight multipliers; no observed preference changes,science-batch5/results.csv,
+29,Share higher connection and positive assistance gap,0.643,Connection and assistance gap proxies; neither measures autonomy or dependency directly,science-batch5/results.csv,
+33,Relative price after capability increase,0.5454056958624396,Fixed demand and inverse supply price; illustrative equilibrium,science-batch5/results.csv,
+36,Mean worst-decile payoff specialist,0.1237497169863587,Fixed allocations and independent demand shocks,science-batch5/results.csv,
+36,Mean worst-decile payoff diversified,0.1847610015624116,Same shocks; no training cost,science-batch5/results.csv,
+40,Mean reward epsilon=0,0.4770583333333333,Stationary two-arm bandit; synthetic probabilities; shared random draws,science-batch5/results.csv,
+40,Mean reward epsilon=0.1,0.4771083333333333,Stationary two-arm bandit; synthetic probabilities; shared random draws,science-batch5/results.csv,
+40,Mean reward epsilon=0.3,0.4758916666666667,Stationary two-arm bandit; synthetic probabilities; shared random draws,science-batch5/results.csv,
+46,Share top achievement quartile below median weighted utility,0.024,Weighted utility proxy not reported satisfaction,science-batch5/results.csv,
+47,Mean utility gain lost optimizing money proxy,0.0154390968815666,Equal feasible improvement; static proxy demonstration,science-batch5/results.csv,
+52,human skill,0.6742149351074949,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy",science-batch5/results.csv,
+52,human health,0.6901483603916528,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy",science-batch5/results.csv,
+52,human connection,0.5527673228530662,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy",science-batch5/results.csv,
+52,human net wealth months,15.174105947063817,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy",science-batch5/results.csv,
+52,adaptive skill,0.7119052211690082,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy",science-batch5/results.csv,
+52,adaptive health,0.8176254248368202,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy",science-batch5/results.csv,
+52,adaptive connection,0.6384425517938614,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy",science-batch5/results.csv,
+52,adaptive net wealth months,12.64594094706382,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy",science-batch5/results.csv,

@@ -1,0 +1,16 @@
+{
+  "weeks": 52,
+  "metrics": 175,
+  "current_batch_metrics": 143,
+  "population": 1000,
+  "endpoint_rows": 45000,
+  "endpoint_unique": true,
+  "endpoint_ids_match": true,
+  "complete_endpoint_groups": true,
+  "finite_metrics": true,
+  "annual_endpoint_agreement": true,
+  "time_error_max": 1.0658141036401504e-14,
+  "cash_error_max": 7.779021871101577e-11,
+  "privacy_violations": 0,
+  "publication_approved": 0
+}

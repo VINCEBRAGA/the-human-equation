@@ -1,0 +1,106 @@
+[
+  {
+    "job": "science-execution",
+    "files": [
+      {
+        "file": "results.csv",
+        "match": true
+      }
+    ],
+    "returncode": 0
+  },
+  {
+    "job": "science-validation",
+    "files": [
+      {
+        "file": "capability_trajectories.csv",
+        "match": true
+      },
+      {
+        "file": "validation_results.csv",
+        "match": true
+      }
+    ],
+    "returncode": 0
+  },
+  {
+    "job": "science-batch3",
+    "files": [
+      {
+        "file": "results.csv",
+        "match": true
+      }
+    ],
+    "returncode": 0
+  },
+  {
+    "job": "science-batch4",
+    "files": [
+      {
+        "file": "results.csv",
+        "match": true
+      }
+    ],
+    "returncode": 0
+  },
+  {
+    "job": "science-batch5",
+    "files": [
+      {
+        "file": "results.csv",
+        "match": true
+      },
+      {
+        "file": "trajectories.csv",
+        "match": true
+      }
+    ],
+    "returncode": 0
+  },
+  {
+    "job": "science-corrections",
+    "files": [
+      {
+        "file": "diffusion_trials.csv",
+        "match": true
+      },
+      {
+        "file": "results.csv",
+        "match": true
+      }
+    ],
+    "returncode": 0
+  },
+  {
+    "job": "science-corrections2",
+    "files": [
+      {
+        "file": "occupation_profiles.csv",
+        "match": true
+      },
+      {
+        "file": "results.csv",
+        "match": true
+      }
+    ],
+    "returncode": 0
+  },
+  {
+    "job": "science-integrated",
+    "files": [
+      {
+        "file": "annual.csv",
+        "match": true
+      },
+      {
+        "file": "checks.csv",
+        "match": true
+      },
+      {
+        "file": "endpoints.csv",
+        "match": true
+      }
+    ],
+    "returncode": 0
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "weeks": 52,
+  "metrics": 175,
+  "finite_weeks": 52,
+  "chart_weeks": 52,
+  "weeks_missing_metric_sources": 0,
+  "population": 1000,
+  "unique_people": 1000,
+  "max_weight_error": 6.661338147750939e-16,
+  "python_files_parsed": 14,
+  "database_integrity": {
+    "science-v4/life.sqlite": "ok",
+    "human-equation-release/research_index.sqlite": "ok",
+    "science-v5/extensions.sqlite": "ok"
+  }
+}

@@ -1,0 +1,18 @@
+week,metric,value,limitation
+1,SD of utility for identical mean outcome vector,0.01682912782381397,"Linear utility, not observed happiness"
+7,Mean nondominated alternatives,3.389,Four selected outcomes only
+9,P90 minus P10 daily hours,2.9124951508573558,Not all hours discretionary
+10,Mean daily released hours AI-first year 10,1.2770417540367014,Allocation fixed 35/35/30
+13,Share alternatives with nonpositive time saving,0.5318333333333334,Overhead treated as daily; fees excluded
+16,Between-quartile share of digital variance,0.09204279154257028,"Descriptive grouping, not causal"
+17,Maximum approximate betweenness,0.00955674500587637,"Structural bridge, not actual opportunity impact"
+22,Largest component fraction after removing top 10% degree,1.0,Static network targeted removal
+23,Median standardized RMS distance from mean profile,0.9756995317503563,Feature selection affects distance
+25,Native independent capability below human share,0.422,"Paired modeled outcomes, not treatment effect in real world"
+32,Native assisted minus independent mean,0.024672579083729856,Model-defined assisted boost
+35,Median minimum mean skill shortfall,0.09704479332895818,Random synthetic occupation requirements; not career advice
+37,Mean loss for failed decisions,33.87552925795143,"Synthetic loss units, not realized accounting"
+38,Forecast Brier score,0.23534537439308534,Generated forecast; not independently trained
+38,Constant 0.5 Brier score,0.25,Fixed benchmark
+41,Best tested initial rejection count,4.0,In-sample policy selection; no recall; forced final offer
+41,Best tested success rate,0.397,In-sample; needs held-out test

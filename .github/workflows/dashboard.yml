@@ -1,0 +1,16 @@
+name: Dashboard smoke test
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium firefox webkit
+      - run: python publication_verify.py
+      - run: python dashboard/test_browser.py
+      - run: python dashboard/test_interactions.py
+      - run: python -c "import json; r=json.load(open('dashboard/browser-results.json')); assert len(r)==9 and all(not x.get('error') and not x.get('errors') and not x.get('overflow') and x['people']==1000 and x['charts']==52 for x in r)"

@@ -1,0 +1,3 @@
+# The Human Equation · Population composition sensitivity
+
+Reweight the existing 1,000 fictional people and three matched seeds at efficiency 1. Each lower/upper quartile receives four times the weight of other people; the combined disadvantage scenario gives four times weight to people at or below the median on resources, digital literacy and access simultaneously. Rank ties can change quartile size. No new people or trajectories are generated. Network interactions remain those of the original population. Effective person count describes weight concentration, not independent sample size. These illustrative composition changes are not demographic forecasts or empirical evidence. Run `python research/population/run.py` from the repository root.

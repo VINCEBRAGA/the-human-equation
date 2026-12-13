@@ -1,0 +1,12 @@
+week,metric,value,type,limitation
+5,Weakest dimension differs from highest utility gain,0.841,counterfactual,Equal feasible 0.1 improvement; not intervention efficacy
+8,Mean gain ratio targeted vs equal allocation,2.107484594562697,counterfactual,Linear utility; equal total normalized improvement budget
+20,Nearest profile in different community,0.965,descriptive,"Similarity in seven proxies, not interpersonal compatibility"
+45,Correlation privacy preference and modeled privacy cost,0.6002809134953933,descriptive,Cost is explicitly generated from privacy; not revealed preference
+50,Mean daily time gain forgone with privacy ceiling 0.1,0.3640091787084366,counterfactual,Arbitrary privacy ceiling; setup spread over 20 days; fees excluded
+51,Share selecting multiple modes across activities,0.235,counterfactual,Time-only separable optimization; no longitudinal feedback or monetary cost
+39,Mean absolute belief update,0.21537051912427765,demonstration,Assumed log likelihood ratio equals evidence; not calibrated likelihood
+42,Mean payoff improvement from right to decline,0.9626362435542477,counterfactual,Immediate accept versus decline; not priced real option; no waiting cost
+49,Share of different recommended dimensions,0.829,counterfactual,Agent uses population average weights; hypothetical equal increments
+11,Mean daily minus weekly practice capability,-0.002812646126284722,demonstration,Assumed linear practice response; 53 weekly sessions vs 365 daily; no forgetting
+4,Mean largest first-order Sobol index,0.4526791658466286,demonstration,"Independent uniform normalized outcomes; analytic additive utility, not generator parameter sensitivity"
