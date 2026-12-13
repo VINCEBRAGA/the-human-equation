@@ -1,0 +1,20 @@
+week,metric,value,type,limitation
+6,Median optimal number of goals,2.0,assumption-driven demonstration,Unit budget; concave response; 0.08 overhead per goal
+12,Mean total delay batch 1,12.48300714785697,assumption-driven demonstration,Illustrative tandem queue; faster first stage; batch release policy; not observed tasks
+12,Mean total delay batch 5,15.10458318939689,assumption-driven demonstration,Illustrative tandem queue; faster first stage; batch release policy; not observed tasks
+12,Mean total delay batch 10,19.360913864838707,assumption-driven demonstration,Illustrative tandem queue; faster first stage; batch release policy; not observed tasks
+18,Reach fraction transmission 0.03,0.02,assumption-driven demonstration,Single bond-percolation draw; hypothetical transmission; no timing or observed offers
+18,Reach fraction transmission 0.1,0.493,assumption-driven demonstration,Single bond-percolation draw; hypothetical transmission; no timing or observed offers
+18,Reach fraction transmission 0.2,0.929,assumption-driven demonstration,Single bond-percolation draw; hypothetical transmission; no timing or observed offers
+30,Weakest skill maximizes marginal gain,0.997,assumption-driven demonstration,Equal exponent geometric production function makes result structural; not empirical
+31,Capability after training rate 0.12,0.8768457447122112,assumption-driven demonstration,12 sessions; assumed acquisition and decay
+31,Capability after retention rate 0.12,0.41730870286697364,assumption-driven demonstration,12 periods without practice; assumed decay
+31,Capability after training rate 0.06,0.7282362042157363,assumption-driven demonstration,12 sessions; assumed acquisition and decay
+31,Capability after retention rate 0.06,0.5714591282772392,assumption-driven demonstration,12 periods without practice; assumed decay
+34,Share of pairs with one person better at both tasks,0.348,assumption-driven demonstration,Random pairing; first two alphabetical skill proxies as productivity
+34,Share of pairs with different comparative advantage,0.496,assumption-driven demonstration,Relative productivity ratio; illustrative only
+44,Mean best net offer less search cost 1,16.220345554610514,assumption-driven demonstration,All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload
+44,Mean best net offer less search cost 3,31.780333704449703,assumption-driven demonstration,All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload
+44,Mean best net offer less search cost 6,43.646790768365804,assumption-driven demonstration,All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload
+44,Mean best net offer less search cost 12,55.011865269615726,assumption-driven demonstration,All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload
+48,Net modeled utility change from transfers,6.718430276850312,assumption-driven demonstration,Resource transfer with square-root utility; no observed giving; fixed network
