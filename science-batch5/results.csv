@@ -1,0 +1,33 @@
+week,metric,value,limitation
+2,Median individual P90-P10 final net wealth in monthly income units,2.800000000000003,200 paths; fixed income and expense; simplified financial model
+3,low health mean marginal money utility,0.03579783090550023,Assumed multiplicative saturating utility; not fitted satisfaction
+3,high health mean marginal money utility,0.08593148595717286,Assumed multiplicative saturating utility; not fitted satisfaction
+14,Mean released hours active outage=0,0.5760957370555327,Annual snapshots; outage imposed by generator; no recovery duration
+14,Mean released hours active outage=1,0.0,Annual snapshots; outage imposed by generator; no recovery duration
+15,Median productive fraction under weighted objective,0.26,Hypothetical two-use schedule; not actual productivity
+19,Median maximizing mediation intensity,0.37,Assumed inverted U; connection proxy not loneliness
+21,Mean factorial interaction,-0.0011989521278149248,Assumed synergy and ceiling; not observed collaboration
+24,Mean confidence minus accuracy,0.0696394159498961,Generated forecasts; confidence proxy; not self-reported confidence
+26,Overhead digital slope q=0.1,0.0,Overhead fixed by mode in generator; not fatigue; pooled task rows
+26,Overhead digital slope q=0.5,0.0,Overhead fixed by mode in generator; not fatigue; pooled task rows
+26,Overhead digital slope q=0.9,0.0,Overhead fixed by mode in generator; not fatigue; pooled task rows
+27,Expected months to adaptation prior experience=0,6.442440696740665,Two-state absorbing chain; assumed transition probabilities
+27,Expected months to adaptation prior experience=1,3.219394574042998,Two-state absorbing chain; assumed transition probabilities
+28,Share changing highest priority,0.292,Hypothetical life-stage weight multipliers; no observed preference changes
+29,Share higher connection and positive assistance gap,0.643,Connection and assistance gap proxies; neither measures autonomy or dependency directly
+33,Relative price after capability increase,0.5454056958624396,Fixed demand and inverse supply price; illustrative equilibrium
+36,Mean worst-decile payoff specialist,0.12374971698635877,Fixed allocations and independent demand shocks
+36,Mean worst-decile payoff diversified,0.18476100156241163,Same shocks; no training cost
+40,Mean reward epsilon=0,0.4770583333333333,Stationary two-arm bandit; synthetic probabilities; shared random draws
+40,Mean reward epsilon=0.1,0.4771083333333333,Stationary two-arm bandit; synthetic probabilities; shared random draws
+40,Mean reward epsilon=0.3,0.4758916666666667,Stationary two-arm bandit; synthetic probabilities; shared random draws
+46,Share top achievement quartile below median weighted utility,0.024,Weighted utility proxy not reported satisfaction
+47,Mean utility gain lost optimizing money proxy,0.015439096881566684,Equal feasible improvement; static proxy demonstration
+52,human skill,0.6742149351074949,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy"
+52,human health,0.6901483603916528,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy"
+52,human connection,0.5527673228530662,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy"
+52,human net wealth months,15.174105947063817,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy"
+52,adaptive skill,0.7119052211690082,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy"
+52,adaptive health,0.8176254248368202,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy"
+52,adaptive connection,0.6384425517938614,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy"
+52,adaptive net wealth months,12.645940947063819,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy"
