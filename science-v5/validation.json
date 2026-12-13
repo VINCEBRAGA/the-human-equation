@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "person": 1000,
+    "decision": 120000,
+    "opportunity": 12000,
+    "skill": 8000,
+    "occupation": 64,
+    "task": 16000,
+    "life_event": 4883,
+    "personal_value": 7000
+  },
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "max_weight_error": 6.661338147750939e-16
+}
