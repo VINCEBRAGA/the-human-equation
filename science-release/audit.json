@@ -1,0 +1,10 @@
+{
+  "base_rows": 96,
+  "weeks": 52,
+  "status_counts": {
+    "Robustness or reframing required": 33,
+    "Revised mechanism awaiting review": 12,
+    "Scoped educational candidate": 7
+  },
+  "publication_approved": 0
+}

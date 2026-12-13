@@ -1,11 +1,18 @@
-name: Publish dashboard (manual approval)
+name: Publish dashboard (manual dispatch)
 on: workflow_dispatch
 permissions:
   contents: read
   pages: write
   id-token: write
 jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/dashboard.yml
   deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

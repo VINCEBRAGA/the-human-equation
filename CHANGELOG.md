@@ -1,6 +1,13 @@
 # Changelog
 
-## v1.0.0-beta (2026-12-13) — proposed
+## v1.1.0-beta
+
+- Restore a clean build of the research index and add regression checks.
+- Distinguish historical results, update units and revise 52 drafts pending human review.
+- Compare fee scenarios in the dashboard and document the model assumptions.
+- Retain the unchanged V4 history download under v1.0.0-beta.
+
+## v1.0.0-beta (2026-12-13)
 
 - Preserved the existing repository root description and proprietary core framework unchanged.
 - Added synthetic reference population, 52 computational research experiments,
