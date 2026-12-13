@@ -1,0 +1,53 @@
+week,story,method,metrics,status,limitations,next_action,publication_approved
+1,"Same life, different happiness",Multiattribute utility,1,Robustness or reframing required,"Linear utility, not observed happiness",Distinguish utility from happiness,False
+2,You are not one future,Monte Carlo,1,Robustness or reframing required,200 paths; fixed income and expense; simplified financial model,Vary shock frequency and severity,False
+3,Things money cannot fix,Nonlinear regression,2,Mechanism revision,Assumed multiplicative saturating utility; not fitted satisfaction,Compare additive and complementary utility,False
+4,One thing to change,Sobol sensitivity,1,Robustness or reframing required,"Independent uniform normalized outcomes; analytic additive utility, not generator parameter sensitivity",Vary correlated inputs; distinguish outcome from parameter sensitivity,False
+5,Biggest problem versus opportunity,Perturbation,1,Robustness or reframing required,Equal feasible 0.1 improvement; not intervention efficacy,Vary intervention feasibility and costs,False
+6,Cost of wanting everything,Resource allocation,1,Robustness or reframing required,Unit budget; concave response; 0.08 overhead per goal,Sweep goal overhead and response curvature,False
+7,No perfect life,Pareto analysis,1,Scoped educational candidate,Four selected outcomes only,Retain four-outcome scope; test additional outcomes,False
+8,Stop improving wrong things,Constrained optimization,1,Robustness or reframing required,Linear utility; equal total normalized improvement budget,Test nonlinear response and minimum standards,False
+9,Inequality of 24 hours,Compositional analysis,1,Robustness or reframing required,Not all hours discretionary,Separate discretionary time from obligations,False
+10,Where did saved time go,Time accounting,1,Robustness or reframing required,Allocation fixed 35/35/30,Replace fixed allocation with competing policies,False
+11,Five minutes that changed a life,System dynamics,1,Mechanism revision,Assumed linear practice response; 53 weekly sessions vs 365 daily; no forgetting,Equalize practice dose and include forgetting,False
+12,Faster work longer wait,Queue simulation,3,Robustness or reframing required,Illustrative tandem queue; faster first stage; batch release policy; not observed tasks,Cross service speed with batch size,False
+13,Not worth automating,Break-even,5,Scoped educational candidate,Overhead treated as daily; fees excluded | Verification daily; fees excluded,Retain amortization sensitivity; disclose excluded fees,False
+14,Intelligence disappeared,Reliability,2,Robustness or reframing required,Annual snapshots; outage imposed by generator; no recovery duration,Add outage duration and recovery,False
+15,Most productive day,Scheduling,1,Robustness or reframing required,Hypothetical two-use schedule; not actual productivity,Compare schedule objectives and constraints,False
+16,Unequal starting lines,Inequality decomposition,1,Robustness or reframing required,"Descriptive grouping, not causal",Test alternative resource groupings,False
+17,One person changes your future,Graph centrality,1,Robustness or reframing required,"Structural bridge, not actual opportunity impact",Link centrality to actual diffusion,False
+18,How luck travels,Network diffusion,3,Robustness or reframing required,Single bond-percolation draw; hypothetical transmission; no timing or observed offers,Repeat diffusion across seeds and graph structures,False
+19,Connected but lonely,Nonlinear regression,1,Mechanism revision,Assumed inverted U; connection proxy not loneliness,Separate loneliness from connection; compare response shapes,False
+20,Your people,Nearest neighbors,1,Mechanism revision,"Similarity in seven proxies, not interpersonal compatibility",Use meaningful community structure and compatibility validation,False
+21,Better together,Factorial experiment,1,Robustness or reframing required,Assumed synergy and ceiling; not observed collaboration,Sweep interaction and ceiling parameters,False
+22,Who is there,Graph robustness,1,Robustness or reframing required,Static network targeted removal,Compare sparse and clustered graphs,False
+23,No average person,Multivariate distance,1,Scoped educational candidate,Feature selection affects distance,Retain feature-scaling disclosure,False
+24,Confidence illusion,Residual analysis,1,Robustness or reframing required,Generated forecasts; confidence proxy; not self-reported confidence,Separate forecast confidence from self-confidence,False
+25,Same AI opposite outcomes,Paired heterogeneity,4,Scoped educational candidate,"Paired modeled outcomes, not treatment effect in real world | Synthetic paired contrast | Conditional on fixed generator; ignores network dependence",Retain paired contrast; test generator and network sensitivity,False
+26,Convenience exhausting,Quantile regression,3,Mechanism revision,Overhead fixed by mode in generator; not fatigue; pooled task rows,Generate variable effort and fatigue before regression,False
+27,Starting again,Markov transitions,2,Mechanism revision,Two-state absorbing chain; assumed transition probabilities,Estimate or vary transition rates rather than assume benefit,False
+28,What matters at 25 and 65,Life-course simulation,1,Robustness or reframing required,Hypothetical life-stage weight multipliers; no observed preference changes,Sweep preference shifts,False
+29,Independent and dependent,Dual outcome analysis,1,Mechanism revision,Connection and assistance gap proxies; neither measures autonomy or dependency directly,Measure outage performance and autonomy separately,False
+30,Weakest skill,Marginal productivity,1,Mechanism revision,Equal exponent geometric production function makes result structural; not empirical,Compare additive and complementary production,False
+31,Learning versus remembering,Learning curves,4,Robustness or reframing required,12 sessions; assumed acquisition and decay | 12 periods without practice; assumed decay,Cross acquisition and decay independently,False
+32,Smarter with AI weaker without,Paired trajectories,1,Robustness or reframing required,Model-defined assisted boost,Compare practice and delegation parameters,False
+33,Everyone good at something,Market equilibrium,1,Robustness or reframing required,Fixed demand and inverse supply price; illustrative equilibrium,Vary demand elasticity and supply response,False
+34,Not the best,Comparative advantage,2,Robustness or reframing required,Random pairing; first two alphabetical skill proxies as productivity | Relative productivity ratio; illustrative only,Define task-specific productivity and opportunity cost,False
+35,Next career,Cosine similarity,1,Mechanism revision,Random synthetic occupation requirements; not career advice,Replace arbitrary occupation requirements,False
+36,Specialist and generalist,Portfolio optimization,2,Robustness or reframing required,Fixed allocations and independent demand shocks | Same shocks; no training cost,Test correlated demand and retraining costs,False
+37,Expensive mistake,Expected loss,1,Robustness or reframing required,"Synthetic loss units, not realized accounting",Compare expected loss and prevention costs,False
+38,Confidently wrong,Calibration,5,Scoped educational candidate,Generated forecast; not independently trained | Fixed benchmark | Held-out people; synthetic outcome generator,Add reliability curve; distinguish Brier from calibration,False
+39,Change your mind,Bayesian inference,1,Robustness or reframing required,Assumed log likelihood ratio equals evidence; not calibrated likelihood,Vary likelihood and prior reliability,False
+40,Value of mistakes,Reinforcement learning,3,Robustness or reframing required,Stationary two-arm bandit; synthetic probabilities; shared random draws,Test changing reward environments and repeated seeds,False
+41,When to stop,Optimal stopping,5,Scoped educational candidate,In-sample policy selection; no recall; forced final offer | In-sample; needs held-out test | 700 people | 300 people; forced final choice | Same held-out people,Retain held-out evaluation and no-recall assumptions,False
+42,Value of unused options,Real options,1,Robustness or reframing required,Immediate accept versus decline; not priced real option; no waiting cost,Add waiting cost and expiry,False
+43,Simple rule beats intelligence,Benchmarking,4,Scoped educational candidate,Held-out people; no distribution shift tested,Report near tie; test distribution shift,False
+44,Everything possible,Choice overload,4,Robustness or reframing required,All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload,Distinguish search cost from behavioral overload,False
+45,Price of convenience,Discrete choice,1,Mechanism revision,Cost is explicitly generated from privacy; not revealed preference,Model actual choices instead of programmed cost correlation,False
+46,Successful not satisfied,Alignment distance,1,Mechanism revision,Weighted utility proxy not reported satisfaction,Add independent satisfaction outcome,False
+47,Measure wrong thing,Goodhart simulation,1,Robustness or reframing required,Equal feasible improvement; static proxy demonstration,Vary proxy and objective mismatch,False
+48,Giving creates value,Social spillovers,1,Robustness or reframing required,Resource transfer with square-root utility; no observed giving; fixed network,Compare donor costs and utility functions,False
+49,Would AI live differently,Principal-agent,1,Robustness or reframing required,Agent uses population average weights; hypothetical equal increments,Vary agent preference errors and feasible actions,False
+50,Refuse to optimize,Constraint satisfaction,1,Robustness or reframing required,Arbitrary privacy ceiling; setup spread over 20 days; fees excluded,Sweep privacy thresholds and monetary costs,False
+51,Perfect AI strategy,Stochastic optimization,1,Robustness or reframing required,Time-only separable optimization; no longitudinal feedback or monetary cost,Include costs and long-term outcomes,False
+52,Person you could become,Microsimulation,8,Mechanism revision,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy","Integrate events, network, seven outcomes and matched policies",False
