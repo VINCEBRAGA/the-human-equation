@@ -1,0 +1,26 @@
+week,case,value
+3,additive high/low health marginal gain,1.1287956402131327
+3,complementary high/low health marginal gain,2.4004662792004456
+3,substitutable high/low health marginal gain,0.22271716677751516
+11,daily decay=0.001 final skill,61.24233424948622
+11,weekly decay=0.001 final skill,61.34193937172079
+11,daily decay=0.01 final skill,51.30637465240774
+11,weekly decay=0.01 final skill,52.20082777154792
+11,daily decay=0.03 final skill,35.40822292522229
+11,weekly decay=0.03 final skill,37.552637410533336
+27,experience effect=-0.05 months saved,-3.7341595863724892
+27,experience effect=0 months saved,0.0
+27,experience effect=0.05 months saved,1.6348307627343512
+27,experience effect=0.15 months saved,3.2230461226976677
+30,arithmetic weakest skill among maximizers,1.0
+30,geometric weakest skill among maximizers,1.0
+30,maximum weakest skill among maximizers,0.06
+18,p=0.03 reach quantile=0.1,12.9
+18,p=0.03 reach quantile=0.5,17.0
+18,p=0.03 reach quantile=0.9,23.0
+18,p=0.1 reach quantile=0.1,519.5
+18,p=0.1 reach quantile=0.5,574.5
+18,p=0.1 reach quantile=0.9,624.2
+18,p=0.2 reach quantile=0.1,940.8
+18,p=0.2 reach quantile=0.5,951.0
+18,p=0.2 reach quantile=0.9,960.0
