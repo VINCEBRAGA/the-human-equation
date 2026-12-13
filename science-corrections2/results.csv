@@ -1,0 +1,34 @@
+week,case,value,unit
+19,mediation quality -0.3: increased contact and loneliness,50.4,percent
+19,mediation quality 0: increased contact and loneliness,0.0,percent
+19,mediation quality 0.3: increased contact and loneliness,0.0,percent
+20,similarity weight 0: nearest minus random compatibility,-7.941525612252545,points
+20,similarity weight 0.5: nearest minus random compatibility,5.3511599762578985,points
+20,similarity weight 1: nearest minus random compatibility,18.64384556476834,points
+26,verification effort multiplier 0.25: time saved but effort increased,0.0,percent tasks
+26,verification effort multiplier 1: time saved but effort increased,0.0,percent tasks
+26,verification effort multiplier 3: time saved but effort increased,39.525,percent tasks
+29,fallback fraction 0: native outage output below human,100.0,percent tasks
+29,fallback fraction 0.5: native outage output below human,100.0,percent tasks
+29,fallback fraction 1: native outage output below human,38.550000000000004,percent tasks
+35,mean shortfall <= 0.05: at least one profile,33.900000000000006,percent people
+35,mean shortfall <= 0.1: at least one profile,55.2,percent people
+35,mean shortfall <= 0.2: at least one profile,82.1,percent people
+45,privacy time-equivalent multiplier 0: choose AI-first,88.52499999999999,percent tasks
+45,privacy time-equivalent multiplier 0.5: choose AI-first,72.7,percent tasks
+45,privacy time-equivalent multiplier 2: choose AI-first,34.449999999999996,percent tasks
+46,utility weight 0: top achievers below median satisfaction,28.000000000000004,percent top achievers
+46,utility weight 0.5: top achievers below median satisfaction,23.200000000000003,percent top achievers
+46,utility weight 1: top achievers below median satisfaction,21.2,percent top achievers
+11,daily decay 0.001: final training week mean,59.628876173092685,points
+11,daily decay 0.001: day 42,60.3904923913816,points
+11,weekly decay 0.001: final training week mean,57.85465665119374,points
+11,weekly decay 0.001: day 42,60.488712069814255,points
+11,daily decay 0.01: final training week mean,50.649581274745564,points
+11,daily decay 0.01: day 42,44.57219814763565,points
+11,weekly decay 0.01: final training week mean,49.208898479886315,points
+11,weekly decay 0.01: day 42,45.34925054960684,points
+11,daily decay 0.03: final training week mean,35.8476429175985,points
+11,daily decay 0.03: day 42,23.11577244599746,points
+11,weekly decay 0.03: final training week mean,34.93779781839889,points
+11,weekly decay 0.03: day 42,24.51572401592052,points
