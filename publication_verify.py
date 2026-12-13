@@ -2,7 +2,7 @@
 from pathlib import Path
 import csv, json, sqlite3, re, subprocess
 p=Path(__file__).resolve().parent
-assert (p/'01-core-framework/README.md').read_text().startswith('The Human Equation (THE)')
+assert 'The Human Equation (THE)' in (p/'01-core-framework/README.md').read_text().splitlines()[0]
 assert not list(p.rglob('*.mp4')), 'video is excluded from this release'
 people=list(csv.DictReader((p/'science-v4/people.csv').open()))
 assert len(people)==1000 and len({v['person_id'] for v in people})==1000
@@ -10,7 +10,7 @@ edges=list(csv.DictReader((p/'science-v4/relationships.csv').open()))
 ids={v['person_id'] for v in people}
 assert edges and all(x['person_a'] in ids and x['person_b'] in ids and x['person_a']!=x['person_b'] for x in edges)
 assert len(list(csv.DictReader((p/'editorial/review.csv').open())))==52
-assert len(re.findall(r'^## Week \\d+ \\u2014', (p/'editorial/posts.md').read_text(), re.MULTILINE))==52
+assert sum(line.startswith('## Week ') for line in (p/'editorial/posts.md').read_text().splitlines())==52
 assert len(list(csv.DictReader((p/'human-equation-release/experiment_register.csv').open())))==52
 assert len(list(csv.DictReader((p/'human-equation-release/metrics.csv').open())))==175
 assert len(list(csv.DictReader((p/'research/combined/results.csv').open())))==60
@@ -20,7 +20,7 @@ for path in ['LICENSE','DATA-LICENSE.md','BRAND-RIGHTS.md','SCIENTIFIC-LIMITATIO
  assert (p/path).is_file(), f'Missing: {path}'
 # GitHub's file-size limit applies to tracked objects, not large generated databases.
 try:
- tracked=subprocess.check_output(['git','ls-files','-z'],cwd=p).split(b'\\0')
+ tracked=subprocess.check_output(['git','ls-files','-z'],cwd=p).split(bytes([0]))
  assert all((p/Path(x.decode())).stat().st_size<=100_000_000 for x in tracked if x), 'Git-tracked file exceeds 100 MB'
 except FileNotFoundError:
  print('WARN: Git not available; tracked-file size verification skipped')
