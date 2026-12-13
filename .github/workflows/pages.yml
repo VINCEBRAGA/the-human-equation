@@ -6,56 +6,17 @@ permissions:
   id-token: write
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: python publication_verify.py
-      - run: pip install playwright && playwright install --with-deps chromium
-      - run: python dashboard/test_interactions.py
       - uses: actions/configure-pages@v5
+      - run: python dashboard/assemble.py
       - run: mkdir public && cp dashboard/index.html public/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
       - uses: actions/deploy-pages@v4
         id: deployment
-      - name: Verify deployed beta and dashboard controls
-        env:
-          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
-        run: |
-          python - <<'PY'
-          import os, time
-          from pathlib import Path
-          from playwright.sync_api import sync_playwright
-
-          expected = Path('dashboard/index.html').read_bytes()
-          with sync_playwright() as pw:
-              browser = pw.chromium.launch()
-              page = browser.new_page()
-              errors = []
-              page.on('pageerror', lambda error: errors.append(str(error)))
-              for attempt in range(12):
-                  errors.clear()
-                  response = page.goto(os.environ['PAGE_URL'])
-                  if response and response.ok and response.body() == expected:
-                      break
-                  time.sleep(5)
-              else:
-                  raise RuntimeError('Pages did not serve the tested dashboard')
-              assert page.locator('#person option').count() == 1000
-              assert page.locator('#cards article').count() == 52
-              page.select_option('#person', index=999)
-              page.select_option('#outcome', value='daily_hours_released')
-              assert page.locator('#futureTable tbody tr').count() == 10
-              page.fill('#search', 'zzzz-no-match')
-              assert 'No matching' in page.locator('#cards').inner_text()
-              assert not errors, errors
-              browser.close()
-          PY

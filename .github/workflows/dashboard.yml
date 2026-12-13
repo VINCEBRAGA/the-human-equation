@@ -10,6 +10,7 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium firefox webkit
+      - run: python dashboard/assemble.py
       - run: python publication_verify.py
       - run: python dashboard/test_browser.py
       - run: python dashboard/test_interactions.py
