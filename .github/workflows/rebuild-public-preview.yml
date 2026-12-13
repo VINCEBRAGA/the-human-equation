@@ -1,16 +1,17 @@
 name: Rebuild public experience preview
 on:
   push:
-    branches: [public-experience-v1.2]
+    branches: [public-experience-v1.3]
     paths:
       - dashboard/template.html
+      - dashboard/test_interactions.py
       - .github/workflows/rebuild-public-preview.yml
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   rebuild:
-    if: github.ref == 'refs/heads/public-experience-v1.2'
+    if: github.ref == 'refs/heads/public-experience-v1.3'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +25,7 @@ jobs:
           from pathlib import Path
           import hashlib
           p=Path('SHA256SUMS')
-          changed={'dashboard/template.html','dashboard/index.html'}
+          changed={'dashboard/template.html','dashboard/index.html','dashboard/test_interactions.py'}
           lines=[]
           for line in p.read_text().splitlines():
               digest,name=line.split('  ',1)
@@ -46,5 +47,5 @@ jobs:
           git add dashboard/index.html SHA256SUMS
           if ! git diff --cached --quiet; then
             git commit -m "Rebuild public preview and refresh dashboard checksums"
-            git push origin HEAD:public-experience-v1.2
+            git push origin HEAD:public-experience-v1.3
           fi
