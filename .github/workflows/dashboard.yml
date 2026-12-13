@@ -1,6 +1,18 @@
 name: Dashboard smoke test
-on: [push, pull_request, workflow_dispatch]
+on: [push, pull_request, workflow_dispatch, workflow_call]
+permissions:
+  contents: read
 jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3
+      - run: python publication_verify.py
+      - run: python research/verify_build.py
   browser:
     runs-on: ubuntu-latest
     steps:
@@ -13,4 +25,4 @@ jobs:
       - run: python publication_verify.py
       - run: python dashboard/test_browser.py
       - run: python dashboard/test_interactions.py
-      - run: python -c "import json; r=json.load(open('dashboard/browser-results.json')); assert len(r)==9 and all(not x.get('error') and not x.get('errors') and not x.get('overflow') and x['people']==1000 and x['charts']==52 for x in r)"
+      - run: python -c "import json; r=json.load(open('dashboard/browser-results.json')); assert len(r)==9 and all(not x.get('error') and not x.get('errors') and not x.get('overflow') and x['filtered']=='1 of 52 experiments' and x['people']==1000 and x['charts']==52 for x in r)"

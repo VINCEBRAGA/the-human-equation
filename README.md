@@ -3,7 +3,7 @@ Central repository for The Human Equation — research, intellectual property, f
 
 ---
 
-# The Human Equation · v1.0.0-beta
+# The Human Equation · v1.1.0-beta
 
 **The science of living. The possibilities of intelligence.**
 
@@ -12,6 +12,10 @@ An exploratory computational research and data-visualization project using **1,0
 **Be curious about data. Be conscious about AI. Be intentional about life.**
 
 ## Explore
+
+- [Open the interactive lab](https://vincebraga.github.io/the-human-equation/)
+- [Model definitions and assumptions](MODEL.md)
+- [Download the unchanged V4 history](https://github.com/VINCEBRAGA/the-human-equation/releases/download/v1.0.0-beta/THE-06-full-history-release.zip) and extract it at the repository root.
 
 - [Interactive dashboard](dashboard/index.html) — self-contained HTML with 52 chart views and individual fictional profiles. On GitHub Pages this is published at the site root.
 - [52 LinkedIn editorial drafts](editorial/posts.md) — drafts requiring review before posting.
@@ -22,9 +26,9 @@ An exploratory computational research and data-visualization project using **1,0
 
 ## Rebuild the full synthetic history database
 
-The source repository **intentionally excludes** `science-v4/life.sqlite` (approximately 121 MB), which exceeds GitHub's 100 MiB single-file push limit. The 1,000-person `science-v4/people.csv` and relationship network `science-v4/relationships.csv` are included, along with the deterministic original generator, model source and derived results. Run `python science-v4/build.py` to regenerate the large database locally (this operation also runs stress cases and writes derived files). The complete release-candidate research ZIP may be distributed separately as a GitHub Release asset, but is **not** present in Git history.
+The source repository **intentionally excludes** `science-v4/life.sqlite` (approximately 121 MB), which exceeds GitHub's 100 MiB single-file push limit. The 1,000-person `science-v4/people.csv` and relationship network `science-v4/relationships.csv` are included, along with the deterministic original generator, model source and derived results. Run `python science-v4/build.py` to regenerate the large database locally (this operation also runs stress cases and writes derived files). The linked ZIP contains the frozen history database.
 
-To reproduce the research index: `python human-equation-release/build_release.py` (see folder README). To rerun eight model batches from frozen inputs: `python research/reproduce.py` (see [limitations](SCIENTIFIC-LIMITATIONS.md)). To rebuild the HTML: `python dashboard/build.py human-equation-release/research_index.sqlite`.
+See [reproduction instructions](research/README.md) for required inputs. To reproduce the research index use `python human-equation-release/build_release.py` (see folder README). To rerun eight model batches from frozen inputs: `python research/reproduce.py` (see [limitations](SCIENTIFIC-LIMITATIONS.md)). To rebuild the HTML: `python dashboard/build.py human-equation-release/research_index.sqlite`.
 
 ## Install and test
 
@@ -45,4 +49,4 @@ Original `01-core-framework/` materials retain the original **all-rights-reserve
 
 ## Deployment
 
-GitHub Pages deployment is defined in `.github/workflows/pages.yml`. The repository owner must enable Pages from GitHub Actions, run the workflow and verify the live URL. The deployment should be treated as **unverified** until that succeeds. Videos are excluded from this beta distribution.
+The Pages workflow accepts manual dispatch from main. Both research and browser checks must pass for the same revision before deployment. The site contains the self-contained dashboard only.

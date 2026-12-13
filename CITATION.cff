@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "If you use the synthetic computational data or models, please cite this repository."
+message: "If you use the synthetic computational data or models, please cite this repository. MIT applies to code only. See DATA-LICENSE.md and BRAND-RIGHTS.md."
 title: "The Human Equation: Synthetic Computational Experiments"
 authors:
   - family-names: Braga
     given-names: Vince
-version: "1.0.0-beta"
+version: "1.1.0-beta"
 date-released: 2026-12-13
 url: "https://github.com/VINCEBRAGA/the-human-equation"
 license: MIT

@@ -9,7 +9,7 @@ with sync_playwright() as pw:
    for width in [390,768,1440]:
     page=b.new_page(viewport={'width':width,'height':900}); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     try:
-     page.set_content((p/'index.html').read_text(),timeout=20000); page.select_option('#person',index=999); page.select_option('#outcome',value='wellbeing'); page.fill('#search','Bayes'); filtered=page.locator('#count').inner_text();page.fill('#search',''); r=page.evaluate('''()=>({people:document.querySelector('#person').options.length,charts:Object.keys(O).length,count:document.querySelector('#count').textContent,overflow:document.documentElement.scrollWidth>innerWidth})'''); results.append(dict(engine=engine,width=width,filtered=filtered,errors=errors,**r));
+     page.set_content((p/'index.html').read_text(),timeout=20000); page.select_option('#person',index=999); page.select_option('#outcome',value='wellbeing'); page.fill('#search','Bayes'); filtered=page.locator('#count').inner_text();page.fill('#search',''); r=page.evaluate('''()=>({people:document.querySelector('#person').options.length,charts:Array.from({length:52},(_,i)=>document.querySelector('#experiment-'+(i+1)+' figure')).filter(Boolean).length,count:document.querySelector('#count').textContent,overflow:document.documentElement.scrollWidth>innerWidth})'''); results.append(dict(engine=engine,width=width,filtered=filtered,errors=errors,**r));
     except Exception as e:results.append(dict(engine=engine,width=width,error=str(e)))
     page.close()
    b.close()

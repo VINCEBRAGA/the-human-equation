@@ -1,584 +1,578 @@
-# The Human Equation — 52 educational drafts
+# The Human Equation — 52 drafts for human review
 
-All findings are from fictional data or assumed mathematical models, not empirical evidence.
+---
 
 ## Week 1 — Same circumstances, different priorities
 
-Identical outcomes can yield different weighted utility; this is not happiness.
+Identical outcomes still produced a spread of 1.68 utility points on a 100-point scale. Only the weights changed.
 
-In the model: SD of utility for identical mean outcome vector: 0.0168291.
+This is a simulation with fictional data. Method • Multiattribute utility.
 
-Data science lens: Multiattribute utility.
-
-Model boundaries: Linear utility, not observed happiness
+Linear utility, not observed happiness.
 
 What would you value differently from someone in the same circumstances?
 
+Experiment 001 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 2 — You are not one future
+## Week 2 — How wide is the range of possible futures?
 
-Repeated financial shocks produce a range of modeled futures.
+Across 200 financial paths, the typical gap between a person’s 10th and 90th percentiles was 2.8 months of income.
 
-In the model: Median individual P90-P10 final net wealth in monthly income units: 2.8.
+This is a simulation with fictional data. Method • Monte Carlo.
 
-Data science lens: Monte Carlo.
-
-Model boundaries: 200 paths; fixed income and expense; simplified financial model
+200 paths. fixed income and expense. simplified financial model.
 
 Which uncertainty would most change your financial plans?
 
+Experiment 002 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 3 — When does money matter more?
+## Week 3 — Does health change the value of money?
 
-The marginal value of money changes with the utility specification.
+Changing the utility formula moved the high-to-low health ratio for the marginal value of money from 0.22 to 2.40.
 
-In the model: additive high/low health marginal gain: 1.1288; complementary high/low health marginal gain: 2.40047; substitutable high/low health marginal gain: 0.222717.
+This is a simulation with fictional data. Method • Utility specifications.
 
-Data science lens: Nonlinear regression.
-
-Model boundaries: Three assumed utility functions; high versus low health groups; not fitted satisfaction.
+Three assumed utility functions. high versus low health groups. not fitted satisfaction.
 
 What need would extra money not address?
 
+Experiment 003 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 4 — One thing to change
+## Week 4 — Which priority explains the most variation?
 
-Under independent uniform inputs, preference weights determine variance contributions.
+The largest first-order sensitivity index averaged 0.453. Independent uniform inputs made preference weights particularly important.
 
-In the model: Mean largest first-order Sobol index: 0.452679.
+This is a simulation with fictional data. Method • Sobol sensitivity.
 
-Data science lens: Sobol sensitivity.
-
-Model boundaries: Independent uniform normalized outcomes; analytic additive utility, not generator parameter sensitivity
+Independent uniform normalized outcomes. analytic additive utility, not generator parameter sensitivity.
 
 Which priority deserves a closer look?
 
+Experiment 004 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 5 — Biggest problem versus opportunity
+## Week 5 — Should you start with your weakest score?
 
-The weakest outcome need not offer the largest feasible weighted gain.
+For 84.1% of profiles, the weakest dimension differed from the one with the largest gain from an equal improvement.
 
-In the model: Weakest dimension differs from highest utility gain: 0.841.
+This is a simulation with fictional data. Method • Perturbation.
 
-Data science lens: Perturbation.
-
-Model boundaries: Equal feasible 0.1 improvement; not intervention efficacy
+Equal feasible 0.1 improvement. not intervention efficacy.
 
 Where would a small improvement matter most?
 
+Experiment 005 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 6 — Cost of wanting everything
+## Week 6 — How many goals can one budget support?
 
-With fixed overhead and diminishing returns, concentrating effort can maximize modeled gain.
+With a fixed budget, the median optimum dropped from two goals to one as the cost of maintaining each goal rose.
 
-In the model: Median optimal number of goals: 2.
+This is a simulation with fictional data. Method • Resource allocation.
 
-Data science lens: Resource allocation.
-
-Model boundaries: Unit budget; concave response; 0.08 overhead per goal
-
-Sensitivity check: Across overhead assumptions from 0 to 0.25, the median optimal goal count changes from two to one; the share choosing one ranges from 24.6% to 100%. Equal allocation and concave gain are assumed.
+Unit budget. concave response. 0.08 overhead per goal.
 
 Which goal could you defer?
 
+Experiment 006 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 7 — No perfect life
+## Week 7 — Can several choices be defensible?
 
-Multiple strategies can be nondominated across four selected outcomes.
+An average of 3.39 alternatives survived a four-outcome comparison. Improving one dimension could mean giving up another.
 
-In the model: Mean nondominated alternatives: 3.389.
+This is a simulation with fictional data. Method • Pareto analysis.
 
-Data science lens: Pareto analysis.
-
-Model boundaries: Four selected outcomes only
+Four selected outcomes only.
 
 Which trade-off would you accept?
 
+Experiment 007 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 8 — Stop improving wrong things
+## Week 8 — Where does an extra hour help most?
 
-Targeted allocation can outperform equal allocation under linear utility.
+Targeting the same improvement budget produced 2.11 times the gain of spreading it evenly, on average. Linear returns favor concentration.
 
-In the model: Mean gain ratio targeted vs equal allocation: 2.10748.
+This is a simulation with fictional data. Method • Constrained optimization.
 
-Data science lens: Constrained optimization.
-
-Model boundaries: Linear utility; equal total normalized improvement budget
+Linear utility. equal total normalized improvement budget.
 
 Where could you redirect effort?
 
+Experiment 008 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 9 — Different ways to spend 24 hours
+## Week 9 — How different are two 24-hour days?
 
-Learning, social and leisure hours differ across fictional people.
+The gap between the 90th and 10th percentiles was 2.91 hours a day across learning, social time and leisure.
 
-In the model: P90 minus P10 daily hours: 2.9125.
+This is a simulation with fictional data. Method • Compositional analysis.
 
-Data science lens: Compositional analysis.
-
-Model boundaries: Not all hours discretionary
+Not all hours discretionary.
 
 What would you do with more discretionary time?
 
+Experiment 009 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 10 — Where did saved time go
+## Week 10 — Where does saved time go?
 
-Released time is allocated by the model, not observed behavior.
+In the four-mode simulation, AI-First released 1.28 hours per day in year ten. The model assigned those hours using fixed shares.
 
-In the model: Mean daily released hours AI-first year 10: 1.27704.
+This is a simulation with fictional data. Method • Time accounting.
 
-Data science lens: Time accounting.
-
-Model boundaries: Allocation fixed 35/35/30
+Allocation fixed 35/35/30.
 
 Where does your saved time actually go?
 
+Experiment 010 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 11 — Five minutes that changed a life
+## Week 11 — When should we measure practice?
 
-Assessment timing can reverse the ranking of equal-duration practice schedules.
+With 140 minutes of practice and daily decay of 0.001, daily practice led during the final training week. Weekly practice narrowly led by day 42.
 
-In the model: daily decay 0.001: final training week mean: 59.6289 points; daily decay 0.001: day 42: 60.3905 points; weekly decay 0.001: final training week mean: 57.8547 points; weekly decay 0.001: day 42: 60.4887 points; daily decay 0.01: final training week mean: 50.6496 points; daily decay 0.01: day 42: 44.5722 points; weekly decay 0.01: final training week mean: 49.2089 points; weekly decay 0.01: day 42: 45.3493 points; daily decay 0.03: final training week mean: 35.8476 points; daily decay 0.03: day 42: 23.1158 points; weekly decay 0.03: final training week mean: 34.9378 points; weekly decay 0.03: day 42: 24.5157 points.
+This is a simulation with fictional data. Method • Practice and decay.
 
-Data science lens: System dynamics.
-
-Model boundaries: Equal total practice over 28 days; assumed daily forgetting; final-week and day-42 assessments differ.
+Equal total practice over 28 days. assumed daily forgetting. final-week and day-42 assessments differ.
 
 When will you test what you learned?
 
+Experiment 011 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 12 — Faster work longer wait
+## Week 12 — Can batching make faster work feel slower?
 
-Larger release batches increase delay at fixed processing speed.
+Increasing batch size from one to ten raised mean delay from 12.48 to 19.36 model time units. Completed jobs waited for the rest of the batch.
 
-In the model: Mean total delay batch 1: 12.483; Mean total delay batch 5: 15.1046; Mean total delay batch 10: 19.3609.
+This is a simulation with fictional data. Method • Queue simulation.
 
-Data science lens: Queue simulation.
-
-Model boundaries: Illustrative tandem queue; faster first stage; batch release policy; not observed tasks
-
-Sensitivity check: Across 20 matched seeds at each of three downstream service means, larger batches increased mean delay. No unaccelerated comparator was tested.
+Illustrative tandem queue. faster first stage. batch release policy. not observed tasks.
 
 Where is your bottleneck?
 
+Experiment 012 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 13 — Not worth automating
+## Week 13 — How many uses repay setup time?
 
-Repeated reuse can spread setup costs and improve modeled time savings.
+On day one, 53.2% of task alternatives saved no time. Spreading setup across 20 days cut that to 15.2%, including daily verification.
 
-In the model: Share alternatives with nonpositive time saving: 0.531833; Nonpositive saving, setup amortized 1 days: 0.531833; Nonpositive saving, setup amortized 5 days: 0.22175; Nonpositive saving, setup amortized 20 days: 0.152167; Nonpositive saving, setup amortized 100 days: 0.134667.
+This is a simulation with fictional data. Method • Break-even.
 
-Data science lens: Break-even.
-
-Model boundaries: Setup amortized over 1–100 days; daily verification; fees excluded.
+Setup amortized over 1–100 days. daily verification. fees excluded.
 
 How often will you reuse an automation?
 
+Experiment 013 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 14 — Intelligence disappeared
+## Week 14 — What disappears during an outage?
 
-Outages eliminate modeled released time in affected activities.
+Average released time fell from 0.58 hours to zero during an outage. The result follows directly from the outage rule.
 
-In the model: Mean released hours active outage=0: 0.576096; Mean released hours active outage=1: 0.
+This is a simulation with fictional data. Method • Reliability.
 
-Data science lens: Reliability.
-
-Model boundaries: Annual snapshots; outage imposed by generator; no recovery duration
+Annual snapshots. outage imposed by generator. no recovery duration.
 
 What can you still do during an outage?
 
+Experiment 014 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 15 — Most productive day
+## Week 15 — What counts as a productive day?
 
-Optimal productive time depends on assumed objectives and returns.
+The median selected productive share was 26% under one particular mix of objectives. Change the objectives and the problem changes.
 
-In the model: Median productive fraction under weighted objective: 0.26.
+This is a simulation with fictional data. Method • Scheduling.
 
-Data science lens: Scheduling.
-
-Model boundaries: Hypothetical two-use schedule; not actual productivity
+Hypothetical two-use schedule. not actual productivity.
 
 What would you protect in your daily schedule?
 
+Experiment 015 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 16 — Unequal starting lines
+## Week 16 — How much do starting resources explain?
 
-Resource quartiles explain part of modeled digital capability variance.
+Resource quartiles accounted for 9.2% of variation in generated digital capability. Much of the variation was within groups.
 
-In the model: Between-quartile share of digital variance: 0.0920428.
+This is a simulation with fictional data. Method • Inequality decomposition.
 
-Data science lens: Inequality decomposition.
-
-Model boundaries: Descriptive grouping, not causal
+Descriptive grouping, not causal.
 
 What resource makes learning easier for you?
 
+Experiment 016 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 17 — One person changes your future
+## Week 17 — Who connects different parts of a network?
 
-Betweenness identifies structural intermediaries, not causal influence.
+The highest approximate betweenness score was 0.0096. It measures a position on network paths, not a person’s influence.
 
-In the model: Maximum approximate betweenness: 0.00955675.
+This is a simulation with fictional data. Method • Graph centrality.
 
-Data science lens: Graph centrality.
-
-Model boundaries: Structural bridge, not actual opportunity impact
+Structural bridge, not actual opportunity impact.
 
 Who connects you to a different circle?
 
+Experiment 017 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 18 — How luck travels
+## Week 18 — How far can one opportunity travel?
 
-Diffusion reach varies with transmission probability on a fixed graph.
+Raising the transmission probability from 3% to 10% took median reach from 17 to about 575 people on the same graph.
 
-In the model: p=0.03 reach quantile=0.1: 12.9; p=0.03 reach quantile=0.5: 17; p=0.03 reach quantile=0.9: 23; p=0.1 reach quantile=0.1: 519.5; p=0.1 reach quantile=0.5: 574.5; p=0.1 reach quantile=0.9: 624.2; p=0.2 reach quantile=0.1: 940.8; p=0.2 reach quantile=0.5: 951; p=0.2 reach quantile=0.9: 960.
+This is a simulation with fictional data. Method • Network diffusion.
 
-Data science lens: Network diffusion.
-
-Model boundaries: 100 trials per transmission probability on one fixed synthetic graph; no timing or observed offers.
+100 trials per transmission probability on one fixed synthetic graph. no timing or observed offers.
 
 How did your last opportunity reach you?
 
+Experiment 018 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 19 — Connected but lonely
+## Week 19 — Can more contact coexist with loneliness?
 
-More contact can coexist with a worse loneliness proxy under declining quality.
+Under the declining-quality assumption, 50.4% showed both more contact and a higher loneliness proxy.
 
-In the model: mediation quality -0.3: increased contact and loneliness: 50.4 percent; mediation quality 0: increased contact and loneliness: 0 percent; mediation quality 0.3: increased contact and loneliness: 0 percent.
+This is a simulation with fictional data. Method • Contact quality scenarios.
 
-Data science lens: Nonlinear regression.
-
-Model boundaries: Assumed mediation-quality changes and a generated loneliness proxy, not reported loneliness.
+Assumed mediation-quality changes and a generated loneliness proxy, not reported loneliness.
 
 Which conversations feel meaningful?
 
+Experiment 019 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 20 — Your people
+## Week 20 — What makes two profiles compatible?
 
-Nearest-profile matching depends on the definition of compatibility.
+Changing the weight on similarity flipped the advantage of a nearby profile over a random match from negative to positive.
 
-In the model: similarity weight 0: nearest minus random compatibility: -7.94153 points; similarity weight 0.5: nearest minus random compatibility: 5.35116 points; similarity weight 1: nearest minus random compatibility: 18.6438 points.
+This is a simulation with fictional data. Method • Nearest neighbors.
 
-Data science lens: Nearest neighbors.
-
-Model boundaries: Compatibility is defined by hypothetical similarity and complementarity weights, not observed relationships.
+Compatibility is defined by hypothetical similarity and complementarity weights, not observed relationships.
 
 Do you value similarity or complementary strengths?
 
+Experiment 020 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 21 — Better together
+## Week 21 — When do two improvements overlap?
 
-Combined interventions need not produce additive gains.
+The interaction averaged −0.0012 on the model scale. Two improvements compete for headroom when a score has a ceiling.
 
-In the model: Mean factorial interaction: -0.00119895.
+This is a simulation with fictional data. Method • Factorial experiment.
 
-Data science lens: Factorial experiment.
-
-Model boundaries: Assumed synergy and ceiling; not observed collaboration
+Assumed synergy and ceiling. not observed collaboration.
 
 When does collaboration become costly?
 
+Experiment 021 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 22 — Who is there
+## Week 22 — How fragile is this network?
 
-The synthetic graph remains connected after removal of the top degree decile.
+After removing the highest-degree tenth of the network, all remaining nodes still belonged to one connected component.
 
-In the model: Largest component fraction after removing top 10% degree: 1.
+This is a simulation with fictional data. Method • Graph robustness.
 
-Data science lens: Graph robustness.
-
-Model boundaries: Static network targeted removal
+Static network targeted removal.
 
 How diverse is your support network?
 
+Experiment 022 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 23 — No average person
+## Week 23 — How far are you from the average profile?
 
-Individuals differ from the mean profile across 14 standardized features.
+The median distance from the average profile was 0.976 standardized units across 14 features. Which features count is a choice.
 
-In the model: Median RMS standardized distance 0.956695; range 0.443444–2.282405; n=1000..
+This is a simulation with fictional data. Method • Multivariate distance.
 
-Data science lens: Multivariate distance.
-
-Model boundaries: Equal feature weighting; correlated features may double count; synthetic population.
-
-Sensitivity check: Excluding one of 14 standardized features at a time yields median distances of 0.948–0.969 and rank correlations of 0.965–0.983 with the full profile. Alternative weights and generators remain untested.
+Equal feature weighting. correlated features may double count. synthetic population.
 
 Which traits make you unlike the average?
 
+Experiment 023 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 24 — Confidence illusion
+## Week 24 — Can confidence exceed accuracy?
 
-Generated confidence and accuracy can differ.
+Mean confidence exceeded accuracy by 6.96 percentage points. A high forecast probability can still accompany a wrong answer.
 
-In the model: Mean confidence minus accuracy: 0.0696394.
+This is a simulation with fictional data. Method • Residual analysis.
 
-Data science lens: Residual analysis.
-
-Model boundaries: Generated forecasts; confidence proxy; not self-reported confidence
+Generated forecasts. confidence proxy. not self-reported confidence.
 
 How do you check your confidence?
 
+Experiment 024 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 25 — Same AI opposite outcomes
+## Week 25 — What does the average capability score hide?
 
-Individual capability differences can have opposite signs despite a small mean difference.
+AI-Native independent capability averaged just 0.00048 above Human-led, yet 42.2% of the paired profiles scored lower.
 
-In the model: Native independent capability below human share: 0.422; Native minus human mean: 0.000476947; Bootstrap mean lower 2.5%: -0.000638528; Bootstrap mean upper 97.5%: 0.00160284.
+This is a simulation with fictional data. Method • Paired heterogeneity.
 
-Data science lens: Paired heterogeneity.
-
-Model boundaries: Paired modeled outcomes, not treatment effect in real world; Synthetic paired contrast; Conditional on fixed generator; ignores network dependence
+Paired modeled outcomes, not treatment effect in real world. Synthetic paired contrast. Conditional on fixed generator. ignores network dependence.
 
 Which AI activity helps you independently?
 
+Experiment 025 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 26 — Convenience exhausting
+## Week 26 — Can a faster task require more effort?
 
-Time savings can coexist with higher effort under high verification costs.
+Tripling the verification effort multiplier produced a split in 39.5% of tasks. They saved time but required more effort.
 
-In the model: verification effort multiplier 0.25: time saved but effort increased: 0 percent tasks; verification effort multiplier 1: time saved but effort increased: 0 percent tasks; verification effort multiplier 3: time saved but effort increased: 39.525 percent tasks.
+This is a simulation with fictional data. Method • Quantile regression.
 
-Data science lens: Quantile regression.
-
-Model boundaries: Verification effort multipliers are assumed; pooled task rows; effort is not fatigue.
+Verification effort multipliers are assumed. pooled task rows. effort is not fatigue.
 
 Does convenience reduce your mental effort?
 
+Experiment 026 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 27 — Starting again
+## Week 27 — When does experience help a transition?
 
-Adaptation time depends on assumed transition probabilities.
+One assumed experience effect added 3.73 months to the transition. Another saved 3.22 months. The sign came from the transition rules.
 
-In the model: experience effect=-0.05 months saved: -3.73416; experience effect=0 months saved: 0; experience effect=0.05 months saved: 1.63483; experience effect=0.15 months saved: 3.22305.
+This is a simulation with fictional data. Method • Markov transitions.
 
-Data science lens: Markov transitions.
-
-Model boundaries: Two-state absorbing chain; assumed transition probabilities
+Two-state absorbing chain. assumed transition probabilities.
 
 What experience could help you adapt?
 
+Experiment 027 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 28 — What matters at 25 and 65
+## Week 28 — What if priorities shift with age?
 
-Hypothetical preference changes can alter the highest priority.
+Changing the hypothetical age weights changed the highest priority for 29.2% of profiles.
 
-In the model: Share changing highest priority: 0.292.
+This is a simulation with fictional data. Method • Life-course simulation.
 
-Data science lens: Life-course simulation.
-
-Model boundaries: Hypothetical life-stage weight multipliers; no observed preference changes
+Hypothetical life-stage weight multipliers. no observed preference changes.
 
 Which priority has changed for you?
 
+Experiment 028 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 29 — Independent and dependent
+## Week 29 — How much fallback capacity do we need?
 
-Outage performance depends on independent fallback capability.
+With half fallback capacity, every modeled AI-Native task fell below human output during an outage. At full fallback the share was 38.6%.
 
-In the model: fallback fraction 0: native outage output below human: 100 percent tasks; fallback fraction 0.5: native outage output below human: 100 percent tasks; fallback fraction 1: native outage output below human: 38.55 percent tasks.
+This is a simulation with fictional data. Method • Dual outcome analysis.
 
-Data science lens: Dual outcome analysis.
-
-Model boundaries: Assumed outage fallback fractions; modeled independent output, not observed dependency.
+Assumed outage fallback fractions. modeled independent output, not observed dependency.
 
 What can you do without your tools?
 
+Experiment 029 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 30 — Weakest skill
+## Week 30 — Is the weakest skill always the best investment?
 
-The best skill to improve depends on the aggregation function and ties.
+The weakest skill was among the best choices in every arithmetic-mean case but only 6% of maximum-score cases.
 
-In the model: arithmetic weakest skill among maximizers: 1; geometric weakest skill among maximizers: 1; maximum weakest skill among maximizers: 0.06.
+This is a simulation with fictional data. Method • Marginal productivity.
 
-Data science lens: Marginal productivity.
-
-Model boundaries: Equal exponent geometric production function makes result structural; not empirical
+Equal exponent geometric production function makes result structural. not empirical.
 
 Which skill limits your next step?
 
+Experiment 030 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 31 — Learning versus remembering
+## Week 31 — When does slower learning pay off?
 
-Different acquisition and decay rates can reverse capability rankings.
+Faster acquisition produced the higher initial score. Lower decay changed the ranking after training ended.
 
-In the model: Capability after training rate 0.12: 0.876846; Capability after retention rate 0.12: 0.417309; Capability after training rate 0.06: 0.728236; Capability after retention rate 0.06: 0.571459.
+This is a simulation with fictional data. Method • Learning curves.
 
-Data science lens: Learning curves.
-
-Model boundaries: 12 sessions; assumed acquisition and decay; 12 periods without practice; assumed decay
+12 sessions. assumed acquisition and decay. 12 periods without practice. assumed decay.
 
 How will you retain what you learn?
 
+Experiment 031 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 32 — Smarter with AI weaker without
+## Week 32 — How much does assistance add today?
 
-Assisted capability can exceed independent capability without proving skill erosion.
+Assisted capability exceeded independent capability by 0.0247 on average in AI-Native mode. That gap alone cannot show skill loss.
 
-In the model: Native assisted minus independent mean: 0.0246726.
+This is a simulation with fictional data. Method • Paired trajectories.
 
-Data science lens: Paired trajectories.
-
-Model boundaries: Model-defined assisted boost
+Model-defined assisted boost.
 
 Can you perform the task without assistance?
 
+Experiment 032 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 33 — Everyone good at something
+## Week 33 — What happens to prices when supply grows?
 
-With fixed demand and inverse supply pricing, greater supply lowers modeled price.
+Relative price fell to 0.545 of its starting level because the pricing rule makes price fall when supply increases.
 
-In the model: Relative price after capability increase: 0.545406.
+This is a simulation with fictional data. Method • Market equilibrium.
 
-Data science lens: Market equilibrium.
-
-Model boundaries: Fixed demand and inverse supply price; illustrative equilibrium
+Fixed demand and inverse supply price. illustrative equilibrium.
 
 What becomes scarce when a skill becomes common?
 
+Experiment 033 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 34 — Being better is not the whole story
+## Week 34 — When does relative advantage matter?
 
-Absolute skill comparisons do not establish comparative advantage without opportunity costs.
+One person led on both tasks in 34.8% of pairs. Deciding who should do each task also requires the cost of giving up the alternative.
 
-In the model: Share of pairs with one person better at both tasks: 0.348; Share of pairs with different comparative advantage: 0.496.
+This is a simulation with fictional data. Method • Comparative advantage.
 
-Data science lens: Comparative advantage.
-
-Model boundaries: Random pairing; first two alphabetical skill proxies as productivity; Relative productivity ratio; illustrative only
+Random pairing. first two alphabetical skill proxies as productivity. Relative productivity ratio. illustrative only.
 
 Where is your relative advantage?
 
+Experiment 034 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 35 — Next career
+## Week 35 — How sensitive is a job match to its cutoff?
 
-Skill-gap thresholds change the number of people matching hypothetical occupations.
+Loosening the skill-gap cutoff increased the share matching at least one hypothetical profile from 33.9% to 82.1%.
 
-In the model: mean shortfall <= 0.05: at least one profile: 33.9 percent people; mean shortfall <= 0.1: at least one profile: 55.2 percent people; mean shortfall <= 0.2: at least one profile: 82.1 percent people.
+This is a simulation with fictional data. Method • Cosine similarity.
 
-Data science lens: Cosine similarity.
-
-Model boundaries: Four manually specified hypothetical occupation profiles; mean skill shortfall thresholds; not career advice.
+Four manually specified hypothetical occupation profiles. mean skill shortfall thresholds. not career advice.
 
 Which skills could transfer to a new role?
 
+Experiment 035 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 36 — Specialist and generalist
+## Week 36 — What protects against a bad demand draw?
 
-Diversification improves lower-tail payoff in the tested independent-demand model.
+The average lower-tail payoff rose from 0.124 for specialists to 0.185 for diversified portfolios under independent demand shocks.
 
-In the model: Mean worst-decile payoff specialist: 0.12375; Mean worst-decile payoff diversified: 0.184761.
+This is a simulation with fictional data. Method • Portfolio optimization.
 
-Data science lens: Portfolio optimization.
-
-Model boundaries: Fixed allocations and independent demand shocks; Same shocks; no training cost
+Fixed allocations and independent demand shocks. Same shocks. no training cost.
 
 Which extra skill could protect you from uncertainty?
+
+Experiment 036 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
 
 #TheHumanEquation #DataScience
 
@@ -586,258 +580,254 @@ Which extra skill could protect you from uncertainty?
 
 ## Week 37 — What can a wrong decision cost?
 
-Failed generated decisions carry modeled losses; speed is not tested.
+Failed decisions cost an average of 33.88 fictional loss units. This experiment says nothing about how quickly those decisions were made.
 
-In the model: Mean loss for failed decisions: 33.8755.
+This is a simulation with fictional data. Method • Expected loss.
 
-Data science lens: Expected loss.
-
-Model boundaries: Synthetic loss units, not realized accounting
+Synthetic loss units, not realized accounting.
 
 Which errors deserve extra verification?
 
+Experiment 037 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 38 — Confidently wrong
+## Week 38 — What makes a probability forecast useful?
 
-Probability forecasts can be compared using Brier scores; calibration requires more evidence.
+On held-out profiles, logistic regression scored 0.228 on the Brier scale versus 0.250 for the prevalence benchmark. Lower is better.
 
-In the model: Forecast Brier score: 0.235345; Constant 0.5 Brier score: 0.25; generated forecast held-out Brier: 0.235748; trained logistic held-out Brier: 0.227762; training prevalence held-out Brier: 0.249956.
+This is a simulation with fictional data. Method • Calibration.
 
-Data science lens: Calibration.
-
-Model boundaries: Generated forecast; not independently trained; Fixed benchmark; Held-out people; synthetic outcome generator
+Generated forecast. not independently trained. Fixed benchmark. Held-out people. synthetic outcome generator.
 
 How well do your probabilities match outcomes?
 
+Experiment 038 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 39 — Change your mind
+## Week 39 — How far should new evidence move a belief?
 
-Assumed likelihood ratios change prior beliefs through Bayes rule.
+Beliefs moved by 21.5 percentage points on average under the chosen likelihood ratios. The credibility of the evidence matters.
 
-In the model: Mean absolute belief update: 0.215371.
+This is a simulation with fictional data. Method • Bayesian inference.
 
-Data science lens: Bayesian inference.
-
-Model boundaries: Assumed log likelihood ratio equals evidence; not calibrated likelihood
+Assumed log likelihood ratio equals evidence. not calibrated likelihood.
 
 What evidence would change your mind?
 
+Experiment 039 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 40 — Value of mistakes
+## Week 40 — Does more exploration always help?
 
-Exploration rates produce similar rewards in the tested stationary environment.
+Mean rewards ranged from about 0.476 to 0.477 across three exploration settings. A stationary environment limits what that tells us.
 
-In the model: Mean reward epsilon=0: 0.477058; Mean reward epsilon=0.1: 0.477108; Mean reward epsilon=0.3: 0.475892.
+This is a simulation with fictional data. Method • Reinforcement learning.
 
-Data science lens: Reinforcement learning.
-
-Model boundaries: Stationary two-arm bandit; synthetic probabilities; shared random draws
+Stationary two-arm bandit. synthetic probabilities. shared random draws.
 
 What could you learn from a small experiment?
 
+Experiment 040 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 41 — When to stop
+## Week 41 — When should you stop looking?
 
-A selected stopping rule improves best-offer selection on held-out synthetic people.
+A rule selected on 700 profiles skipped five offers. On 300 held-out profiles it picked the best offer 40.3% of the time, versus 9.3% for taking the first.
 
-In the model: Best tested initial rejection count: 4; Best tested success rate: 0.397; Training selected rejection count: 5; Held-out success: 0.403333; First offer success: 0.0933333.
+This is a simulation with fictional data. Method • Optimal stopping.
 
-Data science lens: Optimal stopping.
-
-Model boundaries: Rule selected on 700 people and evaluated on 300 held-out people; no recall; forced final choice.
+Rule selected on 700 people and evaluated on 300 held-out people. no recall. forced final choice.
 
 When is more searching worth it?
 
+Experiment 041 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 42 — Value of unused options
+## Week 42 — What is the option to say no worth?
 
-The right to decline negative-payoff offers has modeled value; waiting value is not tested.
+Being allowed to decline a negative offer added 0.963 payoff units on average. The test isolated refusal rather than waiting.
 
-In the model: Mean payoff improvement from right to decline: 0.962636.
+This is a simulation with fictional data. Method • Real options.
 
-Data science lens: Real options.
-
-Model boundaries: Immediate accept versus decline; not priced real option; no waiting cost
+Immediate accept versus decline. not priced real option. no waiting cost.
 
 Which option is worth keeping open?
 
+Experiment 042 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 43 — Simple rule beats intelligence
+## Week 43 — How close did a simple rule get?
 
-A simple evidence rule nearly matches logistic regression on held-out synthetic decisions.
+On 36,000 decisions from held-out profiles, a simple evidence rule scored 62.08% accuracy. Logistic regression scored 62.10%. That is a near tie.
 
-In the model: forecast threshold accuracy: 0.617778; logistic threshold accuracy: 0.621028; always majority accuracy: 0.516361; evidence sign accuracy: 0.620778.
+This is a simulation with fictional data. Method • Held-out classification.
 
-Data science lens: Benchmarking.
-
-Model boundaries: Held-out people; no distribution shift tested
+Held-out people. no distribution shift tested.
 
 When would a simple rule suffice?
 
+Experiment 043 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 44 — More choices: when is searching worth it?
+## Week 44 — When is searching worth the cost?
 
-More offers improve net value at the tested search cost; overload is not established.
+Raising the offer count from one to three increased average net value from 16.22 to 31.78 at the assumed search cost.
 
-In the model: Mean best net offer less search cost 1: 16.2203; Mean best net offer less search cost 3: 31.7803; Mean best net offer less search cost 6: 43.6468; Mean best net offer less search cost 12: 55.0119.
+This is a simulation with fictional data. Method • Search costs.
 
-Data science lens: Choice overload.
-
-Model boundaries: All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload
+All first k offers visible. hypothetical 0.5 cost per inspection. no behavioral overload.
 
 What does another option cost you?
 
+Experiment 044 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 45 — Price of convenience
+## Week 45 — What price would you put on privacy?
 
-Higher hypothetical privacy costs reduce modeled AI-first selection.
+The share of tasks selecting AI-First fell from 88.5% to 34.5% across the tested privacy costs.
 
-In the model: privacy time-equivalent multiplier 0: choose AI-first: 88.525 percent tasks; privacy time-equivalent multiplier 0.5: choose AI-first: 72.7 percent tasks; privacy time-equivalent multiplier 2: choose AI-first: 34.45 percent tasks.
+This is a simulation with fictional data. Method • Discrete choice.
 
-Data science lens: Discrete choice.
-
-Model boundaries: Cost is explicitly generated from privacy; not revealed preference
+Cost is explicitly generated from privacy. not revealed preference.
 
 What information would you keep private?
 
+Experiment 045 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 46 — Achievement and modeled satisfaction
+## Week 46 — Can achievement and satisfaction diverge?
 
-Achievement and generated satisfaction need not align.
+Across the tested settings, 21.2% to 28% of top achievers met the model’s criterion of falling below median satisfaction. Both scores were generated.
 
-In the model: utility weight 0: top achievers below median satisfaction: 28 percent top achievers; utility weight 0.5: top achievers below median satisfaction: 23.2 percent top achievers; utility weight 1: top achievers below median satisfaction: 21.2 percent top achievers.
+This is a simulation with fictional data. Method • Alignment distance.
 
-Data science lens: Alignment distance.
-
-Model boundaries: Generated satisfaction combines assumed meaning, utility and noise; not reported satisfaction.
+Generated satisfaction combines assumed meaning, utility and noise. not reported satisfaction.
 
 Which achievement matters to you personally?
 
+Experiment 046 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 47 — Measure wrong thing
+## Week 47 — When does a money target miss the goal?
 
-Optimizing a money proxy can sacrifice weighted utility gains.
+Optimizing money alone left 0.0154 utility units on the table on average. The scoring rule also valued other outcomes.
 
-In the model: Mean utility gain lost optimizing money proxy: 0.0154391.
+This is a simulation with fictional data. Method • Goodhart simulation.
 
-Data science lens: Goodhart simulation.
-
-Model boundaries: Equal feasible improvement; static proxy demonstration
+Equal feasible improvement. static proxy demonstration.
 
 What does your favorite metric miss?
 
+Experiment 047 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 48 — Giving creates value
+## Week 48 — Can a transfer raise total modeled value?
 
-Transfers can increase aggregate concave utility under assumed costs and network.
+Transfers added 6.72 units of aggregate modeled utility. Diminishing returns made the same amount worth different amounts to each side.
 
-In the model: Net modeled utility change from transfers: 6.71843.
+This is a simulation with fictional data. Method • Social spillovers.
 
-Data science lens: Social spillovers.
-
-Model boundaries: Resource transfer with square-root utility; no observed giving; fixed network
+Resource transfer with square-root utility. no observed giving. fixed network.
 
 Where could giving create shared value?
 
+Experiment 048 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 49 — Would AI live differently
+## Week 49 — Whose priorities drive the recommendation?
 
-Population-average preferences can recommend different priorities from personal weights.
+Using average preferences instead of personal weights changed the recommended dimension for 82.9% of profiles.
 
-In the model: Share of different recommended dimensions: 0.829.
+This is a simulation with fictional data. Method • Principal-agent.
 
-Data science lens: Principal-agent.
-
-Model boundaries: Agent uses population average weights; hypothetical equal increments
+Agent uses population average weights. hypothetical equal increments.
 
 Which preferences would you never delegate?
 
+Experiment 049 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 50 — Refuse to optimize
+## Week 50 — How much time does a privacy limit cost?
 
-A privacy ceiling can reduce feasible time savings.
+A privacy ceiling of 0.1 gave up an average 0.364 hours of possible time savings per day.
 
-In the model: Mean daily time gain forgone with privacy ceiling 0.1: 0.364009.
+This is a simulation with fictional data. Method • Constraint satisfaction.
 
-Data science lens: Constraint satisfaction.
-
-Model boundaries: Arbitrary privacy ceiling; setup spread over 20 days; fees excluded
+Arbitrary privacy ceiling. setup spread over 20 days. fees excluded.
 
 What boundary would you refuse to trade?
 
+Experiment 050 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 51 — Perfect AI strategy
+## Week 51 — Does one AI mode fit every task?
 
-Different activities can favor different modes under a time-only objective.
+When time alone was the objective, 23.5% of profiles selected multiple modes across their activities.
 
-In the model: Share selecting multiple modes across activities: 0.235.
+This is a simulation with fictional data. Method • Time minimization.
 
-Data science lens: Stochastic optimization.
-
-Model boundaries: Time-only separable optimization; no longitudinal feedback or monetary cost
+Time-only separable optimization. no longitudinal feedback or monetary cost.
 
 Where would you choose less AI?
 
+Experiment 051 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 52 — Person you could become
+## Week 52 — Can a majority benefit while the average falls?
 
-Would you still choose AI if it became twice as expensive?
+At four times the reference fee, Adaptive beat Human-led in 57.5% of 3,000 matched runs. Its mean fell 0.012 points behind on a 100-point scale. Larger losses outweighed more frequent gains.
 
-In our fictional population of 1,000 people, we compared five approaches over ten simulated years. The adaptive approach had the highest average modeled life value across six illustrative scenarios. Yet in the reference scenario it beat human-led in 71.4% of matched person-seed outcomes and was joint-best in only 41.5%.
+This is a simulation with fictional data. Method • Microsimulation.
 
-Doubling fees reversed the ranking of AI-Enabled and AI-First. In a separate 12-scenario test, Human-led led at four and eight times the original fees across all three reliability/access environments. At four times fees under reference access and reliability, Adaptive still beat Human-led in 57.5% of matched outcomes despite a slightly lower mean. More AI is not automatically more value.
-
-Data science lens: Microsimulation and sensitivity analysis.
-
-Model boundaries: Three matched seeds; single and combined illustrative stresses; same synthetic population; hypothetical utility and local decision rule, not real-world evidence. Geometric utility uses a different evaluation scale.
+Three seeds share the same 1,000 profiles and network. Fees, access and reliability are assumptions.
 
 What would make you change your approach to AI?
 
-#TheHumanEquation #DataScience
+Experiment 052 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
 
----
+#TheHumanEquation #DataScience

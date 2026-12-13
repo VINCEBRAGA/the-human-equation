@@ -1,7 +1,7 @@
 {
   "weeks": 52,
   "metrics": 175,
-  "current_batch_metrics": 143,
+  "current_batch_metrics": 138,
   "population": 1000,
   "endpoint_rows": 45000,
   "endpoint_unique": true,
