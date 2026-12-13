@@ -1,0 +1,53 @@
+week,story,method,readiness,evidence_or_gap
+01,"Same life, different happiness",Multiattribute utility,Partial,Seven preference weights exist; comparable seven outcome measures missing
+02,You are not one future,Monte Carlo,Partial,Matched histories exist; repeated individual trajectories across seeds missing
+03,Things money cannot fix,Nonlinear regression,Blocked,Independent satisfaction outcome missing
+04,One thing to change,Sobol sensitivity,Blocked,Independent parameter sampling and life utility missing
+05,Biggest problem versus opportunity,Perturbation,Blocked,Intervention response and comparable outcome measures missing
+06,Cost of wanting everything,Resource allocation,Blocked,Goal-specific effort response missing
+07,No perfect life,Pareto analysis,Ready,"Cash, health, connection and capability endpoints"
+08,Stop improving wrong things,Constrained optimization,Blocked,Activity-level alternative response functions missing
+09,Inequality of 24 hours,Compositional analysis,Ready,Daily time allocations
+10,Where did saved time go,Time accounting,Ready,Released time and activity allocation; fixed reinvestment rule must be disclosed
+11,Five minutes that changed a life,System dynamics,Partial,Practice histories annual only; intervention duration experiment needed
+12,Faster work longer wait,Queue simulation,Blocked,Arrival and service events missing
+13,Not worth automating,Break-even,Partial,Fees and time savings exist; setup and verification effort missing
+14,Intelligence disappeared,Reliability,Partial,Outages monthly; recovery and task failures missing
+15,Most productive day,Scheduling,Blocked,Task constraints and output measures missing
+16,Unequal starting lines,Inequality decomposition,Ready,"Resources, access, financial and capability endpoints"
+17,One person changes your future,Graph centrality,Ready,Relationship edges; opportunity consequences not established
+18,How luck travels,Network diffusion,Blocked,Opportunity transmission events missing
+19,Connected but lonely,Nonlinear regression,Blocked,Separate loneliness measure missing
+20,Your people,Nearest neighbors,Partial,Community and profile features exist; compatibility outcomes missing
+21,Better together,Factorial experiment,Blocked,Independent collaboration factors missing
+22,Who is there,Graph robustness,Ready,Weighted network; structural resilience only
+23,No average person,Multivariate distance,Ready,Individual profile features
+24,Confidence illusion,Residual analysis,Blocked,Independent confidence measurement missing
+25,Same AI opposite outcomes,Paired heterogeneity,Ready,Matched individual scenario endpoints
+26,Convenience exhausting,Quantile regression,Blocked,Stress and verification workload missing
+27,Starting again,Markov transitions,Blocked,Life transition states missing
+28,What matters at 25 and 65,Life-course simulation,Partial,Age evolves; preferences static
+29,Independent and dependent,Dual outcome analysis,Partial,Assisted gap exists; autonomy and dependency outcomes missing
+30,Weakest skill,Marginal productivity,Blocked,Skill-specific task production function missing
+31,Learning versus remembering,Learning curves,Partial,Practice and capability annual; retention test missing
+32,Smarter with AI weaker without,Paired trajectories,Ready,Independent and assisted annual capability
+33,Everyone good at something,Market equilibrium,Blocked,Skill demand and prices missing
+34,Not the best,Comparative advantage,Blocked,Task-specific production possibilities missing
+35,Next career,Cosine similarity,Blocked,Occupation requirements missing
+36,Specialist and generalist,Portfolio optimization,Blocked,Skill-specific returns and uncertainty missing
+37,Expensive mistake,Expected loss,Blocked,Decision consequences and loss amounts missing
+38,Confidently wrong,Calibration,Blocked,Predictions generated from latent outcome probabilities
+39,Change your mind,Bayesian inference,Blocked,Prior beliefs and evidence sequence missing
+40,Value of mistakes,Reinforcement learning,Blocked,"Actions, rewards and learning policy missing"
+41,When to stop,Optimal stopping,Blocked,Sequential opportunity offers missing
+42,Value of unused options,Real options,Blocked,"Option costs, expiry and payoffs missing"
+43,Simple rule beats intelligence,Benchmarking,Blocked,Independent decision policies and held-out outcomes missing
+44,Everything possible,Choice overload,Blocked,Choice sets and regret missing
+45,Price of convenience,Discrete choice,Partial,Privacy and adoption exist; alternative choice sets missing
+46,Successful not satisfied,Alignment distance,Blocked,Independent satisfaction and achievement measures missing
+47,Measure wrong thing,Goodhart simulation,Blocked,Proxy optimization and independent target missing
+48,Giving creates value,Social spillovers,Blocked,Contribution events and recipient outcomes missing
+49,Would AI live differently,Principal-agent,Blocked,Delegated choices and preference mismatch missing
+50,Refuse to optimize,Constraint satisfaction,Blocked,Explicit personal boundaries and alternative activities missing
+51,Perfect AI strategy,Stochastic optimization,Blocked,Mixed-mode alternatives and comparable utility missing
+52,Person you could become,Microsimulation,Partial,Histories exist; integrated life outcomes and adaptive mixed policy missing
