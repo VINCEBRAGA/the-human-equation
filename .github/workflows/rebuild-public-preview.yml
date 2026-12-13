@@ -1,7 +1,7 @@
 name: Rebuild public experience preview
 on:
   push:
-    branches: [public-experience-v1.4]
+    branches: [research-data-lab-v1.5]
     paths:
       - dashboard/template.html
       - dashboard/test_interactions.py
@@ -11,7 +11,7 @@ permissions:
   contents: write
 jobs:
   rebuild:
-    if: github.ref == 'refs/heads/public-experience-v1.4'
+    if: github.ref == 'refs/heads/research-data-lab-v1.5'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -47,5 +47,5 @@ jobs:
           git add dashboard/index.html SHA256SUMS
           if ! git diff --cached --quiet; then
             git commit -m "Rebuild public preview and refresh dashboard checksums"
-            git push origin HEAD:public-experience-v1.4
+            git push origin HEAD:research-data-lab-v1.5
           fi
