@@ -1,0 +1,16 @@
+{
+  "person": 1000,
+  "relationship": 7489,
+  "history": 480000,
+  "annual_activity": 160000,
+  "annual_relationship": 299560,
+  "integrity": "ok",
+  "time_error": 7.105427357601002e-15,
+  "ledger_error": 7.418066161335446e-11,
+  "orphan_history": 0,
+  "invalid_activity": 0,
+  "debt_carry_error": 0.0,
+  "missing_cells": 0,
+  "ever_debt_people": 3,
+  "max_debt": 428.31886375927775
+}
