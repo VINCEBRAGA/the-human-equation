@@ -1,0 +1,9 @@
+{
+  "skip_first": true,
+  "zero_weights_equal": true,
+  "reset": true,
+  "units": true,
+  "annual_rows": true,
+  "empty_search": true,
+  "all_cards": true
+}
