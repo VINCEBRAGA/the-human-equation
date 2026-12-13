@@ -30,7 +30,7 @@ No permission to reproduce, distribute or commercially exploit the original mate
 
 ## Core Framework — Development Outline
 
-**Version:** 0.1 (draft scaffold)  
+**Version:** 0.2 (draft scaffold)  
 **Date:** 2026-12-13  
 **Status:** Pending project owner review
 
@@ -46,19 +46,19 @@ This outline is a proposed structure for documenting the core framework. It does
 | Evidence and validation | Record supporting evidence, limitations and counterexamples | Pending |
 | Applications | Identify practical use cases and evaluation criteria | Pending |
 
-## Proposed Documentation Structure
+## Documentation Structure
 
-The following files are planned, not yet created.
+All seven supporting files have been created as draft templates. Their substantive content remains pending owner input and review.
 
 | File | Intended content |
 | --- | --- |
-| `definition.md` | Official definition, purpose and scope |
-| `principles.md` | Foundational principles and assumptions |
-| `glossary.md` | Controlled vocabulary and definitions |
-| `model.md` | Formal framework and relationships |
-| `methodology.md` | Procedures and assessment methods |
-| `validation.md` | Research evidence, tests and limitations |
-| `applications.md` | Practical applications and use cases |
+| [definition.md](definition.md) | Official definition, purpose and scope |
+| [principles.md](principles.md) | Foundational principles and assumptions |
+| [glossary.md](glossary.md) | Controlled vocabulary and definitions |
+| [model.md](model.md) | Formal framework and relationships |
+| [methodology.md](methodology.md) | Procedures and assessment methods |
+| [validation.md](validation.md) | Research evidence, tests and limitations |
+| [applications.md](applications.md) | Practical applications and use cases |
 
 ## Documentation Standards
 
@@ -81,3 +81,4 @@ The following files are planned, not yet created.
 | Version | Date | Changes |
 | --- | --- | --- |
 | 0.1 | 2026-12-13 | Added provisional documentation outline and clarified repository visibility. |
+| 0.2 | 2026-12-13 | Created seven supporting draft files and linked them from the index. |
