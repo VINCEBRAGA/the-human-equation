@@ -1,0 +1,50 @@
+week,scenario,metric,value
+6,overhead=0,median optimal goals,2.0
+6,overhead=0,share choosing one,0.246
+6,overhead=0.02,median optimal goals,2.0
+6,overhead=0.02,share choosing one,0.301
+6,overhead=0.08,median optimal goals,2.0
+6,overhead=0.08,share choosing one,0.497
+6,overhead=0.15,median optimal goals,1.0
+6,overhead=0.15,share choosing one,0.883
+6,overhead=0.25,median optimal goals,1.0
+6,overhead=0.25,share choosing one,1.0
+12,downstream mean=0.6; batch=1,mean delay across 20 seeds,2.1264018219330643
+12,downstream mean=0.6; batch=5,mean delay across 20 seeds,4.926547177806873
+12,downstream mean=0.6; batch=10,mean delay across 20 seeds,8.705215462958357
+12,downstream mean=0.8; batch=1,mean delay across 20 seeds,4.534658819449418
+12,downstream mean=0.8; batch=5,mean delay across 20 seeds,7.4605030211310375
+12,downstream mean=0.8; batch=10,mean delay across 20 seeds,11.54004978173738
+12,downstream mean=0.95; batch=1,mean delay across 20 seeds,14.068297436186437
+12,downstream mean=0.95; batch=5,mean delay across 20 seeds,16.837122550101707
+12,downstream mean=0.95; batch=10,mean delay across 20 seeds,21.04953089248368
+23,exclude=none,median distance,0.9566949229888104
+23,exclude=none,rank correlation with full profile,1.0
+23,exclude=age,median distance,0.9532602955857298
+23,exclude=age,rank correlation with full profile,0.9826841146841148
+23,exclude=resources,median distance,0.9521574086519734
+23,exclude=resources,rank correlation with full profile,0.9828362388362389
+23,exclude=learning,median distance,0.9503151306726387
+23,exclude=learning,rank correlation with full profile,0.969927345927346
+23,exclude=digital,median distance,0.9479133641628852
+23,exclude=digital,rank correlation with full profile,0.9677123717123718
+23,exclude=health,median distance,0.9575996965476545
+23,exclude=health,rank correlation with full profile,0.9663636303636304
+23,exclude=support,median distance,0.9541493181072667
+23,exclude=support,rank correlation with full profile,0.9669803229803229
+23,exclude=autonomy,median distance,0.952067771491812
+23,exclude=autonomy,rank correlation with full profile,0.9648918408918409
+23,exclude=purpose,median distance,0.9531870603183816
+23,exclude=purpose,rank correlation with full profile,0.9671630471630472
+23,exclude=care,median distance,0.95228582609537
+23,exclude=care,rank correlation with full profile,0.9684284484284486
+23,exclude=income,median distance,0.9654200904533502
+23,exclude=income,rank correlation with full profile,0.9694524454524454
+23,exclude=savings_months,median distance,0.9690516088644824
+23,exclude=savings_months,rank correlation with full profile,0.9694083334083335
+23,exclude=privacy,median distance,0.9615122229487141
+23,exclude=privacy,rank correlation with full profile,0.9757970797970799
+23,exclude=language_barrier,median distance,0.955745785248423
+23,exclude=language_barrier,rank correlation with full profile,0.9654853734853736
+23,exclude=access,median distance,0.9560682620567055
+23,exclude=access,rank correlation with full profile,0.9736884856884856
