@@ -1,0 +1,18 @@
+week,metric,value,limitation
+38,generated forecast held-out Brier,0.23574759421999827,Held-out people; synthetic outcome generator
+38,trained logistic held-out Brier,0.22776175275767602,Held-out people; synthetic outcome generator
+38,training prevalence held-out Brier,0.249956362670068,Held-out people; synthetic outcome generator
+43,forecast threshold accuracy,0.6177777777777778,Held-out people; no distribution shift tested
+43,logistic threshold accuracy,0.6210277777777777,Held-out people; no distribution shift tested
+43,always majority accuracy,0.5163611111111112,Held-out people; no distribution shift tested
+43,evidence sign accuracy,0.6207777777777778,Held-out people; no distribution shift tested
+41,Training selected rejection count,5.0,700 people
+41,Held-out success,0.4033333333333333,300 people; forced final choice
+41,First offer success,0.09333333333333334,Same held-out people
+13,"Nonpositive saving, setup amortized 1 days",0.5318333333333334,Verification daily; fees excluded
+13,"Nonpositive saving, setup amortized 5 days",0.22175,Verification daily; fees excluded
+13,"Nonpositive saving, setup amortized 20 days",0.15216666666666667,Verification daily; fees excluded
+13,"Nonpositive saving, setup amortized 100 days",0.13466666666666666,Verification daily; fees excluded
+25,Native minus human mean,0.0004769473986653408,Synthetic paired contrast
+25,Bootstrap mean lower 2.5%,-0.0006385281484493546,Conditional on fixed generator; ignores network dependence
+25,Bootstrap mean upper 97.5%,0.0016028372218252476,Conditional on fixed generator; ignores network dependence
