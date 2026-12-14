@@ -18,7 +18,12 @@ task=z('select * from task'); base=task[task['mode']==0].set_index(['person_id',
 # Group inequality in access, variance decomposition by resource quartile.
 g=pd.qcut(p.resources,4,duplicates='drop') if 'resources' in p else pd.qcut(p.access,4,duplicates='drop'); x=p.digital; add(16,'Between-quartile share of digital variance',x.groupby(g,observed=True).transform('mean').var()/x.var(),'Descriptive grouping, not causal')
 G=nx.from_pandas_edgelist(q('select * from relationship'),'person_a','person_b'); G.add_nodes_from(p.index); bc=nx.betweenness_centrality(G,k=100,seed=42); add(17,'Maximum approximate betweenness',max(bc.values()),'Structural bridge, not actual opportunity impact'); top=sorted(G,key=G.degree,reverse=True)[:100]; G.remove_nodes_from(top); add(22,'Largest component fraction after removing top 10% degree',len(max(nx.connected_components(G),key=len))/len(G),'Static network targeted removal')
-X=p.select_dtypes('number'); X=X.loc[:,X.std()>0]; d=np.sqrt((((X-X.mean())/X.std())**2).mean(axis=1)); add(23,'Median standardized RMS distance from mean profile',d.median(),'Feature selection affects distance')
+features = ['age','resources','learning','digital','health','support','autonomy',
+            'purpose','care','income','savings_months','privacy','language_barrier','access']
+X = p[features]
+d = np.sqrt(((X-X.mean())/X.std(ddof=0)).pow(2).mean(axis=1))
+add(23,'Median standardized RMS distance from mean profile',d.median(),
+    '14 named features, population SD, equal weighting. Correlated traits can overlap.')
 wide=h.pivot(index='person_id',columns='mode',values='independent'); delta=wide[3]-wide[0]; add(25,'Native independent capability below human share',(delta<0).mean(),'Paired modeled outcomes, not treatment effect in real world'); add(32,'Native assisted minus independent mean', (k[k['mode']==3].assisted-k[k['mode']==3].independent).mean(),'Model-defined assisted boost')
 # Skill matching: absolute shortfall rather than cosine alone.
 s=z('select * from skill').pivot(index='person_id',columns='skill',values='baseline'); o=z('select * from occupation').pivot(index='occupation',columns='skill',values='requirement')[s.columns]; gaps=np.maximum(o.to_numpy()[None,:,:]-s.to_numpy()[:,None,:],0).mean(2); add(35,'Median minimum mean skill shortfall',np.median(gaps.min(1)),'Random synthetic occupation requirements; not career advice')
