@@ -1,0 +1,84 @@
+[
+  {
+    "engine": "chromium",
+    "version": "144.0.7559.96",
+    "viewport": "1440x900",
+    "checks": {
+      "52 experiments": true,
+      "1000 people": true,
+      "all 52 render": true,
+      "search": true,
+      "chapter": true,
+      "person": true,
+      "age": true,
+      "slider": true,
+      "replay": true,
+      "no horizontal overflow": true,
+      "no JS errors": true
+    }
+  },
+  {
+    "engine": "chromium",
+    "version": "144.0.7559.96",
+    "viewport": "768x1024",
+    "checks": {
+      "52 experiments": true,
+      "1000 people": true,
+      "all 52 render": true,
+      "search": true,
+      "chapter": true,
+      "person": true,
+      "age": true,
+      "slider": true,
+      "replay": true,
+      "no horizontal overflow": true,
+      "no JS errors": true
+    }
+  },
+  {
+    "engine": "chromium",
+    "version": "144.0.7559.96",
+    "viewport": "390x844",
+    "checks": {
+      "52 experiments": true,
+      "1000 people": true,
+      "all 52 render": true,
+      "search": true,
+      "chapter": true,
+      "person": true,
+      "age": true,
+      "slider": true,
+      "replay": true,
+      "no horizontal overflow": true,
+      "no JS errors": true
+    }
+  },
+  {
+    "engine": "chromium",
+    "version": "144.0.7559.96",
+    "viewport": "320x700",
+    "checks": {
+      "52 experiments": true,
+      "1000 people": true,
+      "all 52 render": true,
+      "search": true,
+      "chapter": true,
+      "person": true,
+      "age": true,
+      "slider": true,
+      "replay": true,
+      "no horizontal overflow": true,
+      "no JS errors": true
+    }
+  },
+  {
+    "engine": "firefox",
+    "status": "unavailable",
+    "reason": "BrowserType.launch: Executable doesn't exist at /home/oai/.cache/ms-playwright/firefox-1497/firefox/firefox"
+  },
+  {
+    "engine": "webkit",
+    "status": "unavailable",
+    "reason": "BrowserType.launch: Executable doesn't exist at /home/oai/.cache/ms-playwright/webkit-2227/pw_run.sh"
+  }
+]
