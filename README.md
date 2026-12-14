@@ -15,6 +15,7 @@ An exploratory computational research and data-visualization project using **1,0
 
 - [Open the interactive lab](https://vincebraga.github.io/the-human-equation/)
 - [Model definitions and assumptions](MODEL.md)
+- [Conceptual framework: AI and human value](CONCEPTUAL-FRAMEWORK.md) — five engagement strategies, seven life dimensions and potential value creation and erosion.
 - [Download the unchanged V4 history](https://github.com/VINCEBRAGA/the-human-equation/releases/download/v1.0.0-beta/THE-06-full-history-release.zip) and extract it at the repository root.
 
 - [Interactive dashboard](dashboard/index.html) — self-contained HTML with 52 chart views and individual fictional profiles. On GitHub Pages this is published at the site root.
@@ -49,4 +50,4 @@ Original `01-core-framework/` materials retain the original **all-rights-reserve
 
 ## Deployment
 
-The Pages workflow accepts manual dispatch from main. Both research and browser checks must pass for the same revision before deployment. The site contains the self-contained dashboard only.
+The Pages workflow accepts manual dispatch from main. Both research and browser checks must pass for the same revision before deployment. The published dashboard includes the conceptual framework. Preview locally with `python dashboard/publish_framework.py public` and open `public/index.html`.
