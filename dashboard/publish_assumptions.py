@@ -30,10 +30,10 @@ def render(output):
     page = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>Assumptions register | The Human Equation</title>'
-            '<style>body{font:16px/1.55 system-ui,sans-serif;color:#193b34;background:#f5f7f2;max-width:1500px;margin:auto;padding:1.25rem}a{color:#145e50}h1{line-height:1.15}p{max-width:95ch}.scroll{overflow:auto;border:1px solid #9ab2a9}table{border-collapse:collapse;min-width:1250px;width:100%;background:white}th,td{text-align:left;vertical-align:top;padding:.75rem;border-bottom:1px solid #ccd9d3;overflow-wrap:anywhere}thead th{background:#193b34;color:white}tbody th{min-width:10rem}td{min-width:9rem}caption{text-align:left;padding:1rem;font-weight:bold}tr:nth-child(even){background:#edf4ef}a:focus-visible,.scroll:focus-visible{outline:3px solid #9e6319;outline-offset:3px}</style></head><body>'
-            '<nav aria-label="Navigation"><a href="index.html#about">Back to dashboard</a> · <a href="assumptions.csv">Download register CSV</a></nav>'
+            '<style>body{font:16px/1.55 system-ui,sans-serif;color:#193b34;background:#f5f7f2;max-width:1500px;margin:auto;padding:1.25rem}a{color:#145e50}nav{display:flex;flex-wrap:wrap;gap:1rem}nav a{padding:.5rem 0}h1{line-height:1.15}p{max-width:95ch}.scroll{overflow:auto;max-width:100%;max-height:70vh;border:1px solid #9ab2a9}table{border-collapse:collapse;min-width:1250px;width:100%;background:white}th,td{text-align:left;vertical-align:top;padding:.75rem;border-bottom:1px solid #ccd9d3;overflow-wrap:anywhere}thead th{position:sticky;top:0;background:#193b34;color:white;z-index:1}tbody th{min-width:10rem}td{min-width:9rem}caption{text-align:left;padding:1rem;font-weight:bold}tr:nth-child(even){background:#edf4ef}a:focus-visible,.scroll:focus-visible{outline:3px solid #9e6319;outline-offset:3px}</style></head><body>'
+            '<nav aria-label="Navigation"><a href="index.html#about">Back to dashboard</a> · <a href="assumptions.csv" download>Download register CSV</a></nav>'
             '<main><h1>Assumptions register</h1>' + intro_html +
-            '<p>Scroll horizontally to read all seven columns on smaller screens.</p>'
+            '<p>Scroll within the table to read all seven columns. Keyboard users can focus the table region and use the arrow keys.</p>'
             '<div class="scroll" tabindex="0" role="region" aria-label="Assumptions table"><table><caption>' + str(len(rows)) +
             ' parameter groups and experiment specifications</caption><thead><tr>' + head + '</tr></thead><tbody>' + body +
             '</tbody></table></div></main></body></html>')
