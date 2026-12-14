@@ -121,6 +121,13 @@ def test(browser, folder, case, size, beta):
             check_title('science')
             expect(page.locator('#experiment52')).to_contain_text('57.5%')
             expect(page.locator('#experiment52')).to_contain_text('−0.012')
+            status=page.locator('#evidenceStatus')
+            expect(status).to_contain_text('52 original observation datasets')
+            status.scroll_into_view_if_needed()
+            capture('science-index')
+            assert status.evaluate('(el) => el.scrollWidth <= el.clientWidth'), 'Archive identifier overflows'
+            page.locator('#embeddedOnly').check()
+            expect(page.locator('#researchCount')).to_contain_text('52 of 52')
             query='Adaptive minus Human-led utility'
         else:
             role('combobox','All fictional profiles').select_option(label='P0002')
