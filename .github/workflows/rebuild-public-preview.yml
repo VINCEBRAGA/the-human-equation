@@ -1,7 +1,7 @@
 name: Rebuild public experience preview
 on:
   push:
-    branches: [scientific-rigor-v1.6]
+    branches: [dictionary-integration-v1.6]
     paths:
       - dashboard/template.html
       - dashboard/test_interactions.py
@@ -11,7 +11,7 @@ permissions:
   contents: write
 jobs:
   rebuild:
-    if: github.ref == 'refs/heads/scientific-rigor-v1.6'
+    if: github.ref == 'refs/heads/dictionary-integration-v1.6'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -47,5 +47,5 @@ jobs:
           git add dashboard/index.html SHA256SUMS
           if ! git diff --cached --quiet; then
             git commit -m "Rebuild public preview and refresh dashboard checksums"
-            git push origin HEAD:scientific-rigor-v1.6
+            git push origin HEAD:dictionary-integration-v1.6
           fi
