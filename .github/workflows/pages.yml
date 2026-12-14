@@ -20,8 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - run: mkdir public && cp dashboard/index.html public/index.html
-      - run: mkdir -p public/beta && cp beta/index.html public/beta/index.html
+      - run: |
+          mkdir -p public/beta public/research
+          cp production/index.html public/index.html
+          cp beta/index.html public/beta/
+          cp dashboard/index.html public/research/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
