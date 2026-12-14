@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = 'https://vincebraga.github.io/the-human-equation/'
 if '--candidate' in sys.argv:
-    ROOT='http://127.0.0.1:8765/'
+    ROOT='http://127.0.0.1:8765/the-human-equation/'
 SIZES = {'QA-08': (375,812), 'QA-09': (768,1024), 'QA-10': (1440,900)}
 
 def review(events):
@@ -14,10 +14,11 @@ def review(events):
             or e.get('status',0)>=400 or (e['kind']=='request' and
             (e['method']!='GET' or not e['url'].startswith(ROOT)))]
 
-def test(browser, folder, case, size, beta):
+def test(browser, folder, case, size, target):
+    beta=target!='research'
     width,height=size
-    url=ROOT+('beta/' if beta else '')
-    name=case+('-beta' if beta else '-production')
+    url=ROOT+('' if target=='production' else target+'/')
+    name=case+'-'+target
     events=[]
     def log(kind,**data):
         events.append(dict(kind=kind,time=datetime.now(timezone.utc).isoformat(),**data))
@@ -62,7 +63,7 @@ def test(browser, folder, case, size, beta):
         capture('entry')
         digest=hashlib.sha256(response.body()).hexdigest()
         log('document',sha256=digest)
-        assert digest==hashlib.sha256(Path('beta/index.html' if beta else 'dashboard/index.html').read_bytes()).hexdigest(), 'Deployed bytes differ from checkout'
+        assert digest==hashlib.sha256(Path(target+'/index.html' if beta else 'dashboard/index.html').read_bytes()).hexdigest(), 'Deployed bytes differ from checkout'
         if beta:
             assert '<title>The Human Equation | Prototype 05.2</title>' in response.text()
             check_title('home')
@@ -172,6 +173,17 @@ def test(browser, folder, case, size, beta):
         if beta:
             obs=json.loads(download('Download original observation JSON','observation.json'))
             assert sum(obs['counts'])==3000
+            jump=role('link','Experiment 52 →')
+            expect(jump).to_have_attribute('href','/the-human-equation/research/#experiment-52')
+            jump.click()
+            page.wait_for_url(ROOT+'research/#experiment-52')
+            expect(page.locator('#experiment-52')).to_be_visible()
+            capture('research-link')
+            if target=='production':
+                page.goto(ROOT+'#experiment-12')
+                page.wait_for_url(ROOT+'research/#experiment-12')
+                expect(page.locator('#experiment-12')).to_be_visible()
+                log('bookmark',url=page.url)
         log('complete')
     except Exception as exc:
         log('exception',message=str(exc))
@@ -190,9 +202,9 @@ def main():
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
         for case,size in SIZES.items():
-            for beta in [False,True]:
-                try: row=test(browser,folder,case,size,beta)
-                except Exception as e: row=dict(case=case,beta=beta,result='BLOCKED',reason=str(e))
+            for target in ['production','beta','research']:
+                try: row=test(browser,folder,case,size,target)
+                except Exception as e: row=dict(case=case,target=target,result='BLOCKED',reason=str(e))
                 results.append(row)
                 print(row['case'],row['result'],str(row.get('issues',row.get('reason')))[:1200],flush=True)
                 (folder/'summary.json').write_text(json.dumps(dict(root=ROOT,browser=browser.version,results=results),indent=2))
