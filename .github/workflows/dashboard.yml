@@ -13,6 +13,7 @@ jobs:
       - run: pip install numpy==2.3.5 pandas==2.2.3
       - run: python publication_verify.py
       - run: python research/verify_build.py
+      - run: python dashboard/publish_assumptions.py --check
   browser:
     runs-on: ubuntu-latest
     steps:

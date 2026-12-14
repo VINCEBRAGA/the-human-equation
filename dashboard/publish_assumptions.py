@@ -1,0 +1,62 @@
+"""Render the public assumptions register without changing simulation outputs."""
+import argparse
+import csv
+from html import escape
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+FIELDS = ["Parameter","Value(s)","Where used (file/function)","Rationale","Source","Sensitivity tested (range)","Status"]
+LINK = '<p><a href="assumptions.html">Assumptions register: values, rationale and sensitivity coverage</a></p>'
+ANCHOR = '<button id="download">Export all research metrics (CSV)</button>'
+
+def render(output):
+    source = ROOT / 'research/assumptions.csv'
+    with source.open(encoding='utf-8', newline='') as f:
+        reader = csv.reader(f)
+        assert next(reader) == FIELDS
+        rows = list(reader)
+    assert rows and all(len(r) == len(FIELDS) and all(r) for r in rows)
+    assert len({r[0] for r in rows}) == len(rows)
+    assert {r[0] for r in rows if r[0].startswith('Experiment ')} == {f'Experiment {n:02}' for n in range(1, 53)}
+    table_md = '| ' + ' | '.join(FIELDS) + ' |\n| ' + ' | '.join(['---'] * len(FIELDS)) + ' |\n'
+    table_md += ''.join('| ' + ' | '.join(r) + ' |\n' for r in rows)
+    doc = (ROOT / 'ASSUMPTIONS.md').read_text(encoding='utf-8')
+    assert doc.endswith(table_md), 'Markdown and canonical CSV differ'
+    intro = doc[:-len(table_md)].strip().split('\n\n')
+    intro_html = ''.join('<p>' + escape(p) + '</p>' for p in intro[1:])
+    head = ''.join('<th scope="col">' + escape(x) + '</th>' for x in FIELDS)
+    body = ''.join('<tr><th scope="row">' + escape(r[0]) + '</th>' + ''.join('<td>' + escape(x) + '</td>' for x in r[1:]) + '</tr>' for r in rows)
+    page = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<title>Assumptions register | The Human Equation</title>'
+            '<style>body{font:16px/1.55 system-ui,sans-serif;color:#193b34;background:#f5f7f2;max-width:1500px;margin:auto;padding:1.25rem}a{color:#145e50}h1{line-height:1.15}p{max-width:95ch}.scroll{overflow:auto;border:1px solid #9ab2a9}table{border-collapse:collapse;min-width:1250px;width:100%;background:white}th,td{text-align:left;vertical-align:top;padding:.75rem;border-bottom:1px solid #ccd9d3;overflow-wrap:anywhere}thead th{background:#193b34;color:white}tbody th{min-width:10rem}td{min-width:9rem}caption{text-align:left;padding:1rem;font-weight:bold}tr:nth-child(even){background:#edf4ef}a:focus-visible,.scroll:focus-visible{outline:3px solid #9e6319;outline-offset:3px}</style></head><body>'
+            '<nav aria-label="Navigation"><a href="index.html#about">Back to dashboard</a> · <a href="assumptions.csv">Download register CSV</a></nav>'
+            '<main><h1>Assumptions register</h1>' + intro_html +
+            '<p>Scroll horizontally to read all seven columns on smaller screens.</p>'
+            '<div class="scroll" tabindex="0" role="region" aria-label="Assumptions table"><table><caption>' + str(len(rows)) +
+            ' parameter groups and experiment specifications</caption><thead><tr>' + head + '</tr></thead><tbody>' + body +
+            '</tbody></table></div></main></body></html>')
+    index = (ROOT / 'dashboard/index.html').read_text(encoding='utf-8')
+    assert index.count(ANCHOR) == 1 and LINK not in index
+    published = index.replace(ANCHOR, LINK + ANCHOR, 1)
+    assert published.replace(LINK, '', 1) == index
+    output.mkdir(parents=True, exist_ok=True)
+    (output / 'index.html').write_text(published, encoding='utf-8')
+    (output / 'assumptions.html').write_text(page, encoding='utf-8')
+    (output / 'assumptions.csv').write_bytes(source.read_bytes())
+    assert page.count('<tr>') == len(rows) + 1
+    print(f'Assumptions register: {len(rows)} rows; Markdown/CSV match; staged dashboard link only.')
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', nargs='?', type=Path)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    if args.check:
+        with TemporaryDirectory() as tmp:
+            render(Path(tmp))
+    elif args.output:
+        render(args.output)
+    else:
+        parser.error('Provide an output directory or --check')
