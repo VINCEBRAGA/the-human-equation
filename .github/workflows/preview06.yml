@@ -1,0 +1,23 @@
+name: Prototype 06 browser review
+on:
+  push:
+    branches: [design/prototype-06-preview]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 build06.py
+      - run: pip install playwright
+      - run: python3 review06.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prototype06-review
+          path: prototype06/
+          retention-days: 14
