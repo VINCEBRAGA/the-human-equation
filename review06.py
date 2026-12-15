@@ -22,6 +22,14 @@ with sync_playwright() as p:
             t.locator('nav a[href="#'+v+'"]').click()
             t.locator('#'+v).wait_for()
         snap('home')
+        if width in (320,390,1366):
+            session=t.context.new_cdp_session(t)
+            data=session.send("Page.captureScreenshot",dict(format="jpeg",quality=78,clip=dict(x=0,y=0,width=width,height=height,scale=min(1,720/width))))["data"]
+            for ix in range(0,len(data),2500):
+                print("HOMEIMG",width,data[ix:ix+2500])
+            session.detach()
+        first=t.locator('#quick button').first.bounding_box()
+        if first['y']+first['height']>height: errors.append(('first action below fold',width,first))
         print('REVIEW first action y',t.locator('#quick button').first.bounding_box()['y'])
         for i in range(4):
             t.locator('#quick button').nth(i).click()
