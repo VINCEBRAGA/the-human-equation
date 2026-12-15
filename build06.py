@@ -21,8 +21,10 @@ button:hover,.btn:hover,#decisions label:hover{box-shadow:0 0 0 2px #c18446}#hom
 @media(max-width:510px){#policies{grid-template-columns:1fr}.hero svg{max-width:230px}header{padding:10px}#people strong{font-size:19px}}
 #profile table{table-layout:fixed;overflow-wrap:anywhere;font-size:15px}#profile th{width:58%;padding-right:6px}
 @media(max-width:850px){.hero{position:relative;display:block}.hero svg{position:absolute;right:0;bottom:0;width:34%}.intro{padding:22px}.hero p{max-width:62%}.hero small{max-width:62%}.hero .btn{font-size:15px;padding:10px 12px}.hero h1{font-size:clamp(30px,7vw,46px)}.hero .eyebrow{font-size:10px}.hero h1 br{display:none}.hero h1 em:before{content:' '}}
-@media(max-width:510px){.intro{padding:16px}.hero p{max-width:100%;margin:10px 0;font-size:15px}.hero svg{width:32%}.hero .btn{font-size:14px;padding:10px}.hero small{font-size:12px}#home h2{font-size:23px;margin:18px 0 12px}#quick button{padding:9px}#quick span{display:none}#quick button:after{content:' →'}nav a{min-height:44px}#main{padding-top:10px}}
+@media(max-width:510px){.intro{padding:16px}.hero p{max-width:100%;margin:10px 0;font-size:15px}.hero svg{width:32%}.hero .btn{font-size:14px;padding:10px}.hero small{font-size:12px}#home h2{font-size:23px;margin:18px 0 12px}#quick button{padding:9px}#quick span{display:none}nav a{min-height:44px}#main{padding-top:10px}}
 @media(max-width:365px){.hero svg{width:27%}.hero .btn{font-size:13px}.hero .eyebrow{letter-spacing:.05em}.hero h1{font-size:28px}}
+main:focus{outline:none}main:focus-visible{box-shadow:inset 0 3px #c18c44}
+@media(max-width:510px){nav{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;gap:0}nav strong{grid-column:span 6}nav a{grid-column:span 2;padding:10px 0;font-size:13px}nav a:nth-last-child(-n+2){grid-column:span 3}nav a[aria-current]{border:0;text-decoration:underline;text-decoration-color:#f1c680;text-underline-offset:6px}.hero h1 br{display:initial}.hero h1 em:before{content:none}#quick button{text-align:center;font-size:14px;padding:6px}}
 </style></head>''')
 i=s.index('<div class="hero">')
 j=s.index('<h2>Choose your discovery',i)
