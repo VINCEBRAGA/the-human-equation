@@ -19,10 +19,14 @@ h1,h2,#people strong{font-family:Georgia,serif;font-weight:normal}h1{margin:.4em
 button:hover,.btn:hover,#decisions label:hover{box-shadow:0 0 0 2px #c18446}#home h2{margin:28px 0 18px}
 @media(max-width:850px){.hero{grid-template-columns:1fr}.hero svg{max-width:340px;justify-self:center;margin-top:-16px}#quick,#people,#decisions,#policies{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:3px;justify-content:center}nav strong{width:100%;text-align:center}nav a{font-size:14px;padding:8px 5px}main{padding:14px}#people button,#decisions label,#quick button{padding:10px;font-size:15px}fieldset{padding:12px}.card{padding:14px}select{max-width:100%}}
 @media(max-width:510px){#policies{grid-template-columns:1fr}.hero svg{max-width:230px}header{padding:10px}#people strong{font-size:19px}}
+#profile table{table-layout:fixed;overflow-wrap:anywhere;font-size:15px}#profile th{width:58%;padding-right:6px}
+@media(max-width:850px){.hero{position:relative;display:block}.hero svg{position:absolute;right:0;bottom:0;width:34%}.intro{padding:22px}.hero p{max-width:62%}.hero small{max-width:62%}.hero .btn{font-size:15px;padding:10px 12px}.hero h1{font-size:clamp(30px,7vw,46px)}.hero .eyebrow{font-size:10px}.hero h1 br{display:none}.hero h1 em:before{content:' '}}
+@media(max-width:510px){.intro{padding:16px}.hero p{max-width:100%;margin:10px 0;font-size:15px}.hero svg{width:32%}.hero .btn{font-size:14px;padding:10px}.hero small{font-size:12px}#home h2{font-size:23px;margin:18px 0 12px}#quick button{padding:9px}#quick span{display:none}#quick button:after{content:' →'}nav a{min-height:44px}#main{padding-top:10px}}
+@media(max-width:365px){.hero svg{width:27%}.hero .btn{font-size:13px}.hero .eyebrow{letter-spacing:.05em}.hero h1{font-size:28px}}
 </style></head>''')
 i=s.index('<div class="hero">')
 j=s.index('<h2>Choose your discovery',i)
-s=s[:i]+'''<div class="hero"><div class="intro"><div class="eyebrow gold">One life. A thousand possibilities.</div><h1>What makes a good life<br><em class="gold">in the age of AI?</em></h1><p>Step into someone else’s week. Decide what deserves your time and see what you might give up.</p><a class="btn" href="#life">Meet the characters →</a><small>Fictional scenarios, not personal predictions.</small></div>
+s=s[:i]+'''<div class="hero"><div class="intro"><div class="eyebrow gold">One life. A thousand possibilities.</div><h1>What makes a good life<br><em class="gold">in the age of AI?</em></h1><p>Try a fictional decision. See what you might gain and what you might give up.</p><a class="btn" href="#life">Meet the people →</a><small>Fictional scenarios, not personal predictions.</small></div>
 <svg viewBox="0 0 460 395" aria-hidden="true">
 <defs><clipPath id="arch06"><path d="M20 395V221a210 210 0 0 1 420 0V395Z"/></clipPath></defs>
 <g clip-path="url(#arch06)"><path fill="#f3dca9" d="M0 0h460v395H0z"/><circle cx="288" cy="125" r="77" fill="#ed995c"/>
