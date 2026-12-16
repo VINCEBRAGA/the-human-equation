@@ -2,13 +2,13 @@ name: HE11 browser acceptance
 on:
   push:
     branches: [qa/he11-browser-acceptance]
-    paths: ['he11-parts/*.b64']
+    paths: ['he11-parts/*.b64', '.github/workflows/he11-acceptance.yml', 'he11-*.cjs']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
