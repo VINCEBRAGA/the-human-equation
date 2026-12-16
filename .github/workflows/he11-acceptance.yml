@@ -1,0 +1,26 @@
+name: HE11 browser acceptance
+on:
+  push:
+    branches: [qa/he11-browser-acceptance]
+    paths: ['he11-parts/*.b64']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node he11-reassemble.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node he11-acceptance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: he11-browser-evidence
+          path: he11-browser-results.txt
