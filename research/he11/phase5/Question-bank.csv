@@ -1,0 +1,58 @@
+id,target,collection,prompt,risk,registerReference
+V1,Connection priority,Baseline and quarterly · five levels,How important is connection to you right now?,Ceiling and overlap. Ask what this means and whether it differs from growth.,1
+V2,Financial security priority,Baseline and quarterly · five levels,How important is financial security to you right now?,Ceiling and overlap. Ask what this means and whether it differs from freedom over time.,16
+V3,Health and rest priority,Baseline and quarterly · five levels,How important is health and rest to you right now?,Ceiling and overlap. Ask what this means and whether it differs from meaning.,1
+V4,Growth priority,Baseline and quarterly · five levels,How important is growth to you right now?,Ceiling and overlap. Ask what this means and whether it differs from contribution.,1
+V5,Freedom over time priority,Baseline and quarterly · five levels,How important is freedom over time to you right now?,Ceiling and overlap. Ask what this means and whether it differs from enjoyment.,1
+V6,Meaning priority,Baseline and quarterly · five levels,How important is meaning to you right now?,Ceiling and overlap. Ask what this means and whether it differs from achievement.,1
+V7,Contribution priority,Baseline and quarterly · five levels,How important is contribution to you right now?,Ceiling and overlap. Ask what this means and whether it differs from cultural continuity.,1
+V8,Enjoyment priority,Baseline and quarterly · five levels,How important is enjoyment to you right now?,Ceiling and overlap. Ask what this means and whether it differs from personal safety.,1
+V9,Achievement priority,Baseline and quarterly · five levels,How important is achievement to you right now?,Ceiling and overlap. Ask what this means and whether it differs from exploration.,1
+V10,Cultural continuity priority,Baseline and quarterly · five levels,How important is cultural continuity to you right now?,Ceiling and overlap. Ask what this means and whether it differs from influence.,1
+V11,Personal safety priority,Baseline and quarterly · five levels,How important is personal safety to you right now?,Ceiling and overlap. Ask what this means and whether it differs from self-defined priority.,1
+V12,Exploration priority,Baseline and quarterly · five levels,How important is exploration to you right now?,Ceiling and overlap. Ask what this means and whether it differs from connection.,1
+V13,Influence priority,Baseline and quarterly · five levels,How important is influence to you right now?,Ceiling and overlap. Ask what this means and whether it differs from financial security.,1
+V14,Self-defined priority,Baseline and quarterly · five levels,How important is [your priority] to you right now?,Ceiling and overlap. Ask what this means and whether it differs from health and rest.,1
+B1,Connection action,Past 7 days · days 0–7,On how many days did you [action]? Example — share a meal.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B2,Financial security action,Past 7 days · days 0–7,On how many days did you [action]? Example — review a budget.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B3,Health and rest action,Past 7 days · days 0–7,On how many days did you [action]? Example — take a rest break.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B4,Growth action,Past 7 days · days 0–7,On how many days did you [action]? Example — practice a skill.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B5,Freedom over time action,Past 7 days · days 0–7,On how many days did you [action]? Example — protect personal time.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B6,Meaning action,Past 7 days · days 0–7,On how many days did you [action]? Example — do a personally meaningful activity.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B7,Contribution action,Past 7 days · days 0–7,On how many days did you [action]? Example — support someone.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B8,Enjoyment action,Past 7 days · days 0–7,On how many days did you [action]? Example — enjoy a hobby.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B9,Achievement action,Past 7 days · days 0–7,On how many days did you [action]? Example — work toward a milestone.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B10,Cultural continuity action,Past 7 days · days 0–7,On how many days did you [action]? Example — observe a tradition.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B11,Personal safety action,Past 7 days · days 0–7,On how many days did you [action]? Example — address a safety concern.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B12,Exploration action,Past 7 days · days 0–7,On how many days did you [action]? Example — try something new.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B13,Influence action,Past 7 days · days 0–7,On how many days did you [action]? Example — help shape a group decision.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+B14,Self-defined priority action,Past 7 days · days 0–7,On how many days did you [action]? Example — choose a specific activity.,One act covers only part of this domain. Check a chosen example against a daily diary.,2
+C1,Action intention,Next 7 days · days 0–7,On how many days do you want to [action]?,Overcommitment. Compare with feasible opportunities in interviews.,3
+C2,Opportunity,Past 7 days · days 0–7,On how many days was [action] realistically possible?,Hindsight. Compare against prospective diary entries.,13
+C3,Constraint,Past 7 days · multiple,"What affected your plan? Time, cost, access, care, energy, changed priorities, other, none.",Prompt bias. Ask an open question first during testing.,13
+C4,Desired adjustment,Weekly · less / same / more,"Would you like to make less, the same or more room for [action]?",Expectations. Check whether voluntary reductions are captured.,3
+A1,AI use frequency,Past 7 days · days 0–7,On how many days did you deliberately use a generative AI tool?,Hidden tools. Test recognition with examples and optional diary comparison.,7
+A2,Task delegation,Latest AI task · none / part / most / all,How much of the final work did AI produce?,Contribution is hard to attribute. Compare with annotated task steps.,6
+A3,Creative role,Latest creative task · multiple,"Where did AI contribute? Ideas, draft, revision, selection, other, nowhere.",No quality inference. Compare answers with edited examples.,6
+A4,Verification,Latest factual output · category,"What did you check against an independent source? All, some, none, no factual claim.",Checking may fail. Audit a sample against known facts.,15
+A5,Prior judgment,Latest decision · yes / no / unsure,Had you formed a view before seeing AI advice?,Order cannot establish ability. Compare with a recorded first choice.,15
+A6,Advice uptake,Latest decision · accepted / modified / rejected / no advice,How did you use the AI recommendation?,Correctness unknown. Test with independently labeled correct and incorrect advice.,15
+A7,Social interaction change,Latest social use · helped / replaced / both / neither / unsure,Did AI help you contact someone or take the place of contact you intended?,Counterfactual uncertainty. Interview about planned and actual contact separately.,4
+T1,Task context,Latest use · category,"What were you doing? Planning, learning, writing, social contact, work administration, other.",Multiple activities. Verify which episode respondents select.,7
+T2,Consequence of error,Latest task · low / medium / high / unsure,How serious would a mistake in this task have been for you?,Subjective stakes. Test against common scenarios.,6
+T3,Decision authority,Latest decision · self / shared / other person / automated,Who had the final say?,Formal authority differs from influence. Probe both in interviews.,6
+H1,Automatic initiation,"Weekly · never to always, five levels","When facing [cue] this week, how often did you open AI without deciding to?",Recall of automatic acts is limited. Compare with a multi-item automaticity measure and separate frequency.,5
+N1,Experienced autonomy · O7,Weekly · five levels,How much choice did you feel you had in how you approached your tasks?,Choice differs from acting alone. Probe voluntary delegation.,4
+N2,Experienced competence,Weekly · five levels,How capable did you feel when handling your tasks?,Confidence differs from performance. Compare with a matched task.,4
+N3,Experienced relatedness,Weekly · five levels,How connected did you feel to people who matter to you?,Contact frequency may differ. Test distinction from relationship satisfaction.,4
+O1a,Elapsed time with AI,Completed task · minutes,"How many minutes did the task take, including checking and fixes?",Interruptions. Compare estimates with optional timers.,9
+O1b,Expected unaided time,Same task · minutes or unknown,How long would a comparable task usually take without AI?,Imagined baseline. Test against matched unaided tasks before using differences.,9
+O2,Reported reuse of time,Only if perceived saving · minutes by activity,"Of any time you believe you freed, how many minutes went to each activity, including unallocated time?",Double counting. Check mutually exclusive activity totals against diary.,14
+O3a,Task completion,Latest planned task · complete / partial / deferred / abandoned,How far did you get with the task you intended to finish?,Task difficulty varies. Compare similar task classes only.,9
+O3b,Perceived output quality,Same task · below / met / exceeded / unclear,How did the result compare with the standard you set beforehand?,Self-evaluation. Compare with independent blinded ratings.,9
+O4a,Life satisfaction,Monthly · five levels,"Overall, how satisfied are you with your life these days?",Mood influences answers. Compare with an established satisfaction scale.,8
+O4b,Presence of meaning,Monthly · five levels,How much sense of purpose do you currently experience?,Cultural interpretation. Probe examples across groups.,12
+O4c,Search for meaning,Monthly · five levels,How actively are you exploring what gives your life meaning?,Searching can coexist with purpose. Test both separately.,12
+O5,Relationship satisfaction,Monthly · five levels,How satisfied are you with the quality of your close relationships?,Different reference groups. Check whom respondents include.,4
+O6a,Perceived understanding,After learning · five levels,How well do you understand the steps behind this result?,Fluency illusion. Compare with a later independent task.,10
+O6b,Unaided transfer,Optional follow-up · correct / incorrect / unassessed,Can you solve a new example without help?,Practice effects. Use parallel tasks and prespecified rubrics. No global ability inference.,10
