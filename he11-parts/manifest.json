@@ -1,0 +1,30 @@
+{
+  "HE11-preview.html": {
+    "sha256": "04c4073df16e65ff6a47ce3f1aa2a2e492b7a062c6a251a1aaba370c9bca2e0a",
+    "parts": [
+      "he11-parts/HE11-preview.html.000.b64",
+      "he11-parts/HE11-preview.html.001.b64",
+      "he11-parts/HE11-preview.html.002.b64",
+      "he11-parts/HE11-preview.html.003.b64",
+      "he11-parts/HE11-preview.html.004.b64",
+      "he11-parts/HE11-preview.html.005.b64",
+      "he11-parts/HE11-preview.html.006.b64",
+      "he11-parts/HE11-preview.html.007.b64",
+      "he11-parts/HE11-preview.html.008.b64"
+    ]
+  },
+  "HE11-browser-check.html": {
+    "sha256": "04ec2e40ade11509ec6ad0103c6a9cfa63dc246df010ba4cd8235860aedffb99",
+    "parts": [
+      "he11-parts/HE11-browser-check.html.000.b64",
+      "he11-parts/HE11-browser-check.html.001.b64",
+      "he11-parts/HE11-browser-check.html.002.b64",
+      "he11-parts/HE11-browser-check.html.003.b64",
+      "he11-parts/HE11-browser-check.html.004.b64",
+      "he11-parts/HE11-browser-check.html.005.b64",
+      "he11-parts/HE11-browser-check.html.006.b64",
+      "he11-parts/HE11-browser-check.html.007.b64",
+      "he11-parts/HE11-browser-check.html.008.b64"
+    ]
+  }
+}
