@@ -23,7 +23,7 @@ jobs:
       - run: |
           mkdir -p public/beta public/research
           cp production/index.html public/index.html
-          cp beta/index.html public/beta/
+          cp -R beta/. public/beta/
           cp dashboard/index.html public/research/
       - uses: actions/upload-pages-artifact@v3
         with:
