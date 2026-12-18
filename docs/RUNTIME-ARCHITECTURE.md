@@ -1,0 +1,5 @@
+# Runtime architecture
+
+Founder → scoped task → A00 coordination → specialist → independent review → policy gateway → human approval. Phase 3 is an offline deterministic prototype, not a live LLM system. Python dataclass task contract, SQLite task and audit records, mock fixture gateway, zero model budget, step/time checks and stop flag. No network or mutation adapter. Approval gate stops at pending; no authenticated approval service yet. Registry validates all 14 IDs but does not execute their Markdown as prompts. Future work: authenticated approvals, isolated worker containers, durable queue and concurrency, immutable external audit, strict schemas, model adapter, scoped GitHub App and independent security review. Do not enable live operations without founder approval.
+
+Run from agent-runtime: `python -m unittest discover -s tests -v` and `python runtime.py`. Local prototype run: 11 tests passed; deterministic simulation reached awaiting_human_approval. No real data or API charges. Timeouts are cooperative checks, not hard process limits.
