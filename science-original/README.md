@@ -1,0 +1,12 @@
+# The Human Equation — Life in the Age of AI
+A fictional population, 52 educational experiments, four ways to live with AI.
+Open index.html directly, or publish this folder as a GitHub Pages site (Settings → Pages → deploy from branch, main / root). No server or API keys required.
+
+Rebuild: Python 3, pip install numpy pandas; python build.py; python make_site.py.
+Original.csv (lowercase original.csv) preserves the original 1,000 adults. people.csv adds seven normalized outcome proxies, seven randomly drawn preference weights (sum to one), age bands, readiness, privacy preference, effort budget and weighted utility. Seed 42. Existing variables are unchanged. Scores are not validated assessments. Money uses log(1+income/10000)/3 clipped to 0–1; wellbeing combines health and inverse stress. See build.py for every definition.
+
+52 explicit simplified response functions run on all 1,000 people and four scenarios. results.json contains individual scores and net values in original row order; weekly_results.csv summarizes them. These are not 52 fitted statistical estimators: several are proxies or deterministic teaching examples. No causal or empirical inference. Human-led is unchanged baseline, not an equal-effort intervention. Common gain/cost assumptions deliberately illustrate trade-offs, not calibrated effects. Net values use one selected preference weight per experiment, even for composite outcomes; not comparable across experiments. No-op ties favor baseline. Week 51 is a separable illustration, not a constrained cross-activity portfolio solver. Week 52 is a static scenario, not a longitudinal forecast. Age 18–80 only. Edited priorities affect the headroom explorer only; experiment results use stored preferences. No personal information collected. No actual GitHub deployment performed.
+
+## Browser and video assets
+`browser_test.py` tests all 52 pages at four viewport sizes. GitHub Actions runs Chromium, Firefox and WebKit; unavailable engines fail the job. Local Chromium tests passed; Firefox and WebKit were unavailable. The test loads HTML directly, so hosted navigation and download links need a deployment smoke test.
+`generate_videos.py` renders silent portrait MP4s from results.json (requires NumPy, Pillow, FFmpeg and Lato fonts). Videos use a shared visual grammar, with experiment-specific titles, distributions, results and lessons. They are educational synthetic scenarios, not empirical evidence.
