@@ -27,6 +27,7 @@ jobs:
           python3 dashboard/publish_assumptions.py public/research
           mkdir -p public/research-beta
           cp research-beta/index.html public/research-beta/
+      - run: python3 dashboard/publish_framework.py public/research --staged
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
