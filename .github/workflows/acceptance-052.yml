@@ -23,7 +23,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             mkdir -p public/the-human-equation/beta public/the-human-equation/research
             cp production/index.html public/the-human-equation/index.html
-            cp beta/index.html public/the-human-equation/beta/
+            cp -R beta/. public/the-human-equation/beta/
             cp dashboard/index.html public/the-human-equation/research/
             python -m http.server 8765 --bind 127.0.0.1 -d public &
             trap 'kill $!' EXIT

@@ -27,5 +27,5 @@ gate.to_csv(P/'quality_gate.csv',index=False)
     status_counts=gate.status.value_counts().to_dict(),publication_approved=0),indent=2))
 drafts = ['# The Human Equation — 52 drafts for human review']
 for r in editor.itertuples():
-    drafts.append(f'## Week {r.week} — {r.title}\n\n{r.draft_finding}\n\nThis is a simulation with fictional data. Method • {r.method}.\n\n{r.limitations.rstrip(".").replace(";", ".")}.\n\n{r.reflection}\n\nExperiment {r.week:03d} · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research\n\n#TheHumanEquation #DataScience')
+    drafts.append(f'## Week {r.week} — {r.title}\n\n{r.draft_finding}\n\nThis is a simulation with fictional data. Method • {r.method}.\n\n{r.limitations.rstrip(".").replace(";", ".")}.\n\n{r.reflection}\n\nExperiment {r.week:03d} · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research\n\n#TheHumanEquation #DataScience')
 (R/'editorial/posts.md').write_text('\n\n---\n\n'.join(drafts)+'\n')

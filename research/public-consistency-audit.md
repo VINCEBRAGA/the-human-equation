@@ -2,6 +2,17 @@
 
 Scope: structural and editorial cross-check of the 52-row experiment register, 52-row editorial review, and 175 metric records. Not an independent scientific review or a recomputation of the experiments.
 
+## Subsequent corrections
+
+The table below records the historical v1.4 review. See the [current register](experiment_register.csv) for revised titles, limits and actions.
+
+- 023 now uses the same 14 named traits and population standard deviations as the chart. Median distance is 0.956695.
+- 034 excludes one self-match. Of 999 ordered matches, 348 favor the first person on both tasks and 363 favor the second. The 288 remaining matches include ties. The ratio test is a separate comparison.
+- 047 selects money by name. The mean difference is 0.015906 on the utility scale, or 1.5906 points out of 100. The histogram already used money.
+- 051 shows 765 profiles using one mode, 193 using two and 42 using three. The earlier chart showed retrospective utility rankings across different scenarios.
+
+Run `python publication_verify.py` and `python research/verify_build.py` to check the published inputs and these comparisons. The source populations, trajectory parameters and publication approvals are unchanged.
+
 ## Cross-check results
 
 ```json

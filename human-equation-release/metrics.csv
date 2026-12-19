@@ -7,7 +7,7 @@ week,metric,value,limitation,source,type,revision,unit,current_batch
 16,Between-quartile share of digital variance,0.0920427915425702,"Descriptive grouping, not causal",science-execution/results.csv,,exploratory,fraction,True
 17,Maximum approximate betweenness,0.0095567450058763,"Structural bridge, not actual opportunity impact",science-execution/results.csv,,exploratory,centrality,True
 22,Largest component fraction after removing top 10% degree,1.0,Static network targeted removal,science-execution/results.csv,,exploratory,fraction,True
-23,Median standardized RMS distance from mean profile,0.9756995317503564,Feature selection affects distance,science-execution/results.csv,,exploratory,standardized distance,True
+23,Median standardized RMS distance from mean profile,0.9566949229888104,"14 named features, population SD, equal weighting. Correlated traits can overlap.",science-execution/results.csv,,exploratory,standardized distance,True
 25,Native independent capability below human share,0.422,"Paired modeled outcomes, not treatment effect in real world",science-execution/results.csv,,exploratory,fraction,True
 32,Native assisted minus independent mean,0.0246725790837298,Model-defined assisted boost,science-execution/results.csv,,exploratory,capability difference,True
 35,Median minimum mean skill shortfall,0.0970447933289581,Random synthetic occupation requirements; not career advice,science-execution/results.csv,,exploratory,historical model units,False
@@ -56,8 +56,8 @@ week,metric,value,limitation,source,type,revision,unit,current_batch
 31,Capability after retention rate 0.12,0.4173087028669736,12 periods without practice; assumed decay,science-batch4/results.csv,assumption-driven demonstration,exploratory,capability,True
 31,Capability after training rate 0.06,0.7282362042157363,12 sessions; assumed acquisition and decay,science-batch4/results.csv,assumption-driven demonstration,exploratory,capability,True
 31,Capability after retention rate 0.06,0.5714591282772392,12 periods without practice; assumed decay,science-batch4/results.csv,assumption-driven demonstration,exploratory,capability,True
-34,Share of pairs with one person better at both tasks,0.348,Random pairing; first two alphabetical skill proxies as productivity,science-batch4/results.csv,assumption-driven demonstration,exploratory,fraction,True
-34,Share of pairs with different comparative advantage,0.496,Relative productivity ratio; illustrative only,science-batch4/results.csv,assumption-driven demonstration,exploratory,fraction,True
+34,Share with either person strictly ahead at both tasks,0.7117117117117117,999 ordered matches excluding self-pairs. Analysis and care proxies only.,science-batch4/results.csv,assumption-driven demonstration,exploratory,fraction,True
+34,Share with unequal relative productivity ratios,1.0,999 ordered matches excluding self-pairs. Analysis and care proxies only. A difference in ratios does not measure gains from trade.,science-batch4/results.csv,assumption-driven demonstration,exploratory,fraction,True
 44,Mean best net offer less search cost 1,16.220345554610514,All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload,science-batch4/results.csv,assumption-driven demonstration,exploratory,payoff,True
 44,Mean best net offer less search cost 3,31.780333704449703,All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload,science-batch4/results.csv,assumption-driven demonstration,exploratory,payoff,True
 44,Mean best net offer less search cost 6,43.64679076836581,All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload,science-batch4/results.csv,assumption-driven demonstration,exploratory,payoff,True
@@ -86,7 +86,7 @@ week,metric,value,limitation,source,type,revision,unit,current_batch
 40,Mean reward epsilon=0.1,0.4771083333333333,Stationary two-arm bandit; synthetic probabilities; shared random draws,science-batch5/results.csv,,exploratory,reward,True
 40,Mean reward epsilon=0.3,0.4758916666666667,Stationary two-arm bandit; synthetic probabilities; shared random draws,science-batch5/results.csv,,exploratory,reward,True
 46,Share top achievement quartile below median weighted utility,0.024,Weighted utility proxy not reported satisfaction,science-batch5/results.csv,,exploratory,historical model units,False
-47,Mean utility gain lost optimizing money proxy,0.0154390968815666,Equal feasible improvement; static proxy demonstration,science-batch5/results.csv,,exploratory,utility difference,True
+47,Mean utility gain lost optimizing money proxy,0.0159062341598391,Same potential gain capped by headroom. Multiply by 100 for dashboard points.,science-batch5/results.csv,,exploratory,utility difference,True
 52,human skill,0.6742149351074949,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy",science-batch5/results.csv,,exploratory,index,False
 52,human health,0.6901483603916528,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy",science-batch5/results.csv,,exploratory,index,False
 52,human connection,0.5527673228530662,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy",science-batch5/results.csv,,exploratory,index,False

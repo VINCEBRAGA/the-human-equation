@@ -23,8 +23,10 @@ jobs:
       - run: |
           mkdir -p public/beta public/research
           cp production/index.html public/index.html
-          cp beta/index.html public/beta/
-          cp dashboard/index.html public/research/
+          cp -R beta/. public/beta/
+          python3 dashboard/publish_assumptions.py public/research
+          mkdir -p public/research-beta
+          cp research-beta/index.html public/research-beta/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

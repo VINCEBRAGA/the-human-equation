@@ -15,6 +15,7 @@ An exploratory computational research and data-visualization project using **1,0
 
 - [Open the interactive lab](https://vincebraga.github.io/the-human-equation/)
 - [Model definitions and assumptions](MODEL.md)
+- [Assumptions register](ASSUMPTIONS.md) — documented model inputs, rationale gaps and sensitivity coverage.
 - [Download the unchanged V4 history](https://github.com/VINCEBRAGA/the-human-equation/releases/download/v1.0.0-beta/THE-06-full-history-release.zip) and extract it at the repository root.
 
 - [Interactive dashboard](dashboard/index.html) — self-contained HTML with 52 chart views and individual fictional profiles. On GitHub Pages this is published at the site root.
@@ -26,7 +27,7 @@ An exploratory computational research and data-visualization project using **1,0
 
 ## Rebuild the full synthetic history database
 
-The source repository **intentionally excludes** `science-v4/life.sqlite` (approximately 121 MB), which exceeds GitHub's 100 MiB single-file push limit. The 1,000-person `science-v4/people.csv` and relationship network `science-v4/relationships.csv` are included, along with the deterministic original generator, model source and derived results. Run `python science-v4/build.py` to regenerate the large database locally (this operation also runs stress cases and writes derived files). The linked ZIP contains the frozen history database.
+The source repository **intentionally excludes** `science-v4/life.sqlite` (approximately 121 MB), which exceeds GitHub's 100 MiB single-file push limit. The 1,000-person `science-v4/people.csv` and relationship network `science-v4/relationships.csv` are included, along with the deterministic history builder, model source and derived results. The builder reads the frozen population and network; it does not reconstruct their original generating distributions or correlations. Run `python science-v4/build.py` to regenerate the large database locally (this operation also runs stress cases and writes derived files). The linked ZIP contains the frozen history database.
 
 See [reproduction instructions](research/README.md) for required inputs. To reproduce the research index use `python human-equation-release/build_release.py` (see folder README). To rerun eight model batches from frozen inputs: `python research/reproduce.py` (see [limitations](SCIENTIFIC-LIMITATIONS.md)). To rebuild the HTML: `python dashboard/build.py human-equation-release/research_index.sqlite`.
 
@@ -49,4 +50,4 @@ Original `01-core-framework/` materials retain the original **all-rights-reserve
 
 ## Deployment
 
-The Pages workflow accepts manual dispatch from main. Both research and browser checks must pass for the same revision before deployment. The site contains the self-contained dashboard only.
+The Pages workflow accepts manual dispatch from main. Both research and browser checks must pass for the same revision before deployment. The site contains the self-contained dashboard and a separate assumptions register generated from the canonical CSV. To preview both locally, run `python dashboard/publish_assumptions.py public` and open `public/index.html`; the preview does not deploy anything.
