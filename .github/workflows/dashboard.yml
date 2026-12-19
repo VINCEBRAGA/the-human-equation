@@ -14,6 +14,7 @@ jobs:
       - run: python publication_verify.py
       - run: python research/verify_build.py
       - run: python dashboard/publish_assumptions.py --check
+      - run: python dashboard/publish_framework.py --check
   browser:
     runs-on: ubuntu-latest
     steps:
