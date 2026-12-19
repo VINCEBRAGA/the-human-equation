@@ -7,8 +7,9 @@ ANCHOR = '<section id="guided">'
 NAV = '<a href="#introduction">About the project</a>'
 NEW_NAV = '<a href="#human-value-framework">AI and human value</a>'
 
-def render(output):
-    original = (ROOT / 'dashboard/index.html').read_text(encoding='utf-8')
+def render(output, use_staged=False):
+    source = output / 'index.html' if use_staged else ROOT / 'dashboard/index.html'
+    original = source.read_text(encoding='utf-8')
     section = (ROOT / 'dashboard/human-value-framework.html').read_text(encoding='utf-8')
     assert original.count(ANCHOR) == original.count(NAV) == 1
     assert 'id="human-value-framework"' not in original
@@ -22,12 +23,16 @@ def render(output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', nargs='?', type=Path)
+    parser.add_argument('--staged', action='store_true',
+                        help='Extend an existing staged dashboard in the output directory')
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     if args.check:
         with TemporaryDirectory() as tmp:
-            render(Path(tmp))
+            output = Path(tmp)
+            (output / 'index.html').write_bytes((ROOT / 'dashboard/index.html').read_bytes())
+            render(output, use_staged=True)
     elif args.output:
-        render(args.output)
+        render(args.output, use_staged=args.staged)
     else:
         parser.error('Provide an output directory or --check')

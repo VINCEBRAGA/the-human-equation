@@ -26,4 +26,5 @@ jobs:
       - run: python publication_verify.py
       - run: python dashboard/test_browser.py
       - run: python dashboard/test_interactions.py
+      - run: python dashboard/test_research_beta_link.py
       - run: python -c "import json; r=json.load(open('dashboard/browser-results.json')); assert len(r)==9 and all(not x.get('error') and not x.get('errors') and not x.get('overflow') and x['filtered']=='1 of 52 experiments' and x['people']==1000 and x['charts']==52 for x in r)"

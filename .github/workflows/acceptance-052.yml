@@ -1,0 +1,41 @@
+name: Prototype 05.2 acceptance
+on:
+  push:
+    branches: [qa/prototype-052-acceptance, release/prototype-052]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sha256sum -c SHA256SUMS --quiet
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - name: Test candidate on push or deployed URLs on manual dispatch
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            mkdir -p public/the-human-equation/beta public/the-human-equation/research
+            cp production/index.html public/the-human-equation/index.html
+            cp -R beta/. public/the-human-equation/beta/
+            cp dashboard/index.html public/the-human-equation/research/
+            python -m http.server 8765 --bind 127.0.0.1 -d public &
+            trap 'kill $!' EXIT
+            curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8765/the-human-equation/ -o /dev/null
+            python dashboard/acceptance_052.py --candidate
+          else
+            python dashboard/acceptance_052.py
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acceptance-052-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence-*/
+          if-no-files-found: error
+          retention-days: 14

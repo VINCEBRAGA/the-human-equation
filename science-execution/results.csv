@@ -7,7 +7,7 @@ week,metric,value,limitation
 16,Between-quartile share of digital variance,0.09204279154257028,"Descriptive grouping, not causal"
 17,Maximum approximate betweenness,0.00955674500587637,"Structural bridge, not actual opportunity impact"
 22,Largest component fraction after removing top 10% degree,1.0,Static network targeted removal
-23,Median standardized RMS distance from mean profile,0.9756995317503563,Feature selection affects distance
+23,Median standardized RMS distance from mean profile,0.9566949229888104,"14 named features, population SD, equal weighting. Correlated traits can overlap."
 25,Native independent capability below human share,0.422,"Paired modeled outcomes, not treatment effect in real world"
 32,Native assisted minus independent mean,0.024672579083729856,Model-defined assisted boost
 35,Median minimum mean skill shortfall,0.09704479332895818,Random synthetic occupation requirements; not career advice
