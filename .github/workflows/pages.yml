@@ -24,7 +24,7 @@ jobs:
           mkdir -p public/beta public/research
           cp production/index.html public/index.html
           cp -R beta/. public/beta/
-          cp dashboard/index.html public/research/
+          python3 dashboard/publish_assumptions.py public/research
           mkdir -p public/research-beta
           cp research-beta/index.html public/research-beta/
       - uses: actions/upload-pages-artifact@v3
