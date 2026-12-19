@@ -25,6 +25,8 @@ jobs:
           cp production/index.html public/index.html
           cp -R beta/. public/beta/
           cp dashboard/index.html public/research/
+          mkdir -p public/research-beta
+          cp research-beta/index.html public/research-beta/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
