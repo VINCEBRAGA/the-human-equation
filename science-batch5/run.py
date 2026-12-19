@@ -48,7 +48,12 @@ for eps in [0,.1,.3]:
 # 46 weighted vs unweighted achievement
 V=z('select * from personal_value'); B=V.pivot(index='person_id',columns='dimension',values='baseline').to_numpy(); W=V.pivot(index='person_id',columns='dimension',values='weight').to_numpy(); add(46,'Share top achievement quartile below median weighted utility',np.mean((B*W).sum(1)[B.mean(1)>=np.quantile(B.mean(1),.75)]<np.median((B*W).sum(1))),'Weighted utility proxy not reported satisfaction')
 # 47 proxy optimization
-proxy=B[:,1]; k=np.argmax(W,axis=1); gain=np.minimum(.1,1-B); add(47,'Mean utility gain lost optimizing money proxy',np.mean((W*gain).max(1)-(W*gain)[:,1]),'Equal feasible improvement; static proxy demonstration')
+baselines = V.pivot(index='person_id',columns='dimension',values='baseline')
+weights = V.pivot(index='person_id',columns='dimension',values='weight')
+gains = weights * (1-baselines).clip(upper=.1)
+add(47,'Mean utility gain lost optimizing money proxy',
+    (gains.max(axis=1)-gains['money']).mean(),
+    'Same potential gain capped by headroom. Multiply by 100 for dashboard points.')
 # 52 dynamic mixed policy, explicit new simplified microsimulation
 T=z('select * from task'); dur=T.pivot(index='person_id',columns=['activity','mode'],values='duration').to_numpy().reshape(n,4,4); setup=T.pivot(index='person_id',columns=['activity','mode'],values='setup').to_numpy().reshape(n,4,4); ver=T.pivot(index='person_id',columns=['activity','mode'],values='verification').to_numpy().reshape(n,4,4); fee=T.pivot(index='person_id',columns=['activity','mode'],values='fee').to_numpy().reshape(n,4,4); shocks=r.random((120,n))<.025; outage=r.random((120,n))<.04; noise=r.normal(0,.01,(120,n)); trajectories=[]
 for policy in ['human','adaptive']:

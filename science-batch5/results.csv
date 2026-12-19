@@ -22,7 +22,7 @@ week,metric,value,limitation
 40,Mean reward epsilon=0.1,0.4771083333333333,Stationary two-arm bandit; synthetic probabilities; shared random draws
 40,Mean reward epsilon=0.3,0.4758916666666667,Stationary two-arm bandit; synthetic probabilities; shared random draws
 46,Share top achievement quartile below median weighted utility,0.024,Weighted utility proxy not reported satisfaction
-47,Mean utility gain lost optimizing money proxy,0.015439096881566684,Equal feasible improvement; static proxy demonstration
+47,Mean utility gain lost optimizing money proxy,0.015906234159839116,Same potential gain capped by headroom. Multiply by 100 for dashboard points.
 52,human skill,0.6742149351074949,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy"
 52,human health,0.6901483603916528,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy"
 52,human connection,0.5527673228530662,"New simplified dynamic model; fixed income, no network feedback, no V5 event integration; policy maximizes time minus fee proxy"
