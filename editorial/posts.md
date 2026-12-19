@@ -12,7 +12,7 @@ Linear utility, not observed happiness.
 
 What would you value differently from someone in the same circumstances?
 
-Experiment 001 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 001 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -28,7 +28,7 @@ This is a simulation with fictional data. Method • Monte Carlo.
 
 Which uncertainty would most change your financial plans?
 
-Experiment 002 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 002 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -44,7 +44,7 @@ Three assumed utility functions. high versus low health groups. not fitted satis
 
 What need would extra money not address?
 
-Experiment 003 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 003 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -60,7 +60,7 @@ Independent uniform normalized outcomes. analytic additive utility, not generato
 
 Which priority deserves a closer look?
 
-Experiment 004 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 004 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -76,7 +76,7 @@ Equal feasible 0.1 improvement. not intervention efficacy.
 
 Where would a small improvement matter most?
 
-Experiment 005 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 005 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -92,7 +92,7 @@ Unit budget. concave response. 0.08 overhead per goal.
 
 Which goal could you defer?
 
-Experiment 006 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 006 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -108,7 +108,7 @@ Four selected outcomes only.
 
 Which trade-off would you accept?
 
-Experiment 007 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 007 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -124,7 +124,7 @@ Linear utility. equal total normalized improvement budget.
 
 Where could you redirect effort?
 
-Experiment 008 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 008 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -140,7 +140,7 @@ Not all hours discretionary.
 
 What would you do with more discretionary time?
 
-Experiment 009 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 009 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -156,7 +156,7 @@ Allocation fixed 35/35/30.
 
 Where does your saved time actually go?
 
-Experiment 010 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 010 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -172,7 +172,7 @@ Equal total practice over 28 days. assumed daily forgetting. final-week and day-
 
 When will you test what you learned?
 
-Experiment 011 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 011 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -188,7 +188,7 @@ Illustrative tandem queue. faster first stage. batch release policy. not observe
 
 Where is your bottleneck?
 
-Experiment 012 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 012 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -204,7 +204,7 @@ Setup amortized over 1–100 days. daily verification. fees excluded.
 
 How often will you reuse an automation?
 
-Experiment 013 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 013 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -220,7 +220,7 @@ Annual snapshots. outage imposed by generator. no recovery duration.
 
 What can you still do during an outage?
 
-Experiment 014 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 014 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -236,7 +236,7 @@ Hypothetical two-use schedule. not actual productivity.
 
 What would you protect in your daily schedule?
 
-Experiment 015 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 015 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -252,7 +252,7 @@ Descriptive grouping, not causal.
 
 What resource makes learning easier for you?
 
-Experiment 016 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 016 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -268,7 +268,7 @@ Structural bridge, not actual opportunity impact.
 
 Who connects you to a different circle?
 
-Experiment 017 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 017 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -284,7 +284,7 @@ This is a simulation with fictional data. Method • Network diffusion.
 
 How did your last opportunity reach you?
 
-Experiment 018 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 018 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -300,7 +300,7 @@ Assumed mediation-quality changes and a generated loneliness proxy, not reported
 
 Which conversations feel meaningful?
 
-Experiment 019 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 019 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -316,7 +316,7 @@ Compatibility is defined by hypothetical similarity and complementarity weights,
 
 Do you value similarity or complementary strengths?
 
-Experiment 020 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 020 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -332,7 +332,7 @@ Assumed synergy and ceiling. not observed collaboration.
 
 When does collaboration become costly?
 
-Experiment 021 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 021 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -348,23 +348,23 @@ Static network targeted removal.
 
 How diverse is your support network?
 
-Experiment 022 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 022 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 23 — How far are you from the average profile?
+## Week 23 — Is anyone exactly average?
 
-The median distance from the average profile was 0.976 standardized units across 14 features. Which features count is a choice.
+I compared 1,000 fictional people with a profile built from the average of 14 characteristics. Even the nearest person was 0.44 standardized units away. The median distance was 0.96.
 
 This is a simulation with fictional data. Method • Multivariate distance.
 
-Equal feature weighting. correlated features may double count. synthetic population.
+The feature list, equal weighting and scale affect distance. Correlated characteristics can count similar information twice.
 
-Which traits make you unlike the average?
+Which characteristic would you leave out of an average profile?
 
-Experiment 023 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 023 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -380,7 +380,7 @@ Generated forecasts. confidence proxy. not self-reported confidence.
 
 How do you check your confidence?
 
-Experiment 024 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 024 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -396,7 +396,7 @@ Paired modeled outcomes, not treatment effect in real world. Synthetic paired co
 
 Which AI activity helps you independently?
 
-Experiment 025 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 025 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -412,7 +412,7 @@ Verification effort multipliers are assumed. pooled task rows. effort is not fat
 
 Does convenience reduce your mental effort?
 
-Experiment 026 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 026 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -428,7 +428,7 @@ Two-state absorbing chain. assumed transition probabilities.
 
 What experience could help you adapt?
 
-Experiment 027 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 027 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -444,7 +444,7 @@ Hypothetical life-stage weight multipliers. no observed preference changes.
 
 Which priority has changed for you?
 
-Experiment 028 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 028 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -460,7 +460,7 @@ Assumed outage fallback fractions. modeled independent output, not observed depe
 
 What can you do without your tools?
 
-Experiment 029 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 029 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -476,7 +476,7 @@ Equal exponent geometric production function makes result structural. not empiri
 
 Which skill limits your next step?
 
-Experiment 030 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 030 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -492,7 +492,7 @@ This is a simulation with fictional data. Method • Learning curves.
 
 How will you retain what you learn?
 
-Experiment 031 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 031 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -508,7 +508,7 @@ Model-defined assisted boost.
 
 Can you perform the task without assistance?
 
-Experiment 032 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 032 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -524,23 +524,23 @@ Fixed demand and inverse supply price. illustrative equilibrium.
 
 What becomes scarce when a skill becomes common?
 
-Experiment 033 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 033 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 34 — When does relative advantage matter?
+## Week 34 — Who scores higher on both tasks?
 
-One person led on both tasks in 34.8% of pairs. Deciding who should do each task also requires the cost of giving up the alternative.
+In 999 fictional pairings, the first person scored higher on both skills 348 times. The second did so 363 times. Counting either direction gives 711 matches, or 71.2%.
 
-This is a simulation with fictional data. Method • Comparative advantage.
+This is a simulation with fictional data. Method • Paired skill comparison.
 
-Random pairing. first two alphabetical skill proxies as productivity. Relative productivity ratio. illustrative only.
+The scores represent analysis and care. These comparisons do not establish which division of labor would work best.
 
-Where is your relative advantage?
+What else would you need to know before assigning the work?
 
-Experiment 034 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 034 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -556,7 +556,7 @@ Four manually specified hypothetical occupation profiles. mean skill shortfall t
 
 Which skills could transfer to a new role?
 
-Experiment 035 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 035 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -572,7 +572,7 @@ Fixed allocations and independent demand shocks. Same shocks. no training cost.
 
 Which extra skill could protect you from uncertainty?
 
-Experiment 036 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 036 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -588,7 +588,7 @@ Synthetic loss units, not realized accounting.
 
 Which errors deserve extra verification?
 
-Experiment 037 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 037 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -604,7 +604,7 @@ Generated forecast. not independently trained. Fixed benchmark. Held-out people.
 
 How well do your probabilities match outcomes?
 
-Experiment 038 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 038 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -620,7 +620,7 @@ Assumed log likelihood ratio equals evidence. not calibrated likelihood.
 
 What evidence would change your mind?
 
-Experiment 039 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 039 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -636,7 +636,7 @@ Stationary two-arm bandit. synthetic probabilities. shared random draws.
 
 What could you learn from a small experiment?
 
-Experiment 040 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 040 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -652,7 +652,7 @@ Rule selected on 700 people and evaluated on 300 held-out people. no recall. for
 
 When is more searching worth it?
 
-Experiment 041 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 041 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -668,7 +668,7 @@ Immediate accept versus decline. not priced real option. no waiting cost.
 
 Which option is worth keeping open?
 
-Experiment 042 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 042 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -684,7 +684,7 @@ Held-out people. no distribution shift tested.
 
 When would a simple rule suffice?
 
-Experiment 043 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 043 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -700,7 +700,7 @@ All first k offers visible. hypothetical 0.5 cost per inspection. no behavioral 
 
 What does another option cost you?
 
-Experiment 044 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 044 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -716,7 +716,7 @@ Cost is explicitly generated from privacy. not revealed preference.
 
 What information would you keep private?
 
-Experiment 045 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 045 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -732,23 +732,23 @@ Generated satisfaction combines assumed meaning, utility and noise. not reported
 
 Which achievement matters to you personally?
 
-Experiment 046 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 046 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 47 — When does a money target miss the goal?
+## Week 47 — What gets left out of a money target?
 
-Optimizing money alone left 0.0154 utility units on the table on average. The scoring rule also valued other outcomes.
+Putting the entire improvement into money gave up an average of 1.59 points on a 100-point scale compared with choosing the most valuable area for each fictional profile.
 
 This is a simulation with fictional data. Method • Goodhart simulation.
 
-Equal feasible improvement. static proxy demonstration.
+The exercise allows the same small increase in each area up to a ceiling. It ignores real costs and feasibility.
 
-What does your favorite metric miss?
+What goal would your own scorecard leave out?
 
-Experiment 047 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 047 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -764,7 +764,7 @@ Resource transfer with square-root utility. no observed giving. fixed network.
 
 Where could giving create shared value?
 
-Experiment 048 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 048 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -780,7 +780,7 @@ Agent uses population average weights. hypothetical equal increments.
 
 Which preferences would you never delegate?
 
-Experiment 049 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 049 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -796,23 +796,23 @@ Arbitrary privacy ceiling. setup spread over 20 days. fees excluded.
 
 What boundary would you refuse to trade?
 
-Experiment 050 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 050 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
 ---
 
-## Week 51 — Does one AI mode fit every task?
+## Week 51 — Would you use one tool for everything?
 
-When time alone was the objective, 23.5% of profiles selected multiple modes across their activities.
+For 235 of 1,000 fictional profiles, the fastest combination used more than one mode across work, learning, social time and care. Human-led work was one of the options.
 
 This is a simulation with fictional data. Method • Time minimization.
 
-Time-only separable optimization. no longitudinal feedback or monetary cost.
+This comparison counts time, including verification and setup spread across 20 days. It excludes prices and long-term effects.
 
-Where would you choose less AI?
+Which activity would you choose to keep human-led?
 
-Experiment 051 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 051 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience
 
@@ -828,6 +828,6 @@ Three seeds share the same 1,000 profiles and network. Fees, access and reliabil
 
 What would make you change your approach to AI?
 
-Experiment 052 · https://github.com/VINCEBRAGA/the-human-equation/tree/v1.1.0-beta/research
+Experiment 052 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
 #TheHumanEquation #DataScience

@@ -33,7 +33,19 @@ for rate,forget in [(.12,.06),(.06,.02)]:
  for _ in range(12): x*=1-forget
  add(31,f'Capability after retention rate {rate}',x.mean(),'12 periods without practice; assumed decay')
 # 34: comparative advantage with two skill proxies, pair random people
-A=S[:,:2]+.1; B=A[r.permutation(len(A))]; absolute=(A>B).all(1); comparative=A[:,0]/A[:,1]>B[:,0]/B[:,1]; add(34,'Share of pairs with one person better at both tasks',absolute.mean(),'Random pairing; first two alphabetical skill proxies as productivity'); add(34,'Share of pairs with different comparative advantage',np.mean(comparative),'Relative productivity ratio; illustrative only')
+# Same seeded permutation as the first release. Drop self-matches before counting.
+pair = r.permutation(len(S))
+keep = pair != np.arange(len(S))
+skills = S[:,:2] + .1
+A, B = skills[keep], skills[pair[keep]]
+first = (A>B).all(axis=1)
+second = (B>A).all(axis=1)
+ratio_a, ratio_b = A[:,0]/A[:,1], B[:,0]/B[:,1]
+scope = f'{len(A)} ordered matches excluding self-pairs. Analysis and care proxies only.'
+add(34,'Share with either person strictly ahead at both tasks',(first|second).mean(),scope)
+add(34,'Share with unequal relative productivity ratios',
+    (~np.isclose(ratio_a,ratio_b,rtol=1e-12,atol=1e-12)).mean(),
+    scope+' A difference in ratios does not measure gains from trade.')
 # 44: search costs and choice sets from offers
 O=z('select * from opportunity order by person_id,offer'); V=(O.value-O.cost).to_numpy().reshape(len(p),12)
 for k in [1,3,6,12]: add(44,f'Mean best net offer less search cost {k}',(V[:,:k].max(1)-.5*k).mean(),'All first k offers visible; hypothetical 0.5 cost per inspection; no behavioral overload')
