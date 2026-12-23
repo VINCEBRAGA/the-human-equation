@@ -1,4 +1,4 @@
-"""US adult synthetic population v1. Usage: python generate.py [--n 10000] [--seed 2025] [--out .]
+"""US adult synthetic population v1.1. Usage: python generate.py [--n 10000] [--seed 2025] [--out .]
 Calibration constants are solved once on a 200,000-person draw (params.json) and then frozen, so cohorts differ by sampling only."""
 import argparse,json,sqlite3
 from pathlib import Path
@@ -19,7 +19,7 @@ def additive(z,groups,targets,it=80):
             tot=sum(b[k][groups[k]] for k in range(len(b)))
             for j,tj in enumerate(t):
                 m=ix==j
-                if m.any(): b[g][j]+=-np.quantile((z+tot)[m],1-tj)
+                if m.any() and np.isfinite(tj): b[g][j]+=-np.quantile((z+tot)[m],1-tj)
     return np.concatenate(b)
 def split(v,ts):
     o=[];i=0
@@ -36,6 +36,8 @@ def people(n,seed,cal):
     # 2 education and employment | age
     grp=np.array([0,1,1,1,2,3,3])[band]; keys=['16-24','25-54','55-64','65+']; E=np.array([EDU_POP[k] for k in keys],float)
     E[0,0]-=39766-reg[:,0].sum()/1000; E/=E.sum(1)[:,None]; edu=(r.random(n)[:,None]>np.cumsum(E,1)[grp]).sum(1).clip(0,4)
+    # degrees need time: ages 18-21 swap bachelor's or higher with ages 22-24, keeping the 18-24 total
+    yo=np.flatnonzero((age<22)&(edu>=3)); ol=r.permutation(np.flatnonzero((age>=22)&(age<25)&(edu<3)))[:len(yo)]; yo=yo[:len(ol)]; edu[yo],edu[ol]=edu[ol],edu[yo]
     ep=np.array([EP[k] for k in keys])[grp,edu]; ep65=(.184-p75*EP75)/(1-p75); ep=np.where(band==5,ep*ep65/.184,np.where(band==6,ep*EP75/.184,ep)); emp=r.random(n)<ep
     # 3 personal income: latent rank -> published age-specific quantile function
     eps=r.normal(size=n); ib=np.searchsorted([25,30,35,40,45,50,55,60,65,70,75],age,side='right'); young=age<62
@@ -55,27 +57,45 @@ def people(n,seed,cal):
         return b
     inc=income(cal.get('income_coef',fit))
     # 4 partners (matched inside the cohort) and children
-    pr=np.array([.12,.48,.66,.67,.66,.65,.48])[band]; part=r.random(n)<pr; partner=np.full(n,-1); key=age+r.normal(0,2.5,n)+np.where(female,2,0)
-    M=np.flatnonzero(part&~female);F=np.flatnonzero(part&female); k=min(len(M),len(F)); M=r.permutation(M)[:k];F=r.permutation(F)[:k]; M=M[np.argsort(key[M])];F=F[np.argsort(key[F])]; partner[M]=F;partner[F]=M
+    pr=np.array([.13,.555,.66,.67,.66,.65,.48])[band]; part=r.random(n)<pr; partner=np.full(n,-1); key=age+r.normal(0,2.5,n)+np.where(female,2,0)
+    M=np.flatnonzero(part&~female);F=np.flatnonzero(part&female); k=min(len(M),len(F)); M=r.permutation(M)[:k];F=r.permutation(F)[:k]; M=M[np.argsort(key[M])];F=F[np.argsort(key[F])]
+    # couples: a calibrated share is matched inside the same education level, the rest on age alone
+    um=r.random(k); uf=r.random(k)
+    def match(q):
+        a,b=[],[]; restm,restf=[M[um>=q]],[F[uf>=q]]
+        for lv_ in range(5):
+            m_=M[(um<q)&(edu[M]==lv_)]; f_=F[(uf<q)&(edu[F]==lv_)]; c_=min(len(m_),len(f_)); im=np.sort(np.random.default_rng(lv_).permutation(len(m_))[:c_]); jf=np.sort(np.random.default_rng(lv_+9).permutation(len(f_))[:c_]); a.append(m_[im]); b.append(f_[jf]); restm.append(np.delete(m_,im)); restf.append(np.delete(f_,jf))
+        rm=np.concatenate(restm); rf=np.concatenate(restf); rm=rm[np.argsort(key[rm])]; rf=rf[np.argsort(key[rf])]; return np.concatenate(a+[rm]),np.concatenate(b+[rf])
+    def fitq():
+        qs=np.linspace(.2,.8,31); return [qs[np.argmin([abs((edu[match(q)[0]]==edu[match(q)[1]]).mean()-HOMOGAMY) for q in qs])]]
+    M,F=match(cal.get('homogamy',fitq)[0]); partner[M]=F;partner[F]=M
     ku=np.array([.12,.28,.36,.07,.02,.01,.005])[band]; ko=np.array([.05,.15,.42,.40,.09,.03,.01])[band]; v=r.random(n); kid=np.where(v<ku,2,np.where(v<ku+ko,1,0)); hp=partner>=0
     kid[M]=np.where(r.random(k)<.5,kid[M],kid[F]); kid[F]=kid[M]
     # adults living in a relative's or shared household: rates by age are assumptions, NOT tuned to household income
-    hid=np.where(hp,np.minimum(np.arange(n),np.maximum(partner,0)),np.arange(n)); wants=(~hp)&(r.random(n)<np.array([.60,.25,.10,.08,.07,.07,.12])[band])
+    hid=np.where(hp,np.minimum(np.arange(n),np.maximum(partner,0)),np.arange(n)); wants=(~hp)&(r.random(n)<np.array([PARENTAL[0]/.87,PARENTAL[1]/.445,.10,.08,.07,.07,.12])[band])
     head=np.flatnonzero((~wants)&(hid==np.arange(n))); ho=head[np.argsort(age[head])]; ha=age[ho]
     for i in np.flatnonzero(wants):
         gap=r.uniform(20,38) if age[i]<45 else -r.uniform(18,35) if age[i]>=65 else r.uniform(-12,25); q=np.searchsorted(ha,age[i]+gap)+r.integers(-15,16); q=int(np.clip(q,0,len(ho)-1)); hid[i]=ho[q]
+    region=region[hid]
     fam=inc+np.where(hp,inc[partner],0); hinc=np.bincount(hid,weights=inc,minlength=n)[hid]; adults=np.bincount(hid,minlength=n)[hid]; nk=np.where(kid>0,1+(r.random(n)<.55),0); hk=np.zeros(n,int); np.maximum.at(hk,hid,nk); size=adults+hk[hid]; poor=hinc<15650+5500*(size-1)
     # 5 health: P(fair/poor) by age x poverty (NHIS); index<0.4 defines fair/poor
-    a3=np.digitize(age,[45,65]); za=r.normal(size=n); nonpoor=cal.get('fp_nonpoor',lambda:[(FP_AGE[j]-FP_POOR[j]*poor[a3==j].mean())/(1-poor[a3==j].mean()) for j in range(3)])
-    pfp=np.where(poor,np.array(FP_POOR)[a3],nonpoor[a3]); health=clip(.4+.18*(za-norm.ppf(pfp)),.02,1); fp=health<.4
+    # plus gradients by education (25+) and employment, all solved together
+    a3=np.digitize(age,[45,65]); za=r.normal(size=n); cell6=a3+3*poor; e6=np.where(age>=25,edu,5); em=emp.astype(int)
+    def tg():
+        non=[(FP_AGE[j]-FP_POOR[j]*poor[a3==j].mean())/(1-poor[a3==j].mean()) for j in range(3)]; base=np.array(FP_AGE)[a3]; w=age>=25; raw=np.array(FP_EDU)[edu]; ke=base[w].mean()/raw[w].mean(); te=[x*ke for x in FP_EDU]; t1=FP_EMP*base.mean()/.119; t0=(base.mean()-t1*emp.mean())/(1-emp.mean())
+        return non+list(FP_POOR)+te+[np.nan]+[t0,t1]
+    tt=cal.get('fp_targets',tg); T3=[tt[:6],tt[6:12],tt[12:]]; g3=[cell6,e6,em]
+    s3=split(cal.get('fp_shift',lambda:additive(za,g3,T3)),T3); zf=za+s3[0][cell6]+s3[1][e6]+s3[2][em]; health=clip(.4-.18*zf,.02,1); fp=zf>0; health=np.where(fp,np.minimum(health,.3999),health)
     # 6 emergency savings: P(>=3 months expenses) by age and family income (SHED)
     ai=np.digitize(age,[30,45,60]); fi=np.digitize(fam,[25e3,50e3,100e3]); zs=r.normal(size=n)
     tab2=split(cal.get('saving',lambda:additive(zs,[fi,ai],[SAV_INC,SAV_AGE])),[SAV_INC,SAV_AGE]); z=zs+tab2[0][fi]+tab2[1][ai]
     exp_m=inc/12*.9
     low=cal.get('saving_low',lambda:_low(z,exp_m)); months_e=np.where(z>=0,3*np.exp(.95*z),3*np.exp(low[0]*z-low[1]*z*z)); savings=months_e*exp_m; savings=np.where(savings<1,0,savings); savings_months=clip(savings/(inc/12),0,72)
     # 7 loneliness and support: index<0.2 lonely; >=0.5 usually/always supported
-    l4=np.digitize(age,[30,45,65]); zl=r.normal(size=n); g=[l4,fp.astype(int)]; tl=[1-np.array(LONELY_AGE),1-np.array([LONELY_OK,LONELY_FP])]
-    s=split(cal.get('lonely',lambda:additive(zl,g,tl)),tl); zl=zl+s[0][l4]+s[1][fp.astype(int)]; cut=cal.get('support_cut',lambda:[np.quantile(zl,1-SUPPORTED)])[0]
+    l4=np.digitize(age,[30,45,65]); zl=r.normal(size=n); f1=fp.astype(int); h1=hp.astype(int)
+    def tl_(): p1=hp.mean(); k_=LONELY/(p1*LONELY_PART[1]+(1-p1)*LONELY_PART[0]); return [LONELY_PART[0]*k_,LONELY_PART[1]*k_]
+    lp=cal.get('lonely_partner',tl_); g=[l4,f1,h1]; tl=[1-np.array(LONELY_AGE),1-np.array([LONELY_OK,LONELY_FP]),1-lp]
+    s=split(cal.get('lonely',lambda:additive(zl,g,tl)),tl); zl=zl+s[0][l4]+s[1][f1]+s[2][h1]; cut=cal.get('support_cut',lambda:[np.quantile(zl,1-SUPPORTED)])[0]
     support=np.where(zl<0,.2*np.exp(.8*zl),np.where(zl<cut,.2+.3*zl/cut,.5+.5*(1-np.exp(-.8*(zl-cut)))))
     # 8 digital: index>=0.5 means ever uses AI chatbots (Pew, by age); education slope is an assumption
     d4=np.digitize(age,[30,50,65]); zd=.35*(edu-2)+r.normal(size=n); q=cal.get('ai',lambda:[np.quantile(zd[d4==j],1-AI_AGE[j]) for j in range(4)]); digital=norm.cdf((zd-q[d4])*.75)
@@ -100,8 +120,8 @@ def people(n,seed,cal):
     learning=clip(.30+.09*edu+N(.13)); autonomy=clip(.60+.04*(lf-11.2)+.15*(health-.6)+N(.16)); purpose=clip(.55+.25*(support-.6)+.1*(health-.6)+N(.16)); privacy=r.beta(2,2,n); access=clip(.30+.45*digital+.03*(edu-2)+N(.12)); lang=clip(np.where(r.random(n)<.08,r.uniform(.5,1,n),r.beta(1.2,12,n)))
     W=r.dirichlet(np.full(7,2.),n); lv=np.digitize(clip(pct(lf+N(1.0)),0,.9999),np.cumsum(LEFTOVER[::-1])/sum(LEFTOVER)); lv=np.minimum(lv,4)
     order=['never','rarely','sometimes','often','always']; ratio=np.array([1.02,1.0,.97,.92,.85])[lv]
-    vary=r.random(n)<np.array(VARY)[fi]; community=region*20+r.integers(0,20,n)
-    pid=np.array([f'US{seed}-{i+1:06d}' for i in range(n)])
+    vary=r.random(n)<np.array(VARY)[fi]; community=region*20+r.integers(0,20,n)[hid]
+    pid=np.array([f'US11-{seed}-{i+1:06d}' for i in range(n)])
     d=pd.DataFrame(dict(person_id=pid,age=age,resources=pct(fam),learning=learning,digital=digital,health=health,support=support,autonomy=autonomy,purpose=purpose,care=clip(H['care']/6),income=inc,savings_months=savings_months,privacy=privacy,language_barrier=lang,access=access,
       hours_sleep=H['sleep'],hours_work=work,hours_care=H['care'],hours_learn=H['learn'],hours_social=H['social'],hours_leisure=H['leisure'],hours_other=other))
     for j,k_ in enumerate('meaning money wellbeing connection growth freedom contribution'.split()): d['weight_'+k_]=W[:,j]
@@ -135,7 +155,7 @@ SK=['analysis','communication','digital','practical','creative','planning','care
 PROF={'analyst':{'analysis':.8,'digital':.7,'communication':.5},'caregiver':{'care':.8,'communication':.7,'practical':.6},'designer':{'creative':.8,'digital':.6,'communication':.5},'coordinator':{'planning':.8,'communication':.7,'digital':.5}}
 def database(d,e,r,path):
     path.unlink(missing_ok=True); db=sqlite3.connect(path); db.execute('pragma foreign_keys=on'); n=len(d); ids=d.person_id.to_numpy()
-    db.executescript('''CREATE TABLE person(person_id TEXT PRIMARY KEY NOT NULL, age INTEGER CHECK(age BETWEEN 18 AND 90), resources REAL, learning REAL CHECK(learning BETWEEN 0 AND 1), digital REAL CHECK(digital BETWEEN 0 AND 1), health REAL CHECK(health BETWEEN 0 AND 1), support REAL CHECK(support BETWEEN 0 AND 1), autonomy REAL CHECK(autonomy BETWEEN 0 AND 1), purpose REAL CHECK(purpose BETWEEN 0 AND 1), care REAL, income REAL CHECK(income>0), savings_months REAL CHECK(savings_months>=0), privacy REAL, language_barrier REAL, access REAL CHECK(access BETWEEN 0 AND 1), hours_sleep REAL, hours_work REAL, hours_care REAL, hours_learn REAL, hours_social REAL, hours_leisure REAL, hours_other REAL, weight_meaning REAL, weight_money REAL, weight_wellbeing REAL, weight_connection REAL, weight_growth REAL, weight_freedom REAL, weight_contribution REAL, community INTEGER, sex TEXT, region TEXT, education TEXT, employed INTEGER, student INTEGER, partner_id TEXT, household_id TEXT REFERENCES person, children TEXT, household_size INTEGER, family_income REAL, household_income REAL, below_poverty_line INTEGER, fair_poor_health INTEGER, three_month_savings INTEGER, liquid_savings REAL, lonely INTEGER, uses_ai_chatbot INTEGER, income_varies INTEGER, money_left_over TEXT, spend_ratio REAL,
+    db.executescript('''CREATE TABLE person(person_id TEXT PRIMARY KEY NOT NULL, age INTEGER CHECK(age BETWEEN 18 AND 90) NOT NULL, resources REAL NOT NULL, learning REAL CHECK(learning BETWEEN 0 AND 1) NOT NULL, digital REAL CHECK(digital BETWEEN 0 AND 1) NOT NULL, health REAL CHECK(health BETWEEN 0 AND 1) NOT NULL, support REAL CHECK(support BETWEEN 0 AND 1) NOT NULL, autonomy REAL CHECK(autonomy BETWEEN 0 AND 1) NOT NULL, purpose REAL CHECK(purpose BETWEEN 0 AND 1) NOT NULL, care REAL NOT NULL, income REAL CHECK(income>0) NOT NULL, savings_months REAL CHECK(savings_months>=0) NOT NULL, privacy REAL NOT NULL, language_barrier REAL NOT NULL, access REAL CHECK(access BETWEEN 0 AND 1) NOT NULL, hours_sleep REAL NOT NULL, hours_work REAL NOT NULL, hours_care REAL NOT NULL, hours_learn REAL NOT NULL, hours_social REAL NOT NULL, hours_leisure REAL NOT NULL, hours_other REAL NOT NULL, weight_meaning REAL NOT NULL, weight_money REAL NOT NULL, weight_wellbeing REAL NOT NULL, weight_connection REAL NOT NULL, weight_growth REAL NOT NULL, weight_freedom REAL NOT NULL, weight_contribution REAL NOT NULL, community INTEGER NOT NULL, sex TEXT NOT NULL CHECK(sex IN ('F','M')), region TEXT NOT NULL CHECK(region IN ('Northeast','Midwest','South','West')), education TEXT NOT NULL CHECK(education IN ('Less than HS','HS graduate','Some college/associate','Bachelor','Advanced')), employed INTEGER NOT NULL CHECK(employed IN (0,1)), student INTEGER NOT NULL CHECK(student IN (0,1)), partner_id TEXT REFERENCES person, household_id TEXT REFERENCES person NOT NULL, children TEXT NOT NULL CHECK(children IN ('none','6-17','under 6')), household_size INTEGER NOT NULL, family_income REAL NOT NULL, household_income REAL NOT NULL, below_poverty_line INTEGER NOT NULL CHECK(below_poverty_line IN (0,1)), fair_poor_health INTEGER NOT NULL CHECK(fair_poor_health IN (0,1)), three_month_savings INTEGER NOT NULL CHECK(three_month_savings IN (0,1)), liquid_savings REAL NOT NULL, lonely INTEGER NOT NULL CHECK(lonely IN (0,1)), uses_ai_chatbot INTEGER NOT NULL CHECK(uses_ai_chatbot IN (0,1)), income_varies INTEGER NOT NULL CHECK(income_varies IN (0,1)), money_left_over TEXT NOT NULL CHECK(money_left_over IN ('never','rarely','sometimes','often','always')), spend_ratio REAL NOT NULL,
       CHECK(hours_sleep>=5 AND hours_other>=1 AND hours_work>=0 AND hours_leisure>=0), CHECK(abs(hours_sleep+hours_work+hours_care+hours_learn+hours_social+hours_leisure+hours_other-24)<1e-6), CHECK(abs(weight_meaning+weight_money+weight_wellbeing+weight_connection+weight_growth+weight_freedom+weight_contribution-1)<1e-6));
     CREATE TABLE relationship(person_a TEXT REFERENCES person NOT NULL, person_b TEXT REFERENCES person NOT NULL, bridge INTEGER, tie TEXT, PRIMARY KEY(person_a,person_b), CHECK(person_a<>person_b));
     CREATE TABLE decision(person_id TEXT REFERENCES person NOT NULL, month INTEGER CHECK(month BETWEEN 1 AND 120), prior REAL CHECK(prior BETWEEN 0 AND 1), evidence REAL, forecast REAL CHECK(forecast BETWEEN 0 AND 1), outcome INTEGER CHECK(outcome IN (0,1)), reward REAL, loss REAL CHECK(loss>=0), PRIMARY KEY(person_id,month));
@@ -146,7 +166,7 @@ def database(d,e,r,path):
     CREATE TABLE life_event(person_id TEXT REFERENCES person NOT NULL, month INTEGER CHECK(month BETWEEN 1 AND 120), kind TEXT, severity REAL CHECK(severity BETWEEN 0 AND 1), PRIMARY KEY(person_id,month,kind));
     CREATE TABLE personal_value(person_id TEXT REFERENCES person NOT NULL, dimension TEXT, weight REAL, baseline REAL, PRIMARY KEY(person_id,dimension));''')
     put=lambda t,x:db.executemany(f"insert into {t} values({','.join('?'*x.shape[1])})",x.astype(object).to_numpy().tolist())
-    db.execute('pragma foreign_keys=off'); put('person',d); db.commit(); db.execute('pragma foreign_keys=on'); put('relationship',e); dg=d.digital.to_numpy(); ln=d.learning.to_numpy(); inc=d.income.to_numpy()
+    db.execute('pragma foreign_keys=off'); put('person',d.assign(partner_id=d.partner_id.replace('',None))); db.commit(); db.execute('pragma foreign_keys=on'); put('relationship',e); dg=d.digital.to_numpy(); ln=d.learning.to_numpy(); inc=d.income.to_numpy()
     # decisions: outcomes depend on traits, and the forecast is the calibrated posterior given the visible signal
     mo=np.arange(10,121,10); K=len(mo); mu=2.2*(ln-ln.mean())+1.2*(d.health.to_numpy()-.65)+.8*(d.support.to_numpy()-.6); mu=np.repeat(mu,K); x=mu+r.normal(0,.8,n*K); sig=x+r.normal(0,.9,n*K); v=.8**2*.9**2/(.8**2+.9**2); post=(mu*.9**2+sig*.8**2)/(.8**2+.9**2); inv=lambda a:1/(1+np.exp(-a)); prob=inv(x)
     put('decision',pd.DataFrame(dict(a=np.repeat(ids,K),b=np.tile(mo,n),c=inv(mu/np.sqrt(1+np.pi*.64/8)),d=sig,e=inv(post/np.sqrt(1+np.pi*v/8)),f=(r.random(n*K)<prob).astype(int),g=r.lognormal(3,.6,n*K),h=r.lognormal(3.2,.8,n*K))))
@@ -171,7 +191,8 @@ def database(d,e,r,path):
     db.executemany('insert into life_event values(?,?,?,?)',[(*k,v) for k,v in ev.items()])
     base=np.column_stack([d.purpose,clip(np.log1p(d.savings_months)/3),d.health,d.support,d.learning,d.autonomy,clip(d.hours_social/4)]); D='meaning money wellbeing connection growth freedom contribution'.split()
     put('personal_value',pd.DataFrame(dict(a=np.repeat(ids,7),b=np.tile(D,n),c=d[['weight_'+x for x in D]].to_numpy().ravel(),d=base.ravel()))); db.commit()
-    T=[x[0] for x in db.execute("select name from sqlite_master where type='table'")]; c={'counts':{t:db.execute(f'select count(*) from {t}').fetchone()[0] for t in T},'integrity':db.execute('pragma integrity_check').fetchone()[0],'foreign_key_violations':len(db.execute('pragma foreign_key_check').fetchall())}; db.close(); return c
+    for q_ in ['person(household_id)','person(partner_id)','person(community)','relationship(person_b)','life_event(kind)']: db.execute(f"create index ix_{q_.replace('(','_').replace(')','')} on {q_}")
+    db.commit(); T=[x[0] for x in db.execute("select name from sqlite_master where type='table'")]; c={'counts':{t:db.execute(f'select count(*) from {t}').fetchone()[0] for t in T},'integrity':db.execute('pragma integrity_check').fetchone()[0],'foreign_key_violations':len(db.execute('pragma foreign_key_check').fetchall())}; db.close(); return c
 def params():
     f=P/'params.json'
     if f.exists(): return Cal(json.loads(f.read_text()))

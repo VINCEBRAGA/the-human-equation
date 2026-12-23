@@ -1,0 +1,129 @@
+table_name,field,status,meaning
+person,person_id,Derived,"Synthetic ID, new in v1.1; do not join to v1 or V4"
+person,age,Calibrated,"Years, 18-90"
+person,resources,Derived,"Percentile of family income, 0-1"
+person,learning,Assumed,"Learning ability proxy, rises with education, 0-1"
+person,digital,Calibrated,Digital skill; 0.5+ means ever uses AI chatbots
+person,health,Calibrated,Health index; below 0.4 means fair or poor
+person,support,Calibrated,"Social support; below 0.2 lonely, 0.5+ usually supported"
+person,autonomy,Assumed,"Autonomy proxy, 0-1"
+person,purpose,Assumed,"Purpose proxy, 0-1"
+person,care,Derived,"Care hours divided by 6, capped at 1"
+person,income,Calibrated,"Personal income, US dollars a year, 2025"
+person,savings_months,Calibrated,Liquid savings in months of own income
+person,privacy,Assumed,"Privacy preference, 0-1"
+person,language_barrier,Assumed,0-1; not used by the integrated model
+person,access,Assumed,"Chance an AI tool is available, 0-1"
+person,community,Assumed,"0-79; 20 per region, shared by a household"
+person,sex,Assumed,F or M; shares from general knowledge
+person,region,Calibrated,"Census region, shared by a household"
+person,education,Calibrated,Highest level
+person,employed,Calibrated,1 if working
+person,student,Assumed,1 if enrolled
+person,partner_id,Partly calibrated,Partner in the data; null if none
+person,household_id,Partly calibrated,person_id of the household reference person
+person,children,Derived,Youngest child in the home
+person,household_size,Derived,Adults plus children
+person,family_income,Derived,Own plus partner income
+person,household_income,Derived,Income of all adults in the home
+person,below_poverty_line,Derived,"Household income under $15,650 + $5,500 per extra person"
+person,fair_poor_health,Calibrated,1 if fair or poor
+person,three_month_savings,Calibrated,1 if savings cover 3 months of expenses
+person,liquid_savings,Partly calibrated,US dollars; upper tail assumed
+person,lonely,Calibrated,1 if usually or always lonely
+person,uses_ai_chatbot,Calibrated,1 if ever uses
+person,income_varies,Calibrated,1 if income varies month to month
+person,money_left_over,Calibrated,How often money is left at month end
+person,spend_ratio,Partly calibrated,Share of income spent; amounts assumed
+person,hours_sleep,Calibrated,"Hours a day; averages calibrated, spread assumed"
+person,hours_work,Calibrated,"Hours a day; averages calibrated, spread assumed"
+person,hours_care,Calibrated,"Hours a day; averages calibrated, spread assumed"
+person,hours_learn,Calibrated,"Hours a day; averages calibrated, spread assumed"
+person,hours_social,Calibrated,"Hours a day; averages calibrated, spread assumed"
+person,hours_leisure,Calibrated,"Hours a day; averages calibrated, spread assumed"
+person,hours_other,Calibrated,"Hours a day; averages calibrated, spread assumed"
+person,weight_meaning,Assumed,Priority weight; the seven sum to 1
+person,weight_money,Assumed,Priority weight; the seven sum to 1
+person,weight_wellbeing,Assumed,Priority weight; the seven sum to 1
+person,weight_connection,Assumed,Priority weight; the seven sum to 1
+person,weight_growth,Assumed,Priority weight; the seven sum to 1
+person,weight_freedom,Assumed,Priority weight; the seven sum to 1
+person,weight_contribution,Assumed,Priority weight; the seven sum to 1
+relationship,person_a,Assumed,Person
+relationship,person_b,Assumed,Person
+relationship,bridge,Assumed,1 if across communities
+relationship,tie,Assumed,household or social
+decision,person_id,Assumed,Person
+decision,month,Assumed,Month 1-120
+decision,prior,Assumed,Expected chance from traits
+decision,evidence,Assumed,Noisy signal
+decision,forecast,Assumed,Calibrated chance given the signal
+decision,outcome,Assumed,1 if it succeeded
+decision,reward,Assumed,Illustrative units
+decision,loss,Assumed,Illustrative units
+opportunity,person_id,Assumed,Person
+opportunity,offer,Assumed,Offer number
+opportunity,month,Assumed,Month offered
+opportunity,value,Assumed,Illustrative units
+opportunity,expiry,Assumed,Last month available
+opportunity,cost,Assumed,Illustrative units
+skill,person_id,Assumed,Person
+skill,skill,Assumed,Skill name
+skill,baseline,Assumed,Level 0-1
+occupation,occupation,Assumed,Illustrative job profile
+occupation,skill,Assumed,Skill name
+occupation,requirement,Assumed,"Level needed, 0-1"
+task,person_id,Assumed,Person
+task,activity,Assumed,"work, learn, social or care"
+task,mode,Assumed,"0 Human-led, 1 AI-Enabled, 2 AI-First, 3 AI-Native"
+task,duration,Assumed,Hours a day with that mode
+task,setup,Assumed,Setup hours
+task,verification,Assumed,Checking hours a day
+task,fee,Assumed,US dollars a month
+task,privacy_cost,Assumed,"Privacy exposure, 0-1"
+life_event,person_id,Assumed,Person
+life_event,month,Assumed,Month 1-120
+life_event,kind,Partly calibrated,layoff follows the 2025 rate; low_income_month frequency assumed
+life_event,severity,Assumed,Share of that month's income lost
+personal_value,person_id,Derived,Person
+personal_value,dimension,Derived,One of seven life dimensions
+personal_value,weight,Assumed,Priority weight
+personal_value,baseline,Derived,"Starting level, 0-1"
+strategy_outcome,person_id,Model output,Person
+strategy_outcome,strategy,Model output,How the person uses AI
+strategy_outcome,meaning,Model output,"Year-10 modeled level, 0-1"
+strategy_outcome,money,Model output,"Year-10 modeled level, 0-1"
+strategy_outcome,wellbeing,Model output,"Year-10 modeled level, 0-1"
+strategy_outcome,connection,Model output,"Year-10 modeled level, 0-1"
+strategy_outcome,growth,Model output,"Year-10 modeled level, 0-1"
+strategy_outcome,freedom,Model output,"Year-10 modeled level, 0-1"
+strategy_outcome,contribution,Model output,"Year-10 modeled level, 0-1"
+strategy_outcome,hours_released,Model output,Hours a day freed
+strategy_outcome,value,Model output,The Human Equation: 100 x sum of weight x level
+strategy_outcome,gain,Model output,Value minus the same person's Human-led value
+final_weight,person_id,Model output,Person
+final_weight,meaning,Model output,Priority weight after the model's age adjustment
+final_weight,money,Model output,Priority weight after the model's age adjustment
+final_weight,wellbeing,Model output,Priority weight after the model's age adjustment
+final_weight,connection,Model output,Priority weight after the model's age adjustment
+final_weight,growth,Model output,Priority weight after the model's age adjustment
+final_weight,freedom,Model output,Priority weight after the model's age adjustment
+final_weight,contribution,Model output,Priority weight after the model's age adjustment
+human_equation,person_id,Model output,Person
+human_equation,strategy,Model output,How the person uses AI
+human_equation,stored_value,Model output,Value from the model
+human_equation,equation_value,Model output,Value recomputed from weights and levels
+human_equation,gain,Model output,Value minus Human-led
+field_dictionary,table_name,Documentation,Table
+field_dictionary,field,Documentation,Field
+field_dictionary,status,Documentation,How well evidenced
+field_dictionary,meaning,Documentation,Definition
+source,id,Documentation,Source ID
+source,url,Documentation,Address
+validation,role,Documentation,target or holdout
+validation,statistic,Documentation,What is compared
+validation,published,Documentation,Published figure
+validation,synthetic,Documentation,Figure in this data
+validation,source,Documentation,Source ID
+dataset_info,key,Documentation,Property
+dataset_info,value,Documentation,Value

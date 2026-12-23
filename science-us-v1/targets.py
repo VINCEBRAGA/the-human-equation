@@ -33,3 +33,8 @@ VARY=[.46,.36,.28,.21]; LAYOFF=.07; LEFTOVER=[.22,.19,.28,.18,.12]
 FP_AGE=[.069,.168,.226]; FP_POOR=[.162,.428,.430]
 LONELY=.054; LONELY_AGE=[.069,.055,.049,.047]; LONELY_FP=.125; LONELY_OK=.042; SUPPORTED=.775
 AI_AGE=[.66,.61,.42,.23] # Pew Feb 2026 (S12): 18-29,30-49,50-64,65+
+# v1.1: education and employment gradients in health (S18 2018, S19 2017, age-adjusted; rescaled to current totals)
+FP_EDU=[.252,.167,.131,.061,.061]; FP_EMP=.064
+LONELY_PART=[.17,.06] # Pew 2018 (S20): divorced/never married, married; only the ratio is used, levels follow NHIS
+HOMOGAMY=.547 # couples with the same education, ACS 2022 (S21)
+PARENTAL=[.58,.16] # adults 18-24 and 25-34 in the parental home, Census 2025 (S22)

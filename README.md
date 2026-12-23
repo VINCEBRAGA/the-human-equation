@@ -19,6 +19,7 @@ An exploratory computational research and data-visualization project using **1,0
 - [Conceptual framework: AI and human value](CONCEPTUAL-FRAMEWORK.md) — five engagement strategies, seven life dimensions and potential value creation and erosion.
 - [Download the unchanged V4 history](https://github.com/VINCEBRAGA/the-human-equation/releases/download/v1.0.0-beta/THE-06-full-history-release.zip) and extract it at the repository root.
 
+- [US synthetic adult population v1.1](science-us-v1/README.md): 10,000 fictional US adults calibrated to published statistics, with Human Equation results for each person. The dashboard and 52 experiments still use the original 1,000 adults. Independent review pending.
 - [Interactive dashboard](dashboard/index.html) — self-contained HTML with 52 chart views and individual fictional profiles. On GitHub Pages this is published at the site root.
 - [52 LinkedIn editorial drafts](editorial/posts.md) — drafts requiring review before posting.
 - [Research index and models](human-equation-release/README.md) and [model reproducibility](research/README.md).
