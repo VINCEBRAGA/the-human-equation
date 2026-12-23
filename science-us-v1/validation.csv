@@ -1,0 +1,63 @@
+role,statistic,published,synthetic,source,rep20_low,rep20_high,relative_error
+target,Population share 18-24,0.1197,0.1251,S1,0.106,0.144,0.0451
+target,Population share 25-44,0.3444,0.3469,S1,0.319,0.376,0.0073
+target,Population share 45-64,0.3048,0.2989,S1,0.273,0.348,-0.0194
+target,Population share 65+,0.2311,0.2291,S1,0.214,0.252,-0.0088
+target,Region share Northeast,0.1752,0.1663,S1,0.152,0.196,-0.0505
+target,Region share Midwest,0.2055,0.2061,S1,0.178,0.233,0.0031
+target,Region share South,0.3929,0.4015,S1,0.37,0.438,0.0219
+target,Region share West,0.2265,0.2261,S1,0.2,0.242,-0.0018
+target,Bachelor's or higher 25-54,0.4331,0.4236,S2,0.3926,0.4533,-0.0221
+target,Employed 25-54,0.806,0.8075,S2,0.782,0.8454,0.0018
+target,Bachelor's or higher 55-64,0.3627,0.3577,S2,0.3032,0.4557,-0.0139
+target,Employed 55-64,0.647,0.6443,S2,0.5467,0.6974,-0.0041
+target,Bachelor's or higher 65+,0.3429,0.3365,S2,0.3182,0.3972,-0.0185
+target,Employed 65+,0.184,0.1864,S2,0.1548,0.2455,0.0129
+target,Median personal income 25-29,49870.0,46826.1339,S3,39673.6545,59322.0943,-0.061
+target,Median personal income 40-44,64500.0,66570.0393,S3,54422.7382,79058.8957,0.0321
+target,Median personal income 60-64,51060.0,55998.6997,S3,38121.8169,76028.4757,0.0967
+target,Median personal income 75+,31640.0,29173.823,S3,24476.4308,35466.0518,-0.0779
+target,"Median pay, less than HS / HS",0.7971,0.759,S4,0.5571,0.9642,-0.0478
+target,"Median pay, advanced / HS",1.942,1.87,S4,1.5202,2.251,-0.0371
+target,Fair or poor health 18-44,0.069,0.0686,S9,0.047,0.1069,-0.0052
+target,Fair or poor health 45-64,0.168,0.169,S9,0.1495,0.2184,0.0057
+target,Fair or poor health 65+,0.226,0.2344,S9,0.1429,0.3289,0.0371
+target,3-month savings age 18-29,0.37,0.3655,S7,0.305,0.4186,-0.0121
+target,3-month savings age 30-44,0.49,0.4881,S7,0.436,0.5961,-0.0038
+target,3-month savings age 45-59,0.55,0.5436,S7,0.4727,0.6109,-0.0117
+target,3-month savings age 60+,0.71,0.6923,S7,0.6178,0.7619,-0.025
+target,3-month savings family income <25k,0.21,0.2049,S7,0.1533,0.2552,-0.0243
+target,3-month savings family income 25-50k,0.39,0.3911,S7,0.3081,0.4405,0.0029
+target,3-month savings family income 50-100k,0.55,0.5333,S7,0.4753,0.5902,-0.0304
+target,3-month savings family income 100k+,0.75,0.7462,S7,0.6793,0.7817,-0.0051
+target,Savings under $100,0.18,0.1836,S7,0.163,0.219,0.02
+target,Lonely usually/always,0.054,0.0537,S10,0.038,0.063,-0.0056
+target,Uses AI chatbots 18-29,0.66,0.6605,S12,0.5978,0.7005,0.0007
+target,Uses AI chatbots 30-49,0.61,0.6,S12,0.5794,0.6519,-0.0164
+target,Uses AI chatbots 50-64,0.42,0.4197,S12,0.3808,0.5,-0.0007
+target,Uses AI chatbots 65+,0.23,0.2335,S12,0.1964,0.2934,0.0153
+target,Work hours/day 25-34,4.58,4.6208,S6,4.2758,4.8991,0.0089
+target,Care hours/day 25-34,0.83,0.8027,S6,0.6555,0.9701,-0.0328
+target,Leisure excl. social/reading 25-34,3.65,3.5975,S6,3.3796,3.7348,-0.0144
+target,Work hours/day 35-44,4.83,4.81,S6,4.3238,5.0156,-0.0041
+target,Care hours/day 35-44,1.32,1.2267,S6,1.0782,1.4156,-0.0706
+target,Leisure excl. social/reading 35-44,3.04,3.0547,S6,2.8662,3.2144,0.0048
+target,Work hours/day 55-64,3.83,3.8074,S6,3.2025,4.0356,-0.0059
+target,Care hours/day 55-64,0.4,0.4415,S6,0.2539,0.6049,0.1038
+target,Leisure excl. social/reading 55-64,4.36,4.2968,S6,4.1687,4.6073,-0.0145
+target,Work hours/day 65-74,1.14,1.135,S6,0.921,1.5599,-0.0044
+target,Care hours/day 65-74,0.38,0.3956,S6,0.2239,0.553,0.0411
+target,Leisure excl. social/reading 65-74,6.05,6.0031,S6,5.5097,6.3802,-0.0078
+holdout,Median household income,87460.0,76553.6268,S13,71172.4834,84468.2165,-0.1247
+holdout,Mean personal income (published: ages 15+),70390.0,67369.3239,S3,65406.3142,76613.1727,-0.0429
+holdout,Personal income $100k+ (published: ages 15+),0.179,0.1851,S14,0.179,0.205,0.0341
+holdout,Personal income $200k+ (published: ages 15+),0.048,0.0438,S14,0.035,0.059,-0.0875
+holdout,"3-month savings, all adults",0.55,0.5359,S7,0.499,0.577,-0.0256
+holdout,"Savings of $5,000+",0.38,0.5641,S7,0.532,0.616,0.4845
+holdout,"Fair or poor health, all adults",0.136,0.1366,S9,0.107,0.157,0.0044
+holdout,"Uses AI chatbots, all adults",0.49,0.4883,S12,0.472,0.516,-0.0035
+holdout,"Income varies, all adults",0.3,0.2907,S8,0.279,0.321,-0.031
+holdout,"Below poverty line (published: all ages, approximate)",0.1,0.0729,S17,0.055,0.087,-0.271
+holdout,Fair/poor health 65+ (2024),0.243,0.2344,S15,0.1429,0.3289,-0.0354
+holdout,Women average paid work hours/day (published: ages 15+),2.84,2.935,S6,2.6858,3.2388,0.0334
+holdout,"Bachelor's or higher, women 25+ (2024)",0.401,0.3865,S16,0.3597,0.4318,-0.0361
