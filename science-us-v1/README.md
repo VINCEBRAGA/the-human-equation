@@ -3,7 +3,7 @@
 10,000 fictional US adults calibrated to published 2020-2026 statistics, mostly 2025. Nobody here is real. The data describes averages and patterns; it cannot predict an individual's life.
 
 ## Files
-- `us_population.sqlite`: the full database (10 tables, enforced ranges and links). About 62 MB, so it is not committed; `python generate.py` rebuilds it
+- `us_population.sqlite.gz`: the full database, compressed (10 tables, enforced ranges and links). Unpack with `gunzip -k us_population.sqlite.gz` or 7-Zip to get the 62 MB `us_population.sqlite`; `python generate.py` also rebuilds it
 - `people.csv`, `relationships.csv`: the original V4 columns first, then new US fields. IDs are new; do not join to V4
 - `evidence_register.csv`, `sources.csv`: status and source for every field
 - `validation.csv`: published against synthetic figures, with the range over 20 separate 1,000-person populations
