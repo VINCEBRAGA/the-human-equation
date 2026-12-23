@@ -2,6 +2,11 @@
 
 10,000 fictional US adults calibrated to published 2020-2026 statistics, mostly 2025. Nobody here is real. The data describes averages and patterns; it cannot predict an individual's life.
 
+## Status and licence
+**Independent scientific review: pending.** The checks here were run by the same process that built the data. Income percentiles and two pay figures came through secondary sites and have not been checked against the Census and BLS originals.
+
+The synthetic data in this folder is released under [CC BY 4.0](../DATA-LICENSE.md). Attribution: "The Human Equation, VINCEBRAGA (2026), US synthetic adult population v1", with a link to the repository and a note of any changes. Published source statistics remain subject to their publishers' terms. Code is under the repository's [MIT licence](../LICENSE).
+
 ## Files
 - `us_population.sqlite.gz`: the full database, compressed (10 tables, enforced ranges and links). Unpack with `gunzip -k us_population.sqlite.gz` or 7-Zip to get the 62 MB `us_population.sqlite`; `python generate.py` also rebuilds it
 - `people.csv`, `relationships.csv`: the original V4 columns first, then new US fields. IDs are new; do not join to V4
