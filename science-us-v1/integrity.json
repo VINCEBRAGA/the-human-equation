@@ -1,0 +1,12 @@
+{
+ "missing": 0,
+ "duplicate_ids": 0,
+ "max_day_error": 7.105427357601002e-15,
+ "min_sleep": 5.313037400380075,
+ "min_any_hours": 0.0,
+ "partners_reciprocal": true,
+ "self_ties": 0,
+ "duplicate_ties": 0,
+ "tie_age_correlation": 0.6878957455510389,
+ "isolated": 0
+}

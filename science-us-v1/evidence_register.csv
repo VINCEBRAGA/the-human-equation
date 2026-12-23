@@ -1,0 +1,29 @@
+fields,status,figure used,source ids,source urls,note
+"age, region",Calibrated,"Resident adults by region and age, 2025; 75+ split from BLS",S1 S2 S2b,https://www.census.gov/newsroom/press-releases/2026/vintage-2025-pop-estimates.html | https://www.bls.gov/cps/cpsaat07b.htm | https://www.bls.gov/web/empsit/cpseea13.pdf,West 65+ was cut off in the retrieved page and is inferred from the BLS 65+ total
+education,Calibrated,"Five levels by age, 2025",S2,https://www.bls.gov/cps/cpsaat07b.htm,18-24 derived by removing ages 16-17 from the lowest level
+employed,Calibrated,"Employment rate by age and education, 2025",S2 S2b,https://www.bls.gov/cps/cpsaat07b.htm | https://www.bls.gov/web/empsit/cpseea13.pdf,
+sex,Assumed,"Female share by age, 49-57%",,,From general knowledge; not retrieved
+income,Calibrated,"25th-99th percentile of personal income by age, 2025; pay ratios by education and sex",S3 S4 S4b S4c S5,https://wearecalculator.com/calculator/personal-finance/income-percentile-calculator | https://www.bls.gov/cps/cpsaat37b.htm | https://www.bls.gov/news.release/archives/wkyeng_01282026.htm | https://www.bls.gov/emp/tables/unemployment-earnings-education.htm?year=2024 | https://www.lilachbullock.com/earnings-by-education-level/,"S3 and S5 are secondary sites reproducing Census PINC-01 and BLS figures; replace with the originals. Bachelor pay ratio interpolated. Adults with zero income are not represented (floor $1,200)"
+"partner_id, household_id",Assumed,Partnering and shared-living rates by age,,,Partners matched on age. Drives household income
+children,Derived,Set so childcare hours match ATUS by age,S6,https://www.bls.gov/news.release/archives/atus_06252026.htm,Not a published parenthood rate
+"family_income, household_income",Derived,Own plus partner; everyone in the household,,,"Household income tested against S13, not calibrated"
+below_poverty_line,Derived,"Household income against $15,650 + $5,500 per extra person",,,2025 guideline from general knowledge
+"health, fair_poor_health",Calibrated,"Fair/poor health by age, and among poor adults by age",S9,https://www.cdc.gov/mmwr/volumes/72/wr/mm7213a6.htm,Below 0.4 = fair or poor. 2021 survey year. Shape within categories assumed
+"savings_months, liquid_savings, three_month_savings",Calibrated,3-month savings by age and family income; under $100 and under $500,S7,https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm,"Upper tail assumed. $5,000+ share does not match (see README)"
+"support, lonely",Calibrated,Loneliness by age and health; share usually or always supported,S10 S11,https://www.cdc.gov/nchs/data/hestat/hestat125.htm | https://www.cdc.gov/nchs/products/databriefs/db420.htm,Below 0.2 = lonely; 0.5+ = usually supported. Assumes one scale covers both
+"digital, uses_ai_chatbot",Calibrated,"Ever uses AI chatbots by age, Feb 2026",S12,https://www.pewresearch.org/?p=303882,0.5+ = user. Education slope assumed
+hours_work,Calibrated,Work hours by age and sex,S6,https://www.bls.gov/news.release/archives/atus_06252026.htm,Women derived from total and men. Spread between people assumed
+"hours_sleep, care, learn, social, leisure, other",Calibrated,Average hours by age,S6 S6b,https://www.bls.gov/news.release/archives/atus_06252026.htm | https://www.bls.gov/ted/2026/americans-age-15-and-over-read-for-an-average-of-16-minutes-per-day-in-2025.htm,Only averages are evidence. Spread and trade-offs with work assumed. Social = socializing + civic/religious + calls; learning = education + reading; other includes housework
+student,Assumed,"45% at 18-24, then 7% and below",,,
+"money_left_over, spend_ratio",Partly calibrated,"Money left at month end: always 22, often 19, sometimes 28, rarely 18, never 12%",S8,https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-accessible-version.htm,Share spent in each group (85-102%) assumed
+income_varies,Calibrated,Varying income by family income,S8,https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-accessible-version.htm,
+life_event: layoff,Partly calibrated,7% of adults laid off in 2025,S8,https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-accessible-version.htm,Applied to workers under 67 at the implied 11-12% yearly rate. Length (about 3 months) and 60% loss assumed
+life_event: low_income_month,Assumed,Frequency and size,,,Only who is affected follows S8
+learning,Assumed,Rises with education,,,No US skills measure retrieved
+resources,Derived,Percentile of family income,,,Original field meant childhood resources
+"autonomy, purpose, privacy, access",Assumed,,,,No US evidence retrieved. These matter to the model
+weight_*,Assumed,"Equal on average, varying by person",,,No US values survey retrieved
+language_barrier,Assumed,8% high,,,Not used by the integrated model
+relationship,Assumed,15 ties each; similar age and education more likely,,,Pattern is well established; strengths are not calibrated
+"decision, opportunity",Assumed,"Outcomes now depend on learning, health and support; forecasts calibrated",,,"A test bed, not evidence about real decisions"
+"skill, occupation, task",Assumed,Four illustrative job profiles from experiment 35; task settings unchanged from V5,,,O*NET not reachable. AI time savings and fees are the original assumptions
