@@ -2,11 +2,14 @@
  "missing": 0,
  "duplicate_ids": 0,
  "max_day_error": 7.105427357601002e-15,
- "min_sleep": 5.313037400380075,
+ "min_sleep": 5.0,
  "min_any_hours": 0.0,
  "partners_reciprocal": true,
  "self_ties": 0,
  "duplicate_ties": 0,
- "tie_age_correlation": 0.6878957455510389,
+ "tie_age_correlation": 0.6853086341484623,
+ "mixed_region_households": 0,
+ "mixed_community_households": 0,
+ "under22_with_degree": 0,
  "isolated": 0
 }
