@@ -16,13 +16,13 @@ def data(name):
 
 def script(name):
     text = read(name)
-    assert '</script' not in text, name
+    assert '</script' not in text.lower(), name
     return '<script>' + text + '</script>'
 
 
 def inline(page):
     page = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: '<style>' + read(m[1]) + '</style>', page)
-    return re.sub(r'<script(?: defer)? src="([^"]+)"></script>', lambda m: script(m[1]), page)
+    return re.sub(r'<script(?: defer)? src="([^"]+)"></script[^>]*>', lambda m: script(m[1]), page)
 
 
 page = read('index.html')

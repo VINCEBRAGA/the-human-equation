@@ -18,7 +18,7 @@ const keys=Object.keys(guide), periods=['Last week','My target','Next week'], da
 let goal=keys[0],demo=false,picks=[],manual=false,chosen=false
 const fresh=()=>Array(8).fill('')
 const state=()=>demo?[...sample,guide.Connection[6],guide.Connection[4]]:(data[goal]??=fresh())
-const key=()=>demo?'Connection':goal
+const key=()=>demo?'Connection':keys.find(k=>k===goal)||keys[0]
 $('goal08').innerHTML=keys.map(k=>'<option>'+k+'</option>').join('')
 function load(){
  const k=key(),g=guide[k],s=state()
@@ -31,7 +31,7 @@ function load(){
  fields.forEach((id,j)=>{$(id).value=s[j+6];$(j?'humanHint':'timeHint').textContent='For example, '+g[6-j*2]})
  render()
 }
-const days=x=>x===''?'Not set':x+(+x===1?' day':' days')
+const days=x=>x===''?'Not set':Number(x)+(+x===1?' day':' days')
 function gap(a,t){return a===''||t===''?'add both numbers to compare':+a===+t?'On target':days(Math.abs(t-a))+(a<t?' below target':' above target')}
 function chart(g,s){
  return g.slice(0,2).map((name,r)=>{
