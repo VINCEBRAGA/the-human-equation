@@ -1,0 +1,13 @@
+population,version,activity,Human-led,AI-Enabled,AI-First,AI-Native
+"Original 1,000",v1 model,work,0.021000,0.087000,0.826000,0.066000
+"Original 1,000",v1 model,learn,0.179000,0.450000,0.293000,0.078000
+"Original 1,000",v1 model,social,0.893000,0.106000,0.001000,0.000000
+"Original 1,000",v1 model,care,0.057000,0.218000,0.662000,0.063000
+"Original 1,000",v2 model,work,0.268000,0.122000,0.489000,0.121000
+"Original 1,000",v2 model,learn,0.644000,0.251000,0.086000,0.019000
+"Original 1,000",v2 model,social,0.979000,0.020000,0.001000,0.000000
+"Original 1,000",v2 model,care,0.467000,0.240000,0.229000,0.064000
+"Original 1,000","v2 model, 10% work saving",work,0.103000,0.072000,0.747000,0.078000
+"Original 1,000","v2 model, 10% work saving",learn,0.427000,0.341000,0.148000,0.084000
+"Original 1,000","v2 model, 10% work saving",social,0.829000,0.159000,0.012000,0.000000
+"Original 1,000","v2 model, 10% work saving",care,0.171000,0.317000,0.420000,0.092000
