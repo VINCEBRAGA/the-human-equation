@@ -1,0 +1,28 @@
+/* Brand Key palette: forest, sage, ivory, gold, charcoal. Gold and sage are for shapes and dark backgrounds, not small text on ivory. */
+body {background:#F5F1E8;color:#252C2A}
+h1,h2,h3,legend,.metric {color:#183C34}
+.landscape h1,#week .balance h2,.top08 h3 {color:inherit}
+.landscape p {max-width:36ch}
+a:not(.btn):not(.begin):not(header a):not(footer a) {color:#183C34}
+.card,fieldset {background:#FFFDF8}
+.btn.primary {color:#F5F1E8}
+footer p + p {margin-top:8px}
+#life h3 {margin-top:24px}
+#result > .primary {margin:12px 0}
+.keepsake {background:#FFFDF8;border:1px solid #D5DDD2;border-radius:14px;padding:clamp(20px,4vw,36px);margin:0 0 18px}
+.keepsake .eyebrow {color:#4A5F57}
+.keepsake h2 {margin:8px 0 18px}
+.keepsake dl {margin:0;display:grid;gap:18px}
+.keepsake dt {font-size:14px;font-weight:600;color:#4A5F57}
+.keepsake dd {margin:2px 0 0;max-width:68ch;overflow-wrap:anywhere;white-space:pre-line}
+.keepsake .gain,.keepsake .cost {padding:14px 16px;border-radius:10px}
+.keepsake .gain {background:#E3EAE1}
+.keepsake .cost {background:#EFE6D6}
+.keepsake .gain dd,.keepsake .cost dd {font-weight:600}
+@media(min-width:761px) and (max-width:1080px) {
+  .landscape {background-image:linear-gradient(90deg,#183C34f5,#183C34d9 48%,#183C3466 72%,transparent),url(assets/crossroads.webp)}
+}
+@media(max-width:760px) {
+  .landscape {min-height:820px;padding-bottom:400px;background-image:linear-gradient(180deg,#183C34 0%,#183C34 41%,#183C34b3 54%,transparent 74%),url(assets/crossroads.webp);background-size:auto,auto 60%}
+  .landscape p {max-width:none}
+}
