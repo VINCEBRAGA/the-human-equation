@@ -1,7 +1,7 @@
 const values=['Meaning','Money','Wellbeing','Connection','Growth','Freedom','Contribution'];
 const people={work:{name:'Alex',story:'Alex, 38, works full time and raises a child. A promotion is possible, but evenings are already crowded. Alex wants career progress without losing family connection or recovery.',constraint:'Alex has five extra hours this week. Choose one use below. You can also compare a separate split.',choices:[['Extra work','Money, Growth','Connection, Wellbeing','Extra work could support career progress, but the promotion is uncertain.'],['Family time','Connection, Meaning','Growth, Money','Protected family time could strengthen relationships without guaranteeing improved wellbeing.'],['Learn AI skills','Growth, Freedom','Connection, Wellbeing','Learning may expand future options but requires effort now.'],['Rest and exercise','Wellbeing, Freedom','Money, Growth','Recovery may support health but leaves less time for career development.']],prompt:'If AI drafts routine reports, will Alex protect the saved time or accept more work?',research:'Explore time, productivity and the possibility that faster work creates longer waits (Experiment 12).'},care:{name:'Sam',story:'Sam, 46, coordinates care for an older relative while working part time. Family members can help, but coordination is difficult. Sam values care and independence.',constraint:'Sam has three free hours on Saturday. Choose one use below. You can also compare a separate split.',choices:[['Coordinate care','Contribution, Connection','Freedom, Wellbeing','Planning may reduce uncertainty for the family but consumes personal time.'],['Ask family for help','Freedom, Wellbeing','Connection','Sharing responsibilities may help, but requires negotiation and reliable support.'],['Take a break','Wellbeing, Freedom','Contribution','Rest can protect capacity, provided essential care is covered.']],prompt:'Could AI organize appointments without exposing sensitive family information or replacing human contact?',research:'Explore how more contact can coexist with loneliness (Experiment 19).'},learn:{name:'Jordan',story:'Jordan, 22, is learning digital tools while studying and working shifts. AI can speed up assignments, but Jordan wants durable skills and confidence.',constraint:'Jordan has four hours to prepare for a difficult assignment.',choices:[['Practice independently','Growth, Meaning','Freedom','Independent practice may reveal gaps but take longer.'],['Use AI as a tutor','Growth, Freedom','Wellbeing','Feedback may help learning if Jordan verifies explanations and practices.'],['Delegate a first draft','Freedom','Growth, Meaning','A draft may save time but reduce practice unless Jordan actively reviews it.']],prompt:'How can Jordan use AI without losing the practice needed to develop independent skills?',research:'Explore whether faster learning means better retention (Experiment 31).'},money:{name:'Casey',story:'Casey, 31, has irregular income and limited savings. An AI subscription promises convenience, but monthly expenses already compete with emergency savings.',constraint:'Casey has $40 of discretionary money this month.',choices:[['Save the money','Money, Freedom','Growth','Savings may increase resilience but delay access to tools.'],['Try an AI subscription','Growth, Freedom','Money','A tool may help with tasks, but its value and recurring cost are uncertain.'],['Spend on social time','Connection, Meaning','Money','Social time may support relationships while reducing savings.']],prompt:'What evidence would Casey need before committing to a recurring AI fee?',research:'Explore how fees can change the distribution of modeled AI benefits (Experiment 52).'}};
 const examples={work:['Write the report and check it yourself.','Ask AI for an outline. Check every claim yourself.','Let AI write the first draft. Review and correct it yourself.','Let AI produce routine reports. Step in when something looks off.','Hand off the formatting. Keep the judgment and sensitive analysis yourself.'],care:['Arrange every appointment yourself.','Ask AI for a checklist. Leave out private details.','Let AI suggest a schedule. Keep sensitive details out of it.','Automate routine reminders, with everyone’s consent. Check them regularly.','Let tools handle the logistics. Keep decisions about care with people.'],learn:['Practice and check your answers yourself.','Ask AI for hints and feedback.','Study with exercises AI creates. Check the answers against a trusted source.','Let AI set your practice and give feedback throughout.','Use AI for feedback. Practice alone when you need to master something.'],money:['Track your spending by hand.','Ask AI to explain budget categories, using made-up numbers.','Let AI draft the budget. Check every figure yourself.','Let AI sort routine spending. Keep account details private.','Let AI organize the numbers. Check them, and make the spending decisions yourself.']};
-const policy=['Human-led','AI-Enabled','AI-First','AI-Native','Adaptive'];let person='work',selected=[],decision=null;const notes={},decided={};const $=id=>document.getElementById(id);function button(text,fn){let b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',fn);return b}let fromProfile='';function forgetProfile(){if(fromProfile&&fromProfile===selected.join()){selected=[];render()}fromProfile='';checkin.forget()}
+const policy=['Human-led','AI-Enabled','AI-First','AI-Native','Adaptive'];let person='work',selected=[],decision=null;const notes={},decided={};const $=id=>document.getElementById(id);function button(text,fn){let b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',fn);return b}let fromProfile='';function forgetProfile(){if(fromProfile&&fromProfile===selected.join()){selected=[];render()}fromProfile='';checkin.forget();weekly.forget()}
 function applyPriorities(next){if(!next.length||next.length>2||!next.every(v=>values.includes(v)))return;selected=next.slice();fromProfile=selected.join();render();location.hash='life'}
 const checkin=(()=>{
 // One observable habit and one AI use per priority, measured separately.
@@ -147,15 +147,21 @@ function priorities(a){picked=true;checkin.select(a);
  update();location.hash='ai'
 }
 one.value=values.indexOf('Connection');two.value=values.indexOf('Wellbeing')
-let picked=false
-function suggest(a){if(touched||source||picked)return;one.value=values.indexOf(a[0]);two.value=values.indexOf(a[1]||a[0]);update()}
-$('why').textContent='Choose your priorities below or bring them over from My Profile.'
+let picked=false,suggested=false
+const prompt='Choose your priorities below or bring them over from My Profile.'
+function suggest(a){if(touched||source||picked)return;suggested=true;one.value=values.indexOf(a[0]);two.value=values.indexOf(a[1]||a[0]);update()}
+function forget(){
+ if(picked||suggested){one.value=values.indexOf('Connection');two.value=values.indexOf('Wellbeing');update()}
+ picked=suggested=false;$('why').textContent=prompt
+}
+$('why').textContent=prompt
+for(const select of [one,two])select.addEventListener('input',()=>{picked=suggested=false;$('why').textContent=prompt})
 $('week').addEventListener('input',e=>{touched=true;if(e.target.closest('#jobs'))source='Your estimates';update()})
 $('sample').onclick=()=>{if(!touched||confirm('Replace the time estimates with an example? Cancel to keep your entries.'))presets(true)};$('wipe').onclick=()=>presets(false)
 const section=()=>({kicker:'My AI week · '+(source||'Your week'),title,rows})
 $('saveWeek').onclick=()=>brand.saveImage('my-ai-week','My AI week',[section()])
 update()
-return {priorities,suggest,summary:()=>touched&&rows.some(r=>r[1])&&!$('saveWeek').disabled?[section()]:[]}
+return {priorities,suggest,forget,summary:()=>touched&&rows.some(r=>r[1])&&!$('saveWeek').disabled?[section()]:[]}
 })()
 window.startWeek=weekly.priorities
 
@@ -261,7 +267,7 @@ async function verifiedImport(bytes){
   integrate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
   $('evidenceStatus').textContent='Verified the file against the reviewed dashboard. All 52 experiments loaded.';
 }
-function integrate(o){let next={};for(let i=1;i<=52;i++){let v=o[i];if(!v||v.title!==researchTitles[i-1]||typeof v.source!=='string')throw Error('Missing or mismatched experiment '+i);let labels=[],values=[],unit=v.unit||'';if(v.type==='categorical'){labels=v.labels;values=v.values;}else if(v.type==='hist'){labels=v.counts.map((_,j)=>v.edges[j]+' to '+v.edges[j+1]);values=v.counts;unit='Count; bins in '+unit;}else if(v.type==='groups'){labels=v.groups.map(g=>g.label+' (n='+g.values.length+')');values=v.groups.map(g=>g.values.reduce((a,b)=>a+b,0)/g.values.length);unit='Group mean; '+unit;}else if(v.type==='lines'){for(let g of v.groups)g.values.forEach((y,j)=>{labels.push(g.label+' · year '+(j+1));values.push(y)});}else if(v.type==='xy'||v.type==='cal'){labels=v.points.map(p=>(p.group?p.group+' · ':'')+(v.labels?.[0]||'Forecast probability')+': '+p.x+(p.n?' (n='+p.n+')':''));values=v.points.map(p=>p.y);unit=v.labels?.[1]||'Simulated frequency';}else throw Error('Unsupported type '+v.type);if(!Array.isArray(labels)||!Array.isArray(values)||labels.length!==values.length||!values.every(Number.isFinite))throw Error('Invalid data '+i);next[i]=[labels,values,unit,v.source];}fullEvidence=o;researchData=next;renderResearch();$('evidenceStatus').textContent='52 original observation datasets loaded. Group tables show means; JSON exports preserve original records. Source: supplied repository archive.';}
+function integrate(o){let next={};for(let i=1;i<=52;i++){let v=o[i];if(!v||v.title!==researchTitles[i-1]||typeof v.source!=='string')throw Error('Missing or mismatched experiment '+i);let labels=[],values=[],unit=v.unit||'';if(v.type==='categorical'){labels=v.labels;values=v.values;}else if(v.type==='hist'){labels=v.counts.map((_,j)=>v.edges[j]+' to '+v.edges[j+1]);values=v.counts;unit='Count; bins in '+unit;}else if(v.type==='groups'){labels=v.groups.map(g=>g.label+' (n='+g.values.length+')');values=v.groups.map(g=>g.values.reduce((a,b)=>a+b,0)/g.values.length);unit='Group mean; '+unit;}else if(v.type==='lines'){for(let g of v.groups)g.values.forEach((y,j)=>{labels.push(g.label+' · year '+(j+1));values.push(y)});}else if(v.type==='xy'||v.type==='cal'){labels=v.points.map(p=>(p.group?p.group+' · ':'')+(v.labels?.[0]||'Forecast probability')+': '+p.x+(p.n?' (n='+p.n+')':''));values=v.points.map(p=>p.y);unit=v.labels?.[1]||'Simulated frequency';}else throw Error('Unsupported type '+v.type);if(!Array.isArray(labels)||!Array.isArray(values)||labels.length!==values.length||!values.every(Number.isFinite))throw Error('Invalid data '+i);next[i]=[labels,values,unit,v.source];}fullEvidence=o;researchData=next;scienceReady=true;renderResearch();$('evidenceStatus').textContent='52 original observation datasets loaded. Group tables show means; JSON exports preserve original records. Source: supplied repository archive.';}
 $('importEvidence').onchange=async e=>{
  const f=e.target.files[0]; if(!f)return;
  e.target.value='';
@@ -278,10 +284,29 @@ function restoreEvidence(){integrate(embeddedObservations);$('evidenceStatus').t
 $('loadEvidence').onclick=restoreEvidence;
 function showProfile(){let p=populationRows.find(x=>x.person_id===$('population').value);let root=$('populationProfile');root.replaceChildren();let t=document.createElement('table');t.style.width='100%';for(const [k,v] of Object.entries(p)){let r=t.insertRow(),h=document.createElement('th');h.scope='row';h.style.textAlign='left';h.textContent=k.replaceAll('_',' ');r.append(h);r.insertCell().textContent=/\.\d{4,}/.test(v)?String(Number(Number(v).toFixed(3))):v;}root.append(t)}
 
+// A failed late.js request must not leave already downloaded content unavailable.
+function finishLoading(){
+ if(document.documentElement.dataset.ready)return;
+ fillArt();
+ $('profileFrame').contentWindow?.fillArt?.();
+ startScience();
+ document.documentElement.dataset.ready='true';
+}
+document.addEventListener('DOMContentLoaded',finishLoading,{once:true});
+
 function startScience(){
-scienceReady=true;restoreEvidence();
-for(const p of populationRows){let opt=document.createElement('option');opt.value=p.person_id;opt.textContent=p.person_id+' · age '+p.age;$('population').append(opt)}
-showProfile();
+$('importEvidence').disabled=false;
+if(typeof embeddedObservations!=='undefined'){
+ $('loadEvidence').disabled=false;restoreEvidence();
+}else{
+ $('researchCount').textContent=$('evidenceStatus').textContent='Experiments did not load. Save My Story before you reload, or import the reviewed observations file.';
+}
+if(typeof populationRows!=='undefined'){
+ for(const p of populationRows){let opt=document.createElement('option');opt.value=p.person_id;opt.textContent=p.person_id+' · age '+p.age;$('population').append(opt)}
+ $('population').disabled=false;showProfile();
+}else $('populationProfile').textContent='Fictional lives did not load. Save My Story before you reload.';
+if(typeof populationCSV!=='undefined')$('populationExport').disabled=false;
+else $('populationExport').textContent='CSV did not load. Save My Story before you reload.';
 }
 $('population').onchange=showProfile;$('populationExport').onclick=()=>{let u=URL.createObjectURL(new Blob([populationCSV],{type:'text/csv'}));let a=document.createElement('a');a.href=u;a.download='the-human-equation-fictional-people.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 
@@ -323,7 +348,7 @@ $('summaryText').onclick=()=>brand.saveText('my-story','My story',discoverySecti
 heProfiles.forEach((x,n)=>{
  const card=document.createElement('article');card.className='card pcard';
  card.innerHTML='<img width="1080" height="860" alt="" data-art="'+n+'"><small>'+x.picks.join(' + ')+'</small><h3>'+x.name+'</h3><p>'+x.quote+'</p><details><summary>More<span class="sr"> about '+x.name+'</span></summary><p>'+x.story+'</p><dl><dt>Worth noticing</dt><dd>'+x.notice+'</dd><dt>Try this week</dt><dd>'+x.step+'</dd><dt>You &amp; AI</dt><dd>'+x.ai+'</dd></dl></details>';
- const plan=button('Plan a week around this →',()=>startWeek(x.picks)),save=button('Save card ↓',()=>{const text=save.firstChild;if(!saveCard(n)){text.textContent='Still loading, try again';setTimeout(()=>text.textContent='Save card ↓',2500)}});
+ const plan=button('Plan a week around this →',()=>startWeek(x.picks)),save=button('Save card ↓',()=>{const text=save.firstChild;if(!saveCard(n)){text.textContent=document.documentElement.dataset.ready?'Card did not load. Save My Story before reloading.':'Still loading, try again';setTimeout(()=>text.textContent='Save card ↓',2500)}});
  plan.className='primary';for(const b of [plan,save]){const more=document.createElement('span');more.className='sr';more.textContent=' ('+x.name+')';b.append(more)}
  const row=document.createElement('div');row.className='row';row.append(plan,save);card.querySelector('details').append(row);
  $(n<7?'gallerySeven':'galleryBlends').append(card);

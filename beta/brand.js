@@ -36,11 +36,15 @@ const brand = (() => {
     for (const paragraph of String(value).split('\n')) {
       let line = '';
       for (let word of paragraph.split(/\s+/)) {
-        while (ctx.measureText(word).width > width) { // unbroken text longer than the line
-          let n = word.length;
-          while (n > 1 && ctx.measureText(word.slice(0, n)).width > width) n--;
+        if (ctx.measureText(word).width > width) {
           if (line) { out.push(line); line = ''; }
-          out.push(word.slice(0, n)); word = word.slice(n);
+          // Measure only the current line, even for a long unbroken note.
+          let part = '';
+          for (const ch of word) {
+            if (part && ctx.measureText(part + ch).width > width) { out.push(part); part = ''; }
+            part += ch;
+          }
+          word = part;
         }
         const next = line ? line + ' ' + word : word;
         if (ctx.measureText(next).width > width) { out.push(line); line = word; } else line = next;
@@ -97,11 +101,15 @@ const brand = (() => {
       write(site, M, W - 2 * M, '400 26px ' + sans, 40, C.muted);
       return y + 56;
     }
-    canvas.width = W; canvas.height = Math.ceil(paint(false));
+    const height = Math.ceil(paint(false));
+    if (height > 32767) throw Error('Save this long story as text');
+    canvas.width = W; canvas.height = height;
     ctx.fillStyle = C.ivory; ctx.fillRect(0, 0, W, canvas.height);
     paint(true);
     // Synchronous on purpose: the download then starts inside the visitor's tap, and never waits on an idle callback.
-    return new Blob([Uint8Array.from(atob(canvas.toDataURL('image/png').split(',')[1]), c => c.charCodeAt(0))], {type: 'image/png'});
+    const png = canvas.toDataURL('image/png').split(',')[1];
+    if (!png) throw Error('Image unavailable');
+    return new Blob([Uint8Array.from(atob(png), c => c.charCodeAt(0))], {type: 'image/png'});
   }
 
   function download(blob, name) {
