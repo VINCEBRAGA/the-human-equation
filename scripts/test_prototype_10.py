@@ -93,6 +93,15 @@ def main():
         assert page.locator('#population option').count() == 1000
         assert save('#populationExport', 'the-human-equation-fictional-people.csv') == Path('science-v4/people.csv').read_bytes()
         assert page.evaluate('Object.keys(embeddedObservations).length') == 52
+        for route in ROUTES:  # opening or refreshing directly on each page
+            fresh = browser.new_page(viewport={'width': 390, 'height': 844})
+            fresh.on('pageerror', lambda e: errors.append(str(e)))
+            fresh.goto(Path('beta/index.html').resolve().as_uri() + '#' + route)
+            fresh.wait_for_selector('#' + route + ':visible')
+            assert fresh.locator('#population option').count() == 1000, route
+            if route == 'summary':
+                assert fresh.is_visible('#summaryEmpty') and fresh.is_hidden('#summaryTools')
+            fresh.close()
         assert not errors, errors
         browser.close()
     print('Offline check passed: 7 routes at 5 widths, 7 personal saves and the population CSV.')
