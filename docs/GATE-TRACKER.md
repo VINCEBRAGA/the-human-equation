@@ -19,7 +19,7 @@ The public beta went live on 24 December 2026 without the scientific or accessib
 | | Uncertainty | Fail | Random seeds are tested. Uncertainty in assumptions is only partly covered and can reverse results | Claude | 2026-12-24 |
 | | Independent scientific review | Not run | [Reviewer pack](REVIEWER-PACK.md) ready | Not assigned | |
 | | Synthetic outputs labeled | Pass | Site, dashboard and all 52 drafts say so | Claude | 2026-12-24 |
-| | Claims match evidence | Fail | [Claims review](CLAIMS-REVIEW.csv): 21 of 52 drafts need a change | Claude | 2026-12-24 |
+| | Claims match evidence | Fail | [Claims review](CLAIMS-REVIEW.csv): 22 of 52 drafts need a change | Claude | 2026-12-24 |
 | **Product** | Regression, three browsers | Pass | [CI run 51567293484](https://github.com/VINCEBRAGA/the-human-equation/actions/runs/51567293484). Covers the dashboard; Prototype 11 has its own test scripts, not in this workflow | Automated | 2026-12-24 |
 | | Mobile | Pass | Dashboard tested at 390 px in the same run. No real-device record found | Automated | 2026-12-24 |
 | | Accessibility | Not run | Automated axe-core scans only | Not assigned | |
