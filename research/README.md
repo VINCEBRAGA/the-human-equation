@@ -1,6 +1,6 @@
 # Reproduce the educational beta
 
-All data are fictional. The model compares conditional scenarios. No experiment has independent publication approval.
+All data are fictional. The model compares conditional scenarios. See the [scientific review and decision procedure](review/README.md) and the [current 52 review states](experiment_register.csv).
 
 Run from the repository root in a clean checkout with Python 3.12.
 

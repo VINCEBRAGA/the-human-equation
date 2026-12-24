@@ -12,6 +12,8 @@ with tempfile.TemporaryDirectory() as tmp:
         assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest,name
     for name in [folder,'dashboard','research','editorial','science-release',*[f.name for f in root.glob('science-*') if f.name!='science-release']]:
         shutil.copytree(root/name,t/name,ignore=shutil.ignore_patterns('*.sqlite','*.gz','index.html','__pycache__'))
+    (t/'beta').mkdir()
+    shutil.copyfile(root/'beta/app.js',t/'beta/app.js')
     for f in ['science-batch5/consolidated_metrics.csv','science-release/quality_gate.csv','science-release/audit.json','editorial/posts.md']:
         (t/f).unlink()
     for d in [folder,'research']:
@@ -20,7 +22,7 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.copyfile(root/'science-v5/extensions.sqlite.gz',t/'science-v5/extensions.sqlite.gz')
     for script in [folder+'/build_release.py','dashboard/build.py']:
         subprocess.run([sys.executable,str(t/script)],cwd=t,check=True)
-    for f in ['editorial/posts.md','science-release/quality_gate.csv','science-release/audit.json']:
+    for f in ['editorial/posts.md','science-release/quality_gate.csv','science-release/audit.json','research/audit.csv','research/checks.json','research/manifest.json']:
         assert (t/f).read_bytes()==(root/f).read_bytes(),f
     for d in [folder,'research']:
         for name in ['metrics.csv','experiment_register.csv']:
