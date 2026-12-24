@@ -34,15 +34,15 @@ Experiment 002 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 3 — Does health change the value of money?
+## Week 3 — Health and the marginal value of money
 
-Changing the utility formula moved the high-to-low health ratio for the marginal value of money from 0.22 to 2.40.
+The high-to-low ratio ranges from 0.223 to 2.400. Even additive utility gives 1.129 across groups but exactly 1 at identical savings.
 
-This is a simulation with fictional data. Method • Utility specifications.
+This is a simulation with fictional data. Method • Marginal utility ratios by health group.
 
-Three assumed utility functions. high versus low health groups. not fitted satisfaction.
+Starting savings differ between groups. The ratios combine composition and formula effects.
 
-What need would extra money not address?
+Does the health comparison hold savings fixed?
 
 Experiment 003 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -82,15 +82,15 @@ Experiment 005 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 6 — How many goals can one budget support?
+## Week 6 — How many goals to fund
 
-With a fixed budget, the median optimum dropped from two goals to one as the cost of maintaining each goal rose.
+At 0.08 overhead per goal, unequal effort changes the best count for 89 of 1,000 profiles. Both medians are two. With no overhead the median rises from two to three.
 
-This is a simulation with fictional data. Method • Resource allocation.
+This is a simulation with fictional data. Method • Equal splits versus constrained utility maximization.
 
-Unit budget. concave response. 0.08 overhead per goal.
+The chart assumes equal splits. The optimum depends on the specified concave gain and fixed costs.
 
-Which goal could you defer?
+Does equal effort change the best number of goals?
 
 Experiment 006 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -114,15 +114,15 @@ Experiment 007 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 8 — Where does an extra hour help most?
+## Week 8 — Targeted versus equal improvement
 
-Targeting the same improvement budget produced 2.11 times the gain of spreading it evenly, on average. Linear returns favor concentration.
+Targeting one dimension gives 2.1075 times the mean gain of an equal split. The chart averages individual ratios to 2.1117.
 
-This is a simulation with fictional data. Method • Constrained optimization.
+This is a simulation with fictional data. Method • Capped linear utility with a 0.1 score budget.
 
-Linear utility. equal total normalized improvement budget.
+Caps can leave budget unused. The budget measures normalized score increments, with no conversion to hours.
 
-Where could you redirect effort?
+How do two ways of averaging gains differ?
 
 Experiment 008 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -130,15 +130,15 @@ Experiment 008 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 9 — How different are two 24-hour days?
+## Week 9 — What counts as available time
 
-The gap between the 90th and 10th percentiles was 2.91 hours a day across learning, social time and leisure.
+The 90th and 10th percentiles of combined learning, social and leisure time differ by 2.9125 hours a day.
 
-This is a simulation with fictional data. Method • Compositional analysis.
+This is a simulation with fictional data. Method • Percentile spread of a three-category sum.
 
-Not all hours discretionary.
+These three categories do not measure freely adjustable time or the full daily composition.
 
-What would you do with more discretionary time?
+How much time goes to learning, social activity and leisure?
 
 Experiment 009 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -162,15 +162,15 @@ Experiment 010 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 11 — When should we measure practice?
+## Week 11 — Practice schedules and assessment timing
 
-With 140 minutes of practice and daily decay of 0.001, daily practice led during the final training week. Weekly practice narrowly led by day 42.
+At 0.1% daily decay, daily practice leads by 1.774 points on the final-week average. Weekly practice leads by 0.100 on day 28 and 0.098 on day 42.
 
-This is a simulation with fictional data. Method • Practice and decay.
+This is a simulation with fictional data. Method • Matched practice schedules at fixed decay.
 
-Equal total practice over 28 days. assumed daily forgetting. final-week and day-42 assessments differ.
+Both schedules total 140 minutes. Switching from a weekly average to an endpoint changes the ranking before the break.
 
-When will you test what you learned?
+Which schedule leads at each assessment?
 
 Experiment 011 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -242,15 +242,15 @@ Experiment 015 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 16 — How much do starting resources explain?
+## Week 16 — Resource groups and digital capability
 
-Resource quartiles accounted for 9.2% of variation in generated digital capability. Much of the variation was within groups.
+Resource quartiles account for 9.20% of variation in digital capability across the fictional profiles.
 
-This is a simulation with fictional data. Method • Inequality decomposition.
+This is a simulation with fictional data. Method • Between-group share of digital score variance.
 
-Descriptive grouping, not causal.
+Access is a separate variable. Group differences cannot establish causation.
 
-What resource makes learning easier for you?
+How does digital capability vary by resource group?
 
 Experiment 016 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -258,15 +258,15 @@ Experiment 016 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 17 — Who connects different parts of a network?
+## Week 17 — Network intermediaries
 
-The highest approximate betweenness score was 0.0096. It measures a position on network paths, not a person’s influence.
+Exact betweenness peaks at 0.00653 for P0109. The 100-source estimate peaks at 0.00956 for P0319. Only three profiles appear in both top tens.
 
-This is a simulation with fictional data. Method • Graph centrality.
+This is a simulation with fictional data. Method • Exact and sampled normalized betweenness.
 
-Structural bridge, not actual opportunity impact.
+The chart shows the sample at seed 42. Centrality describes this graph and cannot establish influence.
 
-Who connects you to a different circle?
+Does sampling change the top network intermediaries?
 
 Experiment 017 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -290,15 +290,15 @@ Experiment 018 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 19 — Can more contact coexist with loneliness?
+## Week 19 — Contact volume and a shortfall proxy
 
-Under the declining-quality assumption, 50.4% showed both more contact and a higher loneliness proxy.
+With the adverse quality setting, 50.4% have both higher contact volume and a larger unmet-contact score.
 
-This is a simulation with fictional data. Method • Contact quality scenarios.
+This is a simulation with fictional data. Method • Paired volume and meaningful-contact scenarios.
 
-Assumed mediation-quality changes and a generated loneliness proxy, not reported loneliness.
+Only meaningful contact enters the shortfall alongside need. Volume is assigned separately. This construction cannot show that contact causes loneliness.
 
-Which conversations feel meaningful?
+Can contact rise alongside a larger contact shortfall?
 
 Experiment 019 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -306,15 +306,15 @@ Experiment 019 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 20 — What makes two profiles compatible?
+## Week 20 — Similarity and compatibility
 
-Changing the weight on similarity flipped the advantage of a nearby profile over a random match from negative to positive.
+The average nearest-minus-random score ranges from −7.94 points for complementarity to +18.64 for similarity.
 
-This is a simulation with fictional data. Method • Nearest neighbors.
+This is a simulation with fictional data. Method • Nearest versus random profiles under alternative scoring rules.
 
-Compatibility is defined by hypothetical similarity and complementarity weights, not observed relationships.
+One rule rewards complementary learning scores. The other rewards the distance criterion used for selection. Independent match outcomes are absent.
 
-Do you value similarity or complementary strengths?
+How does the matching rule change compatibility scores?
 
 Experiment 020 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -322,15 +322,15 @@ Experiment 020 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 21 — When do two improvements overlap?
+## Week 21 — A ceiling can reverse an interaction
 
-The interaction averaged −0.0012 on the model scale. Two improvements compete for headroom when a score has a ceiling.
+Mean capped scores for neither, learning alone, digital alone and both are 0.55277, 0.63504, 0.62884 and 0.70991. The interaction is −0.00120 after capping and +0.00378 before capping.
 
-This is a simulation with fictional data. Method • Factorial experiment.
+This is a simulation with fictional data. Method • Two-by-two factorial contrast on two scales.
 
-Assumed synergy and ceiling. not observed collaboration.
+The model imposes positive synergy. The ceiling can reverse the sign of the contrast.
 
-When does collaboration become costly?
+Can a score ceiling reverse an interaction?
 
 Experiment 021 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -370,15 +370,15 @@ Experiment 023 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 24 — Can confidence exceed accuracy?
+## Week 24 — Confidence and accuracy
 
-Mean confidence exceeded accuracy by 6.96 percentage points. A high forecast probability can still accompany a wrong answer.
+Across 120,000 generated decisions, mean confidence exceeds accuracy by 6.96 percentage points.
 
-This is a simulation with fictional data. Method • Residual analysis.
+This is a simulation with fictional data. Method • Mean chosen-class probability minus accuracy.
 
-Generated forecasts. confidence proxy. not self-reported confidence.
+Confidence is the larger forecast probability. Accuracy counts correct choices. A mean gap can conceal local miscalibration.
 
-How do you check your confidence?
+How does forecast confidence compare with accuracy?
 
 Experiment 024 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -402,15 +402,15 @@ Experiment 025 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 26 — Can a faster task require more effort?
+## Week 26 — Time saved versus effort added
 
-Tripling the verification effort multiplier produced a split in 39.5% of tasks. They saved time but required more effort.
+At triple overhead burden, 39.525% of 4,000 task comparisons save time and increase modeled effort.
 
-This is a simulation with fictional data. Method • Quantile regression.
+This is a simulation with fictional data. Method • Matched AI-First overhead scenarios.
 
-Verification effort multipliers are assumed. pooled task rows. effort is not fatigue.
+The multiplier covers verification and amortized setup together. Four tasks per profile share inputs. Effort is a proxy for work.
 
-Does convenience reduce your mental effort?
+When does saving time add modeled effort?
 
 Experiment 026 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -434,15 +434,15 @@ Experiment 027 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 28 — What if priorities shift with age?
+## Week 28 — Shifting priorities
 
-Changing the hypothetical age weights changed the highest priority for 29.2% of profiles.
+A one-time set of multipliers switches the leading priority for 292 of 1,000 profiles.
 
-This is a simulation with fictional data. Method • Life-course simulation.
+This is a simulation with fictional data. Method • Seven-weight sensitivity test.
 
-Hypothetical life-stage weight multipliers. no observed preference changes.
+Dividing all weights by the same positive sum preserves their ranking. This test uses no observed aging trajectories.
 
-Which priority has changed for you?
+How often does changing the weights once switch the top priority?
 
 Experiment 028 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -450,15 +450,15 @@ Experiment 028 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 29 — How much fallback capacity do we need?
+## Week 29 — Fallback during an outage
 
-With half fallback capacity, every modeled AI-Native task fell below human output during an outage. At full fallback the share was 38.6%.
+At half fallback all 4,000 AI-Native task scores fall below Human-led during an outage. At full fallback 38.55% do.
 
-This is a simulation with fictional data. Method • Dual outcome analysis.
+This is a simulation with fictional data. Method • Matched AI-Native and Human-led proxy scores.
 
-Assumed outage fallback fractions. modeled independent output, not observed dependency.
+Fallback scales independent-skill proxies. The model includes no measured throughput.
 
-What can you do without your tools?
+How does fallback affect scores during an outage?
 
 Experiment 029 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -466,15 +466,15 @@ Experiment 029 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 30 — Is the weakest skill always the best investment?
+## Week 30 — Weakest skill and ties
 
-The weakest skill was among the best choices in every arithmetic-mean case but only 6% of maximum-score cases.
+Under the geometric mean, improving the weakest skill gives 902 unique wins and 98 positive ties. All 1,000 arithmetic results tie with positive gains. All 60 maximum-rule matches tie at zero gain.
 
-This is a simulation with fictional data. Method • Marginal productivity.
+This is a simulation with fictional data. Method • Exhaustive skill gains with ties separated.
 
-Equal exponent geometric production function makes result structural. not empirical.
+The chart includes ties. A 0.05 increment, a ceiling of one and the aggregation rule determine these results.
 
-Which skill limits your next step?
+When is the weakest skill the unique best choice?
 
 Experiment 030 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -514,15 +514,15 @@ Experiment 032 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 33 — What happens to prices when supply grows?
+## Week 33 — An imposed pricing rule
 
-Relative price fell to 0.545 of its starting level because the pricing rule makes price fall when supply increases.
+After adding 0.15 to skill scores, the modeled price is 0.5454 times its starting value. Supply counts scores above 0.6.
 
-This is a simulation with fictional data. Method • Market equilibrium.
+This is a simulation with fictional data. Method • Fixed demand divided by threshold supply.
 
-Fixed demand and inverse supply price. illustrative equilibrium.
+The formula imposes inverse pricing with fixed demand. It cannot forecast wages or establish market equilibrium.
 
-What becomes scarce when a skill becomes common?
+What does an inverse pricing rule imply?
 
 Experiment 033 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -546,15 +546,15 @@ Experiment 034 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 35 — How sensitive is a job match to its cutoff?
+## Week 35 — Thresholds for hypothetical jobs
 
-Loosening the skill-gap cutoff increased the share matching at least one hypothetical profile from 33.9% to 82.1%.
+The share matching at least one of four hypothetical jobs rises from 33.9% at a 0.05 cutoff to 82.1% at 0.20.
 
-This is a simulation with fictional data. Method • Cosine similarity.
+This is a simulation with fictional data. Method • Mean positive shortfall over eight skills.
 
-Four manually specified hypothetical occupation profiles. mean skill shortfall thresholds. not career advice.
+Only deficits count. A wider cutoff can only add matches. The job profiles have no hiring validation.
 
-Which skills could transfer to a new role?
+How does the skill-gap cutoff change matches?
 
 Experiment 035 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -562,15 +562,15 @@ Experiment 035 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 36 — What protects against a bad demand draw?
+## Week 36 — Risk under different demand shocks
 
-The average lower-tail payoff rose from 0.124 for specialists to 0.185 for diversified portfolios under independent demand shocks.
+With independent shocks the original chart favors diversification, 0.185 versus 0.124. With a single common shock the exact cutoffs favor specialization, 0.126 versus 0.082.
 
-This is a simulation with fictional data. Method • Portfolio optimization.
+This is a simulation with fictional data. Method • Average of individual tenth-percentile payoffs.
 
-Fixed allocations and independent demand shocks. Same shocks. no training cost.
+These are downside cutoffs for two fixed allocations. They do not measure losses below the cutoff.
 
-Which extra skill could protect you from uncertainty?
+How does shared demand risk change portfolio rankings?
 
 Experiment 036 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -594,15 +594,15 @@ Experiment 037 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 38 — What makes a probability forecast useful?
+## Week 38 — Forecast scoring and calibration
 
-On held-out profiles, logistic regression scored 0.228 on the Brier scale versus 0.250 for the prevalence benchmark. Lower is better.
+On 300 held-out profiles the logistic model scores 0.2278, generated forecasts 0.2357 and training prevalence 0.2500. Lower is better.
 
-This is a simulation with fictional data. Method • Calibration.
+This is a simulation with fictional data. Method • Mean squared probability error on held-out people.
 
-Generated forecast. not independently trained. Fixed benchmark. Held-out people. synthetic outcome generator.
+The separate calibration plot uses all 120,000 generated forecasts. Scores come from one split by person.
 
-How well do your probabilities match outcomes?
+Which forecast has the lowest held-out Brier score?
 
 Experiment 038 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -626,15 +626,15 @@ Experiment 039 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 40 — Does more exploration always help?
+## Week 40 — Exploration and average reward
 
-Mean rewards ranged from about 0.476 to 0.477 across three exploration settings. A stationary environment limits what that tells us.
+In 100 new runs, 10% exploration beats greedy choice 90 times and ties once. The average difference is +0.166 percentage points, with a 95% simulation interval for the mean of +0.142 to +0.191.
 
-This is a simulation with fictional data. Method • Reinforcement learning.
+This is a simulation with fictional data. Method • Paired stationary two-arm simulations.
 
-Stationary two-arm bandit. synthetic probabilities. shared random draws.
+The chart shows one run. The interval reflects random streams at fixed inputs. Practical equivalence requires a prespecified margin.
 
-What could you learn from a small experiment?
+How much does exploration change average reward?
 
 Experiment 040 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -658,15 +658,15 @@ Experiment 041 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 42 — What is the option to say no worth?
+## Week 42 — Value of refusing an offer
 
-Being allowed to decline a negative offer added 0.963 payoff units on average. The test isolated refusal rather than waiting.
+Across all 12,000 offers, allowing refusal adds 0.963 payoff units on average.
 
-This is a simulation with fictional data. Method • Real options.
+This is a simulation with fictional data. Method • Immediate refusal payoff.
 
-Immediate accept versus decline. not priced real option. no waiting cost.
+The gain equals the magnitude of a negative net payoff and zero otherwise. There is no later exercise or waiting decision.
 
-Which option is worth keeping open?
+What is the immediate payoff from refusing an offer?
 
 Experiment 042 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -722,15 +722,15 @@ Experiment 045 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 46 — Can achievement and satisfaction diverge?
+## Week 46 — Achievement and a satisfaction proxy
 
-Across the tested settings, 21.2% to 28% of top achievers met the model’s criterion of falling below median satisfaction. Both scores were generated.
+Among the top 250 by average achievement, 21.2% fall below median satisfaction when the proxy adds noise to weighted utility. Without noise, 2.4% do.
 
-This is a simulation with fictional data. Method • Alignment distance.
+This is a simulation with fictional data. Method • Top-quartile comparison with and without noise.
 
-Generated satisfaction combines assumed meaning, utility and noise. not reported satisfaction.
+The proxy is synthetic. Noise contributes to the difference, so conflicting priorities alone cannot explain it.
 
-Which achievement matters to you personally?
+How much does noise change the satisfaction comparison?
 
 Experiment 046 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -754,15 +754,15 @@ Experiment 047 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 48 — Can a transfer raise total modeled value?
+## Week 48 — Transfers and aggregate utility
 
-Transfers added 6.72 units of aggregate modeled utility. Diminishing returns made the same amount worth different amounts to each side.
+303 donors transfer 15.15 resource units. Donors lose 5.81 utility units in total and others gain 12.53. The net gain is 6.72.
 
-This is a simulation with fictional data. Method • Social spillovers.
+This is a simulation with fictional data. Method • Group changes in equally weighted square-root utility.
 
-Resource transfer with square-root utility. no observed giving. fixed network.
+The sum gives equal interpersonal weight to each utility change. A positive total allows individual losses.
 
-Where could giving create shared value?
+Who gains and who loses from transfers?
 
 Experiment 048 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -818,15 +818,15 @@ Experiment 051 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 52 — Can a majority benefit while the average falls?
+## Week 52 — A majority can gain while the mean falls
 
-At four times the reference fee, Adaptive beat Human-led in 57.5% of 3,000 matched runs. Its mean fell 0.012 points behind on a 100-point scale. Larger losses outweighed more frequent gains.
+At four times the V1 fee, Adaptive wins 1,724 of 3,000 pairs but averages −0.0122 points versus Human-led. In 100 new runs a majority gains every time and the mean falls 72 times. The average gap is −0.0163 points.
 
-This is a simulation with fictional data. Method • Microsimulation.
+This is a simulation with fictional data. Method • Matched ten-year utility differences by fee and model version.
 
-Three seeds share the same 1,000 profiles and network. Fees, access and reliability are assumptions.
+The chart uses V1 reference fees. At reference fees the mean gap changes from +0.958 in V1 to −0.068 in V2 on the original 1,000 profiles. The fee test uses V1 only.
 
-What would make you change your approach to AI?
+Can a majority gain while the mean falls?
 
 Experiment 052 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
