@@ -27,6 +27,13 @@ main:has(#home:not([hidden])) {max-width:none;padding:0;box-shadow:none}
 }
 .kicker {display:flex;align-items:center;gap:15px;color:#405f53;font:600 12px/1.6 system-ui;letter-spacing:.19em;text-transform:uppercase}
 .kicker:before,.opening .kicker:after {content:'';width:42px;height:1px;background:var(--earth)}
+/* Keep the full text block on a solid surface regardless of photo cropping. */
+.landscape .wrap {
+  width:fit-content;max-width:min(86%,1460px);
+  margin-inline:max(7%,calc(50% - 730px)) auto;
+  background:var(--forest);border-radius:12px;
+  box-shadow:0 0 0 min(3vw,24px) var(--forest);
+}
 .landscape .kicker,.landscape em {color:var(--gold)}
 .landscape .kicker:before {background:currentColor}
 .landscape h1 {font:normal clamp(60px,6.25vw,110px)/1.02 Georgia,serif;letter-spacing:-.048em;margin:.32em 0}
@@ -287,3 +294,8 @@ html{scroll-padding-block:48px 100px}footer{padding-bottom:calc(42px + env(safe-
 #cardShare #shareStatus:empty {margin:0}
 @media(max-height:520px){#cardShare #sharePreview{float:left;max-height:100px;margin:10px 14px 10px 0}#cardShare>button{clear:both}}
 @media print {#cardShare,.storyShare{display:none!important}}
+
+#visitorFeedback {max-width: 42rem; margin: 0 auto 1rem; color: white}
+#visitorFeedback summary {padding: .75rem; border: 1px solid currentColor; border-radius: .75rem}
+#visitorFeedback :focus-visible {outline: 3px solid white; outline-offset: 3px}
+#visitorFeedback a {color: white; text-decoration: underline}

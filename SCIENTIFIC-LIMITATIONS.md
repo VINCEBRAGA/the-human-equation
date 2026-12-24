@@ -20,7 +20,7 @@ rules and assumed utility functions.
   samples; relationships link individual outcomes. Differences within this
   simulation do not imply external confidence intervals. Model uncertainty can
   dominate random-seed variation.
-- **Scientific audit:** the 52 experiments have not been independently approved.
+- **Scientific audit:** see [the decision register](research/experiment_register.csv) for each experiment’s review state.
   Several original results are historically retained for transparency even
   when later robustness checks revise interpretation.
 - **Safety and autonomy:** modeled privacy and cash constraints are limited
