@@ -17,11 +17,14 @@ CREATE TABLE experiment(week INTEGER PRIMARY KEY CHECK(week BETWEEN 1 AND 52), t
 CREATE TABLE experiment_equation(week INTEGER REFERENCES experiment, equation_id TEXT REFERENCES equation, PRIMARY KEY(week,equation_id));
 CREATE TABLE experiment_parameter(week INTEGER REFERENCES experiment, parameter_id TEXT REFERENCES parameter, PRIMARY KEY(week,parameter_id));
 CREATE TABLE result(result_id INTEGER PRIMARY KEY, week INTEGER NOT NULL REFERENCES experiment, metric TEXT NOT NULL, value REAL NOT NULL, unit TEXT, source_file TEXT NOT NULL, current INTEGER NOT NULL);
-CREATE TABLE check_result(check_id INTEGER PRIMARY KEY, week INTEGER NOT NULL REFERENCES experiment, kind TEXT NOT NULL CHECK(kind IN ('recalculation','theory','chance','assumption')), description TEXT NOT NULL, expected REAL NOT NULL, published REAL NOT NULL, tolerance REAL NOT NULL, agrees INTEGER NOT NULL CHECK(agrees IN (0,1)), reading TEXT NOT NULL);
+CREATE TABLE check_result(check_id INTEGER PRIMARY KEY, week INTEGER NOT NULL REFERENCES experiment, kind TEXT NOT NULL CHECK(kind IN ('recalculation','theory','chance','assumption','correction')), description TEXT NOT NULL, expected REAL NOT NULL, published REAL NOT NULL, tolerance REAL NOT NULL, agrees INTEGER NOT NULL CHECK(agrees IN (0,1)), reading TEXT NOT NULL);
 CREATE TABLE claim(week INTEGER PRIMARY KEY REFERENCES experiment, current_wording TEXT NOT NULL, supported TEXT NOT NULL, action TEXT NOT NULL, proposed_wording TEXT, reason TEXT NOT NULL, approved TEXT NOT NULL DEFAULT 'no');
+CREATE TABLE study(study_id TEXT PRIMARY KEY, citation TEXT NOT NULL, year INTEGER NOT NULL, field TEXT NOT NULL, url TEXT, citation_checked TEXT NOT NULL CHECK(citation_checked IN ('yes','no')), CHECK(citation_checked='no' OR url LIKE 'https://%'));
+CREATE TABLE study_map(equation_id TEXT REFERENCES equation, study_id TEXT REFERENCES study, covers TEXT NOT NULL CHECK(covers IN ('method','evidence')), fit TEXT NOT NULL CHECK(fit IN ('same method','simplified','evidence agrees','evidence conflicts','different question')), note TEXT NOT NULL, PRIMARY KEY(equation_id,study_id));
 CREATE TABLE scenario(population TEXT, scenario TEXT, evidence TEXT, ai_enabled REAL, ai_first REAL, ai_native REAL, adaptive REAL, adaptive_ahead REAL, PRIMARY KEY(population,scenario));
 CREATE VIEW show_math AS SELECT x.week, x.title, e.formula, e.plain_words, e.kind, x.data, x.knowledge, x.reproduced, c.supported, c.action FROM experiment x JOIN experiment_equation USING(week) JOIN equation e USING(equation_id) JOIN claim c USING(week) WHERE equation_id LIKE 'E%';
 CREATE VIEW evidence_for_parameter AS SELECT p.parameter_id, p.name, p.value, p.status, v.verdict, v.strength, v.finding, v.limits, s.citation, s.url FROM parameter p LEFT JOIN evidence v USING(parameter_id) LEFT JOIN source s USING(source_id);
+CREATE VIEW known_studies AS SELECT m.equation_id, CAST(CASE WHEN m.equation_id LIKE 'E%' THEN substr(m.equation_id,2) END AS INTEGER) AS week, e.name, e.formula, m.covers, m.fit, m.note, s.citation, s.citation_checked, s.url FROM study_map m JOIN equation e USING(equation_id) JOIN study s USING(study_id);
 CREATE VIEW evidence_gap AS SELECT p.parameter_id, p.name, p.status, p.search_done, COUNT(x.week) AS experiments_affected FROM parameter p LEFT JOIN experiment_parameter x USING(parameter_id) WHERE p.status NOT LIKE 'sourced%' GROUP BY p.parameter_id ORDER BY p.status LIKE 'contradicted%' DESC, experiments_affected DESC;
 '''
 THEOREM = {4, 8, 15, 16, 27, 30, 31, 37, 38, 39, 41, 42, 48}
@@ -31,6 +34,7 @@ def build(path):
     for t in ('source', 'parameter', 'evidence'): put(t, csv(D/f'{t}.csv'))
     m = csv(D/'experiment_math.csv'); rev = csv(ROOT/'editorial/review.csv').set_index('week'); rep = csv(D/'reproduction.csv').set_index('batch').result
     put('equation', csv(D/'equation_core.csv')); put('equation', pd.DataFrame(dict(a=m.equation_id, b=[rev.title[w] for w in m.week], c=m.formula, d=m.plain_words, e=m.kind, f=[b+('/validate.py' if b == 'science-validation' else '/run.py') for b in m.batch])))
+    src = csv(D/'source.csv'); put('study', csv(D/'study.csv')); put('study', pd.DataFrame(dict(a=src.source_id, b=src.citation, c=src.year, d='Evidence source', e=src.url, f='yes'))); put('study_map', csv(D/'study_map.csv'))
     ps = {w: s.split() for w, s in zip(m.week, m.parameter_ids)}
     put('experiment', pd.DataFrame([(int(w), rev.title[w], d, b, rep[b], 'contradicted assumption' if {'P01', 'P02'} & set(ps[w]) else 'math fact' if int(w) in THEOREM else 'assumed') for w, d, b in zip(m.week, m.data, m.batch)]))
     put('experiment_equation', pd.DataFrame([(int(w), f'E{int(w):02d}') for w in m.week]+[(52, f'C{i:02d}') for i in range(1, 9)]))
@@ -50,6 +54,7 @@ def test(db):
     rule('contradicted needs contradicting evidence', "SELECT parameter_id FROM parameter WHERE status LIKE 'contradicted%' AND parameter_id NOT IN (SELECT parameter_id FROM evidence WHERE verdict='contradicts')")
     rule('every source is used', 'SELECT source_id FROM source WHERE source_id NOT IN (SELECT source_id FROM evidence)')
     rule('math agrees with published numbers', "SELECT week,description,expected,published FROM check_result WHERE kind IN ('recalculation','theory') AND agrees=0")
+    rule('every equation has a study', 'SELECT equation_id FROM equation WHERE equation_id NOT IN (SELECT equation_id FROM study_map)')
     rule('foreign keys', 'PRAGMA foreign_key_check'); rule('no claim marked approved', "SELECT week FROM claim WHERE approved<>'no'")
     if q('PRAGMA integrity_check') != [('ok',)]: bad['integrity'] = True
     assert not bad, bad

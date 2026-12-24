@@ -31,9 +31,27 @@ Open the file in any SQLite viewer, or run:
 | Shape supported, value assumed | 3 |
 | Assumed | 10 |
 
-**Math checks (46).** All 35 recalculations and theory checks agree with the published numbers. Three of four chance comparisons cannot be told apart from chance (weeks 5, 40 and 49). All seven changed-assumption tests move the result substantially.
+**Math checks (49).** All 35 recalculations and theory checks agree with the published numbers. Two of four chance comparisons cannot be told apart from chance (weeks 5 and 49). All nine changed-assumption tests move the result substantially. One published number needs replacing: week 17 used a sampled estimate, 0.0096, where the exact value is 0.0065.
 
-Fourteen experiments (weeks 7, 10, 12, 14, 17, 19, 20, 25, 29, 32, 36, 43, 46 and 48) were reproduced with their original code but have no separate check yet.
+Eleven experiments (weeks 7, 10, 12, 14, 19, 20, 25, 29, 32, 43 and 48) were reproduced with their original code but have no separate check yet.
+
+## Known studies behind each model
+Every one of the 61 equations (9 core, 52 experiments) is matched to at least one published study in `study_map`. Run `SELECT * FROM known_studies WHERE week = 20;`.
+
+| How the study relates | Links |
+|---|---|
+| Uses the same established method | 29 |
+| Established idea, simplified here | 13 |
+| Real-world evidence points the same way | 15 |
+| Real-world evidence conflicts | 18 |
+| Related, but asks a different question | 7 |
+
+- **25 experiments use an established method as published.** That supports the calculation, not the assumed inputs or any claim about people.
+- **Evidence conflicts with 4 core equations** (personal value, health, cash and time saved) **and 11 experiments** (weeks 1, 2, 10, 13, 18, 20, 45, 49, 50, 51 and 52).
+- **No study was found for the freedom formula.**
+- **28 of the 63 citations are from general knowledge and have not been looked up.** They are marked `citation_checked = no`. Confirm them before publishing. "Checked" means the citation was confirmed in a search, not that the full paper was read.
+
+A match is not an endorsement. None of these authors has reviewed this project.
 
 ## The assumption that matters most
 The models turn time saved at work into time for learning, people and rest. US time diaries link AI exposure to *longer* work hours, and a Danish study found no change in recorded hours. A Korean survey found saved time was mostly taken as leisure on the job.
@@ -67,4 +85,6 @@ Edit the tables in `data/`, never the database. The build fails if an experiment
 1. Confirm the 19 sources against the full papers.
 2. Search for evidence on the 10 assumed groups, starting with setup and checking time.
 3. Change the models: saved work time, flat fees, the effect of connection on health, spending after 67 and income shocks.
-4. Add separate checks for the remaining 14 experiments.
+4. Confirm the 28 unchecked citations.
+5. Add separate checks for the remaining 11 experiments.
+6. Refresh the claim table once the wording changes in PR #40 or #43 are settled.

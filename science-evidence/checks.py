@@ -2,7 +2,7 @@
 Each check compares the published number with a value worked out here from the equation and frozen inputs."""
 import math, sqlite3
 from pathlib import Path
-import numpy as np, pandas as pd
+import networkx as nx, numpy as np, pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DIM = 'meaning money wellbeing connection growth freedom contribution'.split()
 
@@ -14,7 +14,7 @@ def run():
     H = np.minimum(.1, 1-B); G = W*H; rng = np.random.default_rng(20261224); shuffled = [W[rng.permutation(n)] for _ in range(200)]
     def add(week, kind, what, expected, published, tol, reading):
         out.append(dict(week=week, kind=kind, description=what, expected=round(float(expected), 5), published=float(published), tolerance=tol, agrees=int(abs(expected-published) <= tol), reading=reading))
-    # recalculation = same equation, separate code; theory = known mathematics; chance = what random inputs give; assumption = result under a changed input
+    # recalculation = same equation, separate code; theory = known mathematics; correction = the published value needs replacing; chance = what random inputs give; assumption = result under a changed input
     add(1, 'recalculation', 'Spread of value at identical outcomes, points', 100*(W@B.mean(0)).std(ddof=1), 1.68, .01, 'Correct')
     c = np.cumsum([math.comb(120, j)*.025**j*.975**(120-j) for j in range(121)]); qf = lambda a: int(np.searchsorted(c, a))
     add(2, 'theory', 'Binomial P90 minus P10 losses x 0.7', .7*(qf(.9)-qf(.1)), 2.8, .1, 'Matches exact probability')
@@ -41,7 +41,8 @@ def run():
         add(w, 'assumption', 'Survey-based AI time savings (EV01)', low[w], v, 2 if w != 50 else .02, 'Changes a lot: depends on an assumption the evidence contradicts')
     a, b = W[:, 4]*L, W[:, 2]*p.health.to_numpy(); add(15, 'theory', 'Median of a squared over a squared plus b squared, percent', 100*np.median(a**2/(a**2+b**2)), 26, .6, 'Matches the exact solution')
     g = pd.qcut(p.resources, 4); add(16, 'recalculation', 'Between-group share, percent', 100*p.digital.groupby(g, observed=True).transform('mean').var()/p.digital.var(), 9.2, .05, 'Correct; describes how the data was built')
-    deg = 2*len(e)/n
+    deg = 2*len(e)/n; peak = max(nx.betweenness_centrality(nx.from_pandas_edgelist(e, 'person_a', 'person_b')).values())
+    add(17, 'correction', 'Exact highest betweenness, all starting points', peak, .0096, .0001, 'The published figure is an estimate from 100 starting points and names a different person')
     for prob, v in [(.03, 17), (.1, 574.5)]:
         lam = deg*prob; s = 0. if lam < 1 else 1.
         for _ in range(500): s = 1-math.exp(-lam*s)
@@ -63,10 +64,13 @@ def run():
     add(34, 'chance', 'Percent expected if the two skills were unrelated', 50, 71.2, 3, 'Above 50% because both skills are built from the same learning score')
     names = sorted(q('select distinct skill from skill').skill); req = pd.DataFrame({'analyst': {'analysis': .8, 'digital': .7, 'communication': .5}, 'caregiver': {'care': .8, 'communication': .7, 'practical': .6}, 'designer': {'creative': .8, 'digital': .6, 'communication': .5}, 'coordinator': {'planning': .8, 'communication': .7, 'digital': .5}}).T.reindex(columns=names).fillna(.3).to_numpy()
     add(35, 'recalculation', 'Percent within a 0.2 average gap', 100*(np.maximum(req[None]-S[:, None], 0).mean(2).min(1) <= .2).mean(), 82.1, .05, 'Correct')
+    add(36, 'assumption', 'Diversified payoff if all skills share one demand shock', .19*S.mean(1).mean(), .185, .01, f'Reverses: specializing then does better ({.19*S.max(1).mean():.3f})')
+    a_ = B.mean(1); u_ = (W*B).sum(1); add(46, 'assumption', 'Percent of top achievers below median satisfaction without random noise', 100*(u_[a_ >= np.quantile(a_, .75)] < np.median(u_)).mean(), 21.2, 1, 'Most of the effect is the noise we added')
     add(37, 'theory', 'Mean of the loss distribution we chose', math.exp(3.2+.32), 33.88, .3, 'The result is the input')
     te = q('select outcome from decision').outcome.mean(); add(38, 'theory', 'Brier score of a constant forecast, q(1 - q)', te*(1-te), .25, .002, 'Benchmark matches theory')
     pr = D.prior.clip(.0001, .9999); po = 1/(1+np.exp(-(np.log(pr/(1-pr))+D.evidence))); add(39, 'recalculation', 'Average belief change, points', 100*(po-pr).abs().mean(), 21.5, .05, 'Correct')
-    add(40, 'chance', 'Reward from choosing at random', np.mean([.3+.4*L.mean(), .3+.4*p.digital.mean()]), .4765, .02, 'All three settings barely beat random choice')
+    arm = np.stack([.3+.4*L, .3+.4*p.digital.to_numpy()], 1)
+    add(40, 'chance', 'Reward from choosing at random', arm.mean(), .4771, .005, f'Better than random, but well short of always picking the best option ({arm.max(1).mean():.3f})')
     add(41, 'theory', 'Skip 5 of 12 rule, percent', 100*5/12*sum(1/(i-1) for i in range(6, 13)), 40.3, 5.7, 'Within sampling error of the classic result (300 people)')
     x = np.exp(3+.7*rng.standard_normal(2_000_000)); u = rng.uniform(0, 20, 2_000_000); add(42, 'theory', 'Expected loss avoided under the chosen distributions', np.maximum(u-x, 0).mean(), .963, .05, 'The result follows from the distributions we chose')
     V = (x-u)[:1_999_998].reshape(-1, 3); add(44, 'theory', 'Best of three offers less cost under the chosen distributions', V.max(1).mean()-1.5, 31.78, 1.5, 'The result follows from the distributions we chose')

@@ -1,0 +1,52 @@
+study_id,citation,year,field,url,citation_checked
+M01,Keeney and Raiffa. Decisions with Multiple Objectives. Wiley,1976,Decision theory,https://en.wikipedia.org/wiki/Multi-attribute_utility,yes
+M02,Dawes. The robust beauty of improper linear models in decision making. American Psychologist 34(7):571-582,1979,Psychology,https://doi.org/10.1037/0003-066X.34.7.571,yes
+M03,"Herrero, Martinez and Villar. Improving the Measurement of Human Development. UNDP Research Paper 2010/12",2010,Economics,https://hdr.undp.org/content/improving-measurement-human-development,yes
+M04,"Finkelstein, Luttmer and Notowidigdo. What Good Is Wealth Without Health? Journal of the European Economic Association 11:221-258",2013,Economics,https://www.nber.org/papers/w14089,yes
+M05,Sobol. Global sensitivity indices for nonlinear mathematical models. Mathematics and Computers in Simulation 55:271-280,2001,Mathematics,https://doi.org/10.1016/S0378-4754(00)00270-6,yes
+M06,Freeman. A Set of Measures of Centrality Based on Betweenness. Sociometry 40(1):35-41,1977,Network science,https://doi.org/10.2307/3033543,yes
+M07,Brandes and Pich. Centrality Estimation in Large Networks,2006,Network science,https://www.kim246.wwwdns.kim.uni-konstanz.de/publications/bp-celn-06.pdf,yes
+M08,Newman. Spread of epidemic disease on networks. Physical Review E 66:016128,2002,Network science,https://arxiv.org/abs/cond-mat/0201433,yes
+M09,Kenah and Robins. Second look at the spread of epidemics on networks. Physical Review E 76:036113,2007,Network science,https://doi.org/10.1103/PhysRevE.76.036113,yes
+M10,"Albert, Jeong and Barabasi. Error and attack tolerance of complex networks. Nature 406:378-382",2000,Network science,https://doi.org/10.1038/35019019,yes
+M11,Bainbridge. Ironies of Automation. Automatica 19(6):775-779,1983,Human factors,https://gwern.net/doc/sociology/technology/1983-bainbridge.pdf,yes
+M12,Hart and Staveland. Development of NASA-TLX,1988,Human factors,https://humansystems.arc.nasa.gov/publications/HFES_2006_Paper.pdf,yes
+M13,Becker. A Theory of the Allocation of Time. Economic Journal 75(299):493-517,1965,Economics,https://doi.org/10.2307/2228949,yes
+M14,"Acquisti, John and Loewenstein. What Is Privacy Worth? Journal of Legal Studies 42(2):249-274",2013,Behavioral economics,https://doi.org/10.1086/671754,yes
+M15,Manheim and Garrabrant. Categorizing Variants of Goodhart's Law. arXiv 1803.04585,2018,Decision theory,https://arxiv.org/abs/1803.04585,yes
+M16,Brier. Verification of forecasts expressed in terms of probability. Monthly Weather Review 78:1-3,1950,Statistics,https://www.wikipedia.org/wiki/Brier_score,yes
+M17,"Gneiting and Raftery. Strictly Proper Scoring Rules, Prediction, and Estimation. JASA 102:359-378",2007,Statistics,https://apps.dtic.mil/sti/tr/pdf/ADA459827.pdf,yes
+M18,"Montoya, Horton and Kirchner. Is actual similarity necessary for attraction? Journal of Social and Personal Relationships 25(6):889-922",2008,Psychology,https://doi.org/10.1177/0265407508096700,yes
+M19,Pinquart and Sorensen. Influences on loneliness in older adults. Basic and Applied Social Psychology 23(4):245-266,2001,Psychology,https://doi.org/10.1207/S15324834BASP2304_2,yes
+M20,"Auer, Cesa-Bianchi and Fischer. Finite-time Analysis of the Multiarmed Bandit Problem. Machine Learning 47:235-256",2002,Computer science,https://doi.org/10.1023/A:1013689704352,yes
+M21,Stigler. The Economics of Information. Journal of Political Economy 69(3):213-225,1961,Economics,https://doi.org/10.1086/258464,yes
+M22,Markowitz. Portfolio Selection. Journal of Finance 7(1):77-91,1952,Finance,https://www.math.hkust.edu.hk/~maykwok/courses/ma362/07F/markowitz_JF.pdf,yes
+M23,Ferguson. Who Solved the Secretary Problem? Statistical Science 4(3):282-296,1989,Probability,https://doi.org/10.1214/ss/1177012493,yes
+M24,Metropolis and Ulam. The Monte Carlo Method. JASA 44:335-341,1949,Mathematics,,no
+M25,Miettinen. Nonlinear Multiobjective Optimization. Kluwer,1999,Mathematics,,no
+M26,Lindley. The theory of queues with a single server. Proc. Cambridge Philosophical Society 48:277-289,1952,Probability,,no
+M27,Fisher. Statistical Methods for Research Workers,1925,Statistics,,no
+M28,Loftus. On interpretation of interactions. Memory and Cognition 6:312-319,1978,Statistics,,no
+M29,"Daniels. The ""Average Man""? US Air Force technical note",1952,Human factors,,no
+M30,Mahalanobis. On the generalised distance in statistics,1936,Statistics,,no
+M31,"Lichtenstein, Fischhoff and Phillips. Calibration of probabilities: the state of the art to 1980",1982,Psychology,,no
+M32,"Heckman, Smith and Clements. Making the most out of programme evaluations. Review of Economic Studies 64:487-535",1997,Economics,,no
+M33,Kemeny and Snell. Finite Markov Chains,1960,Probability,,no
+M34,"Parasuraman and Riley. Humans and Automation: Use, Misuse, Disuse, Abuse. Human Factors 39:230-253",1997,Human factors,,no
+M35,Kremer. The O-Ring Theory of Economic Development. Quarterly Journal of Economics 108:551-575,1993,Economics,,no
+M36,Arrow. The Economic Implications of Learning by Doing. Review of Economic Studies 29:155-173,1962,Economics,,no
+M37,Noy and Zhang. Experimental evidence on the productivity effects of generative AI. Science 381:187-192,2023,Economics,,no
+M38,Marshall. Principles of Economics,1890,Economics,,no
+M39,Roy. Some Thoughts on the Distribution of Earnings. Oxford Economic Papers 3:135-146,1951,Economics,,no
+M40,Edwards. Person-job fit: a conceptual integration,1991,Psychology,,no
+M41,Aitchison and Brown. The Lognormal Distribution,1957,Statistics,,no
+M42,Bayes. An Essay towards solving a Problem in the Doctrine of Chances,1763,Probability,,no
+M43,Dixit and Pindyck. Investment under Uncertainty,1994,Economics,,no
+M44,Spearman. The proof and measurement of association between two things,1904,Statistics,,no
+M45,Dalton. The Measurement of the Inequality of Incomes. Economic Journal 30:348-361,1920,Economics,,no
+M46,Grossman. On the Concept of Health Capital and the Demand for Health. Journal of Political Economy 80:223-255,1972,Economics,,no
+M47,Friedkin and Johnsen. Social influence and opinions. Journal of Mathematical Sociology 15:193-206,1990,Sociology,,no
+M48,Bellman. Dynamic Programming. Princeton University Press,1957,Mathematics,,no
+M49,Dalton and Spiller. Too Much of a Good Thing: implementation intentions and number of goals. Journal of Consumer Research 39:600-614,2012,Psychology,,no
+M50,Aguiar and Hurst. Measuring Trends in Leisure. Quarterly Journal of Economics 122:969-1006,2007,Economics,,no
+M51,Erdos and Renyi. On the evolution of random graphs,1960,Mathematics,,no

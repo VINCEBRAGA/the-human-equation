@@ -1,0 +1,83 @@
+equation_id,study_id,covers,fit,note
+C01,M01,method,simplified,A weighted sum is only justified if people judge each area independently of the others. That has not been tested here.
+C01,M02,evidence,evidence agrees,"Weighted sums can predict well, but equal weights often do about as well."
+C01,S11,evidence,evidence conflicts,Personal weights did no better than group-average weights.
+C01,M03,method,evidence conflicts,The UN index dropped the simple average in 2010 because it lets one area fully replace another. U still does.
+C02,M36,method,simplified,Skill rises with practice. The rate here is assumed.
+C02,S09,evidence,evidence agrees,Skills fade without use. The size cannot be compared directly.
+C03,M46,method,simplified,"Health as a stock that wears down and can be rebuilt. The model leaves out care, income and connection."
+C03,S12,evidence,evidence conflicts,"Social ties are strongly linked to survival, but the model gives them no effect on health."
+C04,M47,method,simplified,People move toward a mix of their own starting point and their neighbors.
+C05,S15,evidence,evidence conflicts,Real income moves more often than the model allows.
+C06,S10,evidence,evidence agrees,A log curve fits income and happiness. The hard ceiling does not.
+C07,M34,evidence,different question,"Covers over-reliance on automation, not freedom. No study was found for this formula."
+C08,M13,method,simplified,Time as a limited budget. The savings rates come from elsewhere.
+C08,S01,evidence,evidence conflicts,Measured savings are about half the original assumption. Corrected in v2.
+C08,S02,evidence,evidence conflicts,"AI exposure went with longer work hours, not free time."
+C09,M48,method,simplified,Best plan fixes one plan for ten years. Dynamic programming would update it each month.
+E01,M01,method,same method,"Same outcomes, different weights, different value."
+E01,S11,evidence,evidence conflicts,Different scores need not mean different satisfaction.
+E02,M24,method,same method,Repeated random simulation.
+E02,S15,evidence,evidence conflicts,Real income swings are more frequent.
+E03,M04,evidence,evidence agrees,"Money is worth less in poor health, which fits the version where health multiplies the value of money. The estimated effect is far smaller than the 2.40 ratio."
+E04,M05,method,same method,First-order index for an additive model with independent inputs.
+E05,M01,method,same method,"With a weighted sum, being weakest does not matter unless returns diminish."
+E06,M49,evidence,evidence agrees,Pursuing several goals can weaken follow-through. The overhead rule here is assumed.
+E07,M25,method,same method,Pareto dominance.
+E08,M01,method,same method,Linear scores favor putting everything in one place.
+E09,M50,evidence,different question,Measures real differences in leisure. This experiment uses fictional time.
+E10,S04,evidence,evidence conflicts,"Saved time was mostly taken as leisure on the job, not a fixed split of learning, social time and rest."
+E10,S02,evidence,evidence conflicts,Work hours rose with AI exposure.
+E11,S17,evidence,different question,"Spacing helps, and the best gap depends on when you are tested. The model has no spacing effect."
+E11,S16,evidence,different question,Spaced practice won in classrooms. The model's tiny gaps come only from decay timing.
+E12,M26,method,same method,The waiting-time recursion for a single server.
+E13,S01,evidence,evidence conflicts,Lower measured savings raise the share that never pays back.
+E14,M11,evidence,evidence agrees,Automation leaves people exposed when it stops. The zero here is a rule.
+E15,M13,method,simplified,Splitting time between uses. The square-root returns are assumed.
+E16,M27,method,same method,Between-group share of variance.
+E17,M06,method,same method,Definition of betweenness.
+E17,M07,method,same method,Sampling starting points gives an estimate. On this network it names the wrong top person.
+E18,M08,method,same method,Switching links on at random to model spread.
+E18,M51,method,same method,Explains the jump in reach once people average more than one active link.
+E18,M09,evidence,evidence conflicts,This method can misstate how outbreak sizes vary when spread differs between people.
+E19,M19,evidence,evidence agrees,Loneliness is tied more closely to the quality of contact than the amount.
+E20,M18,evidence,evidence conflicts,"Similarity predicts attraction early on, but actual similarity had no reliable link in existing relationships."
+E21,M28,method,same method,"An interaction can appear or vanish when the scale changes, as it does here under the ceiling."
+E22,M10,method,same method,Removing the best-connected nodes first. Real networks with large hubs are far more fragile than this one.
+E23,M29,evidence,evidence agrees,Almost no real person was average on ten body measurements at once.
+E23,M30,method,simplified,That distance adjusts for related traits. This one does not.
+E24,M31,evidence,evidence agrees,"People are often overconfident. Here the forecasts are generated, so this shows a definition, not a finding."
+E25,M32,method,same method,Average effects can hide who gains and who loses.
+E26,M12,method,simplified,Mental effort has six parts in the standard measure. Here it is one assumed multiplier.
+E26,M11,evidence,evidence agrees,Monitoring automation can be demanding in its own right.
+E27,M33,method,same method,Expected waiting time in an absorbing chain is one over p.
+E28,S18,evidence,different question,Real values do shift with age. This experiment never uses age.
+E29,M34,evidence,evidence agrees,Reliance on automation can leave people less ready when it fails.
+E30,M35,method,same method,"When skills multiply, the weakest one matters most."
+E30,M03,method,same method,The UN index uses a geometric mean for the same reason.
+E31,S09,evidence,evidence agrees,What is kept matters as well as what is learned. The two rates are assumed.
+E32,M37,evidence,evidence agrees,AI raised output on writing tasks. It did not test skill once AI was removed.
+E32,S08,evidence,evidence agrees,Assisted gains can hide weaker unassisted skill.
+E33,M38,method,simplified,Supply and demand with demand held fixed. Real demand would respond.
+E34,M39,method,different question,Comparative advantage depends on relative skill. This counts who is ahead on both.
+E35,M40,method,simplified,Person-job fit. The cutoffs and jobs here are made up.
+E36,M22,method,same method,Spreading risk helps only if bad outcomes do not arrive together. With one shared shock the result reverses.
+E37,M41,method,same method,"Mean of a lognormal distribution, set by the inputs."
+E38,M16,method,same method,The Brier score.
+E38,M17,method,same method,Why this score rewards honest probabilities.
+E39,M42,method,same method,Bayes rule. The evidence strength is assumed.
+E40,M20,method,same method,Epsilon-greedy choice. A fixed amount of exploring is simple but not optimal in the long run.
+E41,M23,method,same method,The secretary problem. It needs offers in random order and no going back.
+E42,M43,method,different question,A true option value includes the value of waiting. This experiment does not.
+E43,M02,evidence,evidence agrees,Simple rules often come close to fitted models.
+E44,M21,method,same method,Search until another look costs more than it is likely to gain.
+E45,M14,evidence,evidence conflicts,"People's price for privacy shifts with how the question is asked, so one fixed price per person is doubtful."
+E46,M44,method,same method,Random noise weakens the link between two scores. Without the noise the share falls from 21.2% to 2.4%.
+E47,M15,method,simplified,"Pushing one measure can hurt the real goal. Here nothing adapts, so it only shows a lost opportunity."
+E48,M45,method,same method,Moving resources from richer to poorer raises the total when returns diminish. The square-root curve is assumed.
+E49,S11,evidence,evidence conflicts,Personal and average weights tracked satisfaction about equally well.
+E50,M14,evidence,evidence conflicts,"A fixed privacy limit assumes stable preferences, which experiments question."
+E51,M13,method,simplified,Choosing the quickest way to do each task. The result reverses with measured savings.
+E51,S01,evidence,evidence conflicts,Measured savings are lower than assumed.
+E52,M32,method,same method,A majority can gain while the average falls.
+E52,S02,evidence,evidence conflicts,The ten-year gain depends on saved work time becoming free time.
