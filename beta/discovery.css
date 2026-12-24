@@ -298,21 +298,22 @@ html{scroll-padding-block:48px 100px}footer{padding-bottom:calc(42px + env(safe-
 #visitorFeedback {max-width:40rem;margin:0 auto 1.5rem;color:var(--ivory)}
 #visitorFeedback summary {padding:.8rem;border:1px solid var(--gold);border-radius:2rem}
 #visitorFeedback summary::marker {color:var(--gold)}
-#visitorFeedback .feedbackPanel {margin-top:1rem;padding:clamp(1rem,4vw,2rem);border-radius:1.25rem;background:var(--ivory);color:var(--forest);text-align:left}
-#visitorFeedback h2 {font:normal clamp(1.7rem,4vw,2.35rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
-#visitorFeedback p {margin:.7rem 0 0;font-size:1rem;text-wrap:wrap}
-#visitorFeedback ul {padding-left:1.2rem;margin:.75rem 0}
-#visitorFeedback li::marker {color:var(--sage)}
-#visitorFeedback #feedbackPrivacy {background:#E3EAE1;border-radius:.75rem;font-size:.93rem;padding:.8rem 1rem}
-#visitorFeedback label {margin-top:.5rem;font-weight:700}
-#feedbackText {display:block;color:inherit;background:white;border:1px solid var(--sage);resize:vertical}
+#visitorFeedback .feedbackPanel {margin-top:1rem;padding:clamp(1rem,4vw,2rem);border-radius:1.25rem;background:#F5F1E8;color:#183C34;text-align:left}
+#visitorFeedback h2 {color:#183C34;font:normal clamp(1.7rem,4vw,2.35rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+#visitorFeedback p {margin:.85rem 0 0;font-size:1rem;line-height:1.5;text-wrap:wrap}
+#visitorFeedback #feedbackPrivacy {background:#E3EAE1;border-radius:.75rem;font-size:.95rem;padding:.8rem 1rem}
+#visitorFeedback label {display:block;margin:1rem 0 .4rem;font-weight:700}
+#feedbackText {box-sizing:border-box;display:block;width:100%;font:inherit;font-size:1rem;line-height:1.45;color:inherit;background:white;padding:.8rem;border:1px solid #506f65;border-radius:.65rem;resize:vertical}
 #feedbackText[aria-invalid=true] {border:2px solid #87362A}
+#feedbackLimit {display:block;font-size:.875rem;margin-top:.3rem;color:#4A625A}
 #visitorFeedback #feedbackError {color:#87362A;font-weight:600}
-#visitorFeedback p:empty {display:none}
-#visitorFeedback .row {margin-top:.85rem}
-#visitorFeedback #feedbackSelect {padding:.4rem 0;text-decoration:underline;background:transparent;border:0;text-align:left;font-size:.94rem}
-#visitorFeedback button,#visitorFeedback a {flex:1 1 10rem;border-radius:2rem;min-height:48px;line-height:1.35;font-weight:600}
-#visitorFeedback a {width:100%;justify-content:center;text-align:center;background:var(--gold);color:var(--forest);border-color:transparent;margin-top:.75rem}
+#visitorFeedback #feedbackStatus:not(:empty) {font-weight:600;padding:.75rem 1rem;border-radius:.65rem;background:#E3EAE1}
+#visitorFeedback p:empty,#visitorFeedback [hidden]{display:none}
+#visitorFeedback .feedbackButtons {display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+#visitorFeedback button {flex:1 1 8rem;border-radius:2rem;border:1px solid #506f65;background:white;color:#183C34;min-height:48px;line-height:1.35;padding:.6rem .8rem;font:inherit;font-weight:600;cursor:pointer}
+#visitorFeedback #feedbackSend {flex-grow:2;flex-basis:10.5rem;background:#183C34;color:white}
+#visitorFeedback #feedbackSend:hover {background:#26554b}
+#visitorFeedback button:disabled {opacity:.75;cursor:wait}
+#visitorFeedback a {color:#183C34;text-decoration:underline}
 #visitorFeedback .feedbackPanel :focus-visible {outline:3px solid #785929;outline-offset:3px}
-#feedbackNext {border-top:1px solid #8DAB98;margin-top:1rem}
 @media print {#visitorFeedback {display:none}}

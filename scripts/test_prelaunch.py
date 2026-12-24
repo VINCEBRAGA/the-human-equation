@@ -1,7 +1,6 @@
 """Offline checks for public beta review. No issues or feedback are submitted."""
 import os
 from pathlib import Path
-from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -16,50 +15,49 @@ def check(browser, width):
     page.goto((ROOT / "beta/index.html").as_uri())
     expect(page.locator(".landscape .wrap")).to_have_css("background-color", "rgb(24, 60, 52)")
     page.locator("#visitorFeedback summary").press("Enter")
-    expect(page.locator("#feedbackPrivacy")).to_contain_text("will be public")
-    link = page.locator("#visitorFeedback a")
-    target = urlsplit(link.get_attribute("href"))
-    assert (target.scheme, target.netloc, target.path) == (
-        "https", "github.com", "/VINCEBRAGA/the-human-equation/issues/new")
-    assert "noreferrer" in link.get_attribute("rel")
-    assert target.query == "template=beta-feedback.yml" and not target.fragment
+    expect(page.locator("#feedbackPrivacy")).to_contain_text("privately")
+    endpoint = page.locator("#visitorFeedback").get_attribute("data-inbox")
+    assert endpoint == "https://the-human-equation-feedback.avidpuffin513.chatgpt.site/api/feedback"
     draft = page.locator("#feedbackText")
-    copy = page.locator("#feedbackCopy")
+    send = page.locator("#feedbackSend")
     status = page.locator("#feedbackStatus")
-    expect(link).to_be_hidden()
-    page.evaluate("""() => {
-        window.writes = [];
-        Object.defineProperty(navigator, 'clipboard', {configurable: true,
-          value: {writeText: async text => window.writes.push(text)}});
-    }""")
+    error = page.locator("#feedbackError")
+    expect(send).to_be_visible()
+    expect(page.locator("#feedbackBackup")).to_be_hidden()
     for empty in ("", "   ", "...", "Page: \nWhat I expected: \nWhat could improve:"):
         draft.fill(empty)
-        copy.press("Enter")
+        send.press("Enter")
         expect(draft).to_be_focused()
         expect(draft).to_have_attribute("aria-invalid", "true")
-        expect(link).to_be_hidden()
-    assert page.evaluate("window.writes") == []
-    note = "My Story was easy to find."
+    assert not requests
+    # Never contact the hosted inbox during regression tests.
+    page.evaluate("""() => {
+      window.realFetch = window.fetch;
+      window.attempts = [];
+      window.fetch = async (url, options) => {
+        const body = JSON.parse(options.body);
+        window.attempts.push([url, options.method, options.credentials, options.referrerPolicy, body]);
+        if (window.attempts.length === 1) throw Error('offline');
+        return new Response(JSON.stringify({received:true, receipt:body.receipt}), {status:201});
+      }
+    }""")
+    note = "The choices for Alex were clear."
     draft.fill(note)
-    copy.press("Space")
-    expect(status).to_contain_text("Nothing has been posted")
-    expect(link).to_be_visible()
-    assert link.get_attribute("href") == target.geturl()
-    assert page.evaluate("window.writes") == [note]
-    page.locator("#feedbackSelect").click()
-    assert draft.evaluate("el => el.selectionStart === 0 && el.selectionEnd === el.value.length")
-    draft.fill("I used the Back button.")
-    expect(link).to_be_hidden()
-    page.evaluate("navigator.clipboard.writeText = () => Promise.reject(new Error('denied'))")
-    copy.click()
-    expect(status).to_contain_text("Automatic copying is unavailable")
-    expect(draft).to_be_focused()
-    expect(link).to_be_visible()
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    send.press("Space")
+    expect(error).to_contain_text("couldn’t confirm")
+    expect(draft).to_have_value(note)
+    send.click()
+    expect(status).to_contain_text("Feedback received")
+    expect(draft).to_have_value("")
+    attempts = page.evaluate("window.attempts")
+    assert len(attempts) == 2 and attempts[0] == attempts[1]
+    assert attempts[0][:4] == [endpoint, "POST", "omit", "no-referrer"]
+    assert set(attempts[0][4]) == {"message", "receipt"} and attempts[0][4]["message"] == note
+    page.evaluate("() => {window.fetch = window.realFetch}")
+    draft.fill("Clear this draft")
     page.locator("#feedbackClear").click()
     expect(draft).to_have_value("")
-    expect(link).to_be_hidden()
-    expect(page.locator("#feedbackSelect")).to_be_hidden()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
     page.evaluate("location.hash='profile'")
     frame = page.frame_locator("#profileFrame")

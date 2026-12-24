@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%23183C34'/%3E%3Cg fill='none' stroke='%23C1A16D' stroke-width='2.4'%3E%3Ccircle cx='22' cy='13' r='4' fill='%23C1A16D'/%3E%3Cpath d='M4 21Q20 19 28 41M42 20Q30 19 22 29'/%3E%3C/g%3E%3C/svg%3E">
 <script>window.artFiles=[];</script>
 <link rel="stylesheet" href="base.css?v=14">
-<link rel="stylesheet" href="discovery.css?v=15">
+<link rel="stylesheet" href="discovery.css?v=16">
 <link rel="stylesheet" href="brand.css?v=14">
 </head><body><a class="skip" href="#main">Skip to content</a><header>
 <nav aria-label="Primary">
@@ -115,33 +115,24 @@
 &lt;details&gt;&lt;summary&gt;How your result works&lt;/summary&gt;Each of the seven priorities appears three times across the questions. Every choice adds one point to one priority. The most frequent leads your profile and the runner-up makes your blend. If there’s a tie, you decide. The stories are creative interpretations, not a validated personality test or a prediction. Your answers stay in this tab and disappear when you refresh.&lt;/details&gt;&lt;/footer&gt;
 &lt;script src=&quot;profiles-data.js?v=14&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=14&quot;&gt;&lt;/script&gt;&lt;/html&gt;
 "></iframe></section><section hidden class="view" id="profiles"><div class="eyebrow">The Human Equation · Field guide</div><h1>Which one sounds like you?</h1><p>Seven ways to spend your time, and 21 blends where two meet. Open one that catches your eye.</p><div class="row"><a href="#profile" class="btn primary">Find my profile →</a><a href="#blends" class="btn" onclick="event.preventDefault();document.getElementById('blends').scrollIntoView();document.getElementById('blends').focus({preventScroll:true})">See the 21 blends ↓</a></div><h2>Seven profiles</h2><div class="gallery" id="gallerySeven"></div><h2 id="blends" tabindex="-1">When two priorities meet</h2><div class="gallery" id="galleryBlends"></div></section></main><footer>
-<details id="visitorFeedback">
+<details id="visitorFeedback" data-inbox="https://the-human-equation-feedback.avidpuffin513.chatgpt.site/api/feedback">
 <summary>Share feedback on the beta</summary>
 <div class="feedbackPanel">
   <h2>Help shape The Human Equation</h2>
-  <p id="feedbackIntro">What stood out as you explored? One sentence about the site is enough.</p>
-  <ul>
-    <li>What helped you see a choice differently?</li>
-    <li>Where did you get stuck?</li>
-    <li>What would you like to explore next?</li>
-  </ul>
-  <p id="feedbackPrivacy">Posting requires a GitHub account. Your username and feedback will be public. Leave out personal details, quiz answers, notes and screenshots.</p>
+  <p id="feedbackIntro">What helped you see a choice differently? Where did you get stuck? One sentence is enough.</p>
+  <p id="feedbackPrivacy">Your message goes privately to the site owner. No sign-in needed. Please leave out personal details, quiz answers and notes.</p>
   <div id="feedbackDraft" hidden>
-    <p>Write and copy your draft here without signing in. You decide whether to post it.</p>
     <label for="feedbackText">Your feedback</label>
-    <textarea id="feedbackText" rows="4" autocomplete="off" spellcheck="false" aria-describedby="feedbackIntro feedbackPrivacy feedbackError" required></textarea>
+    <textarea id="feedbackText" rows="4" maxlength="1200" autocomplete="off" spellcheck="false" aria-describedby="feedbackIntro feedbackPrivacy feedbackLimit feedbackError" required></textarea>
+    <span id="feedbackLimit">Up to 1,200 characters</span>
     <p id="feedbackError" role="alert"></p>
-    <div class="row">
-      <button type="button" id="feedbackCopy" class="primary">Copy feedback</button>
+    <div class="feedbackButtons">
+      <button type="button" id="feedbackSend" class="primary">Send feedback</button>
       <button type="button" id="feedbackClear">Clear draft</button>
     </div>
-    <p id="feedbackStatus" role="status" aria-atomic="true"></p>
-    <button id="feedbackSelect" type="button" hidden>Select text to copy manually</button>
+    <p id="feedbackStatus" role="status" tabindex="-1" aria-atomic="true"></p>
   </div>
-  <div id="feedbackNext">
-    <p id="feedbackHelp">Write your feedback in the GitHub form. Check it before you choose Submit.</p>
-    <a class="btn" href="https://github.com/VINCEBRAGA/the-human-equation/issues/new?template=beta-feedback.yml" target="_blank" rel="noopener noreferrer" aria-describedby="feedbackPrivacy feedbackHelp">Open public GitHub form ↗</a>
-  </div>
+  <p id="feedbackBackup"><a target="_blank" rel="noopener noreferrer" href="https://the-human-equation-feedback.avidpuffin513.chatgpt.site/">Open the private feedback form in a new tab</a></p>
 </div>
 </details><strong>One life. A thousand possibilities.</strong><p>Explore, reflect and discover. Not a prediction of your future.</p><p>Public beta 11 · Fictional lives · <a href="https://github.com/VINCEBRAGA/the-human-equation/blob/main/SCIENTIFIC-LIMITATIONS.md" target="_blank" rel="noopener noreferrer">Scientific limitations (new tab)</a></p></footer>
 <dialog id="storySave" aria-labelledby="storySaveTitle" aria-describedby="storyPrivacy storySaveHint">
@@ -178,7 +169,7 @@
   <button type="button" id="viewCard" aria-controls="sharePreview" aria-expanded="false" hidden>View larger picture</button>
   <p id="shareStatus" role="status" aria-live="polite" aria-atomic="true"></p>
 </dialog>
-<script defer src="feedback.js"></script>
+<script defer src="feedback.js?v=16"></script>
 <script defer src="profiles-data.js?v=14"></script>
 <script defer src="brand.js?v=14"></script>
 <script defer src="app.js?v=14"></script>
