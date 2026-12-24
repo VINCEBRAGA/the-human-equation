@@ -31,9 +31,9 @@ Open the file in any SQLite viewer, or run:
 | Shape supported, value assumed | 3 |
 | Assumed | 10 |
 
-**Math checks (49).** All 35 recalculations and theory checks agree with the published numbers. Two of four chance comparisons cannot be told apart from chance (weeks 5 and 49). All nine changed-assumption tests move the result substantially. One published number needs replacing: week 17 used a sampled estimate, 0.0096, where the exact value is 0.0065.
+**Math checks (52).** All 40 recalculations and theory checks agree with the published numbers. Two of four chance comparisons cannot be told apart from chance (weeks 5 and 49). All eight changed-assumption tests move the result substantially.
 
-Eleven experiments (weeks 7, 10, 12, 14, 19, 20, 25, 29, 32, 43 and 48) were reproduced with their original code but have no separate check yet.
+Ten experiments (weeks 7, 10, 12, 14, 19, 20, 25, 29, 32 and 43) were reproduced with their original code but have no separate check yet.
 
 ## Known studies behind each model
 Every one of the 61 equations (9 core, 52 experiments) is matched to at least one published study in `study_map`. Run `SELECT * FROM known_studies WHERE week = 20;`.
@@ -63,6 +63,7 @@ The models turn time saved at work into time for learning, people and rest. US t
 | All goes back to work | -0.55 | -0.30 |
 | US only: flat $29 monthly fee | | +0.38 |
 | US only: flat fee, and all goes back to work | | -0.20 |
+| Four times the normal fee (48.5% ahead) | -0.38 | |
 
 These scenarios do not count any benefit of the extra work, such as higher pay or better output. The Danish study found no effect on earnings.
 
@@ -75,7 +76,7 @@ These scenarios do not count any benefit of the extra work, such as higher pay o
 
 ## Rebuild
     python publication_verify.py                 # restores the V5 inputs
-    python science-evidence/scenarios.py         # about 30 seconds; only if models change
+    python science-evidence/scenarios.py         # about 40 seconds; only if models change
     python science-evidence/build.py             # build and test
     python science-evidence/build.py --check     # confirm the committed file is current
 
@@ -86,5 +87,4 @@ Edit the tables in `data/`, never the database. The build fails if an experiment
 2. Search for evidence on the 10 assumed groups, starting with setup and checking time.
 3. Change the models: saved work time, flat fees, the effect of connection on health, spending after 67 and income shocks.
 4. Confirm the 28 unchecked citations.
-5. Add separate checks for the remaining 11 experiments.
-6. Refresh the claim table once the wording changes in PR #40 or #43 are settled.
+5. Add separate checks for the remaining 10 experiments.

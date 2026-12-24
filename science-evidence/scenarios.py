@@ -21,6 +21,9 @@ def go(pop, root, base, cases, seeds):
     return out
 if __name__ == '__main__':
     rows = go('Original 1,000', ROOT, [*v2.FIX1, *v2.FIX2, *v2.fix3(float(v3.scales('Original 1,000')[0])), *v3.privacy_term(.04)], CASES, (2034, 2035, 2036))
+    fee4 = [('fees=T.fee.values.reshape(n,4,4)', 'fees=4*T.fee.values.reshape(n,4,4)')]; v2only = [*v2.FIX1, *v2.FIX2, *v2.fix3(float(v3.scales('Original 1,000')[0]))]
+    rows += go('Original 1,000', ROOT, v2only, [('v2 without privacy, four times the fee', fee4, '')], (2034, 2035, 2036))
+    rows += go('Original 1,000', ROOT, [*v2only, *v3.privacy_term(.04)], [('v2 + privacy, four times the fee', fee4, '')], (2034, 2035, 2036))
     with tempfile.TemporaryDirectory() as t:
         t = Path(t); us = ROOT/'science-us-v1'; [(t/d).mkdir() for d in ('science-v4', 'science-v5')]
         for f in ('people.csv', 'relationships.csv'): (t/'science-v4'/f).write_bytes((us/f).read_bytes())
