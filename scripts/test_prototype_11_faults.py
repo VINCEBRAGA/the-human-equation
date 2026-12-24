@@ -32,7 +32,7 @@ def test(browser, missing='', slow=False):
         url = urlsplit(route.request.url)
         name = url.path.lstrip('/') or 'index.html'
         path = (BETA / name).resolve()
-        if (url.netloc != 'fixture.test' or url.query or route.request.method != 'GET'
+        if (url.netloc != 'fixture.test' or url.query not in ('', 'v=11') or route.request.method != 'GET'
                 or BETA not in path.parents or not path.is_file()):
             errors.append('Unexpected request')
             return route.abort()

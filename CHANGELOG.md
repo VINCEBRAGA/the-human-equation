@@ -6,7 +6,7 @@
 - Give each of the 21 blends its own quotation, trade-off, weekly step and AI idea. Add 28 original illustrated cards with their source.
 - Keep a profile when answers are reviewed, compared with a friend or left for another page. Keep one choice per fictional person.
 - Let visitors start before the research data and cards finish loading.
-- Add a full regression suite and a single-page build. Research data, results and licences are unchanged.
+- Add a full regression suite and a single-page build. Research data, results and licenses are unchanged.
 
 ## v1.1.0-beta
 

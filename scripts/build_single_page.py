@@ -6,7 +6,7 @@ import re
 import sys
 
 beta = Path(__file__).resolve().parent.parent / 'beta'
-read = lambda name: (beta / name).read_text(encoding='utf-8')
+read = lambda name: (beta / name.split('?')[0]).read_text(encoding='utf-8')  # drop the ?v= cache version
 MIME = {'.webp': 'image/webp', '.jpg': 'image/jpeg'}
 
 

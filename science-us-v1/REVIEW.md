@@ -28,7 +28,7 @@ Each input was shuffled between people. Time use matters most, then priority wei
 2. **Priority weights are the second-largest driver and have no US evidence.** A survey asking people to rank the seven dimensions would help most.
 3. **AI barely touches wellbeing and freedom.** The model mostly moves freed time into learning, social time and rest, so growth rises by construction.
 4. **AI time savings are assumptions.** Halving them cuts the Adaptive gain from 1.6 to 0.6 points.
-5. **Six mechanisms are described in the framework; mainly automation is modelled.**
+5. **Six mechanisms are described in the framework; mainly automation is modeled.**
 
 ## Engineering checks passed
 No missing or duplicate records; no broken links; days sum to 24 hours; weights sum to 1; no household split across regions; the stored value equals the recomputed equation; every field is documented; the same seed rebuilds the same people.

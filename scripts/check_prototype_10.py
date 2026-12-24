@@ -54,4 +54,7 @@ page = (beta/'index.html').read_text()
 for phrase in ['One life.<br>A thousand <em>possibilities.</em>', 'Explore your possibilities', 'Explore, reflect and discover. Not a prediction of your future.']:
     assert phrase in page, phrase
 assert page.index('brand.js') < page.index('app.js')
+# One release number on every script and stylesheet, so a returning visitor never mixes old and new files. Raise it with each release.
+assets = re.findall(r'(?:src|href)=(?:&quot;|")([a-z0-9/_-]+\.(?:js|css))(\?v=\d+)?', page)
+assert len(assets) == 18 and len({v for _, v in assets}) == 1 and assets[0][1], assets
 print('52 experiments, 1,000 rows, original CSV, 28 brand cards, 28 complete profiles and approved copy verified.')

@@ -1,6 +1,6 @@
 """Render the 28 cards at 1080x1350 as PNG. Usage: python editorial/illustrations/cards.py OUT_DIR
 Text comes from beta/profiles-data.js. Needs Playwright Chromium plus the Inter and Lora fonts (both SIL OFL).
-The published files were then reduced to 96 colours with pngquant."""
+The published files were then reduced to 96 colors with pngquant."""
 import json, os, re, sys
 from pathlib import Path
 from scenes import scenes
