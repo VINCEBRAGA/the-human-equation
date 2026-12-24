@@ -2,10 +2,10 @@
 
 10,000 fictional US adults calibrated to published 2020-2026 statistics, mostly 2025. Nobody here is real. The data describes averages and patterns; it cannot predict an individual's life.
 
-## Status and licence
+## Status and license
 **Independent scientific review: pending.** The checks here were run by the same process that built the data. Income percentiles and two pay figures came through secondary sites and have not been checked against the Census and BLS originals.
 
-The synthetic data in this folder is released under [CC BY 4.0](../DATA-LICENSE.md). Attribution: "The Human Equation, VINCEBRAGA (2026), US synthetic adult population v1.1", with a link to the repository and a note of any changes. Published source statistics remain subject to their publishers' terms. Code is under the repository's [MIT licence](../LICENSE).
+The synthetic data in this folder is released under [CC BY 4.0](../DATA-LICENSE.md). Attribution: "The Human Equation, VINCEBRAGA (2026), US synthetic adult population v1.1", with a link to the repository and a note of any changes. Published source statistics remain subject to their publishers' terms. Code is under the repository's [MIT license](../LICENSE).
 
 ## The Human Equation in this database
 The public framework defines personal value as the sum of seven life dimensions, each multiplied by how much the person cares about it.
@@ -49,7 +49,7 @@ Place this folder in the repository root. Needs Python 3.12, numpy, pandas and s
 2. Autonomy, purpose, privacy, access, learning and the priority weights have no US evidence behind them.
 3. Median household income is about 8% low and poverty is also low (7% against about 10%), because household composition is simplified.
 4. Savings of $5,000+ is too common (58% against 38%). The survey's own answers conflict: 55% report three months of expenses saved, yet 38% say savings alone would cover $5,000. This version follows the three-month answer.
-5. Race and ethnicity, disability, state, housing, wealth and debt are not modelled, so it cannot support fairness claims.
+5. Race and ethnicity, disability, state, housing, wealth and debt are not modeled, so it cannot support fairness claims.
 6. Income percentiles and two pay figures came through secondary sites.
 7. AI time savings and fees in `task` are the project's original assumptions.
 
