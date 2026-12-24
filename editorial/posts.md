@@ -52,7 +52,7 @@ Experiment 003 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 4 — Which priority explains the most variation?
 
-The largest first-order sensitivity index averaged 0.453. Independent uniform inputs made preference weights particularly important.
+With seven independent, equally variable inputs, the largest weight accounted for 45.3% of the variation on average. In this formula, the weights alone set that share.
 
 This is a simulation with fictional data. Method • Sobol sensitivity.
 
@@ -68,7 +68,7 @@ Experiment 004 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 5 — Should you start with your weakest score?
 
-For 84.1% of profiles, the weakest dimension differed from the one with the largest gain from an equal improvement.
+In 84.1% of fictional profiles, the weakest dimension was not the one where an equal improvement added most. Random priorities would give about 86%, so this reflects the arithmetic of weighting, not a discovery about people.
 
 This is a simulation with fictional data. Method • Perturbation.
 
@@ -148,7 +148,7 @@ Experiment 009 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 10 — Where does saved time go?
 
-In the four-mode simulation, AI-First released 1.28 hours per day in year ten. The model assigned those hours using fixed shares.
+In an early version of the model, AI-First released 1.28 hours a day in year ten. We assumed both the size of the saving and how it was split, so this shows the model's rules, not what people do.
 
 This is a simulation with fictional data. Method • Time accounting.
 
@@ -178,7 +178,7 @@ Experiment 011 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 12 — Can batching make faster work feel slower?
+## Week 12 — Can bigger batches slow work down?
 
 Increasing batch size from one to ten raised mean delay from 12.48 to 19.36 model time units. Completed jobs waited for the rest of the batch.
 
@@ -196,7 +196,7 @@ Experiment 012 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 13 — How many uses repay setup time?
 
-On day one, 53.2% of task alternatives saved no time. Spreading setup across 20 days cut that to 15.2%, including daily verification.
+On day one, 53.2% of task alternatives saved no time under our original assumptions. With savings closer to US survey evidence, that rises to 78.2%, and 35.3% still save nothing when setup is spread over 20 days.
 
 This is a simulation with fictional data. Method • Break-even.
 
@@ -212,7 +212,7 @@ Experiment 013 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 14 — What disappears during an outage?
 
-Average released time fell from 0.58 hours to zero during an outage. The result follows directly from the outage rule.
+In this model an outage removes all the time AI would have saved: from 0.58 hours per active task to zero. That is a rule we set, not a result.
 
 This is a simulation with fictional data. Method • Reliability.
 
@@ -226,15 +226,15 @@ Experiment 014 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ---
 
-## Week 15 — What counts as a productive day?
+## Week 15 — How would you split one spare hour?
 
-The median selected productive share was 26% under one particular mix of objectives. Change the objectives and the problem changes.
+When fictional people split one spare hour between output and rest, the median chose 26% for output. A different objective would give a different answer.
 
 This is a simulation with fictional data. Method • Scheduling.
 
-Hypothetical two-use schedule. not actual productivity.
+Hypothetical split of one hour between two uses. not actual productivity.
 
-What would you protect in your daily schedule?
+How would you use one spare hour?
 
 Experiment 015 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/research
 
@@ -340,7 +340,7 @@ Experiment 021 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 22 — How fragile is this network?
 
-After removing the highest-degree tenth of the network, all remaining nodes still belonged to one connected component.
+After removing the best-connected tenth of this network, everyone left was still connected. With about 15 links per person, that is what we would expect.
 
 This is a simulation with fictional data. Method • Graph robustness.
 
@@ -404,7 +404,7 @@ Experiment 025 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 26 — Time saved versus effort added
 
-At triple overhead burden, 39.525% of 4,000 task comparisons save time and increase modeled effort.
+At triple overhead burden, 39.525% of 4,000 task comparisons save time and increase modeled effort. With survey-based time savings, the share is 52.1%.
 
 This is a simulation with fictional data. Method • Matched AI-First overhead scenarios.
 
@@ -580,7 +580,7 @@ Experiment 036 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 37 — What can a wrong decision cost?
 
-Failed decisions cost an average of 33.88 fictional loss units. This experiment says nothing about how quickly those decisions were made.
+Withdrawn. Do not post. The 33.88 loss units reported here come from a loss range we typed in, so they are not a finding.
 
 This is a simulation with fictional data. Method • Expected loss.
 
@@ -708,7 +708,7 @@ Experiment 044 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 45 — What price would you put on privacy?
 
-The share of tasks selecting AI-First fell from 88.5% to 34.5% across the tested privacy costs.
+The share of tasks where AI-First came out ahead fell from 88.5% to 34.5% as we raised the assumed cost of privacy. With survey-based savings it falls from 70.9% to 13.4%.
 
 This is a simulation with fictional data. Method • Discrete choice.
 
@@ -772,7 +772,7 @@ Experiment 048 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 49 — Whose priorities drive the recommendation?
 
-Using average preferences instead of personal weights changed the recommended dimension for 82.9% of profiles.
+Using average priorities instead of personal ones changed the suggested dimension for 82.9% of profiles. The average pointed to connection for about 95% of people, so it could rarely match anyone else.
 
 This is a simulation with fictional data. Method • Principal-agent.
 
@@ -788,7 +788,7 @@ Experiment 049 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 50 — How much time does a privacy limit cost?
 
-A privacy ceiling of 0.1 gave up an average 0.364 hours of possible time savings per day.
+A strict privacy limit gave up 0.364 hours of possible time savings a day under our original assumptions, and 0.131 hours with survey-based savings.
 
 This is a simulation with fictional data. Method • Constraint satisfaction.
 
@@ -804,7 +804,7 @@ Experiment 050 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 51 — Would you use one tool for everything?
 
-For 235 of 1,000 fictional profiles, the fastest combination used more than one mode across work, learning, social time and care. Human-led work was one of the options.
+Under our original assumptions, 23.5% of fictional profiles saved most time by mixing approaches. With savings closer to US survey evidence, 59.2% did. The answer depends on how much time AI really saves.
 
 This is a simulation with fictional data. Method • Time minimization.
 
@@ -820,11 +820,11 @@ Experiment 051 · https://github.com/VINCEBRAGA/the-human-equation/tree/main/res
 
 ## Week 52 — A majority can gain while the mean falls
 
-At four times the V1 fee, Adaptive wins 1,724 of 3,000 pairs but averages −0.0122 points versus Human-led. In 100 new runs a majority gains every time and the mean falls 72 times. The average gap is −0.0163 points.
+In our first model, at four times the usual fee, Adaptive won 57.5% of comparisons but averaged slightly below doing it yourself. After we corrected the model, the gap grew to 0.33 points and the majority nearly vanished, at 51.2%.
 
 This is a simulation with fictional data. Method • Matched ten-year utility differences by fee and model version.
 
-The chart uses V1 reference fees. At reference fees the mean gap changes from +0.958 in V1 to −0.068 in V2 on the original 1,000 profiles. The fee test uses V1 only.
+The chart uses V1 reference fees. At reference fees the mean gap changes from +0.958 in V1 to −0.068 in V2 on the original 1,000 profiles. At four times the fee the V2 gap is −0.326 and 51.2% are ahead.
 
 Can a majority gain while the mean falls?
 
