@@ -46,7 +46,7 @@ python dashboard/test_interactions.py
 
 ## Scope, scientific status and intellectual property
 
-**This project is not empirical research into real people and cannot predict individual life outcomes.** All simulated findings depend on assumed equations, utility weights, outcomes and policy heuristics. See [SCIENTIFIC-LIMITATIONS.md](SCIENTIFIC-LIMITATIONS.md) before drawing conclusions. Reproducibility is not independent validation. None of the 52 experiments has final scientific approval; editorial drafts are not yet publicly approved.
+**This project is not empirical research into real people and cannot predict individual life outcomes.** All simulated findings depend on assumed equations, utility weights, outcomes and policy heuristics. See [SCIENTIFIC-LIMITATIONS.md](SCIENTIFIC-LIMITATIONS.md) before drawing conclusions. Reproducibility is not independent validation. Check the [scientific review](research/review/README.md) and [current publication decisions](research/experiment_register.csv) before using any editorial draft.
 
 Original `01-core-framework/` materials retain the original **all-rights-reserved** statement. Newly contributed source code is licensed under [MIT](LICENSE) except as expressly excluded. Newly released fictional datasets are under [CC BY 4.0](DATA-LICENSE.md). Original brand assets, project names, visual identity, LinkedIn content and videos are not relicensed; see [BRAND-RIGHTS.md](BRAND-RIGHTS.md). Third-party components retain their own licenses. The purpose of these scoped licenses is to avoid changing the existing core's rights without consent.
 

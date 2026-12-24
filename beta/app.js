@@ -167,6 +167,13 @@ window.startWeek=weekly.priorities
 
 function route(event){
  let v=location.hash.slice(1), match=/^experiment-([1-9]|[1-4][0-9]|5[0-2])$/.exec(v)
+ if(/^card-([1-9]|1\d|2[0-8])$/.test(v)){
+  const id=Number(v.slice(5))-1,hash=location.hash;
+  v='profiles';
+  const revealCard=()=>requestAnimationFrame(()=>{if(location.hash===hash)openCardShare(id)});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',revealCard,{once:true});
+  else revealCard();
+ }
  if(match){
   v='science';$('researchSearch').value=match[1]
   if($('researchSearch').oninput)$('researchSearch').oninput()
@@ -205,8 +212,8 @@ function changeAllocation(i,delta,focus){let a=plan();if(a[i]+delta<0||a.reduce(
 $('extra').onchange=()=>{if(!$('extra').checked&&plan().reduce((x,y)=>x+y,0)>budgets[person][0]){$('extra').checked=true;$('extraInfo').textContent='Reduce your allocation to the original budget before removing the hypothetical gain.';return}extras[person]=$('extra').checked;renderAllocation()};$('savePlan').onclick=()=>{saved[person]=[...plan()];renderAllocation()};$('clearPlan').onclick=()=>{delete plans[person];renderAllocation();renderResult()};$('exportPlan').onclick=()=>brand.saveImage('allocation','A plan for '+people[person].name,[allocationSection()]);
 $('reset').onclick=()=>{selected=[];decision=null;delete plans[person];delete saved[person];delete extras[person];delete notes[person];delete decided[person];$('reflection').value='';render();$('people').querySelector('button').focus()};$('export').onclick=()=>brand.saveImage('reflection','My reflection',[storySection()]);
 
-const researchTitles=["Same circumstances, different weighted value", "Uncertainty in ten-year wealth within each life", "Money sensitivity depends on the utility function", "Largest weight versus largest independent-input variance share", "Weakest dimension versus best feasible gain", "Number of goals maximizing modeled gain", "Number of nondominated policies per person", "Gain from targeted versus equal effort", "Daily learning, social and leisure time", "Where released time is allocated", "Practice ranking changes with assessment timing", "Batch size and mean delay", "Setup costs spread over repeated use", "Time released during technology outages", "Preferred split of one discretionary hour", "Digital capability by resource quartile", "How unevenly network bridges are distributed", "Reach across repeated diffusion trials", "More contact and more modeled loneliness", "Nearest profile versus random compatibility", "When two improvements interact", "How much of the remaining network stays connected?", "Distance from the average profile across 14 characteristics", "Confidence minus accuracy by person", "AI-Native minus Human-led independent skill", "Time saved but effort increased", "Experience and time to adapt", "Changing top priorities", "Outage output below human baseline", "When improving the weakest skill maximizes gain", "Learning and retention endpoints", "Independent and assisted capability over time", "Capability abundance under fixed demand", "Who scored higher on both skill proxies?", "At least one occupation within a skill gap", "Lower-tail payoff by skill allocation", "Losses on unsuccessful decisions", "Forecast probability versus observed simulated frequency", "Prior belief versus updated belief", "Exploration and average reward", "Stopping rule versus accepting immediately", "Value of being able to decline", "Four prediction rules on held-out people", "Best net offer minus search cost", "Privacy valuation changes modeled choices", "Top achievers below median satisfaction proxy", "Utility lost by targeting money alone", "Net utility change from resource transfers", "When average preferences disagree", "Time forgone under a privacy boundary", "How many modes minimized time across four activities?", "Adaptive minus Human-led utility after ten years"];let researchData={"10": [["Learning", "Social", "Leisure"], [26.81787683477073, 26.81787683477073, 22.986751572660623], "Minutes per day", "V4 AI-First year 10; allocation shares imposed by model, not observed choices"], "49": [["Different", "Same"], [82.9, 17.1], "Percent of people", "science-batch3/results.csv; Agent uses population average weights; hypothetical equal increments"], "51": [["AI-Enabled", "AI-First", "AI-Native", "Adaptive", "Human-led"], [5.322222222222222, 25.34444444444445, 7.622222222222222, 41.455555555555556, 20.255555555555553], "Percent of 9,000 matched cases", "Integrated simulation; ex-post best policy, not a deployable choice rule; ties resolved alphabetically; distinct from original time-only optimization"], "15": [["0.00 to 6.25", "6.25 to 12.50", "12.50 to 18.75", "18.75 to 25.00", "25.00 to 31.25", "31.25 to 37.50", "37.50 to 43.75", "43.75 to 50.00", "50.00 to 56.25", "56.25 to 62.50", "62.50 to 68.75", "68.75 to 75.00", "75.00 to 81.25", "81.25 to 87.50", "87.50 to 93.75", "93.75 to 100.00"], [262, 92, 76, 57, 50, 47, 34, 46, 50, 30, 31, 36, 41, 32, 42, 74], "Count; bins in Percent allocated to productive activity", "Recalculated batch 5 two-use schedule; assumed square-root returns"], "25": [["-6.77 to -5.87", "-5.87 to -4.97", "-4.97 to -4.07", "-4.07 to -3.17", "-3.17 to -2.27", "-2.27 to -1.37", "-1.37 to -0.47", "-0.47 to 0.43", "0.43 to 1.32", "1.32 to 2.22", "2.22 to 3.12", "3.12 to 4.02", "4.02 to 4.92", "4.92 to 5.82", "5.82 to 6.72", "6.72 to 7.62"], [2, 4, 10, 29, 55, 68, 140, 359, 162, 72, 42, 24, 14, 12, 3, 4], "Count; bins in percentage points", "V4 annual_activity, month 120; matched people"]};
-const chartQuestions=["How can identical circumstances have different value?", "How wide could your financial future be?", "Does health change the value of money?", "Which outcome drives variation?", "Is your weakest outcome your best opportunity?", "How many goals can you pursue?", "Can several futures be equally defensible?", "Where should limited effort go?", "How unequal is available time?", "Where does saved time go?", "Does practice timing matter?", "Can faster work create longer waits?", "When does automation cost time?", "What happens during an outage?", "How much of a day should be productive?", "How does access differ across resources?", "Who connects otherwise distant people?", "How far can an opportunity spread?", "Can more contact coexist with loneliness?", "Is similarity the same as compatibility?", "Do interventions reinforce each other?", "How robust is your network?", "How close are you to average?", "Does confidence match accuracy?", "Can the same AI have opposite effects?", "Can convenience increase effort?", "Does experience accelerate adaptation?", "Do priorities change over time?", "Can you function without AI?", "Should you improve your weakest skill?", "Does faster learning mean better retention?", "What can you do without assistance?", "What happens when skills become abundant?", "How often did one person lead on both skill proxies?", "How far away is another career?", "What protects against bad outcomes?", "How costly is a wrong decision?", "How accurate are probabilities?", "How much does evidence change beliefs?", "When is exploration useful?", "When should you stop searching?", "What is the value of declining?", "Can a simple rule compete?", "Does searching more pay off?", "What would you trade for privacy?", "Can achievement and satisfaction diverge?", "What happens when you optimize a proxy?", "Can giving increase total value?", "Would another person choose differently?", "What does a boundary cost?", "How many different modes saved the most time?", "Which future fits your values?"];
+const researchTitles=["Same circumstances, different weighted value", "Uncertainty in ten-year wealth within each life", "Money sensitivity depends on the utility function", "Largest weight versus largest independent-input variance share", "Weakest dimension versus best feasible gain", "Best goal count with equal effort and 0.08 overhead", "Number of nondominated policies per person", "Gain from targeted versus equal effort", "Daily learning, social and leisure time", "Where released time is allocated", "Practice ranking changes with assessment timing", "Batch size and mean delay", "Setup costs spread over repeated use", "Time released during technology outages", "Preferred split of one discretionary hour", "Digital capability by resource quartile", "Sampled network betweenness from 100 sources", "Reach across repeated diffusion trials", "More contact and a larger modeled shortfall", "Nearest profile versus random compatibility", "When two improvements interact", "How much of the remaining network stays connected?", "Distance from the average profile across 14 characteristics", "Confidence minus accuracy by person", "AI-Native minus Human-led independent skill", "Time saved with increased setup and verification effort", "Experience and time to adapt", "Top priority after one change in weights", "Outage proxy scores below Human-led", "Weakest skill among maximizers, including ties", "Learning and retention endpoints", "Independent and assisted capability over time", "Capability abundance under fixed demand", "Who scored higher on both skill proxies?", "At least one occupation within a skill gap", "Tenth-percentile payoff with independent demand shocks", "Losses on unsuccessful decisions", "Calibration of all generated forecasts", "Prior belief versus updated belief", "Average reward in the original run", "Stopping rule versus accepting immediately", "Value of being able to decline", "Four prediction rules on held-out people", "Best net offer minus search cost", "Privacy valuation changes modeled choices", "Top achievers below median satisfaction proxy", "Utility lost by targeting money alone", "Net utility change from resource transfers", "When average preferences disagree", "Time forgone under a privacy boundary", "How many modes minimized time across four activities?", "V1 Adaptive minus Human-led at reference fees after ten years"];let researchData={"10": [["Learning", "Social", "Leisure"], [26.81787683477073, 26.81787683477073, 22.986751572660623], "Minutes per day", "V4 AI-First year 10; allocation shares imposed by model, not observed choices"], "49": [["Different", "Same"], [82.9, 17.1], "Percent of people", "science-batch3/results.csv; Agent uses population average weights; hypothetical equal increments"], "51": [["AI-Enabled", "AI-First", "AI-Native", "Adaptive", "Human-led"], [5.322222222222222, 25.34444444444445, 7.622222222222222, 41.455555555555556, 20.255555555555553], "Percent of 9,000 matched cases", "Integrated simulation; ex-post best policy, not a deployable choice rule; ties resolved alphabetically; distinct from original time-only optimization"], "15": [["0.00 to 6.25", "6.25 to 12.50", "12.50 to 18.75", "18.75 to 25.00", "25.00 to 31.25", "31.25 to 37.50", "37.50 to 43.75", "43.75 to 50.00", "50.00 to 56.25", "56.25 to 62.50", "62.50 to 68.75", "68.75 to 75.00", "75.00 to 81.25", "81.25 to 87.50", "87.50 to 93.75", "93.75 to 100.00"], [262, 92, 76, 57, 50, 47, 34, 46, 50, 30, 31, 36, 41, 32, 42, 74], "Count; bins in Percent allocated to productive activity", "Recalculated batch 5 two-use schedule; assumed square-root returns"], "25": [["-6.77 to -5.87", "-5.87 to -4.97", "-4.97 to -4.07", "-4.07 to -3.17", "-3.17 to -2.27", "-2.27 to -1.37", "-1.37 to -0.47", "-0.47 to 0.43", "0.43 to 1.32", "1.32 to 2.22", "2.22 to 3.12", "3.12 to 4.02", "4.02 to 4.92", "4.92 to 5.82", "5.82 to 6.72", "6.72 to 7.62"], [2, 4, 10, 29, 55, 68, 140, 359, 162, 72, 42, 24, 14, 12, 3, 4], "Count; bins in percentage points", "V4 annual_activity, month 120; matched people"]};
+const chartQuestions=["How can identical circumstances have different value?", "How wide could your financial future be?", "Does the health comparison hold savings fixed?", "Which outcome drives variation?", "Is your weakest outcome your best opportunity?", "Does equal effort change the best number of goals?", "Can several futures be equally defensible?", "How do two ways of averaging gains differ?", "How much time goes to learning, social activity and leisure?", "Where does saved time go?", "Which schedule leads at each assessment?", "Can faster work create longer waits?", "When does automation cost time?", "What happens during an outage?", "How much of a day should be productive?", "How does digital capability vary by resource group?", "Does sampling change the top network intermediaries?", "How far can an opportunity spread?", "Can contact rise alongside a larger contact shortfall?", "How does the matching rule change compatibility scores?", "Can a score ceiling reverse an interaction?", "How robust is your network?", "How close are you to average?", "How does forecast confidence compare with accuracy?", "Can the same AI have opposite effects?", "When does saving time add modeled effort?", "Does experience accelerate adaptation?", "How often does changing the weights once switch the top priority?", "How does fallback affect scores during an outage?", "When is the weakest skill the unique best choice?", "Does faster learning mean better retention?", "What can you do without assistance?", "What does an inverse pricing rule imply?", "How often did one person lead on both skill proxies?", "How does the skill-gap cutoff change matches?", "How does shared demand risk change portfolio rankings?", "How costly is a wrong decision?", "Which forecast has the lowest held-out Brier score?", "How much does evidence change beliefs?", "How much does exploration change average reward?", "When should you stop searching?", "What is the immediate payoff from refusing an offer?", "Can a simple rule compete?", "Does searching more pay off?", "What would you trade for privacy?", "How much does noise change the satisfaction comparison?", "What happens when you optimize a proxy?", "Who gains and who loses from transfers?", "Would another person choose differently?", "What does a boundary cost?", "How many different modes saved the most time?", "Can a majority gain while the mean falls?"];
 function evidenceChart(v,id){
 const NS='http://www.w3.org/2000/svg', W=600,H=300,L=65,R=20,T=18,B=65, colors=['#176653','#98621c','#346ca0','#a34f68','#6355a0','#477b38','#555','#b15c28'];
 let fig=document.createElement('figure');fig.style.margin='12px 0';let cap=document.createElement('figcaption');cap.textContent=chartQuestions[id-1];fig.append(cap);let svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img');svg.setAttribute('aria-label',v.title+'; numerical data and assumptions below');svg.style.cssText='width:100%;height:auto;background:#fff;color:#183c34;border-radius:8px';let canvas=document.createElement('div');canvas.className='chartViewport';canvas.append(svg);fig.append(canvas);
@@ -256,10 +263,27 @@ function revealResults(limit,advance){
 }
 $('jumpToPeople').onclick=()=>{let s=$('population');s.focus({preventScroll:true});s.closest('article').scrollIntoView({block:'start'})};
 let scienceReady=false;
-function renderResearch(){if(!scienceReady)return;let q=$('researchSearch').value.toLowerCase().trim(),only=$('embeddedOnly').checked,root=$('researchList');root.replaceChildren();let count=0;researchTitles.forEach((title,j)=>{let id=j+1,d=researchData[id];if((only&&!d)||!findExperiment(q,id,title))return;count++;let a=document.createElement('article');a.className='card';let h=document.createElement('h3');h.textContent=id+' · '+title;h.id='study-title-'+id;a.setAttribute('aria-labelledby',h.id);a.append(h);let p=document.createElement('p');p.textContent=d?'Available simulation data':'Loading the original results';a.append(p);if(fullEvidence[id]){let chartDetail=document.createElement("details"),chartSummary=document.createElement("summary");chartSummary.textContent="View scientific chart";chartSummary.setAttribute("aria-label","View scientific chart for experiment "+id);chartDetail.append(chartSummary,evidenceChart(fullEvidence[id],id));a.append(chartDetail);}if(d){let detail=document.createElement('details'),sum=document.createElement('summary');sum.textContent='View data and assumptions';sum.setAttribute('aria-label','View data and assumptions for experiment '+id);detail.append(sum);let t=document.createElement('table');t.style.width='100%';let cap=t.createCaption();cap.textContent=d[2];d[0].forEach((label,i)=>{let r=t.insertRow();let th=document.createElement('th');th.scope='row';th.style.textAlign='left';th.textContent=label;r.append(th);r.insertCell().textContent=Number(d[1][i]).toLocaleString('en-US',{maximumSignificantDigits:5});});detail.append(t);let src=document.createElement('p');src.textContent=d[3];detail.append(src);a.append(detail);}if(fullEvidence[id]){let b=button('Download original observation JSON',()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(fullEvidence[id],null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='experiment-'+id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});b.setAttribute('aria-label','Download original observation JSON for experiment '+id);a.append(b);}let link=document.createElement('a');link.href='https://vincebraga.github.io/the-human-equation/research/#experiment-'+id;link.target='_blank';link.rel='noopener noreferrer';
+function heldoutTable(v){
+ const table=document.createElement('table');
+ table.createCaption().textContent='Held-out Brier scores · 300 profiles · lower is better';
+ for(const [label,x] of v.heldout){
+   const tr=table.insertRow(),th=document.createElement('th');
+   th.scope='row';th.textContent=label;tr.append(th);
+   const cell=tr.insertCell();cell.textContent=x.toFixed(4);
+   const bar=document.createElement('meter');bar.min=0;bar.max=1;bar.value=x;
+   bar.setAttribute('aria-label',label+' Brier score');tr.insertCell().append(bar);
+ }
+ return table;
+}
+function renderResearch(){if(!scienceReady)return;let q=$('researchSearch').value.toLowerCase().trim(),only=$('embeddedOnly').checked,root=$('researchList');root.replaceChildren();let count=0;researchTitles.forEach((title,j)=>{let id=j+1,d=researchData[id];if((only&&!d)||!findExperiment(q,id,title))return;count++;let a=document.createElement('article');a.className='card';let h=document.createElement('h3');h.textContent=id+' · '+title;h.id='study-title-'+id;a.setAttribute('aria-labelledby',h.id);a.append(h);let p=document.createElement('p');p.textContent=d?(id===52?'Original model (v1) · Standard fees (1×) · Year 10':'Available simulation data'):'Loading the original results';a.append(p);
+if(fullEvidence[id]?.review_note){
+ const note=document.createElement('p');note.textContent=fullEvidence[id].review_note;a.append(note);
+ if(fullEvidence[id].heldout)a.append(heldoutTable(fullEvidence[id]));
+}
+if(fullEvidence[id]){let chartDetail=document.createElement("details"),chartSummary=document.createElement("summary");chartSummary.textContent="View scientific chart";chartSummary.setAttribute("aria-label","View scientific chart for experiment "+id);chartDetail.append(chartSummary,evidenceChart(fullEvidence[id],id));a.append(chartDetail);}if(d){let detail=document.createElement('details'),sum=document.createElement('summary');sum.textContent='View data and assumptions';sum.setAttribute('aria-label','View data and assumptions for experiment '+id);detail.append(sum);let t=document.createElement('table');t.style.width='100%';let cap=t.createCaption();cap.textContent=d[2];d[0].forEach((label,i)=>{let r=t.insertRow();let th=document.createElement('th');th.scope='row';th.style.textAlign='left';th.textContent=label;r.append(th);r.insertCell().textContent=Number(d[1][i]).toLocaleString('en-US',{maximumSignificantDigits:5});});detail.append(t);let src=document.createElement('p');src.textContent=d[3];detail.append(src);a.append(detail);}if(fullEvidence[id]){let b=button('Download original observation JSON',()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(fullEvidence[id],null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='experiment-'+id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});b.setAttribute('aria-label','Download original observation JSON for experiment '+id);a.append(b);}let link=document.createElement('a');link.href='https://vincebraga.github.io/the-human-equation/research/#experiment-'+id;link.target='_blank';link.rel='noopener noreferrer';
 if(id===34||id===51){let caution=document.createElement('p');caution.className='notice';caution.textContent=''+(id===34?'The chart counts 999 ordered matches. The simulation excluded one self-pair. Ties count under “Neither”.':'The chart compares time spent on four activities. The fastest approach can differ from the one that gives the best overall outcome.')+'';a.append(caution)}
 link.textContent='Open experiment '+id+' in the dashboard (new tab)';a.append(link);root.append(a)});revealResults(6,false);$('clearResearch').hidden=!q;} let fullEvidence={};
-const expectedDigest='fbc8e731cdb6a88c369b338f4595c39fe9213109bd6af6a20acc61a3968d8426';
+const expectedDigest='edf38e8737e20d68351de057cb322a9f492ddb011658eee02e2b4d2ee43ac51c';
 async function verifiedImport(bytes){
   if(!globalThis.crypto?.subtle)throw Error('Use the embedded data here. File verification needs a secure browser context.');
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -272,7 +296,7 @@ $('importEvidence').onchange=async e=>{
  const f=e.target.files[0]; if(!f)return;
  e.target.value='';
  try{
-   if(f.size!==198827)throw Error('File size differs from the reviewed observations file.');
+   if(f.size!==205271)throw Error('File size differs from the reviewed observations file.');
    await verifiedImport(await f.arrayBuffer());
  }catch(err){$('evidenceStatus').textContent='Import failed. '+err.message;}
 };
@@ -280,7 +304,7 @@ $('clearResearch').onclick=()=>{$('researchSearch').value='';renderResearch();$(
 window.addEventListener('pageshow',e=>{if(e.persisted&&!$('researchList').children.length)renderResearch()});
 $('researchSearch').oninput=renderResearch;$('embeddedOnly').onchange=renderResearch;renderResearch();
 
-function restoreEvidence(){integrate(embeddedObservations);$('evidenceStatus').textContent='52 experiments from the original 1,000-person research project. Source revision ea5a17fa6ff6.';}
+function restoreEvidence(){integrate(embeddedObservations);$('evidenceStatus').textContent='52 experiments from the original 1,000-person research project. Includes the supplementary scientific review.';}
 $('loadEvidence').onclick=restoreEvidence;
 function showProfile(){let p=populationRows.find(x=>x.person_id===$('population').value);let root=$('populationProfile');root.replaceChildren();let t=document.createElement('table');t.style.width='100%';for(const [k,v] of Object.entries(p)){let r=t.insertRow(),h=document.createElement('th');h.scope='row';h.style.textAlign='left';h.textContent=k.replaceAll('_',' ');r.append(h);r.insertCell().textContent=/\.\d{4,}/.test(v)?String(Number(Number(v).toFixed(3))):v;}root.append(t)}
 
@@ -330,32 +354,252 @@ function discoverySections(){
   ...lives.filter(k=>choiceOf(k)!==null||noteOf(k)||(k===person&&selected.length)).map(k=>storySection(k)),
   ...lives.filter(k=>plan(k).some(Number)).map(k=>allocationSection(k))];
 }
+// Generate a snapshot of exactly the sections shown. No file leaves this page on opening the preview.
+function openStorySave(asImage,sections,trigger){
+ const box=$('storySave'),sheet=$('storySheet'),copy=$('storyCopy'),link=$('storyLink'),switcher=$('storySwitch');
+ const picture=$('storyPicture'),scroll=$('storyScroll'),words=$('storyWords'),status=$('storyMessage'),hint=$('storySaveHint');
+ if(box.open)return;
+ let active=true,url=null,mode=0;
+ function message(value){
+  if(!active)return;
+  status.textContent=value;
+  requestAnimationFrame(()=>{if(active&&status.textContent===value)status.scrollIntoView({block:'nearest'})});
+ }
+ function reset(){
+  mode++;
+  picture.onerror=null;picture.removeAttribute('src');words.value='';
+  link.removeAttribute('href');link.removeAttribute('download');
+  sheet.onclick=copy.onclick=link.onclick=switcher.onclick=null;
+  sheet.hidden=copy.hidden=link.hidden=switcher.hidden=words.hidden=scroll.hidden=true;
+  sheet.disabled=copy.disabled=false;
+  status.textContent='';
+  if(url){
+   const old=url;url=null;
+   // Give an in-progress browser download time to read the file after the dialog closes.
+   setTimeout(()=>URL.revokeObjectURL(old),60000);
+  }
+ }
+ function cleanup(){
+  if(!active)return;
+  active=false;reset();
+  window.removeEventListener('hashchange',close);
+  document.removeEventListener('keydown',escape);
+  $('storyClose').onclick=box.onclose=null;
+  if(trigger?.isConnected&&!$('summary').hidden)trigger.focus({preventScroll:true});
+ }
+ function close(){
+  if(typeof box.close==='function')box.close();
+  else{box.removeAttribute('open');cleanup()}
+ }
+ function escape(e){if(e.key==='Escape'){e.preventDefault();close()}}
+ function prepare(image){
+  reset();
+  const current=mode,valid=()=>active&&current===mode;
+  const extension=image?'png':'txt',name='the-human-equation-my-story.'+extension;
+  const fallback=image?'Press and hold the picture for save options.':'Copy the text into Notes or download the TXT file.';
+  $('storySaveTitle').textContent=image?'Save as image':'Save as text';
+  const useText=()=>{
+   switcher.hidden=false;
+   switcher.onclick=()=>{prepare(false);$('storyClose').focus({preventScroll:true});box.scrollTop=0};
+  };
+  let data;
+  if(image){
+   useText();
+   try{
+    data=brand.image('My story',sections);
+    if(data.type!=='image/png'||!data.size)throw Error('Empty picture');
+    url=URL.createObjectURL(data);
+   }catch{
+    hint.textContent='This browser couldn’t make the picture. Choose Use text instead to keep your full story.';
+    return;
+   }
+   picture.onerror=()=>{
+    if(!valid())return;
+    scroll.hidden=true;
+    hint.textContent='The picture preview couldn’t open. Try the PNG download or use text instead.';
+   };
+   picture.src=url;scroll.hidden=false;scroll.scrollTop=0;
+  }else{
+   const value=brand.text('My story',sections);
+   words.value=value;words.hidden=false;words.scrollTop=0;
+   copy.hidden=false;
+   copy.onclick=async()=>{
+    if(!valid()||copy.disabled)return;
+    copy.disabled=true;
+    try{
+     await navigator.clipboard.writeText(value);
+     if(valid())message('Copied. Paste your story into Notes or another app.');
+    }catch{
+     if(valid()){
+      words.focus();words.select();words.setSelectionRange(0,words.value.length);
+      message('Use Copy on the selected text, then paste it into Notes.');
+     }
+    }finally{if(valid())copy.disabled=false}
+   };
+   try{
+    data=new Blob([value],{type:'text/plain'});
+    url=URL.createObjectURL(data);
+   }catch{
+    hint.textContent='Use Copy text or select the text above and copy it into Notes.';
+    return;
+   }
+  }
+  link.href=url;link.download=name;link.hidden=false;
+  link.textContent=image?'Download PNG':'Download TXT';
+  link.onclick=()=>message('Download requested. Check Files or Downloads. '+fallback);
+  let payload;
+  try{
+   payload={files:[new File([data],name,{type:data.type})]};
+   sheet.hidden=typeof navigator.share!=='function'||(typeof navigator.canShare==='function'&&!navigator.canShare(payload));
+  }catch{sheet.hidden=true}
+  if(sheet.hidden){
+   hint.textContent=image?'Press and hold the picture to save it, or download the PNG.':'Copy your story into Notes, or download the TXT file and check Files or Downloads.';
+   return;
+  }
+  hint.textContent=image?'On iPhone, open the share sheet and choose Save Image to keep a copy in Photos.':'On iPhone, open the share sheet, choose Save to Files, then choose a folder and tap Save.';
+  sheet.onclick=async()=>{
+   if(!valid()||sheet.disabled)return;
+   sheet.disabled=true;
+   status.textContent='Opening the share sheet… If it doesn’t appear, '+(image?'press and hold the picture.':'use Copy text.');
+   try{
+    // Invoke Web Share on the tap itself. The file is already prepared.
+    await navigator.share(payload);
+    if(valid())message(image?'If you chose Save Image, check Photos for your story.':'If you chose Save to Files, check the folder you picked.');
+   }catch(e){
+    if(valid())message(e?.name==='AbortError'?'Sharing stopped. You can try again or use the options above.':'The share sheet couldn’t open. '+fallback);
+   }finally{if(valid())sheet.disabled=false}
+  };
+ }
+ box.onclose=cleanup;$('storyClose').onclick=close;
+ window.addEventListener('hashchange',close);
+ prepare(asImage);
+ if(typeof box.showModal==='function')box.showModal();
+ else{
+  box.setAttribute('open','');box.setAttribute('role','dialog');
+  document.addEventListener('keydown',escape);$('storyClose').focus();
+ }
+ box.scrollTop=0;
+}
+
 function showDiscovery(){
  const sections=discoverySections(),empty=!sections.length,story=myStory();
+ $('summaryExport').onclick=()=>openStorySave(true,sections,$('summaryExport'));
+ $('summaryText').onclick=()=>openStorySave(false,sections,$('summaryText'));
  brand.show($('discoverySummary'),sections);
  if(story){
   const figure=document.createElement('img');figure.dataset.art=story.card;figure.alt=story.caption+', illustrated card';figure.width=1080;figure.height=1350;figure.className='storyCard';
-  $('discoverySummary').firstElementChild.prepend(figure);fillArt($('discoverySummary'));
+  const share=button('Share card',()=>openCardShare(story.card));
+  share.className='primary storyShare';
+  const tools=document.createElement('div');tools.className='storyPicture';tools.append(figure,share);
+  $('discoverySummary').firstElementChild.prepend(tools);fillArt($('discoverySummary'));
  }
  $('summaryEmpty').hidden=!empty;$('summaryTools').hidden=empty;
  $('planStory').hidden=!story;if(story){$('planStory').textContent='Plan a week around '+story.picks[0]+' →';$('planStory').onclick=()=>startWeek(story.picks)}
 }
 $('finishDiscovery').onclick=()=>{location.hash='summary'};
-$('summaryExport').onclick=()=>brand.saveImage('my-story','My story',discoverySections());
-$('summaryText').onclick=()=>brand.saveText('my-story','My story',discoverySections());
 
 // Field guide: the same 28 profiles the quiz uses.
 heProfiles.forEach((x,n)=>{
  const card=document.createElement('article');card.className='card pcard';
  card.innerHTML='<img width="1080" height="860" alt="" data-art="'+n+'"><small>'+x.picks.join(' + ')+'</small><h3>'+x.name+'</h3><p>'+x.quote+'</p><details><summary>More<span class="sr"> about '+x.name+'</span></summary><p>'+x.story+'</p><dl><dt>Worth noticing</dt><dd>'+x.notice+'</dd><dt>Try this week</dt><dd>'+x.step+'</dd><dt>You &amp; AI</dt><dd>'+x.ai+'</dd></dl></details>';
  const plan=button('Plan a week around this →',()=>startWeek(x.picks)),save=button('Save card ↓',()=>{const text=save.firstChild;if(!saveCard(n)){text.textContent=document.documentElement.dataset.ready?'Card did not load. Save My Story before reloading.':'Still loading, try again';setTimeout(()=>text.textContent='Save card ↓',2500)}});
- plan.className='primary';for(const b of [plan,save]){const more=document.createElement('span');more.className='sr';more.textContent=' ('+x.name+')';b.append(more)}
- const row=document.createElement('div');row.className='row';row.append(plan,save);card.querySelector('details').append(row);
+ const share=button('Share image',()=>openCardShare(n));
+ plan.className='primary';for(const b of [plan,save,share]){const more=document.createElement('span');more.className='sr';more.textContent=' ('+x.name+')';b.append(more)}
+ const row=document.createElement('div');row.className='row';row.append(plan,save,share);if(navigator.maxTouchPoints>0)save.hidden=true;card.querySelector('details').append(row);
  $(n<7?'gallerySeven':'galleryBlends').append(card);
 });
 function saveCard(n){
+ if(navigator.maxTouchPoints>0){openCardShare(n);return true}
  const art=window.artFiles[n];if(!art)return false;
  brand.download(new Blob([Uint8Array.from(atob(art),c=>c.charCodeAt(0))],{type:'image/png'}),heProfiles[n].name.toLowerCase().replaceAll(' ','-')+'.png');return true;
 }
 window.saveCard=saveCard;
+
+// Keep the dialog in the main page, even for a button inside the quiz frame.
+// Make the native request directly on a fresh tap, with just one PNG.
+function openCardShare(n){
+ const dialog=$('cardShare'),image=$('sharePreview'),native=$('openSheet'),save=$('saveImage'),status=$('shareStatus');
+ if(dialog.open||!heProfiles[n])return;
+ const art=window.artFiles[n],name=heProfiles[n].name;
+ const zoom=$('viewCard'),hint=$('photosHint'),hold=$('holdHelp');
+ const manual='Press and hold the picture for save options, or download the PNG and check Files or Downloads.';
+ const origin=document.activeElement;
+ const trigger=origin===$('profileFrame')?origin.contentDocument.activeElement:origin;
+ $('cardName').textContent=name;
+ image.hidden=!art;image.removeAttribute('src');image.alt=name+' illustrated card';
+ save.removeAttribute('href');zoom.hidden=!art;hint.hidden=hold.hidden=true;
+ function enlarge(value){
+  dialog.classList.toggle('largeCard',value);
+  hold.hidden=!value;
+  zoom.textContent=value?'Back to save options':'View larger picture';
+  zoom.setAttribute('aria-expanded',String(value));
+  if(value)dialog.insertBefore(zoom,image);else dialog.insertBefore(zoom,status);
+  dialog.scrollTop=0;
+ }
+ enlarge(false);
+ native.hidden=true;native.disabled=false;save.hidden=!art;
+ status.textContent='';
+ let active=true;
+ function close(){
+  if(typeof dialog.close==='function')dialog.close();
+  else{dialog.removeAttribute('open');cleanup()}
+ }
+ function cleanup(){
+  active=false;
+  document.removeEventListener('keydown',escape);
+  window.removeEventListener('hashchange',close);
+  image.removeAttribute('src');
+  enlarge(false);save.removeAttribute('href');save.removeAttribute('download');
+  native.onclick=save.onclick=zoom.onclick=$('closeShare').onclick=dialog.onclose=null;
+  if(trigger?.isConnected)trigger.focus({preventScroll:true});
+ }
+ function escape(e){if(e.key==='Escape'){e.preventDefault();close()}}
+ $('closeShare').onclick=close;dialog.onclose=cleanup;
+ window.addEventListener('hashchange',close);
+ if(!art){
+  status.textContent=document.documentElement.dataset.ready?'This card did not load. Save My Story before reloading.':'The card is still loading. Close this menu and try again in a moment.';
+ }else{
+  image.src='data:image/png;base64,'+art;
+  // A user-activated link requests a file. Only the user can verify where it landed.
+  save.download='the-human-equation-'+name.toLowerCase().replaceAll(' ','-')+'.png';
+  // The hosted build provides normal same-origin PNGs for download managers.
+  // The local single-file copy can always use the embedded picture.
+  save.href=location.protocol.startsWith('http')&&navigator.onLine!==false
+   ?'./cards/'+String(n+1).padStart(2,'0')+'.png':image.src;
+  save.onclick=()=>{
+   if(navigator.onLine===false)save.href=image.src;
+   status.textContent='Download requested. Check Files or Downloads. If you can’t find it, press and hold the picture.';
+   requestAnimationFrame(()=>{if(active)status.scrollIntoView({block:'nearest'})});
+  };
+  zoom.onclick=()=>{
+   enlarge(zoom.getAttribute('aria-expanded')!=='true');
+   zoom.focus({preventScroll:true});
+  };
+  try{
+   const file=new File([Uint8Array.from(atob(art),c=>c.charCodeAt(0))],name.toLowerCase().replaceAll(' ','-')+'.png',{type:'image/png'});
+   const payload={files:[file]};
+   native.hidden=typeof navigator.share!=='function'||(typeof navigator.canShare==='function'&&!navigator.canShare(payload));
+   native.onclick=async()=>{
+    if(native.disabled||!active)return;
+    native.disabled=true;
+    status.textContent='Opening the share sheet… If it doesn’t appear, press and hold the picture.';
+    try{
+     await navigator.share(payload);
+     if(active)status.textContent='Share sheet closed. If you chose Save Image, check Photos.';
+    }catch(error){
+     if(active)status.textContent=error?.name==='AbortError'?'Sharing stopped. You can try again or save the image.':'The share sheet couldn’t open. '+manual;
+    }finally{if(active)native.disabled=false}
+   };
+  }catch{native.hidden=true}
+  hint.hidden=native.hidden;
+  if(native.hidden)status.textContent='This browser can’t share pictures directly. '+manual;
+ }
+ if(typeof dialog.showModal==='function')dialog.showModal();
+ else{
+  dialog.setAttribute('open','');dialog.setAttribute('role','dialog');
+  document.addEventListener('keydown',escape);$('closeShare').focus();
+ }
+ dialog.scrollTop=0;
+}
+window.openCardShare=openCardShare;
 render();renderAI();route();

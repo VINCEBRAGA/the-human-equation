@@ -20,7 +20,7 @@ const picture=(n,cls='scene')=>`<img class="${cls}" width="1080" height="${cls==
 function home(){mode='home';draw(`<section><div><small>7 profiles · 21 blends</small><h1>What do you make time for?</h1><p>A free evening. A little extra cash. A day with no plans. Find out what you keep choosing when you can’t have it all.</p><button class=go onclick="quiz(0)">${answers.length?'Pick up where I left off':'Find my profile'} →</button></div>${picture(0)}</section><p>Seven choices. About two minutes. Go with what you’d really do, even if it’s staying in your pajamas.</p>`)}
 // Changing an answer clears the old result. Looking back at an answer keeps it.
 function pick(n,id){if(answers[n]!==undefined&&answers[n]!==id){second=null;if(!first&&story){story=null;parent.forgetProfile?.()}}answers[n]=id;n===6?finish():quiz(n+1)}
-function quiz(n){mode='quiz';current=n;let [q,...opts]=questions[n];draw(`<article><small>${first?'Player two · ':''}Choice ${n+1} of 7</small><progress aria-label="Profile quiz progress" aria-valuetext="Question ${n+1} of 7" value="${n+1}" max="7"></progress><h1><span class="sr">Question ${n+1} of 7. </span>${q}</h1>${opts.map(([id,t],j)=>`<button class=option aria-pressed="${answers[n]===id}" onclick="pick(${n},${id})"><i aria-hidden="true">${'ABC'[j]}</i>${t}</button>`).join('')}<button class=plain onclick="${n?'quiz('+(n-1)+')':first?'handoff()':'home()'}">← Back</button></article>`)}
+function quiz(n){mode='quiz';current=n;let [q,...opts]=questions[n];draw(`<article><small>${first?'Player two · ':''}Choice ${n+1} of 7</small><progress aria-label="Profile quiz progress" aria-valuetext="Question ${n+1} of 7" value="${n+1}" max="7"></progress><h1><span class="sr">Question ${n+1} of 7. </span>${q}</h1>${opts.map(([id,t],j)=>`<button class=option aria-pressed="${answers[n]===id}" onclick="pick(${n},${id})"><i aria-hidden="true">${'ABC'[j]}</i><span>${t}${answers[n]===id?'<span class="selected" aria-hidden="true">✓ Selected</span>':''}</span></button>`).join('')}<button class=plain onclick="${n?'quiz('+(n-1)+')':first?'handoff()':'home()'}">← Back</button></article>`)}
 const tally=()=>profiles.map((_,i)=>answers.filter(x=>x===i).length)
 function leaders(){let t=tally();return t.flatMap((v,i)=>v===Math.max(...t)?[i]:[])}
 function runners(i){let t=tally().map((v,k)=>k===i?-1:v);return t.flatMap((v,k)=>v===Math.max(...t)?[k]:[])}
@@ -40,12 +40,12 @@ function gallery(){if(mode==='gallery')return;mode='gallery';draw(`<nav><small>F
 document.querySelector('header button').addEventListener('click',()=>{if(mode!=='gallery'&&mode!=='preview')saved=mode},true)
 function resume(){({compare,handoff,home,tie:finish,result:()=>result(last)}[saved]||(()=>quiz(current)))()}
 const boxes=x=>`<div class=grid>${[['Worth noticing',x.notice],['Try this week',x.step],['You & AI',x.ai]].map(([k,t])=>`<div class=box><small>${k}</small><p>${t}</p></div>`).join('')}</div>`
-function cardActions(n,extra=''){return `<div class="actions"><button onclick="keepCard(${n})">Save card ↓</button><button onclick="sendCard(${n})">Share card</button>${extra}</div><p id="notice" role="status">Sharing sends only the picture. Your answers stay here.</p>`}
+function cardActions(n,extra=''){const touch=navigator.maxTouchPoints>0;return `<div class="actions"><button style="${touch?'display:none':''}" onclick="keepCard(${n})">Save card ↓</button><button onclick="parent.openCardShare(${n})">Share card</button>${extra}</div><p id="notice" role="status">${touch?'Tap Share card to save or share the picture.':'Sharing sends only the picture.'} Your answers stay here.</p>`}
 function result(i,preview=false){
  if(!preview){last=i;mode='result';const ids=runners(i);if(!ids.includes(second))second=ids.length>1?null:ids[0]}else mode='preview'
  const x=profiles[i],n=preview?i:cardID(i,second),picks=answers.flatMap((v,j)=>v===i?[questions[j].slice(1).find(o=>o[0]===i)[1]]:[]),others=[...new Set(answers)].filter(v=>v!==i).map(v=>profiles[v].picks[0].toLowerCase())
  if(!preview&&!first)remember(i)
- draw(`<div class="printbrand">${logo}The Human Equation</div><section class="hero"><div><small>${preview?'Field guide':'Your profile today'} · ${x.picks[0]}</small><h1>${x.name}</h1><h2>${x.quote}</h2><p>${x.story}</p></div>${picture(n,'postcard')}</section>
+ draw(`<div class="printbrand">${logo}The Human Equation</div><section class="hero"><div><small>${preview?'Field guide':'Your profile today'} · ${x.picks[0]}</small><h1>${x.name}</h1><h2>${x.quote}</h2><p>${x.story}</p><p>This profile is for reflection only. It cannot diagnose you or predict your behavior.</p></div>${picture(n,'postcard')}</section>
 ${cardActions(n,n===i?'':'<button onclick="keepCard('+i+')">Save '+x.name+' instead</button>')}
 ${preview?boxes(x):`${first?'':'<div class="next"><button class=go onclick="parent.startWeek(priorities())">Plan one small change →</button><button onclick="parent.location.hash=&quot;summary&quot;">See my story</button><p>Your profile is in My Story until you refresh or clear the quiz.</p></div>'}
 ${blend(i)}
@@ -60,15 +60,7 @@ function choose(j){second=j;result(last);const r=document.querySelector('#reveal
 async function shareText(){let x=heProfiles[cardID(last,second)],s='My Human Equation today: '+x.name+'. '+x.quote+' What would you make time for?';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied. '+s}catch{m.textContent='Copy this to share it. '+s}}
 const waiting=()=>parent.document.documentElement.dataset.ready?'This card did not load. Save My Story before reloading the page.':'The card is still loading. Try again in a moment.'
 function keepCard(n){if(!parent.saveCard?.(n))document.querySelector('#notice').textContent=waiting()}
-async function sendCard(n){
- const note=document.querySelector('#notice'),art=artFiles[n]
- if(!art)return void(note.textContent=waiting())
- try{
- let files=[new File([Uint8Array.from(atob(art),ch=>ch.charCodeAt(0))],heProfiles[n].name.toLowerCase().replaceAll(' ','-')+'.png',{type:'image/png'})]
- if(!navigator.canShare?.({files}))throw Error()
- await navigator.share({files})
- }catch(e){if(e.name!=='AbortError')note.textContent='This browser can’t share pictures directly. Save the card, then attach it in your favorite app.'}
-}
+
 function line(a,j){return questions[j].slice(1).find(o=>o[0]===a[j])[1]}
 // Two people, one device. Player one's result stays in My Story and can be restored.
 function saveFirst(){first={a:answers.slice(),i:last,s:second};answers.length=0;second=null;current=0;handoff()}
@@ -80,4 +72,9 @@ function compare(){mode='compare';let same=answers.filter((v,j)=>v===first.a[j])
 draw(`<article><small>Two people · seven choices</small><h1>${same===7?'Seven for seven!':same===0?'Different every time!':same+' of 7 in common'}</h1><h2>${label(first.i,first.s)} &amp; ${label(last,second)}</h2><p>${same===7?'Which choice was easy for one of you and a toss-up for the other?':'Pick one difference. Before you explain your own answer, try guessing what made the other person choose theirs.'}</p>
 ${answers.map((v,j)=>`<div class="box pairrow"><small>${v===first.a[j]?'Same pick':'Different picks'} · ${j+1}</small><h2>${questions[j][0]}</h2>${v===first.a[j]?line(answers,j):`<b>Player one</b><p>${line(first.a,j)}</p><b>Player two</b><p>${line(answers,j)}</p>`}</div>`).join('')}<nav><button onclick="result(last)">Player two’s result</button><button class=go onclick="restoreFirst()">Finish, back to player one</button><button class=plain onclick="resetAll()">Clear both</button></nav></article>`)}
 quiz(0)
-new ResizeObserver(()=>{if(document.body.offsetWidth)frameElement.style.height=(document.body.offsetHeight+10)+'px'}).observe(document.body)
+// Resize the containing frame on the next paint, outside the observer's delivery cycle.
+new ResizeObserver(()=>requestAnimationFrame(()=>{
+ if(!document.body.offsetWidth)return
+ const height=(document.body.offsetHeight+10)+'px'
+ if(frameElement.style.height!==height)frameElement.style.height=height
+})).observe(document.body)
