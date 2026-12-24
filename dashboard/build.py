@@ -33,7 +33,7 @@ def scenarios(name, size):
             if label.endswith('_outage0.04_access1'):
                 width=abs(gap)*40
                 left=50-width if gap<0 else 50
-                color='#99482d' if gap<0 else '#176653'
+                color='#7A5F33' if gap<0 else '#183C34'
                 bars+=f'<div class="delta"><strong>{fee[3:]}×</strong><div class="track"><i style="left:{left}%;width:{width}%;background:{color}"></i></div><span>{gap:+.3f}</span><span>{wins:.1f}%</span></div>'
             label=f'{fee[3:]}× fees · {float(outage[6:]):.0%} outage · {float(access[6:]):.0%} of baseline access'
         table+=f'<tr><th scope="row">{escape(label.replace("_"," "))}</th><td>{gap:+.4f}</td><td>{wins:.1f}%</td><td>{escape(best)}</td></tr>'

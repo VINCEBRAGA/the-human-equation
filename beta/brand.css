@@ -26,3 +26,19 @@ footer p + p {margin-top:8px}
   .landscape {min-height:820px;padding-bottom:400px;background-image:linear-gradient(180deg,#183C34 0%,#183C34 41%,#183C34b3 54%,transparent 74%),url(assets/crossroads.webp);background-size:auto,auto 60%}
   .landscape p {max-width:none}
 }
+/* Reading and touch comfort, from iPhone review */
+h1,h2,footer p {text-wrap:balance}
+.nobreak {white-space:nowrap}
+.card h3,#topics h3,#researchList h3 {font:normal 24px/1.25 Georgia,serif;letter-spacing:-.02em}
+.card > :first-child {margin-top:0}
+.card > :last-child {margin-bottom:0}
+.view > .btn {margin:0 8px 12px 0}
+input,select,textarea,#lens input,#lens select,#week input,#week select {font-weight:400}
+@media(max-width:760px) {
+  .pair08 {gap:16px}
+  #lens .trio select {font-size:16px;min-height:44px;padding:8px 10px}
+}
+@media(max-width:540px) {
+  #lens .trio {grid-template-columns:1fr;gap:8px}
+  #lens .trio label {display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:0}
+}
