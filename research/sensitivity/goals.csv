@@ -1,0 +1,7 @@
+curve,budget,equal_median,free_median,fewer,more,changed,mean_gain
+exponential,0.5,1,1,0,0,0,0
+exponential,1,2,2,0,89,89,0.00062156997439357
+exponential,2,2,3,0,234,234,0.0053025641413307
+log,0.5,1,1,0,0,0,1.4849232954361e-18
+log,1,1,1,0,43,43,0.00016643125867363
+log,2,2,2,0,231,231,0.0035737807776997
