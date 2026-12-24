@@ -5,6 +5,9 @@ main button,main a{max-width:100%}button{min-height:46px}
 footer summary{padding:12px 0;margin:0;min-height:44px;box-sizing:border-box}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :focus-visible{outline:3px solid #7A5F33;outline-offset:3px}
+.option[aria-pressed=true]{border-color:#183C34;box-shadow:inset 0 0 0 2px #183C34}
+.option .selected{display:block;font-weight:700;font-size:.9em}
+@media (forced-colors:active){.option[aria-pressed=true]{border:3px solid ButtonText}}
 .option:focus-visible{outline:4px solid #7A5F33;outline-offset:2px}
 section :focus-visible{outline-color:#F5F1E8}
 header b svg{color:#7A5F33;vertical-align:-4px;margin-right:6px;width:20px}
