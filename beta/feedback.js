@@ -1,66 +1,75 @@
-// Use a fixed destination. Never put feedback or other page state in a URL.
+// Keep drafts in memory. Only an explicit send contacts the inbox.
 (() => {
   const panel = document.getElementById('visitorFeedback');
-  const draft = panel.querySelector('#feedbackText');
-  const error = panel.querySelector('#feedbackError');
-  const status = panel.querySelector('#feedbackStatus');
-  const next = panel.querySelector('#feedbackNext');
-  const copy = panel.querySelector('#feedbackCopy');
-  const select = panel.querySelector('#feedbackSelect');
-  let revision = 0;
-
+  if (!panel || panel.dataset.ready) return;
+  const byId = id => panel.querySelector('#'+id);
+  const draft = byId('feedbackText'), send = byId('feedbackSend');
+  const clear = byId('feedbackClear'), status = byId('feedbackStatus');
+  const error = byId('feedbackError'), backup = byId('feedbackBackup');
+  const endpoint = panel.dataset.inbox || '/api/feedback';
+  let pending = false, receipt = '', previous = '';
   function reset() {
-    revision++;
     draft.removeAttribute('aria-invalid');
     error.textContent = '';
     status.textContent = '';
-    select.hidden = true;
-    next.hidden = true;
+    backup.hidden = true;
   }
-
   draft.addEventListener('input', reset);
-  function selectText() {
-    draft.focus();
-    draft.select();
-  }
-  select.addEventListener('click', selectText);
-  panel.querySelector('#feedbackClear').addEventListener('click', () => {
-    draft.value = '';
+  clear.addEventListener('click', () => {
+    if (pending) return;
+    draft.value = previous = receipt = '';
     reset();
     draft.focus();
-    status.textContent = 'Draft cleared. This leaves your clipboard unchanged.';
+    status.textContent = 'Draft cleared.';
   });
-
-  copy.addEventListener('click', async () => {
+  send.addEventListener('click', async () => {
+    if (pending) return;
     reset();
-    const text = draft.value.trim();
-    if (!/[\p{L}\p{N}]/u.test(text) || /^page:\s*what i expected:\s*what could improve:$/i.test(text)) {
+    const message = draft.value.trim();
+    if (!/[\p{L}\p{N}]/u.test(message) || /^page:\s*what i expected:\s*what could improve:$/i.test(message) || message.length > 1200) {
       draft.setAttribute('aria-invalid', 'true');
-      error.textContent = 'Please write a few words about what you noticed on the site.';
+      error.textContent = 'Please write a few words about the site, up to 1,200 characters.';
       draft.focus();
       return;
     }
-
-    const current = revision;
-    copy.disabled = true;
+    pending = true;
+    draft.readOnly = clear.disabled = send.disabled = true;
+    send.textContent = 'Sending…';
+    status.textContent = 'Sending your feedback…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      await navigator.clipboard.writeText(text);
-      if (current !== revision) return;
-      status.textContent = 'Copied. Nothing has been posted. Thank you for taking the time to write.';
+      if (!receipt || message !== previous) {
+        receipt = crypto.randomUUID();
+        previous = message;
+      }
+      const response = await fetch(endpoint, {
+        method: 'POST', headers: {'Content-Type':'text/plain;charset=UTF-8'},
+        credentials: panel.dataset.inbox ? 'omit' : 'same-origin', redirect:'error', referrerPolicy:'no-referrer',
+        body: JSON.stringify({message,receipt}), signal: controller.signal
+      });
+      if (response.status === 429) {
+        status.textContent = '';
+        error.textContent = 'The inbox is busy. Your draft is here. Please try again later.';
+        return;
+      }
+      if (!response.ok) throw new Error();
+      const ack = await response.json();
+      if (ack.received !== true || ack.receipt !== receipt) throw new Error();
+      draft.value = previous = receipt = '';
+      status.textContent = 'Feedback received. Thank you for helping shape The Human Equation.';
+      status.focus();
     } catch {
-      if (current !== revision) return;
-      selectText();
-      status.textContent = 'Automatic copying is unavailable. Select your feedback and choose Copy. Nothing has been posted.';
+      status.textContent = '';
+      error.textContent = 'We couldn’t confirm delivery. Your draft is still here. Please try again.';
+      backup.hidden = false;
     } finally {
-      copy.disabled = false;
+      clearTimeout(timeout);
+      draft.readOnly = clear.disabled = send.disabled = pending = false;
+      send.textContent = 'Send feedback';
     }
-    select.hidden = false;
-    next.hidden = false;
   });
-
-  // If this script is unavailable, the public form still works on its own.
-  next.hidden = true;
-  panel.querySelector('#feedbackHelp').textContent =
-    'Want to share it? Paste your feedback into the GitHub form and review it before you choose Submit.';
-  panel.querySelector('#feedbackDraft').hidden = false;
+  panel.dataset.ready = 'true';
+  byId('feedbackDraft').hidden = false;
+  backup.hidden = true;
 })();
