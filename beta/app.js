@@ -199,9 +199,11 @@ function allocationSection(){
  const p=people[person],a=plan(),left=limit()-a.reduce((x,y)=>x+y,0);
  return {kicker:'Explore Life · A fictional plan',title:'How '+p.name+' could share '+amount(limit()),rows:[...p.choices.map((c,i)=>[c[0],a[i]?amount(a[i])+'. '+c[3]:'']),['Left open',left?amount(left):''],['An assumption',extras[person]?'Includes '+amount(budgets[person][3])+' that AI might free up. This is a what-if, not a measured effect.':'']]};
 }
+let profileSummary=null;
+window.setProfile=section=>{profileSummary=section;if(!$('summary').hidden)showDiscovery()};
 function discoverySections(){
  const story=decision!==null||selected.length||$('reflection').value.trim();
- return [...(story?[storySection()]:[]),...(plan().some(Number)?[allocationSection()]:[]),...checkin.summary(),...weekly.summary()];
+ return [...(profileSummary?[profileSummary]:[]),...(story?[storySection()]:[]),...(plan().some(Number)?[allocationSection()]:[]),...checkin.summary(),...weekly.summary()];
 }
 function showDiscovery(){
  const sections=discoverySections(),empty=!sections.length;

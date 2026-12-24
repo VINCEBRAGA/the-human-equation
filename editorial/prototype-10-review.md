@@ -37,4 +37,6 @@ The static check compares all three data payloads with the pinned HTML, the CSV 
 
 The crossroads scene is an AI-generated illustration in photographic style. The friends photograph is a local copy from [Unsplash](https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1000&q=85) under the [Unsplash license](https://unsplash.com/license). Confirm rights and any required releases for the intended public use before launch. Existing artwork remains unchanged.
 
+**Update, 24 December 2026:** the founder states that the crossroads image (`beta/assets/crossroads.webp`) was created with ChatGPT. Under [OpenAI's Terms of Use](https://openai.com/policies/row-terms-of-use/) effective 1 January 2026, users own their output as between them and OpenAI, where the law allows. Similar output may be generated for others, and output must not be presented as human-made. The account type and creation date are not recorded here. This note is not legal advice.
+
 Request a separate scientific reviewer and accessibility reviewer before founder sign-off. If a regression is found, retain the current beta and revise the branch. For rollback after a future merge, revert the full change including packaging and checksums together.
