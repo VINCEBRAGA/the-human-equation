@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%23183C34'/%3E%3Cg fill='none' stroke='%23C1A16D' stroke-width='2.4'%3E%3Ccircle cx='22' cy='13' r='4' fill='%23C1A16D'/%3E%3Cpath d='M4 21Q20 19 28 41M42 20Q30 19 22 29'/%3E%3C/g%3E%3C/svg%3E">
 <script>window.artFiles=[];</script>
 <link rel="stylesheet" href="base.css?v=11">
-<link rel="stylesheet" href="discovery.css?v=11">
+<link rel="stylesheet" href="discovery.css?v=12">
 <link rel="stylesheet" href="brand.css?v=11">
 </head><body><a class="skip" href="#main">Skip to content</a><header>
 <nav aria-label="Primary">
@@ -99,11 +99,45 @@
 &lt;header&gt;&lt;b&gt;&lt;svg viewBox=&quot;0 0 44 44&quot; aria-hidden=&quot;true&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot;&gt;&lt;circle cx=&quot;22&quot; cy=&quot;22&quot; r=&quot;20&quot;/&gt;&lt;circle cx=&quot;22&quot; cy=&quot;13&quot; r=&quot;4&quot; fill=&quot;currentColor&quot; stroke=&quot;none&quot;/&gt;&lt;path d=&quot;M2 20Q20 19 28 41M6 33Q12 32 15 41M42 20Q30 19 22 29M39 32Q31 33 28 40&quot;/&gt;&lt;/svg&gt;My profile&lt;/b&gt;&lt;button class=plain onclick=&quot;gallery()&quot;&gt;Meet the 7 profiles&lt;/button&gt;&lt;/header&gt;&lt;main&gt;&lt;/main&gt;
 &lt;footer&gt;For reflection, just for you. No sign-up, no tracking.
 &lt;details&gt;&lt;summary&gt;How your result works&lt;/summary&gt;Each of the seven priorities appears three times across the questions. Every choice adds one point to one priority. The most frequent leads your profile and the runner-up makes your blend. If there’s a tie, you decide. The stories are creative interpretations, not a validated personality test or a prediction. Your answers stay in this tab and disappear when you refresh.&lt;/details&gt;&lt;/footer&gt;
-&lt;script src=&quot;profiles-data.js?v=11&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=11&quot;&gt;&lt;/script&gt;&lt;/html&gt;
+&lt;script src=&quot;profiles-data.js?v=11&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=12&quot;&gt;&lt;/script&gt;&lt;/html&gt;
 "></iframe></section><section hidden class="view" id="profiles"><div class="eyebrow">The Human Equation · Field guide</div><h1>Which one sounds like you?</h1><p>Seven ways to spend your time, and 21 blends where two meet. Open one that catches your eye.</p><div class="row"><a href="#profile" class="btn primary">Find my profile →</a><a href="#blends" class="btn" onclick="event.preventDefault();document.getElementById('blends').scrollIntoView();document.getElementById('blends').focus({preventScroll:true})">See the 21 blends ↓</a></div><h2>Seven profiles</h2><div class="gallery" id="gallerySeven"></div><h2 id="blends" tabindex="-1">When two priorities meet</h2><div class="gallery" id="galleryBlends"></div></section></main><footer><strong>One life. A thousand possibilities.</strong><p>Explore, reflect and discover. Not a prediction of your future.</p><p>Public beta 11 · Fictional lives · <a href="https://github.com/VINCEBRAGA/the-human-equation/blob/main/SCIENTIFIC-LIMITATIONS.md" target="_blank" rel="noopener noreferrer">Scientific limitations (new tab)</a></p></footer>
+<dialog id="storySave" aria-labelledby="storySaveTitle" aria-describedby="storyPrivacy storySaveHint">
+  <div class="storyHead">
+    <h2 id="storySaveTitle">Save my story</h2>
+    <button type="button" id="storyClose" autofocus>Close</button>
+  </div>
+  <p id="storyPrivacy">Check the preview before sharing. It may include personal notes.</p>
+  <div id="storyScroll" tabindex="0" role="region" aria-label="Story image preview, scroll to review" hidden>
+    <img id="storyPicture" alt="My story as a PNG">
+  </div>
+  <textarea id="storyWords" rows="6" aria-label="Story text preview" spellcheck="false" readonly hidden></textarea>
+  <p id="storySaveHint"></p>
+  <div class="storyActions">
+    <button type="button" id="storySheet" class="primary" hidden>Open share sheet</button>
+    <button type="button" id="storyCopy" hidden>Copy text</button>
+    <a class="btn" id="storyLink" download hidden></a>
+    <button type="button" id="storySwitch" hidden>Use text instead</button>
+  </div>
+  <p id="storyMessage" role="status" aria-live="polite" aria-atomic="true"></p>
+</dialog>
+<dialog id="cardShare" aria-labelledby="cardShareTitle" aria-describedby="cardSharePrivacy">
+  <div class="shareHead">
+    <h2 id="cardShareTitle">Share card</h2>
+    <button type="button" id="closeShare" autofocus>Close</button>
+  </div>
+  <img id="sharePreview" alt="" width="1080" height="1350" hidden>
+  <p id="holdHelp" hidden>Press and hold the picture for save options.</p>
+  <h3 id="cardName"></h3>
+  <p id="cardSharePrivacy">Only the picture is shared. Your notes and answers stay here.</p>
+  <p id="photosHint" hidden>For Photos on iPhone, open the share sheet and choose <strong>Save Image</strong>.</p>
+  <button type="button" id="openSheet" class="primary">Open share sheet</button>
+  <a class="btn" id="saveImage" download hidden>Download PNG</a>
+  <button type="button" id="viewCard" aria-controls="sharePreview" aria-expanded="false" hidden>View larger picture</button>
+  <p id="shareStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+</dialog>
 <script defer src="profiles-data.js?v=11"></script>
-<script defer src="brand.js?v=11"></script>
-<script defer src="app.js?v=11"></script>
+<script defer src="brand.js?v=12"></script>
+<script defer src="app.js?v=12"></script>
 <script defer src="choices.js?v=11"></script>
 <script defer src="assets/cards-0.js?v=11"></script>
 <script defer src="assets/cards-1.js?v=11"></script>

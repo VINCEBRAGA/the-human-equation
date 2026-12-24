@@ -167,6 +167,13 @@ window.startWeek=weekly.priorities
 
 function route(event){
  let v=location.hash.slice(1), match=/^experiment-([1-9]|[1-4][0-9]|5[0-2])$/.exec(v)
+ if(/^card-([1-9]|1\d|2[0-8])$/.test(v)){
+  const id=Number(v.slice(5))-1,hash=location.hash;
+  v='profiles';
+  const revealCard=()=>requestAnimationFrame(()=>{if(location.hash===hash)openCardShare(id)});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',revealCard,{once:true});
+  else revealCard();
+ }
  if(match){
   v='science';$('researchSearch').value=match[1]
   if($('researchSearch').oninput)$('researchSearch').oninput()
@@ -330,32 +337,252 @@ function discoverySections(){
   ...lives.filter(k=>choiceOf(k)!==null||noteOf(k)||(k===person&&selected.length)).map(k=>storySection(k)),
   ...lives.filter(k=>plan(k).some(Number)).map(k=>allocationSection(k))];
 }
+// Generate a snapshot of exactly the sections shown. No file leaves this page on opening the preview.
+function openStorySave(asImage,sections,trigger){
+ const box=$('storySave'),sheet=$('storySheet'),copy=$('storyCopy'),link=$('storyLink'),switcher=$('storySwitch');
+ const picture=$('storyPicture'),scroll=$('storyScroll'),words=$('storyWords'),status=$('storyMessage'),hint=$('storySaveHint');
+ if(box.open)return;
+ let active=true,url=null,mode=0;
+ function message(value){
+  if(!active)return;
+  status.textContent=value;
+  requestAnimationFrame(()=>{if(active&&status.textContent===value)status.scrollIntoView({block:'nearest'})});
+ }
+ function reset(){
+  mode++;
+  picture.onerror=null;picture.removeAttribute('src');words.value='';
+  link.removeAttribute('href');link.removeAttribute('download');
+  sheet.onclick=copy.onclick=link.onclick=switcher.onclick=null;
+  sheet.hidden=copy.hidden=link.hidden=switcher.hidden=words.hidden=scroll.hidden=true;
+  sheet.disabled=copy.disabled=false;
+  status.textContent='';
+  if(url){
+   const old=url;url=null;
+   // Give an in-progress browser download time to read the file after the dialog closes.
+   setTimeout(()=>URL.revokeObjectURL(old),60000);
+  }
+ }
+ function cleanup(){
+  if(!active)return;
+  active=false;reset();
+  window.removeEventListener('hashchange',close);
+  document.removeEventListener('keydown',escape);
+  $('storyClose').onclick=box.onclose=null;
+  if(trigger?.isConnected&&!$('summary').hidden)trigger.focus({preventScroll:true});
+ }
+ function close(){
+  if(typeof box.close==='function')box.close();
+  else{box.removeAttribute('open');cleanup()}
+ }
+ function escape(e){if(e.key==='Escape'){e.preventDefault();close()}}
+ function prepare(image){
+  reset();
+  const current=mode,valid=()=>active&&current===mode;
+  const extension=image?'png':'txt',name='the-human-equation-my-story.'+extension;
+  const fallback=image?'Press and hold the picture for save options.':'Copy the text into Notes or download the TXT file.';
+  $('storySaveTitle').textContent=image?'Save as image':'Save as text';
+  const useText=()=>{
+   switcher.hidden=false;
+   switcher.onclick=()=>{prepare(false);$('storyClose').focus({preventScroll:true});box.scrollTop=0};
+  };
+  let data;
+  if(image){
+   useText();
+   try{
+    data=brand.image('My story',sections);
+    if(data.type!=='image/png'||!data.size)throw Error('Empty picture');
+    url=URL.createObjectURL(data);
+   }catch{
+    hint.textContent='This browser couldn’t make the picture. Choose Use text instead to keep your full story.';
+    return;
+   }
+   picture.onerror=()=>{
+    if(!valid())return;
+    scroll.hidden=true;
+    hint.textContent='The picture preview couldn’t open. Try the PNG download or use text instead.';
+   };
+   picture.src=url;scroll.hidden=false;scroll.scrollTop=0;
+  }else{
+   const value=brand.text('My story',sections);
+   words.value=value;words.hidden=false;words.scrollTop=0;
+   copy.hidden=false;
+   copy.onclick=async()=>{
+    if(!valid()||copy.disabled)return;
+    copy.disabled=true;
+    try{
+     await navigator.clipboard.writeText(value);
+     if(valid())message('Copied. Paste your story into Notes or another app.');
+    }catch{
+     if(valid()){
+      words.focus();words.select();words.setSelectionRange(0,words.value.length);
+      message('Use Copy on the selected text, then paste it into Notes.');
+     }
+    }finally{if(valid())copy.disabled=false}
+   };
+   try{
+    data=new Blob([value],{type:'text/plain'});
+    url=URL.createObjectURL(data);
+   }catch{
+    hint.textContent='Use Copy text or select the text above and copy it into Notes.';
+    return;
+   }
+  }
+  link.href=url;link.download=name;link.hidden=false;
+  link.textContent=image?'Download PNG':'Download TXT';
+  link.onclick=()=>message('Download requested. Check Files or Downloads. '+fallback);
+  let payload;
+  try{
+   payload={files:[new File([data],name,{type:data.type})]};
+   sheet.hidden=typeof navigator.share!=='function'||(typeof navigator.canShare==='function'&&!navigator.canShare(payload));
+  }catch{sheet.hidden=true}
+  if(sheet.hidden){
+   hint.textContent=image?'Press and hold the picture to save it, or download the PNG.':'Copy your story into Notes, or download the TXT file and check Files or Downloads.';
+   return;
+  }
+  hint.textContent=image?'On iPhone, open the share sheet and choose Save Image to keep a copy in Photos.':'On iPhone, open the share sheet, choose Save to Files, then choose a folder and tap Save.';
+  sheet.onclick=async()=>{
+   if(!valid()||sheet.disabled)return;
+   sheet.disabled=true;
+   status.textContent='Opening the share sheet… If it doesn’t appear, '+(image?'press and hold the picture.':'use Copy text.');
+   try{
+    // Invoke Web Share on the tap itself. The file is already prepared.
+    await navigator.share(payload);
+    if(valid())message(image?'If you chose Save Image, check Photos for your story.':'If you chose Save to Files, check the folder you picked.');
+   }catch(e){
+    if(valid())message(e?.name==='AbortError'?'Sharing stopped. You can try again or use the options above.':'The share sheet couldn’t open. '+fallback);
+   }finally{if(valid())sheet.disabled=false}
+  };
+ }
+ box.onclose=cleanup;$('storyClose').onclick=close;
+ window.addEventListener('hashchange',close);
+ prepare(asImage);
+ if(typeof box.showModal==='function')box.showModal();
+ else{
+  box.setAttribute('open','');box.setAttribute('role','dialog');
+  document.addEventListener('keydown',escape);$('storyClose').focus();
+ }
+ box.scrollTop=0;
+}
+
 function showDiscovery(){
  const sections=discoverySections(),empty=!sections.length,story=myStory();
+ $('summaryExport').onclick=()=>openStorySave(true,sections,$('summaryExport'));
+ $('summaryText').onclick=()=>openStorySave(false,sections,$('summaryText'));
  brand.show($('discoverySummary'),sections);
  if(story){
   const figure=document.createElement('img');figure.dataset.art=story.card;figure.alt=story.caption+', illustrated card';figure.width=1080;figure.height=1350;figure.className='storyCard';
-  $('discoverySummary').firstElementChild.prepend(figure);fillArt($('discoverySummary'));
+  const share=button('Share card',()=>openCardShare(story.card));
+  share.className='primary storyShare';
+  const tools=document.createElement('div');tools.className='storyPicture';tools.append(figure,share);
+  $('discoverySummary').firstElementChild.prepend(tools);fillArt($('discoverySummary'));
  }
  $('summaryEmpty').hidden=!empty;$('summaryTools').hidden=empty;
  $('planStory').hidden=!story;if(story){$('planStory').textContent='Plan a week around '+story.picks[0]+' →';$('planStory').onclick=()=>startWeek(story.picks)}
 }
 $('finishDiscovery').onclick=()=>{location.hash='summary'};
-$('summaryExport').onclick=()=>brand.saveImage('my-story','My story',discoverySections());
-$('summaryText').onclick=()=>brand.saveText('my-story','My story',discoverySections());
 
 // Field guide: the same 28 profiles the quiz uses.
 heProfiles.forEach((x,n)=>{
  const card=document.createElement('article');card.className='card pcard';
  card.innerHTML='<img width="1080" height="860" alt="" data-art="'+n+'"><small>'+x.picks.join(' + ')+'</small><h3>'+x.name+'</h3><p>'+x.quote+'</p><details><summary>More<span class="sr"> about '+x.name+'</span></summary><p>'+x.story+'</p><dl><dt>Worth noticing</dt><dd>'+x.notice+'</dd><dt>Try this week</dt><dd>'+x.step+'</dd><dt>You &amp; AI</dt><dd>'+x.ai+'</dd></dl></details>';
  const plan=button('Plan a week around this →',()=>startWeek(x.picks)),save=button('Save card ↓',()=>{const text=save.firstChild;if(!saveCard(n)){text.textContent=document.documentElement.dataset.ready?'Card did not load. Save My Story before reloading.':'Still loading, try again';setTimeout(()=>text.textContent='Save card ↓',2500)}});
- plan.className='primary';for(const b of [plan,save]){const more=document.createElement('span');more.className='sr';more.textContent=' ('+x.name+')';b.append(more)}
- const row=document.createElement('div');row.className='row';row.append(plan,save);card.querySelector('details').append(row);
+ const share=button('Share image',()=>openCardShare(n));
+ plan.className='primary';for(const b of [plan,save,share]){const more=document.createElement('span');more.className='sr';more.textContent=' ('+x.name+')';b.append(more)}
+ const row=document.createElement('div');row.className='row';row.append(plan,save,share);if(navigator.maxTouchPoints>0)save.hidden=true;card.querySelector('details').append(row);
  $(n<7?'gallerySeven':'galleryBlends').append(card);
 });
 function saveCard(n){
+ if(navigator.maxTouchPoints>0){openCardShare(n);return true}
  const art=window.artFiles[n];if(!art)return false;
  brand.download(new Blob([Uint8Array.from(atob(art),c=>c.charCodeAt(0))],{type:'image/png'}),heProfiles[n].name.toLowerCase().replaceAll(' ','-')+'.png');return true;
 }
 window.saveCard=saveCard;
+
+// Keep the dialog in the main page, even for a button inside the quiz frame.
+// Make the native request directly on a fresh tap, with just one PNG.
+function openCardShare(n){
+ const dialog=$('cardShare'),image=$('sharePreview'),native=$('openSheet'),save=$('saveImage'),status=$('shareStatus');
+ if(dialog.open||!heProfiles[n])return;
+ const art=window.artFiles[n],name=heProfiles[n].name;
+ const zoom=$('viewCard'),hint=$('photosHint'),hold=$('holdHelp');
+ const manual='Press and hold the picture for save options, or download the PNG and check Files or Downloads.';
+ const origin=document.activeElement;
+ const trigger=origin===$('profileFrame')?origin.contentDocument.activeElement:origin;
+ $('cardName').textContent=name;
+ image.hidden=!art;image.removeAttribute('src');image.alt=name+' illustrated card';
+ save.removeAttribute('href');zoom.hidden=!art;hint.hidden=hold.hidden=true;
+ function enlarge(value){
+  dialog.classList.toggle('largeCard',value);
+  hold.hidden=!value;
+  zoom.textContent=value?'Back to save options':'View larger picture';
+  zoom.setAttribute('aria-expanded',String(value));
+  if(value)dialog.insertBefore(zoom,image);else dialog.insertBefore(zoom,status);
+  dialog.scrollTop=0;
+ }
+ enlarge(false);
+ native.hidden=true;native.disabled=false;save.hidden=!art;
+ status.textContent='';
+ let active=true;
+ function close(){
+  if(typeof dialog.close==='function')dialog.close();
+  else{dialog.removeAttribute('open');cleanup()}
+ }
+ function cleanup(){
+  active=false;
+  document.removeEventListener('keydown',escape);
+  window.removeEventListener('hashchange',close);
+  image.removeAttribute('src');
+  enlarge(false);save.removeAttribute('href');save.removeAttribute('download');
+  native.onclick=save.onclick=zoom.onclick=$('closeShare').onclick=dialog.onclose=null;
+  if(trigger?.isConnected)trigger.focus({preventScroll:true});
+ }
+ function escape(e){if(e.key==='Escape'){e.preventDefault();close()}}
+ $('closeShare').onclick=close;dialog.onclose=cleanup;
+ window.addEventListener('hashchange',close);
+ if(!art){
+  status.textContent=document.documentElement.dataset.ready?'This card did not load. Save My Story before reloading.':'The card is still loading. Close this menu and try again in a moment.';
+ }else{
+  image.src='data:image/png;base64,'+art;
+  // A user-activated link requests a file. Only the user can verify where it landed.
+  save.download='the-human-equation-'+name.toLowerCase().replaceAll(' ','-')+'.png';
+  // The hosted build provides normal same-origin PNGs for download managers.
+  // The local single-file copy can always use the embedded picture.
+  save.href=location.protocol.startsWith('http')&&navigator.onLine!==false
+   ?'./cards/'+String(n+1).padStart(2,'0')+'.png':image.src;
+  save.onclick=()=>{
+   if(navigator.onLine===false)save.href=image.src;
+   status.textContent='Download requested. Check Files or Downloads. If you can’t find it, press and hold the picture.';
+   requestAnimationFrame(()=>{if(active)status.scrollIntoView({block:'nearest'})});
+  };
+  zoom.onclick=()=>{
+   enlarge(zoom.getAttribute('aria-expanded')!=='true');
+   zoom.focus({preventScroll:true});
+  };
+  try{
+   const file=new File([Uint8Array.from(atob(art),c=>c.charCodeAt(0))],name.toLowerCase().replaceAll(' ','-')+'.png',{type:'image/png'});
+   const payload={files:[file]};
+   native.hidden=typeof navigator.share!=='function'||(typeof navigator.canShare==='function'&&!navigator.canShare(payload));
+   native.onclick=async()=>{
+    if(native.disabled||!active)return;
+    native.disabled=true;
+    status.textContent='Opening the share sheet… If it doesn’t appear, press and hold the picture.';
+    try{
+     await navigator.share(payload);
+     if(active)status.textContent='Share sheet closed. If you chose Save Image, check Photos.';
+    }catch(error){
+     if(active)status.textContent=error?.name==='AbortError'?'Sharing stopped. You can try again or save the image.':'The share sheet couldn’t open. '+manual;
+    }finally{if(active)native.disabled=false}
+   };
+  }catch{native.hidden=true}
+  hint.hidden=native.hidden;
+  if(native.hidden)status.textContent='This browser can’t share pictures directly. '+manual;
+ }
+ if(typeof dialog.showModal==='function')dialog.showModal();
+ else{
+  dialog.setAttribute('open','');dialog.setAttribute('role','dialog');
+  document.addEventListener('keydown',escape);$('closeShare').focus();
+ }
+ dialog.scrollTop=0;
+}
+window.openCardShare=openCardShare;
 render();renderAI();route();
