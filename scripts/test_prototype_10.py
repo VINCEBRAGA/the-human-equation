@@ -22,7 +22,7 @@ def main():
             page.wait_for_selector('#' + route + ':visible')
 
         def save(selector, name, frame=page):
-            with page.expect_download() as event:
+            with page.expect_download(timeout=30000) as event:  # offline emulation can delay local saves
                 frame.locator(selector).first.click()
             assert event.value.suggested_filename == name, event.value.suggested_filename
             data = event.value.path().read_bytes()
