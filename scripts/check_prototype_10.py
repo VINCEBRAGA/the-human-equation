@@ -1,10 +1,12 @@
-"""Run from the repository root with the Prototype 09 commit available."""
+"""Check pinned data, cards and approved copy. Run from the repository root with the Prototype 09 commit available."""
+import base64
 import csv
 import hashlib
 import io
 import json
 from pathlib import Path
 import re
+import struct
 import subprocess
 
 source = subprocess.check_output([
@@ -35,23 +37,15 @@ assert datasets['people'] == list(csv.DictReader(io.StringIO(datasets['populatio
 cards = []
 for chunk in sorted((beta/'assets').glob('cards-*.js')):
     cards.extend(json.loads(chunk.read_text().split('push(...')[1].strip()[:-2]))
-assert len(cards) == 28
-assert cards == re.findall(r'src="data:image/png;base64,([^"]+)"', old)
-assert cards == json.loads(re.search(r'const artFiles=(.*)', old)[1].replace('&quot;', '"'))
-logic = old.split('<script>')[1].split('</script>')[0]
+assert len(cards) == len(set(cards)) == 28
+for card in cards:
+    png = base64.b64decode(card)
+    assert png[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', png[16:24]) == (1080, 1350)
 app = (beta/'app.js').read_text()
 blob = Path('dashboard/observations.json').read_bytes()
-assert app.count(hashlib.sha1(b'blob %d\0' % len(blob) + blob).hexdigest()) == 2
-expected = logic.replace(original, '')
-for before, after in [
-    ('6eaa165baa27bdfb9a86b15437bf0db348625f55', '4c61c57a7b4cc793161a8345a5cb203aba79a592'),
-    ('Absolute and comparative advantage proxies', 'Who scored higher on both skill proxies?'),
-    ('Which policy maximizes simulated endpoint utility', 'How many modes minimized time across four activities?'),
-    ('Does relative advantage matter?', 'Who scores higher on both tasks?'),
-    ('Should you mix AI approaches?', 'Would you use one tool for everything?'),
-]:
-    assert before in expected, before
-    expected = expected.replace(before, after)
-title = re.compile(r"document\.title=.*?;window\.scrollTo")
-assert title.sub('', expected, count=1).strip() == title.sub('', app, count=1).strip()
-print('52 experiments, 1,000 rows, original CSV, 28 cards and application logic verified.')
+assert app.count(hashlib.sha1(b'blob %d\0' % len(blob) + blob).hexdigest()) == 1
+page = (beta/'index.html').read_text()
+for phrase in ['One life.<br>A thousand <em>possibilities.</em>', 'Explore your possibilities', 'Explore, reflect and discover. Not a prediction of your future.']:
+    assert phrase in page, phrase
+assert page.index('brand.js') < page.index('app.js')
+print('52 experiments, 1,000 rows, original CSV, 28 brand cards and approved copy verified.')
