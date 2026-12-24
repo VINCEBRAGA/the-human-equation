@@ -126,8 +126,7 @@ h2{letter-spacing:-.03em}
 #trade p:nth-child(3){background:#EFE6D6}
 #trade p:is(:nth-child(2),:nth-child(3)){padding:14px;border-radius:10px;font-weight:600}
 
-#policies{grid-template-columns:repeat(4,1fr)}
-#policies article:last-child{grid-column:1/-1;background:#E3EAE1}
+#policies{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 #policies h3{margin:.35em 0}
 
 button:hover,.btn:hover,#decisions label:hover{box-shadow:0 0 0 2px #C1A16D}
