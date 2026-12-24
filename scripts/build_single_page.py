@@ -17,12 +17,13 @@ def data(name):
 def script(name):
     text = read(name)
     assert '</script' not in text.lower(), name
-    return '<script>' + text + '</script>'
+    return '<script>' + text
 
 
 def inline(page):
     page = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: '<style>' + read(m[1]) + '</style>', page)
-    return re.sub(r'<script(?: defer)? src="([^"]+)"></script[^>]*>', lambda m: script(m[1]), page)
+    # Only the opening tag is swapped. The page's own closing tag stays in place.
+    return re.sub(r'<script(?: defer)? src="([^"]+)">', lambda m: script(m[1]), page)
 
 
 page = read('index.html')
