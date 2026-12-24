@@ -32,7 +32,7 @@ def test(browser, missing='', slow=False):
         url = urlsplit(route.request.url)
         name = url.path.lstrip('/') or 'index.html'
         path = (BETA / name).resolve()
-        if (url.netloc != 'fixture.test' or url.query not in ('', 'v=11') or route.request.method != 'GET'
+        if (url.netloc != 'fixture.test' or url.query not in ('', 'v=14') or route.request.method != 'GET'
                 or BETA not in path.parents or not path.is_file()):
             errors.append('Unexpected request')
             return route.abort()
@@ -55,7 +55,9 @@ def test(browser, missing='', slow=False):
         quiz.get_by_text('Save card').click()
         assert 'loading' in quiz.locator('#notice').inner_text()
         quiz.get_by_text('See my story').click()
-        assert b'The Cushion Builder' in download(page, page.locator('#summaryText'))
+        page.click('#summaryText')
+        assert b'The Cushion Builder' in download(page, page.locator('#storyLink'))
+        page.click('#storyClose')
         page.evaluate("location.hash='experiment-52'")
         page.locator('#science').wait_for()
         assert 'Loading' in page.inner_text('#researchCount')

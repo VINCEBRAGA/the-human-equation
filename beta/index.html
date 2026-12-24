@@ -8,9 +8,9 @@
 <meta property="og:image" content="https://vincebraga.github.io/the-human-equation/assets/crossroads.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%23183C34'/%3E%3Cg fill='none' stroke='%23C1A16D' stroke-width='2.4'%3E%3Ccircle cx='22' cy='13' r='4' fill='%23C1A16D'/%3E%3Cpath d='M4 21Q20 19 28 41M42 20Q30 19 22 29'/%3E%3C/g%3E%3C/svg%3E">
 <script>window.artFiles=[];</script>
-<link rel="stylesheet" href="base.css?v=11">
-<link rel="stylesheet" href="discovery.css?v=11">
-<link rel="stylesheet" href="brand.css?v=11">
+<link rel="stylesheet" href="base.css?v=14">
+<link rel="stylesheet" href="discovery.css?v=14">
+<link rel="stylesheet" href="brand.css?v=14">
 </head><body><a class="skip" href="#main">Skip to content</a><header>
 <nav aria-label="Primary">
 <a class="wordmark" href="#home"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45">
@@ -92,24 +92,78 @@
 </div>
 </details><h2>Compare five ways to use AI</h2><p>Pick an activity and see how much you’d hand over. These are everyday examples, separate from the research simulations.</p><label for="activity">Choose an activity</label><select id="activity"><option value="work">Prepare a work report</option><option value="care">Coordinate family care</option><option value="learn">Learn a new skill</option><option value="money">Plan a household budget</option></select><div class="grid section" id="policies"></div><div class="notice">No approach is always best. It depends on what’s at stake, how accurate the result needs to be, your skills and what you’d rather do yourself.</div><div class="row"><a class="btn" href="#life">Return to your decision</a><a class="btn primary" href="#science">Explore the research →</a></div></section>
 <section id="science" class="view" hidden><div class="eyebrow">Explore science</div><h1>52 experi&shy;ments</h1><p>Simulations with 1,000 fictional adults. Use them to ask better questions. They can’t predict your life.</p>
+<div class="card" id="modelGuide">
+<strong>Which model am I seeing?</strong>
+<p>Experiment 52 here uses the original model (v1). The other experiments use their own methods.</p>
+<details><summary>What changed in later models?</summary>
+<p><a href="https://github.com/VINCEBRAGA/the-human-equation/tree/main/science-integrated-v2">Revised model (v2)</a> changes time savings, retirement and how meaning and contribution are scored. At standard fees and reference efficiency, Adaptive’s small average lead becomes a small deficit.</p>
+<p><a href="https://github.com/VINCEBRAGA/the-human-equation/tree/main/science-integrated-v3">Experimental model (v3)</a> tests a separate “Best plan” strategy and a privacy cost. These alternatives are research scenarios. Neither replaces the charts here.</p>
+</details></div>
 <div class="card searchBox"><label for="researchSearch">Search experiments</label><input id="researchSearch" type="search" aria-controls="researchList" enterkeyhint="search" style="font:inherit;width:100%;padding:12px" placeholder="Try family time or 51"><div class="jump"><button id="jumpToPeople">Browse fictional lives ↓</button></div>
-<details id="featured"><summary>Topics and a featured study</summary><h2 class="sr">Topics</h2><div class="grid" id="topics"></div><article class="card section" id="experiment52"><div class="step">Experiment 52 · Original model with fees multiplied by four</div><h2>Can a majority benefit while the average falls?</h2><div class="grid"><div><div class="metric">57.5%</div>Adaptive scored higher in 1,724 of 3,000 comparisons with Human-led.</div><div><div class="metric">−0.012</div>Average difference in points, Adaptive minus Human-led</div></div><div class="bar" role="img" aria-label="57.5 percent ahead, 42.5 percent not ahead"><span>57.5%</span></div><p>More frequent gains can be outweighed by larger losses. Average outcomes alone can hide distributional differences.</p><details><summary>Assumptions and limitations</summary><p>Four times original fee; year ten; 100% efficiency; 4% outage probability; original access; 1,000 fictional people across three seeds. The same people recur across seeds. These are simulated outcomes, not observed effects or independent human samples.</p></details><p><strong>Reflect:</strong> Should an evaluation prioritize average gains, the number benefiting, or protection against severe losses?</p><a href="https://github.com/VINCEBRAGA/the-human-equation/tree/main/research" target="_blank" rel="noopener noreferrer">Research source (new tab)</a></article></details>
+<details id="featured"><summary>Topics and a featured study</summary><h2 class="sr">Topics</h2><div class="grid" id="topics"></div><article class="card section" id="experiment52">
+<div class="step">Experiment 52 · Comparing outcomes</div>
+<h2>Can a majority benefit while the average falls?</h2>
+<p>Imagine three people gain one point each and one person loses five. Most gain, yet the average falls by half a point. This example illustrates the arithmetic.</p>
+<p>The original simulation tested this question with fees at four times their usual level. Changing the random draws can reverse the direction of the average difference. The Experiment 52 chart uses standard fees instead.</p>
+<p><strong>What would you look at first?</strong> The average, the number of people who gain, or the size of the largest losses?</p>
+<a href="https://vincebraga.github.io/the-human-equation/research/#fees" target="_blank" rel="noopener noreferrer">Compare original fee scenarios (new tab)</a>
+</article></details>
 <details id="tools"><summary>Data files and settings</summary><p>All 52 datasets are built in. The separate U.S. study of 10,000 simulated adults is excluded here. Research links open in a new tab.</p><label><input type="checkbox" id="embeddedOnly"> Available data only</label><div class="row"><button id="loadEvidence" disabled>Restore embedded observations</button><label>Import observations.json <input id="importEvidence" disabled type="file" accept=".json,application/json"></label></div><p id="evidenceStatus" role="status">Loading the original observations…</p></details><p id="researchCount" role="status" aria-atomic="true">Loading experiments…</p><button type="button" id="clearResearch" hidden>Clear search</button></div><div id="researchList" class="grid" aria-label="Experiment results" role="region"></div><button id="moreStudies" type="button" hidden>Show more experiments</button><article><p><a href="https://github.com/VINCEBRAGA/the-human-equation/blob/ea5a17fa6ff66b27a8def8aabd5c49f925265647/dashboard/observations.json" id="obsSource" target="_blank" rel="noopener noreferrer">Observation source (new tab)</a></p></article><article class="card section"><h2>Explore 1,000 fictional lives</h2><p>Original V4 population; synthetic profiles, not real people. Preference weights are not outcome scores.</p><label for="population">Choose profile</label><select id="population" disabled></select><div id="populationProfile">Loading fictional lives…</div><button id="populationExport" disabled>Export original population CSV</button></article><a class="btn primary" href="https://vincebraga.github.io/the-human-equation/research/" target="_blank" rel="noopener noreferrer">Open full research dashboard (new tab)</a> <a class="btn" href="#life">Return to life exploration</a></section><section class="view" id="summary" hidden><div class="eyebrow">My Story</div><h1>My story</h1><p>What you explored today, in one place. For reflection, not a prediction of your future.</p><div id="discoverySummary"></div><div class="card" id="summaryEmpty" hidden><h2>Your story starts with a choice.</h2><p>Find your profile in seven choices, step into a fictional life or plan one small change for your week.</p><div class="row"><a class="btn primary" href="#profile">Discover my profile →</a><a class="btn" href="#life">Try Alex’s choice →</a><a class="btn" href="#ai">Plan my AI week →</a></div></div><div id="summaryTools"><div class="row"><button class="primary" id="planStory" hidden></button><button id="summaryExport">Save as image</button><button id="summaryText">Save as text</button></div><p class="muted">Everything stays in this tab until you save it. Refreshing clears it.</p><p><a href="#profile">My profile and cards</a> · <a href="#life">Fictional choices</a> · <a href="#ai">AI plan</a></p></div></section><section class="view" id="profile" hidden inert><iframe id="profileFrame" title="My profile, seven choices" allow="web-share; clipboard-write" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=utf-8&gt;&lt;meta name=viewport content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;My cards • The Human Equation&lt;/title&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;profile.css?v=11&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;profile.css?v=14&quot;&gt;
 &lt;header&gt;&lt;b&gt;&lt;svg viewBox=&quot;0 0 44 44&quot; aria-hidden=&quot;true&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot;&gt;&lt;circle cx=&quot;22&quot; cy=&quot;22&quot; r=&quot;20&quot;/&gt;&lt;circle cx=&quot;22&quot; cy=&quot;13&quot; r=&quot;4&quot; fill=&quot;currentColor&quot; stroke=&quot;none&quot;/&gt;&lt;path d=&quot;M2 20Q20 19 28 41M6 33Q12 32 15 41M42 20Q30 19 22 29M39 32Q31 33 28 40&quot;/&gt;&lt;/svg&gt;My profile&lt;/b&gt;&lt;button class=plain onclick=&quot;gallery()&quot;&gt;Meet the 7 profiles&lt;/button&gt;&lt;/header&gt;&lt;main&gt;&lt;/main&gt;
 &lt;footer&gt;For reflection, just for you. No sign-up, no tracking.
 &lt;details&gt;&lt;summary&gt;How your result works&lt;/summary&gt;Each of the seven priorities appears three times across the questions. Every choice adds one point to one priority. The most frequent leads your profile and the runner-up makes your blend. If there’s a tie, you decide. The stories are creative interpretations, not a validated personality test or a prediction. Your answers stay in this tab and disappear when you refresh.&lt;/details&gt;&lt;/footer&gt;
-&lt;script src=&quot;profiles-data.js?v=11&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=11&quot;&gt;&lt;/script&gt;&lt;/html&gt;
-"></iframe></section><section hidden class="view" id="profiles"><div class="eyebrow">The Human Equation · Field guide</div><h1>Which one sounds like you?</h1><p>Seven ways to spend your time, and 21 blends where two meet. Open one that catches your eye.</p><div class="row"><a href="#profile" class="btn primary">Find my profile →</a><a href="#blends" class="btn" onclick="event.preventDefault();document.getElementById('blends').scrollIntoView();document.getElementById('blends').focus({preventScroll:true})">See the 21 blends ↓</a></div><h2>Seven profiles</h2><div class="gallery" id="gallerySeven"></div><h2 id="blends" tabindex="-1">When two priorities meet</h2><div class="gallery" id="galleryBlends"></div></section></main><footer><strong>One life. A thousand possibilities.</strong><p>Explore, reflect and discover. Not a prediction of your future.</p><p>Public beta 11 · Fictional lives · <a href="https://github.com/VINCEBRAGA/the-human-equation/blob/main/SCIENTIFIC-LIMITATIONS.md" target="_blank" rel="noopener noreferrer">Scientific limitations (new tab)</a></p></footer>
-<script defer src="profiles-data.js?v=11"></script>
-<script defer src="brand.js?v=11"></script>
-<script defer src="app.js?v=11"></script>
-<script defer src="choices.js?v=11"></script>
-<script defer src="assets/cards-0.js?v=11"></script>
-<script defer src="assets/cards-1.js?v=11"></script>
-<script defer src="assets/cards-2.js?v=11"></script>
-<script defer src="assets/cards-3.js?v=11"></script>
-<script defer src="data/observations.js?v=11"></script>
-<script defer src="data/people.js?v=11"></script>
-<script defer src="data/population.js?v=11"></script>
-<script defer src="late.js?v=11"></script></body></html>
+&lt;script src=&quot;profiles-data.js?v=14&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=14&quot;&gt;&lt;/script&gt;&lt;/html&gt;
+"></iframe></section><section hidden class="view" id="profiles"><div class="eyebrow">The Human Equation · Field guide</div><h1>Which one sounds like you?</h1><p>Seven ways to spend your time, and 21 blends where two meet. Open one that catches your eye.</p><div class="row"><a href="#profile" class="btn primary">Find my profile →</a><a href="#blends" class="btn" onclick="event.preventDefault();document.getElementById('blends').scrollIntoView();document.getElementById('blends').focus({preventScroll:true})">See the 21 blends ↓</a></div><h2>Seven profiles</h2><div class="gallery" id="gallerySeven"></div><h2 id="blends" tabindex="-1">When two priorities meet</h2><div class="gallery" id="galleryBlends"></div></section></main><footer>
+<details id="visitorFeedback">
+<summary>Give feedback on the beta</summary>
+<p>What were you trying to do, and what would make it easier?</p>
+<p id="feedbackPrivacy">GitHub requires an account. Your username and issue will be public. Leave out personal details, quiz answers, notes and screenshots. This link opens a draft with a general prompt. Nothing is sent automatically.</p>
+<a href="https://github.com/VINCEBRAGA/the-human-equation/issues/new?title=Beta%20feedback&amp;body=Page%3A%20%0AWhat%20I%20expected%3A%20%0AWhat%20could%20improve%3A%20" target="_blank" rel="noopener noreferrer" aria-describedby="feedbackPrivacy">Open public GitHub feedback form (new tab)</a>
+</details><strong>One life. A thousand possibilities.</strong><p>Explore, reflect and discover. Not a prediction of your future.</p><p>Public beta 11 · Fictional lives · <a href="https://github.com/VINCEBRAGA/the-human-equation/blob/main/SCIENTIFIC-LIMITATIONS.md" target="_blank" rel="noopener noreferrer">Scientific limitations (new tab)</a></p></footer>
+<dialog id="storySave" aria-labelledby="storySaveTitle" aria-describedby="storyPrivacy storySaveHint">
+  <div class="storyHead">
+    <h2 id="storySaveTitle">Save my story</h2>
+    <button type="button" id="storyClose" autofocus>Close</button>
+  </div>
+  <p id="storyPrivacy">Check the preview before sharing. It may include personal notes.</p>
+  <div id="storyScroll" tabindex="0" role="region" aria-label="Story image preview, scroll to review" hidden>
+    <img id="storyPicture" alt="My story as a PNG">
+  </div>
+  <textarea id="storyWords" rows="6" aria-label="Story text preview" spellcheck="false" readonly hidden></textarea>
+  <p id="storySaveHint"></p>
+  <div class="storyActions">
+    <button type="button" id="storySheet" class="primary" hidden>Open share sheet</button>
+    <button type="button" id="storyCopy" hidden>Copy text</button>
+    <a class="btn" id="storyLink" download hidden></a>
+    <button type="button" id="storySwitch" hidden>Use text instead</button>
+  </div>
+  <p id="storyMessage" role="status" aria-live="polite" aria-atomic="true"></p>
+</dialog>
+<dialog id="cardShare" aria-labelledby="cardShareTitle" aria-describedby="cardSharePrivacy">
+  <div class="shareHead">
+    <h2 id="cardShareTitle">Share card</h2>
+    <button type="button" id="closeShare" autofocus>Close</button>
+  </div>
+  <img id="sharePreview" alt="" width="1080" height="1350" hidden>
+  <p id="holdHelp" hidden>Press and hold the picture for save options.</p>
+  <h3 id="cardName"></h3>
+  <p id="cardSharePrivacy">Only the picture is shared. Your notes and answers stay here.</p>
+  <p id="photosHint" hidden>For Photos on iPhone, open the share sheet and choose <strong>Save Image</strong>.</p>
+  <button type="button" id="openSheet" class="primary">Open share sheet</button>
+  <a class="btn" id="saveImage" download hidden>Download PNG</a>
+  <button type="button" id="viewCard" aria-controls="sharePreview" aria-expanded="false" hidden>View larger picture</button>
+  <p id="shareStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+</dialog>
+<script defer src="profiles-data.js?v=14"></script>
+<script defer src="brand.js?v=14"></script>
+<script defer src="app.js?v=14"></script>
+<script defer src="choices.js?v=14"></script>
+<script defer src="assets/cards-0.js?v=14"></script>
+<script defer src="assets/cards-1.js?v=14"></script>
+<script defer src="assets/cards-2.js?v=14"></script>
+<script defer src="assets/cards-3.js?v=14"></script>
+<script defer src="data/observations.js?v=14"></script>
+<script defer src="data/people.js?v=14"></script>
+<script defer src="data/population.js?v=14"></script>
+<script defer src="late.js?v=14"></script></body></html>

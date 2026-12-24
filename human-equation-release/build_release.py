@@ -28,10 +28,23 @@ def unit(row):
     return units[row.week]
 m['unit']=m.apply(unit,axis=1)
 assert m[m.current_batch].unit.notna().all()
+current = m.current_batch & m.week.isin(gate.loc[gate.status!='Educational simulation','week'])
+m.loc[current,'limitation'] = m.loc[current,'week'].map(gate.set_index('week').limitations)
+for week,old,new in [
+                     (6,'Median optimal','Median best equal-split'),
+                     (8,'Mean gain ratio','Ratio of mean gains'),
+                     (29,'native outage output below human','AI-Native outage proxy below Human-led'),
+                     (35,'mean shortfall','mean positive shortfall'),
+                     (36,'Mean worst-decile payoff','Mean individual 10th-percentile payoff'),
+                     (46,'median satisfaction','median proxy satisfaction'),
+                     (26,'verification effort multiplier','setup and verification effort multiplier'),
+                     (19,'increased contact and loneliness','increased contact and modeled shortfall')]:
+    selected = current & (m.week==week)
+    m.loc[selected,'metric'] = m.loc[selected,'metric'].str.replace(old,new,regex=False)
 m.to_csv(P/'metrics.csv',index=False)
 gate['metrics']=gate.week.map(m.groupby('week').size())
-gate['latest_batch']=gate.week.map(m.groupby('week').revision.last()); gate['latest_metric_count']=gate.week.map(m[m.current_batch].groupby('week').size()); gate['publication_approved']=False; gate.to_csv(P/'experiment_register.csv',index=False)
-people=pd.read_csv(R/'science-v4/people.csv'); ids=set(people.person_id); checks={'weeks':int(m.week.nunique()),'metrics':len(m),'current_batch_metrics':int(m.current_batch.sum()),'population':len(ids),'endpoint_rows':len(e),'endpoint_unique':not e.duplicated(['seed','efficiency','policy','person_id']).any(),'endpoint_ids_match':set(e.person_id)==ids,'complete_endpoint_groups':bool((e.groupby(['seed','efficiency','policy']).size()==1000).all()),'finite_metrics':bool(np.isfinite(m.value).all()),'annual_endpoint_agreement':bool(np.allclose(e.groupby(['seed','efficiency','policy']).utility.mean().sort_index(),a[a.year==10].set_index(['seed','efficiency','policy']).utility.sort_index())),'time_error_max':float(c.time_error.max()),'cash_error_max':float(c.cash_error.max()),'privacy_violations':int(c.privacy_violations.sum()),'publication_approved':0}
+gate['latest_batch']=gate.week.map(m.groupby('week').revision.last()); gate['latest_metric_count']=gate.week.map(m[m.current_batch].groupby('week').size()); gate.to_csv(P/'experiment_register.csv',index=False)
+people=pd.read_csv(R/'science-v4/people.csv'); ids=set(people.person_id); checks={'weeks':int(m.week.nunique()),'metrics':len(m),'current_batch_metrics':int(m.current_batch.sum()),'population':len(ids),'endpoint_rows':len(e),'endpoint_unique':not e.duplicated(['seed','efficiency','policy','person_id']).any(),'endpoint_ids_match':set(e.person_id)==ids,'complete_endpoint_groups':bool((e.groupby(['seed','efficiency','policy']).size()==1000).all()),'finite_metrics':bool(np.isfinite(m.value).all()),'annual_endpoint_agreement':bool(np.allclose(e.groupby(['seed','efficiency','policy']).utility.mean().sort_index(),a[a.year==10].set_index(['seed','efficiency','policy']).utility.sort_index())),'time_error_max':float(c.time_error.max()),'cash_error_max':float(c.cash_error.max()),'privacy_violations':int(c.privacy_violations.sum()),'publication_approved':int(gate.publication_approved.sum())}
 (P/'checks.json').write_text(json.dumps(checks,indent=2)); print(checks); print(w.groupby(level='efficiency').apply(lambda g:pd.Series({'adaptive_best':(g.Adaptive>=g.drop(columns='Adaptive').max(axis=1)).mean(),'adaptive_better_human':(g.Adaptive>g['Human-led']).mean()})))
 
 assert all(checks[k] for k in ['endpoint_unique','endpoint_ids_match','complete_endpoint_groups','finite_metrics','annual_endpoint_agreement'])
@@ -41,6 +54,9 @@ inputs={R/path for path in m.source}
 for folder in {f.parent for f in inputs} | {R/'science-release',R/'science-v4',R/'science-v5'}:
     inputs.update(folder.glob('*.py'))
 inputs.update(R/f for f in ['dashboard/observations.json','science-release/quality_gate.csv','science-v4/people.csv','science-v4/relationships.csv','science-v5/extensions.sqlite.gz','editorial/review.csv','science-integrated/annual.csv','science-integrated/checks.csv','science-batch5/consolidated_metrics.csv','human-equation-release/build_release.py'])
+review_module = runpy.run_path(str(R/'research/review/register.py'))
+inputs.update(R/name for name in review_module['SHARED'])
+inputs.update(R/'research/review'/name for name in ['register.json',*review_module['SUPPORT']])
 manifest={str(f.relative_to(R)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(inputs)}
 (P/'manifest.json').write_text(json.dumps(manifest,indent=2))
 for filename in ['metrics.csv','checks.json','experiment_register.csv','manifest.json']:
@@ -57,6 +73,7 @@ temp.replace(P/'research_index.sqlite')
 editor=pd.read_csv(R/'editorial/review.csv')
 audit=pd.DataFrame(dict(week=gate.week,metric_count=gate.metrics,finite=True,missing_sources='',
     chart_present=gate.week.astype(str).isin(list(json.loads((R/'dashboard/observations.json').read_text()))),
-    claim=editor.reviewed_claim,limitation=gate.limitations,review_action=gate.next_action,publication_approved=False))
+    claim=editor.reviewed_claim,limitation=gate.limitations,review_action=gate.next_action,
+    review_state=gate.review_state,review_digest=gate.review_digest,publication_approved=gate.publication_approved))
 assert audit.chart_present.all()
 audit.to_csv(R/'research/audit.csv',index=False)

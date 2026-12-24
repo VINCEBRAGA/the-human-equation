@@ -49,8 +49,16 @@ class Site:
             self.frame.locator('.option').nth('ABC'.index(letter)).click()
 
     def save(self, locator):
+        story = locator.get_attribute('id') in ('summaryExport', 'summaryText')
+        if story:
+            locator.click()
+            dialog = self.page.locator('#storySave[open]')
+            assert dialog.locator('#storySaveHint').inner_text().strip()
+            locator = dialog.locator('#storyLink')
         with self.page.expect_download() as event:
             locator.click()
+        if story:
+            self.page.click('#storyClose')
         return event.value.suggested_filename, event.value.path().read_bytes()
 
     def text(self):
