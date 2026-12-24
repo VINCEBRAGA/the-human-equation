@@ -15,7 +15,8 @@ def check(browser, width):
     page.goto((ROOT / "beta/index.html").as_uri())
     expect(page.locator(".landscape .wrap")).to_have_css("background-color", "rgb(24, 60, 52)")
     page.locator("#visitorFeedback summary").press("Enter")
-    expect(page.locator("#feedbackPrivacy")).to_contain_text("privately")
+    for phrase in ("hosted on chatgpt.site", "the time and a random receipt number", "delete them after 90 days"):
+        expect(page.locator("#feedbackPrivacy")).to_contain_text(phrase)
     endpoint = page.locator("#visitorFeedback").get_attribute("data-inbox")
     assert endpoint == "https://the-human-equation-feedback.avidpuffin513.chatgpt.site/api/feedback"
     draft = page.locator("#feedbackText")
