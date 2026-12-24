@@ -1,0 +1,21 @@
+evidence_id,source_id,parameter_id,finding,verdict,strength,limits
+EV01,S01,P01,US AI users reported saving 5.4% of work hours in November 2024.,contradicts,Moderate,Self-reported; work only. v2 uses this figure.
+EV02,S02,P02,"Higher AI exposure went with longer work hours and less leisure in US time diaries, 2004 to 2023.",contradicts,Moderate,"Working paper; exposure by occupation, not individual use."
+EV03,S03,P02,"In Denmark, AI chatbots had no significant effect on recorded hours or earnings. Most workers who saved time used it for other work tasks.",contradicts,Moderate,Eleven occupations; 2023 to 2024; the last point is from a press summary.
+EV04,S04,P02,"In South Korea, AI cut working time by 3.8%, taken mainly as leisure on the job.",mixed,Moderate,"Preprint; leisure at work is not the same as time for learning, friends or rest."
+EV05,S05,P03,Paying US households spent about $29 a month on AI in November 2026.,contradicts,Moderate,One bank's customers; most users pay nothing. The model charges a share of income.
+EV06,S06,P04,"After AI arrived, detection in exams done without it fell from 28.4% to 22.4%.",supports form only,Low,Observational; 19 doctors; one narrow task.
+EV07,S07,P04,"No significant loss of skill after AI was removed (13 doctors, 5,013 exams).",contradicts,Moderate,One narrow task; a different detection measure from EV06.
+EV08,S08,P04,Students who had used standard AI scored 17% below controls once it was removed. A tutor version with safeguards largely avoided this.,supports form only,Moderate,High school math; short term. How AI is designed matters.
+EV09,S09,P05,"Skill loss grows with time without use, reaching d = -1.4 after more than a year.",supports form only,High,Standardized units cannot be converted into the model's monthly rate.
+EV10,S10,P06,Average happiness rises steadily with the log of income. It flattens only among the least happy people.,supports form only,High,"Income, not months of savings."
+EV11,S10,P07,"No general ceiling was found, but the model stops counting reserves above about 19 months of income.",contradicts,Low,Income evidence applied to savings by analogy.
+EV12,S11,P08,Personal importance weights did no better than group-average weights at tracking life satisfaction.,contradicts,High,"Ten life areas, not our seven; one national sample."
+EV13,S12,P09,"People with stronger social relationships had 50% higher odds of survival (OR 1.50, 95% CI 1.42 to 1.59).",contradicts,High,Association. The model gives connection no effect on health.
+EV14,S13,P10,Households with pensions replaced 79% (couples) to 89% (single people) of earlier income. Those without pensions did less well.,mixed,Low,Older US cohorts. The model uses 65% for everyone.
+EV15,S14,P11,Median household spending fell 5.5% in the first two years of retirement and 12.5% by years three to four.,contradicts,Moderate,"The model cuts spending in line with income, by 35%."
+EV16,S15,P12,Families saw income swings of more than 25% in almost five months a year. Rises were twice as likely as dips.,contradicts,High,"Implies roughly 1.6 large dips a year, against about 0.5 shocks of any size in the model. Our calculation."
+EV17,S16,P13,"Spreading practice out beat massed practice in classrooms (d = 0.54, 95% CI 0.31 to 0.77).",indirect,High,The model has no spacing effect; its results come only from decay timing.
+EV18,S17,P13,The best gap between sessions grows with how long the material must be remembered.,indirect,High,Verbal recall tasks.
+EV19,S18,P14,Older groups put more weight on conservation values and less on openness to change.,supports form only,Moderate,Cross-sectional; different value categories. Direction fits a lower growth weight with age.
+EV20,S19,P02,"Households that adopted ChatGPT increased online leisure, consistent with saved time at home being kept.",supports form only,Low,"Preprint; home use, not work. Supports keeping non-work time savings."

@@ -1,0 +1,53 @@
+week,equation_id,formula,plain_words,kind,parameter_ids,data,batch
+1,E01,SD over people of sum_i w_i xbar_i,Give everyone the same life and see how much their scores differ.,definition,P08,people,science-execution
+2,E02,"m[120] = m0 + sum_t y (0.1 - 0.7 B_t), B_t ~ Bernoulli(0.025)","Save a tenth of income each month, with rare large losses.",probability model,P22,people,science-batch5
+3,E03,"dU = exp(-m/4) (1 - exp(-1/4)) x {1, h, 1 - h}","The value of one more month of money, with health added in three ways.",assumed form,P22,people,science-corrections
+4,E04,S_i = w_i^2 / sum_j w_j^2,How much each weight drives variation when inputs are independent.,theorem,P08,people,science-batch3
+5,E05,"argmax_i w_i min(0.1, 1 - x_i) versus argmin_i x_i",Is the best thing to improve also the weakest?,definition,P08 P21,people,science-batch3
+6,E06,"max_k (sum of top k weights) (1 - exp(-max(0, 1/k - 0.08)))","Split effort across k goals, each with a fixed overhead.",assumed form,P22,people,science-batch4
+7,E07,a dominates b if a >= b in all four outcomes and a > b in one,Count the options that no other option beats on everything.,definition,P23,V4 history,science-execution
+8,E08,"max_i w_i min(0.1, 1 - x_i) / sum_i w_i min(0.1/7, 1 - x_i)","Put all the effort in one place, or spread it evenly.",theorem,P08 P21,people,science-batch3
+9,E09,Q90 - Q10 of (learn + social + leisure hours),The gap between people with a lot of open time and people with little.,definition,P23,people,science-execution
+10,E10,released = hours x 0.35 x digital; split 35/35/30,"Time saved is a fixed share, and so is where it goes.",assumed form,P01 P02 P22,V4 history,science-execution
+11,E11,s = (s + (1 - s)(1 - exp(-0.003 m))) (1 - decay),"Practice adds skill, and a little is lost each day.",assumed form,P05 P13,people,science-corrections2
+12,E12,"D_i = max(A_i, D_{i-1}) + S_i, released in batches of k","Each job waits for the one before it, and for its batch.",queueing recursion,P22,simulated jobs,science-batch4
+13,E13,net = saving - setup / days - checking <= 0,Has AI saved more time than it cost?,assumed form,P01 P20,V5 tasks,science-validation
+14,E14,released x (1 - outage),"No AI, no time saved.",rule,P15,V4 history,science-batch5
+15,E15,"max_f a sqrt(f) + b sqrt(1 - f), so f* = a^2 / (a^2 + b^2)",Split one hour between output and rest.,theorem,P22,people,science-batch5
+16,E16,Var(group means) / Var(total),How much of the variation lies between groups.,theorem,P23,people,science-execution
+17,E17,Betweenness = share of shortest paths through a person,How often someone sits on the route between others.,definition,P23,network,science-execution
+18,E18,Keep each link with probability p; reach = size of clusters holding 10 starters,Switch links on at random and see how far something spreads.,probability model,P22 P23,network,science-corrections
+19,E19,"lonely = max(need - meaningful contact, 0); meaningful = support + 0.5 q","Contact goes up, but its quality can fall.",assumed form,P22,people,science-corrections2
+20,E20,score = mix (1 - distance) + (1 - mix)(1 - |a + b - 1|),Mix two definitions of a good match.,assumed form,P22,people,science-corrections2
+21,E21,clip(b + A + B + 0.5AB) - clip(b + A) - clip(b + B) + b,Do two improvements together add more than each alone?,assumed form,P22,people,science-batch5
+22,E22,Largest connected share after removing the top 10% by links,Remove the best-connected people and see if the network breaks.,definition,P23,network,science-execution
+23,E23,sqrt(mean_j z_j^2) over 14 standardized features,How far each person is from the average person.,definition,P23,people,science-execution
+24,E24,"mean(max(p, 1 - p)) - accuracy","How sure the forecasts are, compared with how often they are right.",definition,P22,V5 decisions,science-batch5
+25,E25,mean(s_native - s_human) and share below zero,The average hides who loses.,definition,P01 P04 P05,V4 history,science-validation
+26,E26,time saved > 0 and saving - 3 x (checking + setup / 20) < 0,"Quicker, but more tiring.",assumed form,P01 P20 P22,V5 tasks,science-corrections2
+27,E27,"E[months] = 1 / p, p = 0.08 + 0.2 skill + effect","If the monthly chance is p, the average wait is 1/p.",theorem,P22,people,science-corrections
+28,E28,argmax w versus argmax (w x fixed multipliers),Apply one new set of priorities to everyone.,definition,P22,people,science-batch5
+29,E29,s_native x fallback < s_human,"During an outage, compare what is left with doing it yourself.",assumed form,P04 P22,V4 history,science-corrections2
+30,E30,"Gain from +0.05 on one skill under mean, geometric mean and maximum",Whether to fix your weakest skill depends on how skills combine.,theorem,P22,V5 skills,science-corrections
+31,E31,"1 - (1 - s)(1 - a)^12, then x (1 - decay)^12","Twelve sessions of learning, then twelve periods without practice.",theorem,P05 P13,people,science-batch4
+32,E32,assisted - independent = 0.3 x digital x (1 - s),Help adds most where skill is lowest.,assumed form,P22,V4 history,science-execution
+33,E33,price ratio = supply before / supply after,"With fixed demand, more supply means a lower price.",rule,P22,V5 skills,science-batch5
+34,E34,share with both skills strictly higher than a random partner,How often one person leads on both.,definition,P23,V5 skills,science-batch4
+35,E35,"min over jobs of mean(max(required - skill, 0)) <= cutoff",Count people whose average skill gap is under a cutoff.,definition,P22,V5 skills,science-corrections2
+36,E36,Q10 of payoff for one skill versus an even split,Compare bad outcomes when specialized or spread out.,probability model,P22,V5 skills,science-batch5
+37,E37,E[L] = exp(3.2 + 0.8^2 / 2),The average of the loss distribution we chose.,theorem,P22,V5 decisions,science-execution
+38,E38,Brier = mean (p - y)^2; benchmark = q (1 - q),Average squared error of a probability.,theorem,P22,V5 decisions,science-validation
+39,E39,logit(posterior) = logit(prior) + log likelihood ratio,Bayes rule on the log-odds scale.,theorem,P22,V5 decisions,science-batch3
+40,E40,Epsilon-greedy choice between two arms,"Mostly pick the best so far, sometimes explore.",algorithm,P22,people,science-batch5
+41,E41,P(best) = (r/n) sum_{i=r+1}^{n} 1/(i - 1),"Skip r offers, then take the next that beats them all.",theorem,P22,V5 offers,science-validation
+42,E42,"E[max(-(V - C), 0)]",The average loss avoided by being able to say no.,theorem,P22,V5 offers,science-batch3
+43,E43,accuracy of evidence >= 0 versus logistic regression,Compare a simple rule with a fitted model.,definition,P22,V5 decisions,science-validation
+44,E44,E[max of first k offers] - 0.5 k,"Look at more offers, but pay for each look.",definition,P22,V5 offers,science-batch4
+45,E45,net time - price x privacy x 0.3 > 0,Is the time saved worth the privacy given up?,assumed form,P01 P20 P22,V5 tasks,science-corrections2
+46,E46,"satisfaction = mix U + (1 - mix) meaning + N(0, 0.12)",Satisfaction is generated from the scores plus noise.,assumed form,P08 P22,people,science-corrections2
+47,E47,"max_i g_i - g_money, g_i = w_i min(0.1, 1 - x_i)",What is lost by improving only money.,definition,P08 P21,people,science-batch5
+48,E48,sum sqrt(r + received - given) - sum sqrt(r),Moving resources from rich to poor raises the total when returns diminish.,theorem,P22 P23,network,science-batch4
+49,E49,argmax_i w_i h_i versus argmax_i wbar_i h_i,"Advice based on average priorities, compared with your own.",definition,P08 P21,people,science-batch3
+50,E50,best time saving - best saving with privacy cost <= 0.1,The time given up by keeping a privacy limit.,assumed form,P01 P20 P22,V5 tasks,science-batch3
+51,E51,argmin over modes of duration + setup / 20 + checking,Pick the quickest way to do each activity.,assumed form,P01 P20,V5 tasks,science-batch3
+52,E52,mean and share of U_adaptive - U_human over ten years,Compare two whole simulated lives.,assumed form,P01 P02 P03 P04 P05 P06 P07 P08 P09 P10 P11 P12 P13 P14 P15 P16 P17 P19 P20,v1 integrated,science-integrated
