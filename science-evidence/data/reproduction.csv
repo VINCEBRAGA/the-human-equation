@@ -1,0 +1,9 @@
+batch,script,result,date,environment
+science-execution,run.py,Match,2026-12-24,numpy 2.5.3 pandas 3.0.5
+science-validation,validate.py,Match,2026-12-24,numpy 2.5.3 pandas 3.0.5
+science-batch3,run.py,Match,2026-12-24,numpy 2.5.3 pandas 3.0.5
+science-batch4,run.py,Match,2026-12-24,numpy 2.5.3 pandas 3.0.5
+science-batch5,run.py,Match,2026-12-24,numpy 2.5.3 pandas 3.0.5
+science-corrections,run.py,Match,2026-12-24,numpy 2.5.3 pandas 3.0.5
+science-corrections2,run.py,Match,2026-12-24,numpy 2.5.3 pandas 3.0.5
+science-integrated,run.py,Match,2026-12-24,numpy 2.5.3 pandas 3.0.5

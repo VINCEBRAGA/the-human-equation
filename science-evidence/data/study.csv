@@ -1,0 +1,41 @@
+study_id,citation,year,field,url,citation_checked,quality
+M01,Keeney and Raiffa. Decisions with Multiple Objectives. Wiley,1976,Decision theory,https://doi.org/10.1017/CBO9781139174084,yes,Textbook or reference work
+M02,Dawes. The robust beauty of improper linear models in decision making. American Psychologist 34(7):571-582,1979,Psychology,https://doi.org/10.1037/0003-066X.34.7.571,yes,Peer-reviewed
+M03,"Herrero, Martinez and Villar. Improving the Measurement of Human Development. UNDP Research Paper 2010/12",2010,Economics,https://hdr.undp.org/content/improving-measurement-human-development,yes,Official or institutional research
+M04,"Finkelstein, Luttmer and Notowidigdo. What Good Is Wealth Without Health? Journal of the European Economic Association 11:221-258",2013,Economics,https://www.nber.org/papers/w14089,yes,Peer-reviewed
+M05,Sobol. Global sensitivity indices for nonlinear mathematical models. Mathematics and Computers in Simulation 55:271-280,2001,Mathematics,https://doi.org/10.1016/S0378-4754(00)00270-6,yes,Peer-reviewed
+M06,Freeman. A Set of Measures of Centrality Based on Betweenness. Sociometry 40(1):35-41,1977,Network science,https://doi.org/10.2307/3033543,yes,Peer-reviewed
+M07,Brandes and Pich. Centrality Estimation in Large Networks,2006,Network science,https://www.kim246.wwwdns.kim.uni-konstanz.de/publications/bp-celn-06.pdf,yes,Peer-reviewed
+M08,Newman. Spread of epidemic disease on networks. Physical Review E 66:016128,2002,Network science,https://arxiv.org/abs/cond-mat/0201433,yes,Peer-reviewed
+M09,Kenah and Robins. Second look at the spread of epidemics on networks. Physical Review E 76:036113,2007,Network science,https://doi.org/10.1103/PhysRevE.76.036113,yes,Peer-reviewed
+M10,"Albert, Jeong and Barabasi. Error and attack tolerance of complex networks. Nature 406:378-382",2000,Network science,https://doi.org/10.1038/35019019,yes,Peer-reviewed
+M11,Bainbridge. Ironies of Automation. Automatica 19(6):775-779,1983,Human factors,https://doi.org/10.1016/0005-1098(83)90046-8,yes,Peer-reviewed
+M12,Hart and Staveland. Development of NASA-TLX,1988,Human factors,https://humansystems.arc.nasa.gov/publications/HFES_2006_Paper.pdf,yes,Peer-reviewed
+M13,Becker. A Theory of the Allocation of Time. Economic Journal 75(299):493-517,1965,Economics,https://doi.org/10.2307/2228949,yes,Peer-reviewed
+M14,"Acquisti, John and Loewenstein. What Is Privacy Worth? Journal of Legal Studies 42(2):249-274",2013,Behavioral economics,https://doi.org/10.1086/671754,yes,Peer-reviewed
+M15,Manheim and Garrabrant. Categorizing Variants of Goodhart's Law. arXiv 1803.04585,2018,Decision theory,https://arxiv.org/abs/1803.04585,yes,Preprint
+M16,Brier. Verification of forecasts expressed in terms of probability. Monthly Weather Review 78:1-3,1950,Statistics,https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2,yes,Peer-reviewed
+M17,"Gneiting and Raftery. Strictly Proper Scoring Rules, Prediction, and Estimation. JASA 102:359-378",2007,Statistics,https://apps.dtic.mil/sti/tr/pdf/ADA459827.pdf,yes,Peer-reviewed
+M18,"Montoya, Horton and Kirchner. Is actual similarity necessary for attraction? Journal of Social and Personal Relationships 25(6):889-922",2008,Psychology,https://doi.org/10.1177/0265407508096700,yes,Peer-reviewed
+M19,Pinquart and Sorensen. Influences on loneliness in older adults. Basic and Applied Social Psychology 23(4):245-266,2001,Psychology,https://doi.org/10.1207/S15324834BASP2304_2,yes,Peer-reviewed
+M20,"Auer, Cesa-Bianchi and Fischer. Finite-time Analysis of the Multiarmed Bandit Problem. Machine Learning 47:235-256",2002,Computer science,https://doi.org/10.1023/A:1013689704352,yes,Peer-reviewed
+M21,Stigler. The Economics of Information. Journal of Political Economy 69(3):213-225,1961,Economics,https://doi.org/10.1086/258464,yes,Peer-reviewed
+M22,Markowitz. Portfolio Selection. Journal of Finance 7(1):77-91,1952,Finance,https://doi.org/10.2307/2975974,yes,Peer-reviewed
+M23,Ferguson. Who Solved the Secretary Problem? Statistical Science 4(3):282-296,1989,Probability,https://doi.org/10.1214/ss/1177012493,yes,Peer-reviewed
+M26,Lindley. The theory of queues with a single server. Proc. Cambridge Philosophical Society 48:277-289,1952,Probability,https://doi.org/10.1017/S0305004100027638,yes,Peer-reviewed
+M28,Loftus. On interpretation of interactions. Memory and Cognition 6:312-319,1978,Statistics,https://doi.org/10.3758/BF03197461,yes,Peer-reviewed
+M29,"Daniels. The ""Average Man""? Technical note, Wright Air Development Center, US Air Force",1952,Human factors,https://apps.dtic.mil/sti/tr/pdf/AD0010203.pdf,yes,Official or institutional research
+M31,"Lichtenstein, Fischhoff and Phillips. Calibration of probabilities: the state of the art to 1980. In Judgment under Uncertainty, 306-334. Cambridge University Press",1982,Psychology,https://doi.org/10.1017/CBO9780511809477.023,yes,Textbook or reference work
+M32,"Heckman, Smith and Clements. Making the Most Out of Programme Evaluations and Social Experiments. Review of Economic Studies 64(4):487-535",1997,Economics,https://doi.org/10.2307/2971729,yes,Peer-reviewed
+M34,"Parasuraman and Riley. Humans and Automation: Use, Misuse, Disuse, Abuse. Human Factors 39:230-253",1997,Human factors,https://doi.org/10.1518/001872097778543886,yes,Peer-reviewed
+M43,Dixit and Pindyck. Investment under Uncertainty. Princeton University Press,1994,Economics,https://press.princeton.edu/node/27002,yes,Textbook or reference work
+M45,Dalton. The Measurement of the Inequality of Incomes. Economic Journal 30:348-361,1920,Economics,https://doi.org/10.2307/2223525,yes,Peer-reviewed
+M47,Friedkin and Johnsen. Social influence and opinions. Journal of Mathematical Sociology 15(3-4):193-205,1990,Sociology,https://escholarship.org/uc/item/2r82w1vs,yes,Peer-reviewed
+M48,Bellman. The Theory of Dynamic Programming. Bulletin of the American Mathematical Society 60:503-515,1954,Mathematics,https://www.ams.org/bull/1954-60-06/S0002-9904-1954-09848-8/S0002-9904-1954-09848-8.pdf,yes,Peer-reviewed
+M49,Dalton and Spiller. Too Much of a Good Thing: The Benefits of Implementation Intentions Depend on the Number of Goals. Journal of Consumer Research 39(3):600-614,2012,Psychology,https://doi.org/10.1086/664500,yes,Peer-reviewed
+M50,Aguiar and Hurst. Measuring Trends in Leisure. Quarterly Journal of Economics 122:969-1006,2007,Economics,https://doi.org/10.1162/qjec.122.3.969,yes,Peer-reviewed
+M52,"Acemoglu and Autor. Skills, Tasks and Technologies. Handbook of Labor Economics 4B:1043-1171",2011,Economics,https://doi.org/10.1016/S0169-7218(11)02410-5,yes,Textbook or reference work
+M53,"Kristof-Brown, Zimmerman and Johnson. Consequences of Individuals' Fit at Work. Personnel Psychology 58(2):281-342",2005,Psychology,https://doi.org/10.1111/j.1744-6570.2005.00672.x,yes,Peer-reviewed
+M54,Grinstead and Snell. Introduction to Probability. American Mathematical Society,1997,Probability,https://stats.libretexts.org/Bookshelves/Probability_Theory/Introductory_Probability_(Grinstead_and_Snell)/11%3A_Markov_Chains/11.02%3A_Absorbing_Markov_Chains,yes,Textbook or reference work
+M55,NIST/SEMATECH e-Handbook of Statistical Methods: one-way analysis of variance,2012,Statistics,https://www.itl.nist.gov/div898/handbook/ppc/section2/ppc231.htm,yes,Textbook or reference work
+M56,NIST/SEMATECH e-Handbook of Statistical Methods: lognormal distribution,2012,Statistics,https://www.itl.nist.gov/div898/handbook/eda/section3/eda3669.htm,yes,Textbook or reference work

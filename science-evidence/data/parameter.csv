@@ -1,0 +1,24 @@
+parameter_id,name,symbol,value,unit,used_in,status,search_done,note
+P01,AI time savings by mode,g,"0.15, 0.30, 0.25 (v1); scaled by 0.52 in v2",share of task time x digital skill,"v1, v2, v3","contradicted in v1, sourced in v2",yes,Only the average for work is sourced. The ratio between modes and savings outside work are assumed.
+P02,Share of saved work time that becomes personal time,r,1.0,share,"v1, v2, v3",contradicted,yes,See scenario table: Adaptive turns negative in both populations if this time goes back to work.
+P03,AI fees by mode,f,"0.003, 0.008, 0.012 per activity",share of baseline monthly income,"v1, v2, v3",contradicted,yes,Real prices are mostly flat. Overstates cost for higher incomes.
+P04,Extra forgetting when tasks are delegated,d,Forgetting rate x (1 + share delegated),multiplier,"v1, v2, v3",mixed evidence,yes,Direction is plausible for unguided use; size is assumed.
+P05,Monthly forgetting rate,phi,0.012,per month,"v1, v2, v3","form supported, value assumed",yes,
+P06,Log value of money,money,log(1 + months of reserves) / 3,index,"v1, v2, v3","form supported, value assumed",yes,
+P07,Ceiling on money value,cap,about 19 months of income,months,"v1, v2, v3",contradicted,yes,"43% of Human-led people are at the ceiling in v1, so fees cost them nothing."
+P08,Personal priority weights,w,Sum to one per person,share,all,contradicted,yes,Applies to using U as a measure of life satisfaction. Weights remain usable as a prompt for reflection.
+P09,Effect of connection on health,,None,,"v1, v2, v3",contradicted,yes,"A missing link, not a wrong number."
+P10,Income after 67,,0.65 x earlier income,ratio,"v1, v2, v3",mixed evidence,yes,
+P11,Spending after 67,,Falls in proportion to income,ratio,v1,contradicted,yes,The US run uses a different spending rule.
+P12,Income shock probability,,"0.04 a month, average size 40%",per month,"v1, v2",contradicted,yes,The US population adds separate low-income months.
+P13,Learning rate per hour of practice,alpha,0.035 monthly model; 0.003 per minute in week 11,rate,"v1, v2, v3, week 11",assumed,yes,No spacing effect is modeled.
+P14,Priority change with age,,"Wellbeing up to +30%, growth down to -20% between 45 and 80",multiplier,"v1, v2, v3","form supported, value assumed",yes,Only the growth direction has support.
+P15,AI outage probability,,0.04,per month,"v1, v2, v3",assumed,no,
+P16,Freedom gain per released hour,,0.04,index per hour,"v1, v2, v3",assumed,no,Removing it cuts the v1 Adaptive gain from 0.96 to 0.46 points.
+P17,Freedom loss from delegation,,0.08,index,"v1, v2, v3",assumed,no,
+P18,Privacy cost,,0.04 x total modeled privacy cost,index,v3,assumed,no,Chosen to match the existing trade between privacy and time.
+P19,Health response to rest,,0.6 + 0.05 x hours of rest,index,"v1, v2, v3",assumed,no,
+P20,Setup and checking time,,"Setup 0.05, 0.20, 0.30; checking 0.03, 0.08, 0.12",hours,"v1, v2, v3, weeks 13 26 45 50 51",assumed,no,
+P21,Improvement step,,"0.1, capped at 1",index,weeks 5 8 47 49,assumed,no,"A comparison device, not an estimate."
+P22,Experiment-specific settings,,See research/assumptions.csv,,weeks as listed,assumed,no,"Rates, thresholds and distributions chosen for one demonstration."
+P23,Fictional population,,"1,000 people",people,all v1 experiments,assumed,no,How the original population was generated is not documented.
