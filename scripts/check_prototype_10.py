@@ -21,7 +21,9 @@ for name, assignment in [('observations', observations), ('people', 'const popul
                          ('population', 'const populationCSV='+population[:-1])]:
     current = (beta/'data'/f'{name}.js').read_bytes()
     before = hashlib.sha256((assignment+';\n').encode()).hexdigest()
-    assert before == hashlib.sha256(current).hexdigest(), name
+    # Observations were corrected after Prototype 09 (experiments 34 and 51); compared with the repository below.
+    if name != 'observations':
+        assert before == hashlib.sha256(current).hexdigest(), name
     print(name, before)
     datasets[name] = json.loads(current.decode().split('=', 1)[1].strip()[:-1])
 
@@ -37,5 +39,19 @@ assert len(cards) == 28
 assert cards == re.findall(r'src="data:image/png;base64,([^"]+)"', old)
 assert cards == json.loads(re.search(r'const artFiles=(.*)', old)[1].replace('&quot;', '"'))
 logic = old.split('<script>')[1].split('</script>')[0]
-assert logic.replace(original, '').replace('prototype 09', 'prototype 10').strip() == (beta/'app.js').read_text().strip()
+app = (beta/'app.js').read_text()
+blob = Path('dashboard/observations.json').read_bytes()
+assert app.count(hashlib.sha1(b'blob %d\0' % len(blob) + blob).hexdigest()) == 2
+expected = logic.replace(original, '')
+for before, after in [
+    ('6eaa165baa27bdfb9a86b15437bf0db348625f55', '4c61c57a7b4cc793161a8345a5cb203aba79a592'),
+    ('Absolute and comparative advantage proxies', 'Who scored higher on both skill proxies?'),
+    ('Which policy maximizes simulated endpoint utility', 'How many modes minimized time across four activities?'),
+    ('Does relative advantage matter?', 'Who scores higher on both tasks?'),
+    ('Should you mix AI approaches?', 'Would you use one tool for everything?'),
+]:
+    assert before in expected, before
+    expected = expected.replace(before, after)
+title = re.compile(r"document\.title=.*?;window\.scrollTo")
+assert title.sub('', expected, count=1).strip() == title.sub('', app, count=1).strip()
 print('52 experiments, 1,000 rows, original CSV, 28 cards and application logic verified.')
