@@ -8,8 +8,8 @@ def load(name, path):
     s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 v2 = load('v2', ROOT/'science-integrated-v2/run.py'); v3 = load('v3', ROOT/'science-integrated-v3/run.py')
 keep = lambda c: [('released=np.maximum(released,0);', f'released=np.maximum(released,0); released[:,0]*={c};')]
-# $29 a month per paying household (EV05), split evenly over the four activities, same price for every AI mode
-FLAT = [('fees=T.fee.values.reshape(n,4,4)', 'fees=np.where(np.arange(4)[None,None,:]>0,29/4,0)*np.ones((n,4,1))')]
+# $20 a month, a published subscription price (EV05), split evenly over the four activities, same price for every AI mode
+FLAT = [('fees=T.fee.values.reshape(n,4,4)', 'fees=np.where(np.arange(4)[None,None,:]>0,20/4,0)*np.ones((n,4,1))')]
 CASES = [('reference (v2 + privacy)', [], ''), ('half of saved work time goes back to work', keep(.5), 'EV02 EV03'),
          ('all saved work time goes back to work', keep(0), 'EV02 EV03')]
 def go(pop, root, base, cases, seeds):
@@ -31,5 +31,5 @@ if __name__ == '__main__':
         extra = [('np.where(age>=67,.65,1)', f'np.where({mask},.65,1)'), ('np.where(age>=67,.5,1)', f'np.where({mask},.5,1)'),
                  ('shock[row[1]-1,ix[row[0]]]=row[2]', 'shock[row[1]-1,ix[row[0]]]=max(shock[row[1]-1,ix[row[0]]],row[2])'), ('inc*(.85+.12*p.care.values)', 'inc*p.spend_ratio.values')]
         rows += go('US 10,000', t, [*extra, *v2.FIX1, *v2.fix3(float(v3.scales('US')[0])), *v3.privacy_term(.04)],
-                   [*CASES, ('flat fee of $29 a month', FLAT, 'EV05'), ('flat fee and all saved work time goes back to work', [*FLAT, *keep(0)], 'EV02 EV03 EV05')], (2034,))
+                   [*CASES, ('flat fee of $20 a month', FLAT, 'EV05'), ('flat fee and all saved work time goes back to work', [*FLAT, *keep(0)], 'EV02 EV03 EV05')], (2034,))
     pd.DataFrame(rows).to_csv(HERE/'data/scenario.csv', index=False)
