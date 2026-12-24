@@ -63,6 +63,16 @@ def main():
         if frame.locator('.option').count():
             frame.locator('.option').first.click()
         save('a[download]', 'the-human-equation-the-table-maker.png', frame)
+        visit('summary')
+        assert 'The Table Maker' in page.inner_text('#discoverySummary')
+        visit('profile')
+        page.emulate_media(media='print')
+        style = frame.evaluate('''() => {
+            const h = document.querySelector('section h1'), s = document.querySelector('section');
+            return [getComputedStyle(h).color, getComputedStyle(s).backgroundColor, getComputedStyle(document.querySelector('.printbrand')).display];
+        }''')
+        assert style == ['rgb(24, 60, 52)', 'rgb(227, 234, 225)', 'flex'], style
+        page.emulate_media(media='screen')
         visit('profiles')
         assert page.locator('#profiles img').count() == 28
         visit('ai')
