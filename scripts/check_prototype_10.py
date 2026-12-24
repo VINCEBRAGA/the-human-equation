@@ -43,9 +43,18 @@ for card in cards:
     assert png[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', png[16:24]) == (1080, 1350)
 app = (beta/'app.js').read_text()
 blob = Path('dashboard/observations.json').read_bytes()
-assert app.count(hashlib.sha1(b'blob %d\0' % len(blob) + blob).hexdigest()) == 1
+# The import control accepts only this exact reviewed file.
+assert app.count(hashlib.sha256(blob).hexdigest()) == 1 and str(len(blob)) in app
+profiles = json.loads(re.search(r'heProfiles = (\[.*?\n\]);', (beta/'profiles-data.js').read_text(), re.S)[1])
+assert len(profiles) == 28 == len({p['name'] for p in profiles}) and [len(p['picks']) for p in profiles] == [1]*7 + [2]*21
+for p in profiles:
+    for field in ['name', 'quote', 'story', 'notice', 'step', 'ai', 'caption']:
+        assert p[field].strip(), (p['name'], field)
 page = (beta/'index.html').read_text()
 for phrase in ['One life.<br>A thousand <em>possibilities.</em>', 'Explore your possibilities', 'Explore, reflect and discover. Not a prediction of your future.']:
     assert phrase in page, phrase
 assert page.index('brand.js') < page.index('app.js')
-print('52 experiments, 1,000 rows, original CSV, 28 brand cards and approved copy verified.')
+# One release number on every script and stylesheet, so a returning visitor never mixes old and new files. Raise it with each release.
+assets = re.findall(r'(?:src|href)=(?:&quot;|")([a-z0-9/_-]+\.(?:js|css))(\?v=\d+)?', page)
+assert len(assets) == 18 and len({v for _, v in assets}) == 1 and assets[0][1], assets
+print('52 experiments, 1,000 rows, original CSV, 28 brand cards, 28 complete profiles and approved copy verified.')
