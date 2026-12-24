@@ -100,7 +100,8 @@ const brand = (() => {
     canvas.width = W; canvas.height = Math.ceil(paint(false));
     ctx.fillStyle = C.ivory; ctx.fillRect(0, 0, W, canvas.height);
     paint(true);
-    return new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(Error('Image unavailable')), 'image/png'));
+    // Synchronous on purpose: the download then starts inside the visitor's tap, and never waits on an idle callback.
+    return new Blob([Uint8Array.from(atob(canvas.toDataURL('image/png').split(',')[1]), c => c.charCodeAt(0))], {type: 'image/png'});
   }
 
   function download(blob, name) {
@@ -109,9 +110,9 @@ const brand = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
   const saveText = (name, heading, sections) => download(new Blob([text(heading, sections)], {type: 'text/plain;charset=utf-8'}), name + '.txt');
-  async function saveImage(name, heading, sections) {
+  function saveImage(name, heading, sections) {
     let blob;
-    try { blob = await image(heading, sections); } catch { return saveText(name, heading, sections); }
+    try { blob = image(heading, sections); } catch { return saveText(name, heading, sections); }
     download(blob, name + '.png');
   }
   return {show, saveText, saveImage, download};

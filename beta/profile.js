@@ -1,12 +1,5 @@
-const profiles=[
-['Connection','The Table Maker','“I’ll put another chair out.”','You’re the one who turns “we should catch up” into Sunday at six. A good week has a familiar face in it.','When you’re always making the plans, it’s easy to wonder who would call if you stopped.','Ask someone else to pick the place this time. Let yourself be the guest.','Could AI handle the group scheduling while you make the personal invitation?'],
-['Money','The Cushion Builder','“I want a flat tire to be annoying, not a disaster.”','You like the quiet relief of knowing the next bill is covered. A little money left over feels like a good night’s sleep.','There’s always another reason to save. Even the treats you planned for can start to feel off limits.','Pick one small pleasure you can comfortably afford and enjoy it without doing the maths twice.','If AI saved you an hour, would you sell that hour or keep it?'],
-['Freedom','The Spare Key','“Let’s see how we feel when we get there.”','An empty square on the calendar looks like possibility to you. You love being able to take the long way home just because the sunset is good.','Leaving every option open can mean someone else is waiting for an answer.','Make one firm plan with someone you like. Keep the rest of the day wide open.','Would an AI planner give you more room or fill every spare minute?'],
-['Growth','The Happy Beginner','“Hang on, I want to try that.”','You can lose an entire evening learning three chords or figuring out why the bread came out flat. Getting a little better is half the fun.','Sometimes the thrill of starting wears off just before the good part.','Go back to something you tried once. Give it another twenty minutes before starting a new thing.','Ask AI for one hint and see how much you can figure out yourself.'],
-['Wellbeing','The Slow Sunday','“Can we do breakfast instead of a late night?”','You know how much kinder the world looks after a decent sleep and a walk. You like a pace you can live with on Monday, too.','A quiet evening can be exactly what you need. Sometimes it can also be a way to dodge something you actually want to do.','Try the small version of a big plan. Go for the first half hour and see how you feel.','If AI clears your evening, what will keep work from taking it back?'],
-['Contribution','The Extra Pair of Hands','“What time do you need me there?”','You’re the friend who shows up with boxes on moving day. You notice the job nobody volunteered for and find satisfaction in making someone’s day easier.','Every quick favour takes a little time. A few of them can swallow your Saturday.','Offer a specific hour of help and tell the other person when you need to leave.','Which part of helping could AI do, and which part needs you to show up?'],
-['Meaning','The Story Keeper','“I want to remember why this mattered.”','You might keep a handwritten recipe long after you know it by heart. A project feels worth doing when it carries a piece of what you believe in.','Waiting for the perfect reason to start can keep a good idea in a drawer.','Spend ten minutes on something you would still care about if nobody saw it.','What would you always write in your own words, even if AI could do it faster?']
-]
+// Seven choices, one profile, one blend. Content lives in profiles-data.js. Nothing leaves this tab.
+const profiles=heProfiles.slice(0,7),blends=heProfiles.slice(7),artFiles=parent.artFiles
 const questions=[
 ['Your evening plans just fell through. What’s your first thought?',[0,'Who’s free for a last-minute dinner?'],[1,'Great, I can put tonight’s budget toward my rainy-day fund.'],[3,'Time to try that recipe I saved ages ago.']],
 ['You can pick one perk at a new job. Which wins?',[2,'Choose my own hours.'],[4,'A shorter week so I can recharge.'],[1,'A little more in every paycheque.']],
@@ -18,87 +11,73 @@ const questions=[
 ]
 const logo='<svg class="logo" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#183C34" stroke-width="1.45"><circle cx="22" cy="22" r="20"/><circle cx="22" cy="13" r="4" fill="#183C34" stroke="none"/><path d="M2 20Q20 19 28 41M3 25Q15 24 22 42M6 33Q12 32 15 41M42 20Q30 19 22 29M41 26Q32 26 25 34M39 32Q31 33 28 40"/></svg>'
 const main=document.querySelector('main'),answers=[]
-let current=0,mode='home',last=0
-function draw(s){main.innerHTML=s;let h=main.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0);if(frameElement.getBoundingClientRect().width)parent.scrollTo(0,0)}
-function art(i){return `<svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="138" fill="none" stroke="#8DAB98" stroke-dasharray="3 7"/><g transform="rotate(${i*38-15} 150 150)">${Array.from({length:8},(_,j)=>`<ellipse cx="150" cy="85" rx="${28+i}" ry="58" fill="${['#C1A16D','#8DAB98','#F5F1E8','#C9D6CC'][(j+i)%4]}" transform="rotate(${45*j} 150 150)"/>`).join('')}</g><circle cx="150" cy="150" r="56" fill="#183C34"/><g transform="translate(106 106) scale(2)" fill="none" stroke="#C1A16D" stroke-width="1.45"><circle cx="22" cy="22" r="20"/><circle cx="22" cy="13" r="4" fill="#C1A16D" stroke="none"/><path d="M2 20Q20 19 28 41M3 25Q15 24 22 42M6 33Q12 32 15 41M42 20Q30 19 22 29M41 26Q32 26 25 34M39 32Q31 33 28 40"/></g></svg>`}
-function home(){mode='home';draw(`<section><div><small>7 profiles · 21 blends</small><h1>What do you make time for?</h1><p>A free evening. A little extra cash. A day with no plans. Find out what you keep choosing when you can’t have it all.</p><button class=go onclick="quiz(0)">Find my profile →</button></div>${art(0)}</section><p>Seven choices. About two minutes. Play solo or pass it to a friend after your result. Go with what you’d really do, even if it’s staying in your pyjamas.</p>`)}
-function quiz(n){second=null;mode='quiz';current=n;let [q,...opts]=questions[n];draw(`<article><small>${first?'Player two · ':''}Choice ${n+1} of 7</small><progress aria-label="Profile quiz progress" value="${n+1}" max="7"></progress><h1>${q}</h1>${opts.map(([id,t],j)=>`<button class=option aria-pressed="${answers[n]===id}" onclick="answers[${n}]=${id};${n===6?'finish()':'quiz('+(n+1)+')'}"><i>${'ABC'[j]}</i>${t}</button>`).join('')}<button class=plain onclick="${n?'quiz('+(n-1)+')':first?'handoff()':'home()'}">← Back</button></article>`)}
-function leaders(){let counts=profiles.map((_,i)=>answers.filter(x=>x===i).length);return counts.flatMap((v,i)=>v===Math.max(...counts)?[i]:[])}
-function finish(){let ids=leaders();if(ids.length===1)return result(ids[0]);mode='tie';draw(`<article><small>It’s a tie</small><h1>Which feels most like you today?</h1><p>${ids.length===7?'You gave every priority a turn.':'These priorities came up equally often.'} Pick the line you’d actually say.</p>${ids.map(i=>`<button class=option onclick="result(${i})">${profiles[i][2]}</button>`).join('')}<button class=plain onclick="quiz(6)">← Back</button></article>`)}
-function gallery(){if(mode==='gallery')return;mode='gallery';draw(`<nav><small>Field guide</small><button class=plain onclick="resume()">← Return</button></nav><h1>Meet the seven profiles</h1><div class=grid>${profiles.map((p,i)=>`<button onclick="result(${i},true)"><small>${p[0]}</small><h2>${p[1]}</h2>${p[2]}</button>`).join('')}</div><button class=go onclick="resume()">${answers.length?'Pick up where I left off':'Find my profile →'}</button>`)}
-let saved='home'
+let current=0,mode='home',last=0,saved='home'
+let first=null,second=null,story=null
+window.readStory=()=>story
+function fillArt(){document.querySelectorAll('[data-art]').forEach(x=>{const art=artFiles[x.dataset.art];if(art&&!x.getAttribute('src'))x.src='data:image/png;base64,'+art})}
+function draw(s){main.innerHTML=s;fillArt();let h=main.querySelector('h1');h.tabIndex=-1;if(frameElement&&frameElement.getBoundingClientRect().width&&!frameElement.closest('[hidden],[inert]')){h.focus({preventScroll:true});scrollTo(0,0);parent.scrollTo(0,0)}}
+const picture=(n,cls='scene')=>`<img class="${cls}" width="1080" height="${cls==='scene'?860:1350}" alt="${cls==='scene'?'':heProfiles[n].name+', illustrated card. '+heProfiles[n].caption}" data-art="${n}">`
+function home(){mode='home';draw(`<section><div><small>7 profiles · 21 blends</small><h1>What do you make time for?</h1><p>A free evening. A little extra cash. A day with no plans. Find out what you keep choosing when you can’t have it all.</p><button class=go onclick="quiz(0)">${answers.length?'Pick up where I left off':'Find my profile'} →</button></div>${picture(0)}</section><p>Seven choices. About two minutes. Go with what you’d really do, even if it’s staying in your pyjamas.</p>`)}
+// Changing an answer clears the old result. Looking back at an answer keeps it.
+function pick(n,id){if(answers[n]!==undefined&&answers[n]!==id){second=null;if(!first)story=null}answers[n]=id;n===6?finish():quiz(n+1)}
+function quiz(n){mode='quiz';current=n;let [q,...opts]=questions[n];draw(`<article><small>${first?'Player two · ':''}Choice ${n+1} of 7</small><progress aria-label="Profile quiz progress" aria-valuetext="Question ${n+1} of 7" value="${n+1}" max="7"></progress><h1><span class="sr">Question ${n+1} of 7. </span>${q}</h1>${opts.map(([id,t],j)=>`<button class=option aria-pressed="${answers[n]===id}" onclick="pick(${n},${id})"><i aria-hidden="true">${'ABC'[j]}</i>${t}</button>`).join('')}<button class=plain onclick="${n?'quiz('+(n-1)+')':first?'handoff()':'home()'}">← Back</button></article>`)}
+const tally=()=>profiles.map((_,i)=>answers.filter(x=>x===i).length)
+function leaders(){let t=tally();return t.flatMap((v,i)=>v===Math.max(...t)?[i]:[])}
+function runners(i){let t=tally().map((v,k)=>k===i?-1:v);return t.flatMap((v,k)=>v===Math.max(...t)?[k]:[])}
+function finish(){let ids=leaders();if(ids.length===1)return result(ids[0]);mode='tie';draw(`<article><small>It’s a tie</small><h1>Which feels most like you today?</h1><p>${ids.length===7?'You gave every priority a turn.':'These priorities came up equally often.'} Pick the line you’d actually say.</p>${ids.map(i=>`<button class=option onclick="result(${i})">${profiles[i].quote}</button>`).join('')}<button class=plain onclick="quiz(6)">← Back</button></article>`)}
+function comboIndex(a,b){let [x,y]=[a,b].sort((u,v)=>u-v);return x*(13-x)/2+y-x-1}
+function cardID(i,j){return j===null?i:7+comboIndex(i,j)}
+const label=(i,s)=>heProfiles[cardID(i,s)].name
+const priorities=()=>[last,second].filter(x=>x!==null).map(x=>profiles[x].picks[0])
+function remember(i){
+ const x=profiles[i],n=cardID(i,second),b=second===null?null:heProfiles[n],now=b||x
+ story={name:x.name,picks:priorities(),card:n,caption:now.name,sections:[{kicker:'My profile today',title:x.name,rows:[
+  ['In a line',x.quote],['What it says',x.story],['My priority',x.picks[0]],
+  ['My blend',b&&b.name+' ('+priorities().join(' + ')+')'],['How they meet',b&&b.story],
+  ['Worth noticing',now.notice,'cost'],['Something to try',now.step,'gain'],['Where AI could help',now.ai]]}]}
+}
+function gallery(){if(mode==='gallery')return;mode='gallery';draw(`<nav><small>Field guide</small><button class=plain onclick="resume()">← Return</button></nav><h1>Meet the seven profiles</h1><div class=grid>${profiles.map((x,i)=>`<button class="illustrated" onclick="result(${i},true)">${picture(i)}<small>${x.picks[0]}</small><h2>${x.name}</h2>${x.quote}</button>`).join('')}</div><button class=go onclick="${answers.length?'resume()':'quiz(0)'}">${answers.length?'Pick up where I left off':'Find my profile →'}</button>`)}
 document.querySelector('header button').addEventListener('click',()=>{if(mode!=='gallery'&&mode!=='preview')saved=mode},true)
-function resume(){if(saved==='compare')compare();else if(saved==='handoff')handoff();else if(saved==='result')result(last);else if(saved==='tie')finish();else quiz(current)}
-function profileSection(i){
- const [value,name,quote,story,risk,tryit,ai]=profiles[i],ids=runners(i),other=ids.includes(second)?second:ids.length===1?ids[0]:null
- return {kicker:'My profile today · '+value,title:name,rows:[['What I’d say',quote],['The story',story],['My blend',other===null?'':combo(i,other)[0]+' ('+value+' + '+profiles[other][0]+'). '+combo(i,other)[1]],['The catch',risk,'cost'],['Try this week',tryit,'gain'],['You and AI',ai]]}
+function resume(){({compare,handoff,home,tie:finish,result:()=>result(last)}[saved]||(()=>quiz(current)))()}
+const boxes=x=>`<div class=grid>${[['Worth noticing',x.notice],['Try this week',x.step],['You & AI',x.ai]].map(([k,t])=>`<div class=box><small>${k}</small><p>${t}</p></div>`).join('')}</div>`
+function cardActions(n,extra=''){return `<div class="actions"><button onclick="keepCard(${n})">Save card ↓</button><button onclick="sendCard(${n})">Share card</button>${extra}</div><p id="notice" role="status">Sharing sends only the picture. Your answers stay here.</p>`}
+function result(i,preview=false){
+ if(!preview){last=i;mode='result';const ids=runners(i);if(!ids.includes(second))second=ids.length>1?null:ids[0]}else mode='preview'
+ const x=profiles[i],n=preview?i:cardID(i,second),picks=answers.flatMap((v,j)=>v===i?[questions[j].slice(1).find(o=>o[0]===i)[1]]:[]),others=[...new Set(answers)].filter(v=>v!==i).map(v=>profiles[v].picks[0].toLowerCase())
+ if(!preview&&!first)remember(i)
+ draw(`<div class="printbrand">${logo}The Human Equation</div><section class="hero"><div><small>${preview?'Field guide':'Your profile today'} · ${x.picks[0]}</small><h1>${x.name}</h1><h2>${x.quote}</h2><p>${x.story}</p></div>${picture(n,'postcard')}</section>
+${cardActions(n)}
+${preview?boxes(x):`${first?'':'<div class="next"><button class=go onclick="parent.startWeek(priorities())">Plan one small change →</button><button onclick="parent.location.hash=&quot;summary&quot;">See my story</button><p>Your profile is in My Story until you refresh or clear the quiz.</p></div>'}
+${blend(i)}
+${boxes(heProfiles[n])}
+<h2>What led you here?</h2><p>${x.picks[0]} came up in ${picks.length} of your seven choices.${leaders().length>1?' You picked it in the tie-break.':''}</p><ul>${picks.map(t=>'<li>'+t+'</li>').join('')}</ul><p>You also made room for ${new Intl.ListFormat('en').format(others)}.</p>
+${toolsPanel()}`}
+<nav>${preview?'<button onclick="gallery()">← All profiles</button><button class=go onclick="'+(answers.length?'resume()':'quiz(0)')+'">'+(answers.length?'Back to my quiz':'Find my profile')+' →</button>':'<button onclick="shareText()">Copy as text</button><button onclick="print()">Print / save PDF</button><button class=plain onclick="quiz(6)">Review choices</button><button class=plain onclick="resetAll()">Clear quiz &amp; restart</button>'}</nav><div id=message role=status></div><div class="printfoot"><strong>One life. A thousand possibilities.</strong>Explore, reflect and discover. Not a prediction of your future.</div>`)
 }
-function result(i,preview=false){if(!preview){last=i;mode='result'}else mode='preview'
-if(!preview&&!first)parent.setProfile?.(profileSection(i));
-let [value,name,quote,story,risk,tryit,ai]=profiles[i],picks=answers.flatMap((v,j)=>v===i?[questions[j].slice(1).find(o=>o[0]===i)[1]]:[])
-draw(`<div class="printbrand">${logo}The Human Equation</div><section><div><small>${preview?'Preview':'Your profile today'} · ${value}</small><h1>${name}</h1><h2>${quote}</h2><p>${story}</p></div>${art(i)}</section>
-${preview?'':`${blend(i)}${first?'':'<div class="box duo"><small>Your AI week</small><h2>What would you keep human?</h2><p>'+ai+'</p><button class=go onclick="parent.startWeek([last,second].filter(x=>x!==null).map(x=>profiles[x][0]))">Build my AI plan →</button><p>Use these priorities in your planner. Your time estimates stay in place.</p></div>'}<h2>What gave it away?</h2><p>${value} came up in ${picks.length} of your seven choices.${leaders().length>1?' You picked it in the tie-break.':''}</p><ul>${picks.map(t=>'<li>'+t+'</li>').join('')}</ul><p>You also made room for ${new Intl.ListFormat('en').format([...new Set(answers)].filter(v=>v!==i).map(v=>profiles[v][0].toLowerCase()))}.</p>`}
-<div class=grid>${[risk,tryit,...(preview||first?[ai]:[])].map((t,j)=>`<div class=box><small>${['The catch','Try this week','You & AI'][j]}</small><p>${t}</p></div>`).join('')}</div>
-${cardPanel(i,preview?null:second)}${preview?'':toolsPanel()}<nav>${preview?'<button onclick="gallery()">← All profiles</button><button class=go onclick="resume()">My quiz →</button>':'<button class=go onclick="shareText()">Copy profile text</button><button onclick="print()">Print / save PDF</button><button class=plain onclick="quiz(6)">Review choices</button><button class=plain onclick="resetAll()">Clear quiz & restart</button>'}</nav><div id=message role=status></div><div class="printfoot"><strong>One life. A thousand possibilities.</strong>Explore, reflect and discover. Not a prediction of your future.</div>`)}
-async function shareText(){let p=profiles[last],s='My Human Equation today — '+label(last,second)+'. '+p[2]+' What would you do with two hours saved by AI?';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied for sharing. '+s}catch{m.textContent='Copy this message to share it. '+s}}
-const pairs=[
-['The Sunday Supper Club','You can feed six people for the price of two takeaways. The secret ingredient is telling everyone to bring a dish.'],
-['The Open Invitation','You want your favourite people nearby and the afternoon wide open. “Come over whenever” is practically your motto.'],
-['The Two-Person Book Club','Five minutes into a new hobby you’re already texting someone. “Want to be terrible at this together?”'],
-['The Sofa Social Club','Your ideal night out might be a night in. One good friend, two mugs, and permission to go home by nine.'],
-['The Good Neighbour','You remember the date of the move and arrive with tape. People know you’ll stay for the first meal on the floor.'],
-['The Family Archivist','You’re the one who asks how they met, then keeps the voice note. One day everyone will be glad you did.'],
-['The Getaway Fund','That little pile of savings has a job. It buys you the freedom to say yes to a trip or no to a lousy shift.'],
-['The Practical Apprentice','You learned to fix the tap to save money. Now you’re looking around the house for another excuse to use the wrench.'],
-['The Quiet Payday','The best thing money can buy? A morning when the alarm stays off and the bills are already paid.'],
-['The Quiet Sponsor','You keep an eye on the budget and a spare ticket for the friend who might otherwise miss out.'],
-['The Careful Collector','You’ll walk past ten bargains and save for the one thing you’ll still be telling stories about in ten years.'],
-['The Curious Wanderer','One wrong turn, a shop you’ve never seen, and suddenly you’re learning how to throw a pot. A very good Saturday.'],
-['The Off-Duty Explorer','A perfect day has no timetable. You might climb a hill or fall asleep under a tree halfway up.'],
-['The Friendly Free Agent','You’ll happily paint a friend’s kitchen this weekend. Joining a permanent committee to discuss paint is a harder sell.'],
-['The Scenic Route','You’d gladly spend a day finding the street where your grandparents lived. You’d rather discover the rest as you go.'],
-['The Gentle Rookie','You’re happy to take up swimming without signing up for a race. Getting across the pool is a celebration all its own.'],
-['The Kitchen Table Coach','You’ve only just figured it out yourself and you’re already pulling up a chair to show someone else the trick.'],
-['The Deep Diver','A single question can keep you happily occupied for months, especially when it starts with “Why did we always do it that way?”'],
-['The Tea Break Hero','You’re the first to notice when everyone needs a breather. Somehow a cup of tea makes the whole job feel possible again.'],
-['The Morning Ritual','Those quiet ten minutes before the house wakes up are yours. A familiar song or a page in a notebook sets the day right.'],
-['The Local Legend','You’ll spend a Saturday fixing a bench because you remember who used to sit there and who still might.']
-]
-let first=null,second=null
-function combo(a,b){let [x,y]=[a,b].sort((u,v)=>u-v);return pairs[x*(13-x)/2+y-x-1]}
-function runners(i){let c=profiles.map((_,k)=>k===i?-1:answers.filter(v=>v===k).length);return c.flatMap((v,k)=>v===Math.max(...c)?[k]:[])}
 function blend(i){let ids=runners(i),choice=ids.length>1
-if(!ids.includes(second))second=choice?null:ids[0]
-return `<div class="box mix${second===null?' unset':''}"><small>Your blend</small>${choice?`<h2>What else sounds like you?</h2><p>These priorities tied for your second spot. Pick a line to see how it goes with ${profiles[i][0].toLowerCase()}.</p>${ids.map(j=>`<button aria-pressed="${j===second}" onclick="choose(${j})">${profiles[j][2]}</button>`).join('')}`:''}${second===null?'':`<div id="reveal" tabindex="-1"><h2>${combo(i,second)[0]}</h2><small>${profiles[i][0]} + ${profiles[second][0]}</small><p>${combo(i,second)[1]}</p></div>`}</div>`}
-function choose(j){second=j;result(last);document.querySelector('#reveal').focus()}
-function line(a,j){return questions[j].slice(1).find(o=>o[0]===a[j])[1]}
-function saveFirst(){first={a:answers.slice(),i:last,s:second};answers.length=0;second=null;current=0;handoff()}
-function handoff(){mode='handoff';draw(`<article><small>Player two · same device</small><h1>Your turn.</h1><p>Make seven choices independently. You’ll see your own result first. You can then show each other all seven answers, or clear both sets without comparing.</p><button class=go onclick="quiz(0)">Take my turn →</button> <button class=plain onclick="resetAll()">Clear both & exit</button></article>`)}
-function resetAll(){parent.setProfile?.(null);first=null;answers.length=0;current=0;second=null;home()}
-function applyProfile(){parent.applyPriorities([last,second].filter(x=>x!==null).map(x=>profiles[x][0]))}
-function toolsPanel(){return `${first?'':'<div class="box duo"><small>Explore Life</small><h2>Would you choose the same for Alex?</h2><p>Alex has five free hours. Try the decision with '+[last,second].filter(x=>x!==null).map(x=>profiles[x][0]).join(' and ')+' in mind. This replaces your selected Life priorities until you change them or reload.</p><button class=go onclick="applyProfile()">Use my priorities →</button></div>'}<div class="box duo"><small>${first?'Player two':'For two people'}</small><h2>${first?'Ready to swap answers?':'Think you know each other?'}</h2><p>${first?'With both of you here, reveal all your answers side by side.':'Pass this device to a friend. Only continue if you’re happy to show them all seven answers after they finish.'}</p><button class=go onclick="${first?'compare()':'saveFirst()'}">${first?'Reveal both sets of answers':'Pass to a friend'} →</button></div>
-<details><summary>Preview a community contribution</summary><p>No public results yet. This offline preview shows what you could contribute. Nothing is sent or saved to a database.</p><label><input type=checkbox onchange="document.querySelector('#payload').hidden=!this.checked"> Show my seven choices for review</label><ol id=payload hidden>${answers.map((v,j)=>`<li>${line(answers,j)}</li>`).join('')}</ol></details><br>`}
-function label(i,s){return s===null?profiles[i][1]:combo(i,s)[0]}
-function compare(){mode='compare';let same=answers.filter((v,j)=>v===first.a[j]).length
-draw(`<article><small>Two people · seven choices</small><h1>${same===7?'Seven for seven!':same===0?'Different every time!':same+' of 7 in common'}</h1><h2>${label(first.i,first.s)} &amp; ${label(last,second)}</h2><p>${same===7?'Which choice was easy for one of you and a toss-up for the other?':'Pick one difference. Before you explain your own answer, try guessing what made the other person choose theirs.'}</p>
-${answers.map((v,j)=>`<div class="box row"><small>${v===first.a[j]?'Same pick':'Different picks'} · ${j+1}</small><h2>${questions[j][0]}</h2>${v===first.a[j]?line(answers,j):`<b>Player one</b><p>${line(first.a,j)}</p><b>Player two</b><p>${line(answers,j)}</p>`}</div>`).join('')}<nav><button onclick="result(last)">Player two’s result</button><button class=go onclick="resetAll()">Clear both & finish</button></nav></article>`)}
-
-const artFiles=parent.artFiles
-function cardID(i,j){return j===null?i:7+pairs.indexOf(combo(i,j))}
-function cardName(n){return 'the-human-equation-'+(n<7?profiles[n][1]:pairs[n-7][0]).toLowerCase().replaceAll(' ','-')+'.png'}
-function cardPanel(i,j){
- let n=cardID(i,j),src='data:image/png;base64,'+artFiles[n]
- return `<div class="box cardpanel"><small>${j===null?'Profile':'Blend'} card</small><img class="postcard" src="${src}" alt="${label(i,j)} — ${captions[n]}"><a class="go" href="${src}" download="${cardName(n)}">Save card ↓</a><button onclick="sendCard(${n})">Share card</button><p id="notice" role="status">Only the card is shared. Your answers stay private.</p>${j===null?'':'<p><a href="data:image/png;base64,'+artFiles[i]+'" download="'+cardName(i)+'">Save '+profiles[i][1]+' instead</a></p>'}</div>`
-}
+return `<div class="box mix"><small>Your blend</small>${choice?`<h2>What else sounds like you?</h2><p>These came up equally often. Pick one to see how it goes with ${profiles[i].picks[0].toLowerCase()}.</p><div class="lines">${ids.map(j=>`<button aria-pressed="${j===second}" onclick="choose(${j})">${profiles[j].quote}</button>`).join('')}</div>`:''}${second===null?'':`<div id="reveal" tabindex="-1"><h2>${label(i,second)}</h2><small>${profiles[i].picks[0]} + ${profiles[second].picks[0]}</small><p>${heProfiles[cardID(i,second)].quote}</p><p>${heProfiles[cardID(i,second)].story}</p></div>`}</div>`}
+function choose(j){second=j;result(last);const r=document.querySelector('#reveal');r.focus({preventScroll:true});r.scrollIntoView({block:'center'})}
+async function shareText(){let x=heProfiles[cardID(last,second)],s='My Human Equation today: '+x.name+'. '+x.quote+' What would you make time for?';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied. '+s}catch{m.textContent='Copy this to share it. '+s}}
+const waiting='The card is still loading. Try again in a moment.'
+function keepCard(n){if(!parent.saveCard(n))document.querySelector('#notice').textContent=waiting}
 async function sendCard(n){
- const note=document.querySelector('#notice')
+ const note=document.querySelector('#notice'),art=artFiles[n]
+ if(!art)return void(note.textContent=waiting)
  try{
- let files=[new File([Uint8Array.from(atob(artFiles[n]),ch=>ch.charCodeAt(0))],cardName(n),{type:'image/png'})]
+ let files=[new File([Uint8Array.from(atob(art),ch=>ch.charCodeAt(0))],heProfiles[n].name.toLowerCase().replaceAll(' ','-')+'.png',{type:'image/png'})]
  if(!navigator.canShare?.({files}))throw Error()
  await navigator.share({files})
- }catch(e){if(e.name!=='AbortError')note.textContent='Use Save card, then attach the picture in your favourite app.'}
+ }catch(e){if(e.name!=='AbortError')note.textContent='This browser can’t share pictures directly. Save the card, then attach it in your favourite app.'}
 }
-
-const captions=["There\u2019s always room for one more.", "I like my surprises paid for.", "Leave a little room for getting lost.", "Being bad at something is my favourite part.", "My alarm and I are taking a break.", "I\u2019ll bring the tape. You pack the mugs.", "Some things are worth keeping in your own handwriting.", "You bring the bread. I\u2019ll find more chairs.", "Come over whenever. Stay for pancakes.", "I found us a hobby. We\u2019re both awful at it.", "Dress code? The good pyjamas.", "I know where you packed the kettle.", "Tell me again how you two met.", "I save up for the freedom to say yes.", "Fixed the tap. Now what else leaks?", "My idea of luxury is a Tuesday lie-in.", "I bought two tickets. Just show up.", "I\u2019ll wait for the one I\u2019ll keep forever.", "I took a wrong turn and found a new hobby.", "The trail is optional. So is the nap.", "I\u2019ll paint the kitchen. Skip the committee.", "That detour was the whole point.", "I\u2019m learning to swim. The race can wait.", "Pull up a chair. I just figured this out.", "One quick question. Three hours later\u2026", "Put the kettle on. We\u2019ll sort it out.", "Ten quiet minutes before the world gets loud.", "I know who planted that tree."]
+function line(a,j){return questions[j].slice(1).find(o=>o[0]===a[j])[1]}
+// Two people, one device. Player one's result stays in My Story and can be restored.
+function saveFirst(){first={a:answers.slice(),i:last,s:second};answers.length=0;second=null;current=0;handoff()}
+function restoreFirst(){answers.splice(0,7,...first.a);last=first.i;second=first.s;current=6;first=null;result(last)}
+function handoff(){mode='handoff';draw(`<article><small>Player two · same device</small><h1>Your turn.</h1><p>Make seven choices of your own. You’ll see your result first. Then you can compare answers, or clear yours without showing them.</p><button class=go onclick="quiz(0)">Take my turn →</button> <button class=plain onclick="restoreFirst()">Back to player one</button></article>`)}
+function resetAll(){story=null;first=null;answers.length=0;current=0;second=null;saved='home';parent.forgetProfile?.();home()}
+function toolsPanel(){return first?`<div class="box duo"><small>Player two</small><h2>Ready to swap answers?</h2><p>With both of you here, see all your answers side by side.</p><button class=go onclick="compare()">Compare our answers →</button> <button class=plain onclick="restoreFirst()">Clear mine, back to player one</button></div>`:`<div class="grid tools"><div class="box"><small>Explore Possibilities</small><h2>Would you choose the same for Alex?</h2><p>Alex has five free hours. Try the decision with ${priorities().join(' and ')} in mind.</p><button onclick="parent.applyPriorities(priorities())">Use my priorities →</button></div><div class="box"><small>For two people</small><h2>Think you know each other?</h2><p>Pass this device to a friend. You’ll both see all seven answers if you choose to compare.</p><button onclick="saveFirst()">Pass to a friend →</button></div></div>`}
+function compare(){mode='compare';let same=answers.filter((v,j)=>v===first.a[j]).length
+draw(`<article><small>Two people · seven choices</small><h1>${same===7?'Seven for seven!':same===0?'Different every time!':same+' of 7 in common'}</h1><h2>${label(first.i,first.s)} &amp; ${label(last,second)}</h2><p>${same===7?'Which choice was easy for one of you and a toss-up for the other?':'Pick one difference. Before you explain your own answer, try guessing what made the other person choose theirs.'}</p>
+${answers.map((v,j)=>`<div class="box pairrow"><small>${v===first.a[j]?'Same pick':'Different picks'} · ${j+1}</small><h2>${questions[j][0]}</h2>${v===first.a[j]?line(answers,j):`<b>Player one</b><p>${line(first.a,j)}</p><b>Player two</b><p>${line(answers,j)}</p>`}</div>`).join('')}<nav><button onclick="result(last)">Player two’s result</button><button class=go onclick="restoreFirst()">Finish, back to player one</button><button class=plain onclick="resetAll()">Clear both</button></nav></article>`)}
 quiz(0)
 new ResizeObserver(()=>{if(document.body.offsetWidth)frameElement.style.height=(document.body.offsetHeight+10)+'px'}).observe(document.body)
