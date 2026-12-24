@@ -36,11 +36,15 @@ const brand = (() => {
     for (const paragraph of String(value).split('\n')) {
       let line = '';
       for (let word of paragraph.split(/\s+/)) {
-        while (ctx.measureText(word).width > width) { // unbroken text longer than the line
-          let n = word.length;
-          while (n > 1 && ctx.measureText(word.slice(0, n)).width > width) n--;
+        if (ctx.measureText(word).width > width) {
           if (line) { out.push(line); line = ''; }
-          out.push(word.slice(0, n)); word = word.slice(n);
+          // Measure only the current line, even for a long unbroken note.
+          let part = '';
+          for (const ch of word) {
+            if (part && ctx.measureText(part + ch).width > width) { out.push(part); part = ''; }
+            part += ch;
+          }
+          word = part;
         }
         const next = line ? line + ' ' + word : word;
         if (ctx.measureText(next).width > width) { out.push(line); line = word; } else line = next;
@@ -97,10 +101,15 @@ const brand = (() => {
       write(site, M, W - 2 * M, '400 26px ' + sans, 40, C.muted);
       return y + 56;
     }
-    canvas.width = W; canvas.height = Math.ceil(paint(false));
+    const height = Math.ceil(paint(false));
+    if (height > 32767) throw Error('Save this long story as text');
+    canvas.width = W; canvas.height = height;
     ctx.fillStyle = C.ivory; ctx.fillRect(0, 0, W, canvas.height);
     paint(true);
-    return new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(Error('Image unavailable')), 'image/png'));
+    // Synchronous on purpose: the download then starts inside the visitor's tap, and never waits on an idle callback.
+    const png = canvas.toDataURL('image/png').split(',')[1];
+    if (!png) throw Error('Image unavailable');
+    return new Blob([Uint8Array.from(atob(png), c => c.charCodeAt(0))], {type: 'image/png'});
   }
 
   function download(blob, name) {
@@ -109,9 +118,9 @@ const brand = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
   const saveText = (name, heading, sections) => download(new Blob([text(heading, sections)], {type: 'text/plain;charset=utf-8'}), name + '.txt');
-  async function saveImage(name, heading, sections) {
+  function saveImage(name, heading, sections) {
     let blob;
-    try { blob = await image(heading, sections); } catch { return saveText(name, heading, sections); }
+    try { blob = image(heading, sections); } catch { return saveText(name, heading, sections); }
     download(blob, name + '.png');
   }
   return {show, saveText, saveImage, download};

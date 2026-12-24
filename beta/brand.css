@@ -20,10 +20,10 @@ footer p + p {margin-top:8px}
 .keepsake .cost {background:#EFE6D6}
 .keepsake .gain dd,.keepsake .cost dd {font-weight:600}
 @media(min-width:761px) and (max-width:1080px) {
-  .landscape {background-image:linear-gradient(90deg,#183C34f5,#183C34d9 48%,#183C3466 72%,transparent),url(assets/crossroads.webp)}
+  .landscape {background-image:linear-gradient(90deg,#183C34f5,#183C34d9 48%,#183C3466 72%,transparent),var(--hero)}
 }
 @media(max-width:760px) {
-  .landscape {min-height:820px;padding-bottom:400px;background-image:linear-gradient(180deg,#183C34 0%,#183C34 41%,#183C34b3 54%,transparent 74%),url(assets/crossroads.webp);background-size:auto,auto 60%}
+  .landscape {min-height:820px;padding-bottom:400px;background-image:linear-gradient(180deg,#183C34 0%,#183C34 41%,#183C34b3 54%,transparent 74%),var(--hero);background-size:auto,auto 60%}
   .landscape p {max-width:none}
 }
 /* Reading and touch comfort, from iPhone review */
@@ -41,4 +41,50 @@ input,select,textarea,#lens input,#lens select,#week input,#week select {font-we
 @media(max-width:540px) {
   #lens .trio {grid-template-columns:1fr;gap:8px}
   #lens .trio label {display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:0}
+}
+/* Prototype 11 */
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.landscape a.also:not(.btn) {display:table;margin-top:18px;padding:11px 0;color:#F5F1E8;text-underline-offset:5px}
+.peek {display:flex;gap:14px;padding:0 0 clamp(36px,5vw,72px);overflow:hidden;border:0}
+.story:has(+ .peek) {border-bottom:0}
+.peek img {width:calc(20% - 11.2px);height:auto;border-radius:12px;background:#C9D6CC;border:1px solid #D5DDD2}
+.dimensions {border-top:1px solid var(--line)}
+.gallery {display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;align-items:start}
+.pcard {padding:14px 16px 8px}
+.card.pcard > img {display:block;width:calc(100% + 32px);max-width:none;height:auto;aspect-ratio:1080/860;object-fit:cover;object-position:top;margin:-14px -16px 14px;border-radius:12px 12px 0 0;background:#C9D6CC}
+.card.pcard h3 {font:normal 25px/1.15 Georgia,serif;margin:4px 0 6px}
+.pcard p {margin:6px 0}
+.pcard dt,.keepsake dt {font-size:15px}
+.pcard dt {font-weight:600;color:#4A5F57;margin-top:12px}
+.pcard dd {margin:2px 0 0}
+.pcard .row {margin:16px 0 10px}
+.pcard:has(details[open]) {grid-column:1/-1}
+.storyCard {float:right;width:min(38%,260px);height:auto;margin:0 0 18px 24px;border-radius:12px;background:#C9D6CC}
+.keepsake {display:flow-root}
+.keepsake > img + .eyebrow {margin-top:0}
+#summaryTools .row {gap:12px}
+@media(min-width:900px) {
+  .pcard:has(details[open]) {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:28px;align-content:start;grid-auto-rows:min-content}
+  .pcard:has(details[open]) > * {grid-column:2}
+  .card.pcard:has(details[open]) > img {grid-column:1;grid-row:1/6;margin:-14px 0 -8px -16px;width:calc(100% + 16px);height:100%;border-radius:12px 0 0 12px}
+}
+@media(max-width:760px) {
+  .gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pcard {padding:10px 12px 4px}
+  .card.pcard > img {width:calc(100% + 24px);margin:-10px -12px 10px}
+  .card.pcard h3 {font-size:20px}
+  .pcard p {font-size:15px;line-height:1.4}
+  .pcard details p,.pcard dd {font-size:17px;line-height:1.5}
+  .peek img {width:calc(40% - 7px);flex:none}
+  .landscape {min-height:760px;padding-bottom:370px}
+}
+@media(max-width:600px) {.storyCard {float:none;display:block;width:min(78%,260px);margin:0 auto 22px}}
+.largePrint .gallery {grid-template-columns:minmax(0,1fr)}
+@media(orientation:landscape) and (max-height:500px) and (max-width:1080px) {
+  .landscape {min-height:0;padding:30px 0 40px;background:linear-gradient(90deg,#183C34f5,#183C34d9 48%,#183C3466 72%,transparent),var(--hero) 62% 60% / cover}
+  .landscape h1 {font-size:42px;margin:12px 0}
+  .landscape p {max-width:36ch}
+}
+@supports(padding:max(0px)) {
+  header {padding-left:max(5%,env(safe-area-inset-left));padding-right:max(5%,env(safe-area-inset-right))}
 }

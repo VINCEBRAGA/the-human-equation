@@ -1,4 +1,5 @@
 :root {
+  --hero:url(assets/crossroads.webp);
   --forest:#183C34;
   --sage:#4F7164;
   --gold:#C1A16D;
@@ -21,7 +22,7 @@ header nav .wordmark {font:clamp(23px,2vw,34px) Georgia,serif;letter-spacing:-.0
 main:has(#home:not([hidden])) {max-width:none;padding:0;box-shadow:none}
 .wrap {width:86%;max-width:1460px;margin:auto}
 .landscape {
-  background:linear-gradient(90deg,#183C34f5,#183C34ba 31%,transparent 69%),url(assets/crossroads.webp) 54% 55% / cover var(--forest);
+  background:linear-gradient(90deg,#183C34f5,#183C34ba 31%,transparent 69%),var(--hero) 54% 55% / cover var(--forest);
   color:var(--ivory);display:flex;min-height:clamp(530px,43vw,810px);padding:6vw 0;
 }
 .kicker {display:flex;align-items:center;gap:15px;color:#405f53;font:600 12px/1.6 system-ui;letter-spacing:.19em;text-transform:uppercase}
@@ -69,7 +70,7 @@ header :focus-visible,.landscape :focus-visible,footer :focus-visible {outline-c
 @media(max-width:760px) {
   .story,.chapters {grid-template-columns:1fr;gap:32px;padding:40px 0}
   .story img {min-height:0;height:auto}
-  .landscape {background:linear-gradient(180deg,var(--forest) 0%,var(--forest) 33%,transparent 69%),url(assets/crossroads.webp) 80% bottom / auto 68% no-repeat var(--forest);min-height:660px;padding:44px 0 300px}
+  .landscape {background:linear-gradient(180deg,var(--forest) 0%,var(--forest) 33%,transparent 69%),var(--hero) 80% bottom / auto 68% no-repeat var(--forest);min-height:660px;padding:44px 0 300px}
   .landscape .wrap {margin:0 auto}
   .landscape h1 {font-size:clamp(37px,10.5vw,64px);margin:22px 0 16px}
   .landscape p {font-size:17px;margin-bottom:24px}
@@ -88,3 +89,152 @@ header :focus-visible,.landscape :focus-visible,footer :focus-visible {outline-c
 .view {scroll-margin-top:200px}
 #story {margin-top:16px}
 #discoverySummary {margin-bottom:16px}
+
+/* Keep the current link and focus ring visible on small screens. */
+#links a:focus-visible,header nav #menu:focus-visible,header nav .wordmark:focus-visible,
+.landscape a.begin:focus-visible {outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 3px #183C34}
+#menu,#links a {min-height:44px}
+#researchList article {min-width:0;overflow-wrap:anywhere}
+#researchList svg {max-width:100%;height:auto}
+@media (max-width: 379px){header nav .wordmark {font-size:16px} header nav {gap:4px} }
+
+#researchList table {table-layout:fixed}
+#researchList th,#researchList td {overflow-wrap:anywhere;vertical-align:top}
+#researchList th {width:58%}
+#clearResearch:not([hidden]) {margin:0 0 20px;background:#FFFDF8}
+#summary .btn, #summaryExport {margin:4px 8px 4px 0}
+.landscape p {max-width:36ch}
+#trade p {overflow-wrap:anywhere}
+@media(max-width:760px){.landscape p {max-width:30ch} #lens input,fieldset, #researchList {grid-template-columns:minmax(0,1fr)}}
+
+#alexChoice,#result,#researchList article,#population {scroll-margin-top:20px}
+#links a,button[id^=plus],button[id^=minus],#menu{min-width:44px}
+#lens>.row:has(#goal08){align-items:flex-end}
+#lens>.row #demo08{background:#E3EAE1;border-color:#5F7D70;color:#183C34;margin:0;min-height:45px}
+#lens .row label:has(#goal08){flex:1 0 154px}
+#researchList .chartViewport:focus-visible{outline-offset:2px}
+#science summary::marker,#life summary::marker,#ai summary::marker{content:"+  ";color:#183C34;font-family:sans-serif}
+#science details[open]>summary::marker,#life details[open]>summary::marker,#ai details[open]>summary::marker{content:"−  "}
+#researchList .chartHelp{margin-top:6px}
+@media(min-width:761px) and (max-width:999px){#researchList .chartHelp{display:none}}
+#resultTitle:focus,#alexChoice:focus,#researchList h3:focus {outline-offset:4px}
+#researchList article[hidden],#moreStudies[hidden]{display:none!important}
+#researchList {margin:16px 0;grid-template-columns:minmax(0,1fr)}
+#researchList article,#science .row,#science .row label,#science input[type=file],#tools,#tools button,#science select,#science .btn,#populationExport,#lens .row label,#lens .row button {overflow-wrap:anywhere;min-width:0;max-width:100%}
+#importEvidence {display:block;width:100%;font-size:16px;margin-top:6px;min-height:44px}
+#importEvidence::file-selector-button {min-height:44px;background:#E3EAE1;color:#183C34;border:1px solid #5F7D70;border-radius:6px;font:inherit}
+#tools,#featured{border-top:1px solid #C9D6CC;padding:0}
+#tools label{display:block;min-height:44px;padding:6px 0}
+#tools .row label{width:100%}
+#tools p,#featured p,#researchList p,#researchList figcaption {overflow-wrap:anywhere}
+#featured #topics {grid-template-columns:minmax(0,1fr);margin-top:16px}
+#researchCount {border-top:1px solid #C9D6CC;margin:0;padding:14px 0 0;font-weight:700}
+#researchSearch{background:white;color:#183C34;border-radius:8px;border:1px solid #5F7D70;margin-top:6px}
+#researchSearch::placeholder{color:#4A5F57;opacity:1}
+#jumpToPeople{border:0;background:none;color:#183C34;text-decoration:underline;text-underline-offset:.2em;padding:6px 0;margin:5px 0 8px}
+#researchList .chartViewport{overflow-x:auto;max-width:100%;margin-top:14px}
+#researchList .chartViewport svg{min-width:600px;display:block}
+.barList,.chartHelp{display:none}
+#moreStudies{display:block;margin:0 auto;background:#183C34;color:white}
+main summary{min-height:44px;line-height:1.4;padding:11px 0;cursor:pointer}
+#links a,.story a,.chapters a,#summary a,#lens .row a,#researchList a,#science .btn,#topics a,#science p>a,#profile a,.btn{min-height:44px;display:inline-flex;align-items:center}
+#lens #form08 h2{margin:0}
+#lens #form08 p{margin:8px 0 16px}
+#lens h1,#science h1{margin:8px 0 16px}
+#lens #entry08 fieldset{padding:10px 12px}
+#lens label select,#lens label input,#lens select,#lens input {font-size:16px;min-height:44px;}
+#lens .row {gap:10px}
+#lens .row label{margin:0}
+#lens #from08,#note08,#countProgress{font-size:16px;line-height:1.45;margin:12px 0 18px}
+#lens #from08{color:#4A5F57}
+#lens input::placeholder{color:#4A5F57;opacity:1}
+#lens input, #lens select,#lens button,#lens .row a,#researchList a,#researchList button{max-width:100%;min-width:0;overflow-wrap:anywhere}
+#lens #demo08{padding:8px 12px}
+#science>.searchBox>label{font-weight:700}
+@media(max-width:760px){
+#lens .trio{grid-template-columns:1fr;}
+#lens .trio label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;margin:3px 0}
+#lens .trio select{margin:0;padding:4px 8px;min-width:0}
+#lens .row label #goal08{margin:4px 0 0;padding:7px}
+#researchList .measuredBars .chartViewport{display:none}
+.barList{display:block;margin:16px 0;font-size:16px;line-height:1.4;color:#183C34}
+.barList strong{display:block;margin-bottom:10px}
+.barList .track{background:#E3EAE1;height:10px;border-radius:3px;margin:6px 0 12px}
+.barList .track>div{background:#183C34;border-radius:3px;height:100%}
+.chartHelp{display:block;font-size:15px;color:#4A5F57}
+#lens #form08{padding:12px}
+#researchList button,#researchList a{width:100%;line-height:1.45}
+#science>.eyebrow,#lens>.eyebrow{margin-top:6px}
+#science>p{margin:8px 0 16px}
+#science,#lens{min-width:0}
+}
+@media(min-width:1000px){#researchList{grid-template-columns:minmax(0,1fr)}#featured #topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.textProbe{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;font:16px monospace;white-space:nowrap;letter-spacing:0;}
+header nav a,#links a,main,footer,fieldset,button,.btn,.row>*,.landscape .wrap,.story>*,.chapters>*,#people strong,.top08,.metric08,#week label{overflow-wrap:anywhere;min-width:0}
+header nav a,#links a{max-width:100%;white-space:normal}
+header nav .wordmark svg{flex:none}
+main :is(button,.btn,select,textarea,legend),#home a,#summary a,#science a,#profile a,footer a {max-width:100%}
+.skip:focus {color:#183C34;outline:3px solid #7A5F33;max-width:calc(100% - 24px)}
+#resultTitle:focus-visible,#alexChoice:focus-visible,#researchList article h3:focus-visible{outline:3px solid #7A5F33;outline-offset:3px;}
+#decisions label:focus-within{outline:3px solid #7A5F33;outline-offset:3px}
+#lens select,#lens input{margin-bottom:0}
+#lens #goal08{margin-bottom:0}
+#researchList .chartViewport svg{max-width:none}
+#lens input,#week input:not([type=checkbox]),#week select{box-sizing:border-box;min-width:0;max-width:100%}
+#lens .trio label{min-width:0}
+#people button,#decisions label,#quick button,.chapters article,#researchList .card{min-width:0}
+#links a{min-width:44px}
+#allocation button{min-width:44px}
+#allocation .row strong{min-width:min(100%,90px)}
+.largePrint header nav {padding-block:10px}
+.largePrint header nav .wordmark {line-height:1.16}
+.largePrint header nav a {white-space:normal}
+.largePrint .bar{height:auto;min-height:26px}
+.largePrint .bar span{height:auto;min-height:1.5em;color:#fff;background:#183C34}
+.largePrint #people,.largePrint #decisions,.largePrint #quick {grid-template-columns:repeat(auto-fit,minmax(min(100%, 275px),1fr))}
+.largePrint #lens .trio{grid-template-columns:1fr}
+.largePrint #lens .trio label{display:block;margin:6px 0}
+.largePrint #lens .trio select{width:100%;display:block;min-height:2em}
+.largePrint .strip08{grid-template-columns:1fr;gap:6px}
+.largePrint .strip08 strong{text-align:left}
+.largePrint #allocation .row strong{flex:0 0 100%!important}
+.largePrint #allocation .row span{max-width:100%}
+.largePrint .strip08 div{min-width:0}
+.largePrint #form08 legend,.largePrint fieldset legend{max-width:100%;min-width:0}
+.largePrint .top08 h3{min-height:0}
+.largePrint .searchBox input[type=search]{min-height:2em}
+.largePrint #lens .row label:has(#goal08){flex-basis:100%}
+.largePrint #lens #demo08,.largePrint #lens select,.largePrint #lens input,.largePrint #week select,.largePrint #week input{height:auto;min-height:2em}
+.largePrint #week .row label,.largePrint .top08 *, .largePrint .row,.largePrint .grid>*{min-width:0}
+@media(max-width:760px){
+ .largePrint .landscape {padding:34px 0 230px;min-height:0;background-size:100% 100%,auto 400px;background-position:center,78% bottom;background-image:linear-gradient(to top,transparent 0,transparent 165px,var(--forest) 360px),var(--hero)}
+ .largePrint .landscape .wrap {width:90%;flex-shrink:0}
+ .largePrint .kicker{letter-spacing:.12em}
+ .largePrint .kicker:before,.largePrint .kicker:after{display:none}
+ .largePrint #links{flex-direction:column;align-items:stretch;gap:2px}
+ .largePrint #links a{padding:10px;line-height:1.23}
+ .largePrint #links a:last-child {justify-content:start}
+ .largePrint #links a svg{flex:none}
+ .largePrint .begin{gap:8px;white-space:normal;border-radius:18px}
+ .largePrint .begin span{font-size:1em}
+ .largePrint .story,.largePrint .chapters{grid-template-columns:minmax(0,1fr)}
+ .largePrint #summary a,.largePrint #science a{white-space:normal;}
+ .largePrint #people strong,.largePrint #people small{display:block}
+ .largePrint #people,.largePrint #decisions,.largePrint #quick{grid-template-columns:minmax(0,1fr)}
+ .largePrint .grid{grid-template-columns:minmax(0,1fr)}
+ .largePrint .story a,.largePrint .chapters a{margin-right:0}
+ .largePrint .bar span{min-width:100px}
+}
+
+.largePrint #science h1,.largePrint #summary h1,.largePrint .landscape h1{hyphens:manual}
+.largePrint .wordmark{max-width:100%;text-align:left}
+.largePrint .wordmark svg{flex-shrink:0}
+.largePrint #menu{margin-bottom:4px}
+.largePrint .strip08 strong{line-height:1.4}
+#researchList .chartViewport:focus-visible {outline:3px solid #7A5F33;outline-offset:3px}
+
+#links{flex-wrap:wrap}#lens textarea{box-sizing:border-box;width:100%;font:inherit;min-height:80px;resize:vertical}#lens .hint{font-size:16px;color:#4A5F57;margin:4px 0 8px;font-weight:400}#counts11{margin-top:20px}
+#summary .btn,#summary button{margin-block:6px}#summary h2{line-height:1.15}#ai .row{gap:14px}
+html{scroll-padding-block:48px 100px}footer{padding-bottom:calc(42px + env(safe-area-inset-bottom))}#lens select{min-height:46px}
+@media(max-width:600px){#lens .trio{grid-template-columns:1fr}#lens .trio label{display:grid;grid-template-columns:1fr 1fr;align-items:center}#links a{white-space:normal}}
