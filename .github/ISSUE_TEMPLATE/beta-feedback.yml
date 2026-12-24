@@ -1,0 +1,17 @@
+name: Beta feedback
+description: Tell us what helped you explore The Human Equation or what got in the way.
+title: "The Human Equation — beta feedback"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping shape The Human Equation.
+        **Your GitHub username and feedback will be public.** Leave out personal details, quiz answers, notes and screenshots.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What did you notice?
+      description: Paste your feedback here or write one sentence about the site. Which part helped you see a choice differently, or where did you get stuck?
+      placeholder: "In My Story, I couldn't tell where the image had been saved."
+    validations:
+      required: true

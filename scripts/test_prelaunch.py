@@ -22,7 +22,44 @@ def check(browser, width):
     assert (target.scheme, target.netloc, target.path) == (
         "https", "github.com", "/VINCEBRAGA/the-human-equation/issues/new")
     assert "noreferrer" in link.get_attribute("rel")
+    assert target.query == "template=beta-feedback.yml" and not target.fragment
+    draft = page.locator("#feedbackText")
+    copy = page.locator("#feedbackCopy")
+    status = page.locator("#feedbackStatus")
+    expect(link).to_be_hidden()
+    page.evaluate("""() => {
+        window.writes = [];
+        Object.defineProperty(navigator, 'clipboard', {configurable: true,
+          value: {writeText: async text => window.writes.push(text)}});
+    }""")
+    for empty in ("", "   ", "...", "Page: \nWhat I expected: \nWhat could improve:"):
+        draft.fill(empty)
+        copy.press("Enter")
+        expect(draft).to_be_focused()
+        expect(draft).to_have_attribute("aria-invalid", "true")
+        expect(link).to_be_hidden()
+    assert page.evaluate("window.writes") == []
+    note = "My Story was easy to find."
+    draft.fill(note)
+    copy.press("Space")
+    expect(status).to_contain_text("Nothing has been posted")
+    expect(link).to_be_visible()
+    assert link.get_attribute("href") == target.geturl()
+    assert page.evaluate("window.writes") == [note]
+    page.locator("#feedbackSelect").click()
+    assert draft.evaluate("el => el.selectionStart === 0 && el.selectionEnd === el.value.length")
+    draft.fill("I used the Back button.")
+    expect(link).to_be_hidden()
+    page.evaluate("navigator.clipboard.writeText = () => Promise.reject(new Error('denied'))")
+    copy.click()
+    expect(status).to_contain_text("Automatic copying is unavailable")
+    expect(draft).to_be_focused()
+    expect(link).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#feedbackClear").click()
+    expect(draft).to_have_value("")
+    expect(link).to_be_hidden()
+    expect(page.locator("#feedbackSelect")).to_be_hidden()
 
     page.evaluate("location.hash='profile'")
     frame = page.frame_locator("#profileFrame")
