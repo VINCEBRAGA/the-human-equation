@@ -85,3 +85,6 @@ header :focus-visible,.landscape :focus-visible,footer :focus-visible {outline-c
   .wrap {width:89%}
   .landscape {background-position:center,79% bottom}
 }
+.view {scroll-margin-top:200px}
+#story {margin-top:16px}
+#discoverySummary {margin-bottom:16px}

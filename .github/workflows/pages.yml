@@ -22,7 +22,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p public/beta public/research
-          cp production/index.html public/index.html
+          cp -R beta/. public/
           cp -R beta/. public/beta/
           python3 dashboard/publish_assumptions.py public/research
           mkdir -p public/research-beta
