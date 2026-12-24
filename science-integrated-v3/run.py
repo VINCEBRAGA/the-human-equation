@@ -1,4 +1,4 @@
-"""Aligned decision rule for Adaptive. Usage: python science-integrated-v3/run.py   (from the repository root)
+"""Best plan: a decision rule aligned with U. Usage: python science-integrated-v3/run.py   (from the repository root)
 
 The existing Adaptive rule scores each month with a proxy that differs from U, the value it is judged on.
 Here each person instead picks one plan at the start: a preferred mode for each of four activities (4^4 = 256
@@ -23,6 +23,12 @@ SHUFFLE = '''
 g_=p.employed.values if 'employed' in p else np.zeros(n,int); q_=np.random.default_rng(PLANNING); own_=shock.copy()
 for v_ in np.unique(g_): i_=np.flatnonzero(g_==v_); shock[:,i_]=own_[:,q_.permutation(i_)]
 '''
+
+def privacy_term(c):
+    """Lower the freedom outcome by c x the person's total modeled privacy cost across the four activities.
+    .04 is the credit the model gives freedom per released hour. The Adaptive rule trades one unit of privacy cost
+    against one hour, so .04 keeps that exchange rate. It is an assumption, tested here at 2x and 4x."""
+    return [('+.04*total-.08*delegation)', f'+.04*total-.08*delegation-{c!r}*np.take_along_axis(privacy,choice[:,:,None],2)[:,:,0].sum(1))')]
 
 def simulate(root, fixes, seed, policies, plans, planning=None):
     """Final U (points), released hours and AI adoption for each policy id. Ids 0-4 are the original policies."""
@@ -51,11 +57,11 @@ def choose(root, fixes, n, seeds=PLAN_SEEDS):
     return PLANS[np.where(near, PLANS.sum(1)[:, None], 99).argmin(0)], mean
 
 def report(pop, name, root, fixes, plan_seeds=PLAN_SEEDS, test_seeds=TEST_SEEDS, extra_seeds=EXTRA_SEEDS):
-    t = time.time(); n = len(pd.read_csv(root/'science-v4/people.csv', usecols=['person_id'])); best, est = choose(root, fixes, n, plan_seeds); common = PLANS[est.mean(1).argmax()]
+    print('\n==', pop, '|', name, flush=True); t = time.time(); n = len(pd.read_csv(root/'science-v4/people.csv', usecols=['person_id'])); best, est = choose(root, fixes, n, plan_seeds); common = PLANS[est.mean(1).argmax()]
     R = [simulate(root, fixes, s, [0, 1, 2, 3, 4, 5, 6], {5: best, 6: np.tile(common, (n, 1))})[0] for s in test_seeds]
     X = np.array([[r[k][0].mean() for k in range(7)] for r in (simulate(root, fixes, s, [0, 1, 2, 3, 4, 5, 6], {5: best, 6: np.tile(common, (n, 1))})[0] for s in extra_seeds)]); X = X-X[:, :1]
     U = np.array([[r[k][0] for k in range(7)] for r in R]); g = U-U[:, :1]; rows = []
-    for k, lab in [(1, 'AI-Enabled'), (2, 'AI-First'), (3, 'AI-Native'), (4, 'Adaptive, existing rule'), (5, 'Adaptive, aligned rule'), (6, 'Best single plan for everyone')]:
+    for k, lab in [(1, 'AI-Enabled'), (2, 'AI-First'), (3, 'AI-Native'), (4, 'Adaptive'), (5, 'Best plan'), (6, 'Same plan for everyone')]:
         x = g[:, k]; rows.append(dict(population=pop, version=name, policy=lab, gain=x.mean(), gain_low_other_seeds=X[:, k].min(), gain_high_other_seeds=X[:, k].max(), ahead=(x > .01).mean(), about_equal=(abs(x) <= .01).mean(), behind=(x < -.01).mean(), mean_when_behind=x[x < -.01].mean() if (x < -.01).any() else 0,
               worst_1pct=np.quantile(x, .01), hours_released=np.mean([r[k][1].mean() for r in R]), ai_adoption=np.mean([r[k][2].mean() for r in R]), gain_expected_when_planning=(est.max(0)-est[0]).mean() if k == 5 else np.nan))
     use = [dict(population=pop, version=name, activity=a, **{m: (best[:, j] == i).mean() for i, m in enumerate(v2.MODES[:4])}) for j, a in enumerate(ACTS)]
@@ -71,7 +77,9 @@ if __name__ == '__main__':
     def add(*a, **k): r, u = report(*a, **k); rows.extend(r); use.extend(u)
     if which in ('all', 'original'):
         k, k10 = scales('Original 1,000'); F = [*v2.FIX1, *v2.FIX2]
-        add('Original 1,000', 'v1 model', ROOT, []); add('Original 1,000', 'v2 model', ROOT, [*F, *v2.fix3(float(k))]); add('Original 1,000', 'v2 model, 10% work saving', ROOT, [*F, *v2.fix3(float(k10))])
+        add('Original 1,000', 'v1 model', ROOT, []); add('Original 1,000', 'v2 model', ROOT, [*F, *v2.fix3(float(k))])
+        for c, lab in [(.04, ''), (.08, ' x2'), (.16, ' x4')]: add('Original 1,000', 'v2 model + privacy'+lab, ROOT, [*F, *v2.fix3(float(k)), *privacy_term(c)])
+        add('Original 1,000', 'v2 model, 10% work saving', ROOT, [*F, *v2.fix3(float(k10))])
     if which in ('all', 'us'):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t); us = ROOT/'science-us-v1'; [(t/d).mkdir() for d in ('science-v4', 'science-v5')]
@@ -79,5 +87,6 @@ if __name__ == '__main__':
             (t/'science-v5/extensions.sqlite').write_bytes(gzip.decompress((us/'us_population.sqlite.gz').read_bytes())); mask = '((age>=67)&(p.age.values<67)&(p.employed.values==1))'
             extra = [('np.where(age>=67,.65,1)', f'np.where({mask},.65,1)'), ('np.where(age>=67,.5,1)', f'np.where({mask},.5,1)'),
                      ('shock[row[1]-1,ix[row[0]]]=row[2]', 'shock[row[1]-1,ix[row[0]]]=max(shock[row[1]-1,ix[row[0]]],row[2])'), ('inc*(.85+.12*p.care.values)', 'inc*p.spend_ratio.values')]
-            add('US', 'v2 model', t, [*extra, *v2.FIX1, *v2.fix3(float(scales('US')[0]))], plan_seeds=PLAN_SEEDS[:2], extra_seeds=EXTRA_SEEDS[:5])
+            for lab, more in [('v2 model', []), ('v2 model + privacy', privacy_term(.04))]:
+                add('US', lab, t, [*extra, *v2.FIX1, *v2.fix3(float(scales('US')[0])), *more], plan_seeds=PLAN_SEEDS[:2], extra_seeds=EXTRA_SEEDS[:5])
     pd.DataFrame(rows).to_csv(HERE/f'results-{which}.csv', index=False, float_format='%.6f'); pd.DataFrame(use).to_csv(HERE/f'plans-{which}.csv', index=False, float_format='%.6f')
