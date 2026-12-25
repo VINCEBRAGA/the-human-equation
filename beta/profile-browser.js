@@ -92,14 +92,16 @@ function setupProfileBrowser(){
  }
  function close(){
   if(typeof reader.close==='function')reader.close();
-  else{reader.removeAttribute('open');restore()}
+  else reader.removeAttribute('open');
+  // Restore immediately. A queued close event could undo the next key press.
+  restore();
  }
  $('readerJump').onclick=()=>{
   $('readerTitle').focus({preventScroll:true});
   reader.scrollTop+=$('readerText').getBoundingClientRect().top-reader.querySelector('.readerTop').getBoundingClientRect().bottom;
  };
  $('readerClose').onclick=close;
- reader.onclose=restore;
+ reader.addEventListener('cancel',event=>{event.preventDefault();close()});
  $('readerBack').onclick=()=>read(current-1);
  $('readerNext').onclick=()=>read(current+1);
  reader.addEventListener('keydown',event=>{
