@@ -4,7 +4,7 @@ C02,Skill,s[t+1] = s + 0.035 h (1 - s) - 0.012 (1 + d) s,"Skill grows with pract
 C03,Health,"q[t+1] = q + 0.015 (clip(0.6 + 0.05 R) - q) - 0.00015 max(age - 40, 0) + noise",Health drifts toward a level set by rest and slowly falls with age.,assumed form,science-integrated/run.py
 C04,Connection,c[t+1] = c + 0.12 (0.35 support + 0.35 attention + 0.30 neighbors - c),"Connection follows support, time with others and how connected friends are.",assumed form,science-integrated/run.py
 C05,Cash,m[t+1] = m + income - spending - losses - fees - interest,Money in minus money out.,accounting identity,science-integrated/run.py
-C06,Money score,"x = min(1, ln(1 + m / income) / 3)","Each extra month of reserves counts less, up to a ceiling.",assumed form,science-integrated/run.py
+C06,Money score,"x = min(1, ln(1 + max(m, 0) / income) / 3)","For positive income, nonpositive reserves score zero. Extra reserves count less up to a ceiling.",assumed form,science-integrated/run.py
 C07,Freedom,x = clip(autonomy + 0.04 H - 0.08 D - 0.04 P),"More free time adds, delegation and (v3) privacy cost subtract.",assumed form,science-integrated-v3/run.py
-C08,Time saved,net = task hours x digital x g - checking - setup / 30,"AI saves a share of task time, minus the time to set up and check.",assumed form,science-integrated/run.py
-C09,Best plan,plan = argmax over 256 plans of mean simulated U,Try every combination and keep the best on average.,decision rule,science-integrated-v3/run.py
+C08,Time saved,net = task hours x digital x g x efficiency - checking - switching indicator x setup / 30,"Potential time saved subtracts setup when switching and verification. Outages zero the released hours.",assumed form,science-integrated/run.py
+C09,Best plan,minimize the sum of mode codes among plans within 0.01 points of the maximum mean score,Compare 256 plans on the 0–100 scale and break remaining ties in lexicographic order.,decision rule,science-integrated-v3/run.py
