@@ -17,4 +17,7 @@ class Checks(unittest.TestCase):
         try: T.D.loc['BRA', cols] = 0.01; T.D.loc['BRA', cols]; p = {d: T.predict(T.X[i], T.D[c].to_numpy()[i], T.X[T.D.index.get_loc('BRA')])['C'] for d, c in T.DIMS.items()}
         finally: T.D.loc['BRA', cols] = old
         self.assertAlmostEqual(p['health'], a['health'][0])
+    def test_income_shares_match(self):
+        for i, g in P.groupby('country'):
+            x = np.sort(g.income_day_ppp); f = B.FACTS.loc[i]; self.assertAlmostEqual(100*x[:len(x)//5].sum()/x.sum(), f.share_low20, delta=.2); self.assertAlmostEqual(100*x[-len(x)//10:].sum()/x.sum(), f.share_top10, delta=1)
 if __name__ == '__main__': unittest.main()

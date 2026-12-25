@@ -6,7 +6,7 @@ import numpy as np, pandas as pd
 from scipy.stats import beta, norm, rankdata
 from test_universal import D, HELD, held_back, leave_one_out
 HERE = Path(__file__).resolve().parent; S = HERE/'sources'
-FACTS = pd.read_csv(S/'country_facts.csv').set_index('iso3'); POP = pd.read_csv(S/'population_by_age_2023.csv'); AGE = pd.read_csv(S/'age_profiles.csv')
+FACTS = pd.read_csv(S/'country_facts.csv').set_index('iso3').join(pd.read_csv(S/'institution_facts.csv').set_index('iso3')); POP = pd.read_csv(S/'population_by_age_2023.csv'); AGE = pd.read_csv(S/'age_profiles.csv')
 # Assumptions, not taken from a source for these countries
 SD_UNPUBLISHED = 2.1        # spread of meaning and connection; published values for connection run from 1.65 to 2.76
 SD_CONNECTION = dict(IDN=1.65)
@@ -28,19 +28,29 @@ def score(latent, mean, sd):
 def tilt(age, col):
     """Published average age pattern across 22 countries, in points."""
     mid = np.r_[21., 27, 35, 45, 55, 65, 75, 85]; y = AGE[col].to_numpy(); return np.interp(age, mid, y)
-def employed_prob(age, rate, w):
-    """Assumed age shape, scaled so that everyone aged 15 and over matches the published rate for that sex."""
-    shape = lambda a: np.interp(a, [15, 20, 27, 45, 55, 62, 70, 80, 100], [.15, .6, 1, 1.05, .95, .65, .3, .1, .02]); a = np.arange(15, 101); lo, hi = 0., 3.
-    for _ in range(50):
-        k = (lo+hi)/2; lo, hi = (k, hi) if (np.minimum(shape(a)*k, .97)*w).sum()/w.sum() < rate else (lo, k)
-    return np.minimum(shape(age)*k, .97)
+SHAPE = lambda a: np.interp(a, [15, 20, 27, 45, 55, 62, 70, 80, 100], [.15, .6, 1, 1.05, .95, .65, .3, .1, .02])
+def bisect(f, goal, lo=0., hi=6.):
+    for _ in range(60): m = (lo+hi)/2; lo, hi = (m, hi) if f(m) < goal else (lo, m)
+    return (lo+hi)/2
+def employed_prob(age, rate, w, p, youth):
+    """Assumed age shape, scaled to two published rates: ages 15 to 24 (both sexes), then everyone 15 and over for that sex."""
+    a = np.arange(15, 101); y = a < 25; wy = (p.popM+p.popF).to_numpy()[y]
+    ky = bisect(lambda k: (np.minimum(SHAPE(a[y])*k, .97)*wy).sum()/wy.sum(), youth); young = (np.minimum(SHAPE(a[y])*ky, .97)*w[y]).sum()
+    k = bisect(lambda k: (young+(np.minimum(SHAPE(a[~y])*k, .97)*w[~y]).sum())/w.sum(), rate); return np.minimum(SHAPE(age)*np.where(age < 25, ky, k), .97)
+def income_curve(f):
+    """Income by rank: a lognormal start, bent until seven groups hold the income shares the World Bank publishes."""
+    g = (np.arange(200_000)+.5)/200_000; edge = np.array([0, .1, .2, .4, .6, .8, .9, 1.]); want = np.array([f.share_low10, f.share_low20-f.share_low10, f.share_2nd, f.share_3rd, f.share_4th, f.share_top20-f.share_top10, f.share_top10]); want = want/want.sum()
+    knots = norm.ppf((edge[:-1]+edge[1:])/2); z = norm.ppf(g); sd = np.sqrt(2)*norm.ppf((f.gini/100+1)/2); adj = np.zeros(7); part = np.minimum(np.searchsorted(edge, g, side='right')-1, 6)
+    line = lambda x, y: np.where(x < knots[0], y[0]+(x-knots[0])*(y[1]-y[0])/(knots[1]-knots[0]), np.where(x > knots[-1], y[-1]+(x-knots[-1])*(y[-1]-y[-2])/(knots[-1]-knots[-2]), np.interp(x, knots, y)))
+    for _ in range(400): q = np.exp(sd*z+line(z, adj)); have = np.bincount(part, q, 7)/q.sum(); adj += .5*np.log(want/have)
+    assert np.abs(have-want).max() < 5e-4 and (np.diff(q) > 0).all(); q *= f.income_day_ppp/q.mean(); return lambda u: np.interp(u, g, q)
 
 def country(iso, n, seed, target):
     r = np.random.default_rng([2026, seed]); f = FACTS.loc[iso]; p = POP[POP.iso3 == iso]; ad = p[p.age >= 18]
     male = r.random(n) < ad.popM.sum()/(ad.popM.sum()+ad.popF.sum()); age = np.where(male, r.choice(ad.age, n, p=ad.popM/ad.popM.sum()), r.choice(ad.age, n, p=ad.popF/ad.popF.sum()))
-    emp = r.random(n) < np.where(male, employed_prob(age, f.emp_male/100, p.popM.to_numpy()), employed_prob(age, f.emp_female/100, p.popF.to_numpy()))
+    emp = r.random(n) < np.where(male, employed_prob(age, f.emp_male/100, p.popM.to_numpy(), p, f.emp_15_24/100), employed_prob(age, f.emp_female/100, p.popF.to_numpy(), p, f.emp_15_24/100))
     hours = np.where(emp, np.clip(np.where(male, f.hours_male, f.hours_female)+HOURS_SD*r.normal(size=n), 1, 98), 0)
-    zi = r.normal(size=n); s = np.sqrt(2)*norm.ppf((f.gini/100+1)/2); income = f.income_day_ppp*np.exp(s*zi-s*s/2)
+    zi = r.normal(size=n); income = income_curve(f)((rankdata(zi)-.5)/n)
     za = (age-age.mean())/age.std(); net = INCOME_NET*zi+AGE_NET*za+r.normal(size=n); online = rankdata(-net) <= round(n*f.internet/100)
     z = dict(zip(USE, (np.linalg.cholesky(links())@r.normal(size=(5, n)))))
     z['money'] = np.sqrt(1-INCOME_MONEY**2)*z['money']+INCOME_MONEY*zi
@@ -58,7 +68,7 @@ def targets():
 
 def main(n):
     t = targets(); P = pd.concat([country(i, n, s, t[i]) for s, i in enumerate(FACTS.index)], ignore_index=True); P.to_csv(HERE/'people.csv', index=False); out = []
-    # Poverty rates were not used in the build
+    # Poverty rates were not used in the build, but they come from the same surveys as the income shares
     pov = dict(PHL=(5.3, 58.7), IDN=(3.7, 64.1), USA=(1.1, 1.8), KEN=(45.5, 90.1), BRA=(3.0, 20.6))
     for i, g in P.groupby('country', sort=False):
         f, m = FACTS.loc[i], D.loc[i]; a = lambda check, built, source, used: out.append(dict(country=i, check=check, built=built, published=source, used_in_build=used))

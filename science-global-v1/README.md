@@ -23,9 +23,9 @@ Shuffling the health averages at random passed in 2 of 400 tries, so the pass is
 | Part | Source |
 |---|---|
 | Age and sex | UN World Population Prospects 2024, for 2023 |
-| Employment | World Bank, modeled ILO estimates, 2023 |
+| Employment | World Bank, modeled ILO estimates, 2023: by sex, and for ages 15 to 24 |
 | Weekly hours | ILO 2026 figures as republished by World Population Review. Confirm at ILOSTAT |
-| Income and inequality | World Bank survey average per person a day (2021 PPP) and Gini. Some countries measure income and others spending |
+| Income and inequality | World Bank survey average per person a day (2021 PPP), and the share of income held by seven groups from poorest to richest. Some countries measure income and others spending |
 | Online | World Bank, 2024 or 2025 |
 | Health, money, meaning, connection, volunteering | Global Flourishing Study wave 1 country averages, from published papers. Build countries only |
 | Links between the five | One pattern pooled across 22 countries (Zambelli and others 2025) |
@@ -37,13 +37,19 @@ Shuffling the health averages at random passed in 2 of 400 tries, so the pass is
 
 **Brazil's wellbeing columns are predictions, not measurements,** so that it stays a fair test for later versions.
 
-## Independent check: poverty rates, not used in the build
+## Check: poverty rates, not used in the build
 | Share of people below | Philippines | Indonesia | United States | Kenya | Brazil |
 |---|---|---|---|---|---|
-| $3.00 a day, built / published | 9.5 / 5.3 | 8.1 / 3.7 | 0.0 / 1.1 | 43.9 / 45.5 | 4.3 / 3.0 |
-| $8.30 a day, built / published | 55.6 / 58.7 | 59.5 / 64.1 | 0.2 / 1.8 | 88.5 / 90.1 | 23.4 / 20.6 |
+| $3.00 a day, first build | 9.5 | 8.1 | 0.0 | 43.9 | 4.3 |
+| $3.00 a day, now | 5.1 | 3.9 | 0.1 | 47.1 | 3.6 |
+| $3.00 a day, published | 5.3 | 3.7 | 1.1 | 45.5 | 3.0 |
+| $8.30 a day, now | 58.6 | 64.0 | 1.2 | 90.4 | 20.3 |
+| $8.30 a day, published | 58.7 | 64.1 | 1.8 | 90.1 | 20.6 |
 
-The broad shape is right. Extreme poverty is overstated in the Philippines and Indonesia, about double, and the poorest Americans are missing.
+The first build used only the average and the Gini, and overstated extreme poverty in the Philippines and Indonesia. Income shares fixed that. The poverty rates come from the same surveys as the shares, so this checks the method, not the surveys. The poorest Americans are still mostly missing.
+
+## Collected but not yet used
+`sources/institution_facts.csv` also holds the IMF AI Preparedness Index (2023), World Bank harmonized test scores (2020) and adults with upper secondary schooling. They describe countries, so giving them to individuals needs more evidence. Test scores measure children, not adult growth.
 
 ## Limits
 - **Published averages, not survey records.** The study's records are open through the Center for Open Science but could not be reached from here. They would replace most assumptions above.
@@ -60,7 +66,8 @@ The broad shape is right. Extreme poverty is overstated in the Philippines and I
 - Volunteering: https://pmc.ncbi.nlm.nih.gov/articles/PMC12256606
 - Links: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12361562/
 - Population and life expectancy: https://github.com/PPgp/wpp2024
-- World Bank API indicators: NY.GDP.PCAP.PP.KD, SI.SPR.PCAP, SI.POV.GINI, SL.EMP.TOTL.SP.MA.ZS, SL.EMP.TOTL.SP.FE.ZS, IT.NET.USER.ZS, SI.POV.DDAY, SI.POV.UMIC
+- World Bank API indicators: NY.GDP.PCAP.PP.KD, SI.SPR.PCAP, SI.POV.GINI, SL.EMP.TOTL.SP.MA.ZS, SL.EMP.TOTL.SP.FE.ZS, IT.NET.USER.ZS, SI.POV.DDAY, SI.POV.UMIC, SI.DST.FRST.10, SI.DST.FRST.20, SI.DST.02ND.20, SI.DST.03RD.20, SI.DST.04TH.20, SI.DST.05TH.20, SI.DST.10TH.10, SL.EMP.1524.SP.ZS, HD.HCI.HLOS, SE.SEC.CUAT.UP.ZS
+- IMF AI Preparedness Index: https://www.imf.org/external/datamapper/api/v1/AI_PI
 - Hours: https://worldpopulationreview.com/country-rankings/hardest-working-countries
 
 ## Rebuild
