@@ -46,10 +46,15 @@ def check(browser, engine, width, touch):
     rail.evaluate("e=>e.scrollIntoView({block:'center'})")
     if engine == "chromium" and not touch:
         rail.hover()
+        # Wait for scroll snap to settle before reversing the wheel gesture.
+        rail.evaluate("""e=>e.addEventListener('scrollend',()=>{
+            e.dataset.stopped=String(e.scrollLeft)
+        },{once:true})""")
         page.mouse.wheel(440, 0)
-        page.wait_for_function("document.getElementById('profileStrip').scrollLeft > 1")
+        page.wait_for_function("Number(document.getElementById('profileStrip').dataset.stopped) > 1")
         expect(reader).to_be_hidden()
-        rail.evaluate("e=>e.scrollLeft=0")
+        page.mouse.wheel(-1200, 0)
+        page.wait_for_function("document.getElementById('profileStrip').scrollLeft <= 1")
         expect(page.locator("#peekBack")).to_be_disabled()
     activate(page.locator("#peekNext"))
     expect(page.locator("#peekBack")).to_be_enabled()

@@ -571,7 +571,7 @@ function setupProfileBrowser(){
     $('readerClose').focus();
    }
   }
-  if(reader.contains(document.activeElement)&&!reader.querySelector('.readerTop').contains(document.activeElement)){
+  if(!reader.querySelector('.readerTop').contains(document.activeElement)){
    $('readerClose').focus({preventScroll:true});
   }
   reader.scrollTop=0;
