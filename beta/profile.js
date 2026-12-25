@@ -187,6 +187,7 @@ function result(i,preview=false){
   <div class="interpret">${preview?'':'<small>One way this could look</small><p>'+x.story+'</p>'}${explore(x)}</div>
   ${preview?'':blend(i,r)}
   ${preview?'':spotlight(r)+choiceDetails(r)}
+  ${window.profileResearch?.panel(preview?x.picks:priorities(),!preview) || ''}
   <p class="limits">This profile is for reflection only. Seven choices can’t tell us your reasons or predict what you’ll do.</p>
   ${cardActions(n,n===i?'':'<button onclick="keepCard('+i+')">Save '+x.name+' instead</button>')}
   ${next}

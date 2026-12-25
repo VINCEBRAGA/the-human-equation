@@ -1,0 +1,14 @@
+.profileSources {max-width:65ch;margin:12px auto;overflow-wrap:anywhere;color:#183c34;font:normal 1rem/1.55 system-ui,sans-serif}
+.profileSources summary {font-weight:650;min-height:46px;cursor:pointer;padding:11px 0;margin:0}
+.profileSources p {margin:12px 0}
+.profileSources ul {padding-left:1.3em;margin:12px 0}
+.profileSources li {margin:10px 0}
+.profileSources a {color:#183c34;font-weight:650;text-decoration:underline;text-underline-offset:.18em}
+.profileSources :is(summary,a):focus-visible {outline:3px solid #795921;outline-offset:3px}
+.researchGroup {border-top:1px solid #b8c7b9;margin-top:20px}
+#profileLibrary {margin:16px 0;border-left:4px solid #8dab98;background:#fffdf8;border-radius:8px;padding:4px 18px}
+#profileLibrary .profileSources {margin:0}
+#readerSources .profileSources {border-top:1px solid #b8c7b9}
+@media print {.profileSources{display:none}}
+#profileLibrary details {scroll-margin-top:110px}
+.profileSources .openLibrary {margin:4px 0 12px;max-width:100%;white-space:normal}
