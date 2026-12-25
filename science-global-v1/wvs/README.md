@@ -4,6 +4,8 @@ Three tests on answers from 97,220 people in 66 countries and territories (wave 
 
 **Use limits.** The survey is free for non-profit use, must be cited, and its files must not be redistributed. Only country summaries are stored here. **Do not use this folder in a commercial product without the survey association's permission.** Everything from this survey is kept in this one folder so it can be removed.
 
+**This folder's data is not covered by the repository's CC BY 4.0 dataset license**, which allows commercial reuse. The CSV files here are for non-profit use only, under the survey's own terms. The founder confirmed on 25 December 2026 that The Human Equation is non-profit. Do not copy these files into the separate commercial repository.
+
 ## Results
 | Test | Result |
 |---|---|
