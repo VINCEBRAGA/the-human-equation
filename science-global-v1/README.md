@@ -15,6 +15,8 @@ The [test plan](TEST-PLAN.md) was committed before any wellbeing averages were e
 
 Shuffling the health averages at random passed in 2 of 400 tries, so the pass is unlikely to be luck. The direction matters: people in richer countries rate their health **lower**. That may reflect age or how people use rating scales, not worse health.
 
+**This pass did not repeat.** On the [World Values Survey](wvs/README.md), with 63 countries, income and life expectancy did not predict health at all. Treat health as not shown to be predictable.
+
 **Held-back country.** Brazil was predicted from the other four. Meaning was close (7.98 predicted, 7.83 published). Health was fair (7.60 against 7.16). Money (5.68 against 4.02), connection (8.08 against 7.46) and volunteering (35% against 19%) missed by more than countries typically differ from the average.
 
 **What follows:** each country needs its own measured inputs. Four countries cannot stand in for a fifth.
@@ -33,7 +35,7 @@ Shuffling the health averages at random passed in 2 of 400 tries, so the pass is
 
 **Assumed, with no source for these countries:** the spread of meaning and connection (except connection in Indonesia), employment by age, spread of working hours, and how income links to being online and to money worries.
 
-**Left blank, not invented:** freedom and growth. The study asks about freedom, but its country averages could not be reached. For growth, only a country ranking was found.
+**Left blank, not invented:** growth, where only a country ranking was found. Freedom is not in `people.csv` either. Scores from the World Values Survey are in [wvs/freedom.csv](wvs/README.md), kept apart because that survey is for non-profit use only.
 
 **Brazil's wellbeing columns are predictions, not measurements,** so that it stays a fair test for later versions.
 

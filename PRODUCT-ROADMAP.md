@@ -21,9 +21,10 @@ Archive PR11, reconcile PR1, compare and close superseded PR13 only with approva
 | Step | Status |
 |---|---|
 | Record the test plan before collecting wellbeing data | Done: [test plan](science-global-v1/TEST-PLAN.md) |
-| First version: Philippines, Indonesia, United States, Kenya, with Brazil held back | Done: [results](science-global-v1/README.md). Only health was predictable across countries |
+| First version: Philippines, Indonesia, United States, Kenya, with Brazil held back | Done: [results](science-global-v1/README.md). Only health was predictable across countries, and that did not repeat below |
+| Test the equation on real people with the World Values Survey, 66 countries | Done: [results](science-global-v1/wvs/README.md). Shared weights work across countries; country levels do not transfer. Non-profit use only |
 | Replace published averages with Global Flourishing Study records | Next. Needs the data downloaded from the Center for Open Science |
-| Add freedom, growth, time use, AI prices and AI time savings by country | Not started |
+| Add growth, time use, AI prices and AI time savings by country | Not started |
 | Run the 52 models in each country | Not started. Depends on the row above |
 | Retest on held-back countries with new pass marks written first | Not started |
 

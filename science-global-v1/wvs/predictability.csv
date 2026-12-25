@@ -1,0 +1,9 @@
+question,model,countries,baseline_error,model_error,error_cut_pct,wins_pct,passes,r_log_income
+health,B,63,0.4442,0.4442,0.0110,55.5556,False,-0.1238
+health,C,63,0.4442,0.4572,-2.9145,52.3810,False,-0.1238
+freedom,B,63,0.5635,0.5572,1.1223,53.9683,False,-0.1219
+freedom,C,63,0.5635,0.5508,2.2485,55.5556,False,-0.1219
+finances,B,63,0.6855,0.7004,-2.1711,46.0317,False,0.1916
+finances,C,63,0.6855,0.7279,-6.1776,39.6825,False,0.1916
+life_satisfaction,B,63,0.6976,0.7197,-3.1658,44.4444,False,0.1022
+life_satisfaction,C,63,0.6976,0.7086,-1.5757,46.0317,False,0.1022
