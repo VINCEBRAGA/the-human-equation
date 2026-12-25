@@ -62,6 +62,7 @@ function setupProfileBrowser(){
   $('readerTitle').textContent=profile.name;
   $('readerPicks').textContent=profile.picks.join(' + ');
   $('readerStory').textContent=profile.story;
+  $('readerReading').textContent=profile.reading;
   $('readerQuestion').textContent=profile.reflect;
   image.alt=profile.name+'. '+profile.caption;
   image.removeAttribute('src');image.dataset.art=id;
@@ -124,7 +125,9 @@ document.querySelectorAll('#profiles .pcard').forEach(card=>{
  card.querySelector('h3').replaceChildren(title);
  const question=document.createElement('p'), label=document.createElement('strong');
  label.textContent=profile.reflect;question.append(label);
- details.querySelector('p').after(question);
+ const reading=document.createElement('p');
+ reading.textContent=profile.reading;
+ details.querySelector('p').after(reading,question);
  card.addEventListener('click',event=>{
   if(!details.contains(event.target))openGuideProfile(id);
  });

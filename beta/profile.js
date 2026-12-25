@@ -29,12 +29,134 @@ function comboIndex(a,b){let [x,y]=[a,b].sort((u,v)=>u-v);return x*(13-x)/2+y-x-
 function cardID(i,j){return j===null?i:7+comboIndex(i,j)}
 const label=(i,s)=>heProfiles[cardID(i,s)].name
 const priorities=()=>[last,second].filter(x=>x!==null).map(x=>profiles[x].picks[0])
+// Plain-language descriptions of the 21 answer options. Question and dimension
+// IDs identify a choice independently of option order. Points come only from tally().
+const moments = [
+  ['A free evening', {
+    0: ['find someone to have dinner with', 'The first thing you looked for was someone to share the evening with. That’s why we counted Connection.', 'Would you still want company if it meant a quiet meal at home?'],
+    1: ['put the evening’s budget into savings', 'We counted Money because the canceled plan became a chance to build a reserve.', 'Was the appeal having money for later, or did you simply want a night in?'],
+    3: ['try the recipe you saved', 'We counted Growth because the free time gave you an opening to try something you’d been saving for later.', 'Was it the chance to try something new or the pleasure of making that particular dish?']
+  }],
+  ['A new job', {
+    2: ['set your own working hours', 'We counted Freedom because this perk puts the timing of your work in your hands.', 'What would you use the flexibility for if the number of working hours stayed the same?'],
+    4: ['take a shorter week to recharge', 'The reason given for the shorter week was time to recharge. That’s the Wellbeing part of this choice.', 'Would one free day or a little more time every evening make the bigger difference?'],
+    1: ['take a bigger paycheck', 'We counted Money because this perk changes what you take home each payday.', 'If your regular costs were already covered, would you still pick the extra pay?']
+  }],
+  ['Time saved by AI', {
+    5: ['help a teammate with the time AI freed up', 'We counted Contribution because the time you saved went toward someone else’s workload.', 'If your teammate had less on their plate, would you still spend the extra time helping?'],
+    3: ['learn how the AI tool works', 'We counted Growth because you used time saved by the tool to understand it better.', 'Would you still want to understand the tool if it saved you no more time?'],
+    2: ['leave your next move open after closing the laptop', 'We counted Freedom because you left the next decision open, even after closing the laptop.', 'Would the time feel as good if someone else chose how you spent it?']
+  }],
+  ['Friday night', {
+    4: ['turn in early after a long week', 'An early night makes space for recovery at the end of the week. We counted that as Wellbeing.', 'What would a good night’s rest make possible tomorrow?'],
+    6: ['spend an hour on a project you’d put off', 'We counted Meaning because you returned to a project of your own. Learning something could be part of it too.', 'What makes this project worth returning to, even after a long week?'],
+    3: ['get the hang of something tricky on Friday', 'We counted Growth because the reward in this option is mastering a difficult step.', 'Which part appealed more, the challenge or the satisfaction of finally getting it?']
+  }],
+  ['Moving day', {
+    6: ['record memories of the place you were leaving', 'We counted Meaning because you chose to keep a memory of a place before leaving it.', 'Which memory would you still want to keep if no one else ever saw it?'],
+    0: ['have one last coffee with your neighbor', 'We counted Connection because you used the last hour to be with someone nearby.', 'Was it a chance to say goodbye, or a friendship you’d like to keep going?'],
+    5: ['leave a guide for the next tenant', 'We counted Contribution because the guide could help someone who comes after you.', 'What do you wish someone had told you when you first arrived?']
+  }],
+  ['A weekend event', {
+    1: ['work a paid shift to add to your savings', 'We counted Money because this option turns the event into an opportunity to add to your savings.', 'Would the shift be as appealing if the event were one you’d been hoping to attend?'],
+    5: ['join the volunteer crew at the event', 'We counted Contribution because joining the crew gives you a role in making the event happen.', 'Was it the chance to lend a hand, the company of the crew, or a little of both?'],
+    6: ['hear a speaker who changed your perspective', 'We counted Meaning because the speaker had already changed the way you saw something.', 'What idea would you hope to carry home from the talk?']
+  }],
+  ['A new town', {
+    0: ['ask an old friend to show you around', 'We counted Connection because exploring the town also gave you a chance to spend time with an old friend.', 'Would you still meet up if your friend knew as little about the town as you did?'],
+    2: ['explore a new town without a route', 'We counted Freedom because you left yourself room to change direction along the way.', 'Was the appeal discovering a new place or being able to change your mind at any turn?'],
+    4: ['rest somewhere quiet by the water', 'We counted Wellbeing because this option puts a quiet pause at the start of your day off.', 'Would you still choose the quiet spot if you arrived feeling refreshed?']
+  }]
+];
+const listOf = items => new Intl.ListFormat('en', {style:'long', type:'conjunction'}).format(items);
+const dimension = i => profiles[i].picks[0];
+
+function explainChoices(i,j) {
+  const scores = tally(), top = leaders(), next = runners(i);
+  const rows = answers.map((id,q) => {
+    const [context,options] = moments[q], [action,why,prompt] = options[id];
+    const alternatives = questions[q].slice(1).filter(o => o[0] !== id);
+    return {q, id, context, action, why, prompt, question:questions[q][0], answer:line(answers,q),
+      alternatives:alternatives.map(o => o[0])};
+  });
+  const selected = id => rows.filter(r => r.id === id);
+  const actions = id => listOf(selected(id).map(r => r.action));
+  const name = dimension(i);
+  const lead = 'You chose to ' + actions(i) + '.';
+  let reason;
+  if (top.length === 7) {
+    reason = 'You picked each dimension once. You chose ' + name + ' to lead when all seven tied.';
+  } else if (top.length > 1) {
+    reason = listOf(top.map(dimension)) + ' tied with ' + scores[i] + ' choices each. You picked ' + name + ' to lead.';
+  } else {
+    reason = name + ' led with ' + scores[i] + ' of your seven choices.';
+  }
+  let companion = '', pairing = '';
+  if (j !== null) {
+    companion = 'You also chose to ' + actions(j) + '.';
+    const other = dimension(j);
+    if (next.length > 1) {
+      pairing = 'You picked ' + other + ' for your blend from ' + next.length + ' tied options.';
+    } else if (scores[i] === scores[j]) {
+      pairing = other + ' shares the top count with ' + name + '.';
+    } else {
+      pairing = other + ' came next with ' + scores[j] + (scores[j]===1?' choice.':' choices.');
+    }
+  }
+  // Prefer a real head-to-head choice. Some pairs never share a question.
+  const joint = j === null ? [] : rows.filter(r => [i,j].includes(r.id) &&
+    r.alternatives.includes(r.id === i ? j : i));
+  // When there is no direct comparison, feature an answer whose alternative
+  // actually came up elsewhere. This changes the example, never the score.
+  const pool=joint.length ? joint : selected(j===null?i:j);
+  const focus=pool.find(r=>r.alternatives.some(id=>scores[id]>0)) || pool[0];
+  const met = rows.some(r=>r.alternatives.includes(i) && r.alternatives.includes(j));
+  const across = j !== null && !joint.length
+    ? 'Your picks for ' + name + ' and ' + dimension(j) + ' came in separate situations. ' +
+      (met ? 'When both appeared together, you chose something else.' : 'No question offered both together.') : '';
+  return {lead, reason, companion, pairing, rows, focus, across, scores};
+}
+
+function explore(profile) {
+ return `<div class="further"><p>${profile.reading}</p>
+   <small>Explore your possibilities</small><p class="reflection">${profile.reflect}</p></div>`;
+}
+
+function choiceDetails(r) {
+ const definitions=[
+   'Time with people who help you feel you belong.',
+   'What you earn, save or set aside for the unexpected.',
+   'Room to choose how you spend your time.',
+   'Trying something new or getting better with practice.',
+   'Making time for rest and recovery.',
+   'Making something easier for another person.',
+   'A link to a memory, a purpose or something you care about.'
+ ];
+ return `<details class="trail"><summary>Your seven dimensions</summary>
+  <p>Each priority appeared in three questions. Each answer counted once. A tie-break helps you choose a card and adds no points. A zero means you chose something else each time this option appeared.</p>
+  <dl>${r.scores.map((n,id)=>`<div><dt>${dimension(id)} · ${n} of 3</dt><dd>${definitions[id]}</dd></div>`).join('')}</dl></details>
+ <details class="trail"><summary>See all seven answers</summary>
+  <p>Here’s how we counted each answer. You know best why you chose it.</p>
+  <ol>${r.rows.map(row=>`<li><strong>${row.context} · ${dimension(row.id)}</strong><p>${row.question}</p>
+   <p class="answer">“${row.answer}”</p><p>${row.why}</p></li>`).join('')}</ol></details>`;
+}
+
+function spotlight(r) {
+ const row=r.focus;
+ const alternatives=questions[row.q].slice(1).filter(([id])=>id!==row.id);
+ const options=alternatives.map(([id])=>moments[row.q][1][id][0]).join(' or ');
+ return `<div class="moment"><small>A choice to revisit · ${row.context}</small>
+    <h2>${row.question}</h2><p class="answer">“${row.answer}”</p>
+    <p>${row.why} You could also have chosen to ${options}.</p>
+    ${r.across?'<p>'+r.across+'</p>':''}<p class="reflection">${row.prompt}</p></div>`;
+}
+
 function remember(i){
  const x=profiles[i],n=cardID(i,second),b=second===null?null:heProfiles[n],now=b||x
  story={name:x.name,picks:priorities(),card:n,caption:now.name,sections:[{kicker:'My profile today',title:x.name,rows:[
   ['In a line',x.quote],['What it says',x.story],['My priority',x.picks[0]],
   ['My blend',b&&b.name+' ('+priorities().join(' + ')+')'],['How they meet',b&&b.story],
-  ['Worth noticing',now.notice,'cost'],['Something to try',now.step,'gain'],['Where AI could help',now.ai]]}]}
+  ['Explore your possibilities',now.reflect],['Worth noticing',now.notice,'cost'],['Something to try',now.step,'gain'],['Where AI could help',now.ai]]}]}
 }
 function gallery(){if(mode==='gallery')return;mode='gallery';draw(`<nav><small>Field guide</small><button class=plain onclick="resume()">← Return</button></nav><h1>Meet the seven profiles</h1><div class=grid>${profiles.map((x,i)=>`<button class="illustrated" onclick="result(${i},true)">${picture(i)}<small>${x.picks[0]}</small><h2>${x.name}</h2>${x.quote}</button>`).join('')}</div><button class=go onclick="${answers.length?'resume()':'quiz(0)'}">${answers.length?'Pick up where I left off':'Find my profile →'}</button>`)}
 document.querySelector('header button').addEventListener('click',()=>{if(mode!=='gallery'&&mode!=='preview')saved=mode},true)
@@ -42,20 +164,46 @@ function resume(){({compare,handoff,home,tie:finish,result:()=>result(last)}[sav
 const boxes=x=>`<div class=grid>${[['Worth noticing',x.notice],['Try this week',x.step],['You & AI',x.ai]].map(([k,t])=>`<div class=box><small>${k}</small><p>${t}</p></div>`).join('')}</div>`
 function cardActions(n,extra=''){const touch=navigator.maxTouchPoints>0;return `<div class="actions"><button style="${touch?'display:none':''}" onclick="keepCard(${n})">Save card ↓</button><button onclick="parent.openCardShare(${n})">Share card</button>${extra}</div><p id="notice" role="status">${touch?'Tap Share card to save or share the picture.':'Sharing sends only the picture.'} Your answers stay here.</p>`}
 function result(i,preview=false){
- if(!preview){last=i;mode='result';const ids=runners(i);if(!ids.includes(second))second=ids.length>1?null:ids[0]}else mode='preview'
- const x=profiles[i],n=preview?i:cardID(i,second),picks=answers.flatMap((v,j)=>v===i?[questions[j].slice(1).find(o=>o[0]===i)[1]]:[]),others=[...new Set(answers)].filter(v=>v!==i).map(v=>profiles[v].picks[0].toLowerCase())
- if(!preview&&!first)remember(i)
- draw(`<div class="printbrand">${logo}The Human Equation</div><section class="hero"><div><small>${preview?'Field guide':'Your profile today'} · ${x.picks[0]}</small><h1>${x.name}</h1><h2>${x.quote}</h2><p>${x.story}</p><p>This profile is for reflection only. It cannot diagnose you or predict your behavior.</p></div>${picture(n,'postcard')}</section>
-${cardActions(n,n===i?'':'<button onclick="keepCard('+i+')">Save '+x.name+' instead</button>')}
-${preview?boxes(x):`${first?'':'<div class="next"><button class=go onclick="parent.startWeek(priorities())">Plan one small change →</button><button onclick="parent.location.hash=&quot;summary&quot;">See my story</button><p>Your profile is in My Story until you refresh or clear the quiz.</p></div>'}
-${blend(i)}
-${boxes(heProfiles[n])}
-<h2>What led you here?</h2><p>${x.picks[0]} came up in ${picks.length} of your seven choices.${leaders().length>1?' You picked it in the tie-break.':''}</p><ul>${picks.map(t=>'<li>'+t+'</li>').join('')}</ul><p>You also made room for ${new Intl.ListFormat('en').format(others)}.</p>
-${toolsPanel()}`}
-<nav>${preview?'<button onclick="gallery()">← All profiles</button><button class=go onclick="'+(answers.length?'resume()':'quiz(0)')+'">'+(answers.length?'Back to my quiz':'Find my profile')+' →</button>':'<button onclick="shareText()">Copy as text</button><button onclick="print()">Print / save PDF</button><button class=plain onclick="quiz(6)">Review choices</button><button class=plain onclick="resetAll()">Clear quiz &amp; restart</button>'}</nav><div id=message role=status></div><div class="printfoot"><strong>One life. A thousand possibilities.</strong>Explore, reflect and discover. Not a prediction of your future.</div>`)
+ if(!preview){
+  if(last!==i)second=null;
+  last=i;mode='result';
+  const ids=runners(i);
+  if(!ids.includes(second))second=ids.length>1?null:ids[0];
+ }else mode='preview';
+ const x=profiles[i],n=preview?i:cardID(i,second);
+ const r=preview?null:explainChoices(i,second);
+ if(!preview&&!first)remember(i);
+ const lead=preview?x.story:r.lead;
+ const next=preview||first?'':`<div class="next">
+   <button class=go onclick="parent.startWeek(priorities())">Plan one small change →</button>
+   <button onclick="parent.location.hash=&quot;summary&quot;">See my story</button>
+   <p>Your profile is in My Story until you refresh or clear the quiz.</p></div>`;
+ const nav=preview?'<button onclick="gallery()">← All profiles</button><button class=go onclick="'+(answers.length?'resume()':'quiz(0)')+'">'+(answers.length?'Back to my quiz':'Find my profile')+' →</button>':'<button onclick="shareText()">Copy as text</button><button onclick="print()">Print / save PDF with personal choices</button><button class=plain onclick="quiz(6)">Review choices</button><button class=plain onclick="resetAll()">Clear quiz &amp; restart</button>';
+ draw(`<div class="printbrand">${logo}The Human Equation</div>
+  <section class="hero"><div><small>${preview?'Field guide':'Your profile today'} · ${dimension(i)}</small>
+   <h1>${x.name}</h1><h2>${x.quote}</h2><p class="personal">${lead}</p>
+   ${preview?'':'<p class="reason">'+r.reason+'</p>'}</div>
+   <figure>${picture(n,'postcard')}${n===i?'':'<figcaption>Your blend · '+heProfiles[n].name+'</figcaption>'}</figure></section>
+  <div class="interpret">${preview?'':'<small>One way this could look</small><p>'+x.story+'</p>'}${explore(x)}</div>
+  ${preview?'':blend(i,r)}
+  ${preview?'':spotlight(r)+choiceDetails(r)}
+  <p class="limits">This profile is for reflection only. Seven choices can’t tell us your reasons or predict what you’ll do.</p>
+  ${cardActions(n,n===i?'':'<button onclick="keepCard('+i+')">Save '+x.name+' instead</button>')}
+  ${next}
+  ${boxes(heProfiles[n])}
+  ${preview?'':toolsPanel()}
+  <nav>${nav}</nav><div id=message role=status></div><div class="printfoot"><strong>One life. A thousand possibilities.</strong>Explore, reflect and discover.</div>`);
 }
-function blend(i){let ids=runners(i),choice=ids.length>1
-return `<div class="box mix${second===null?' unset':''}"><small>Your blend</small>${choice?`<h2>What else sounds like you?</h2><p>These came up equally often. Pick one to see how it goes with ${profiles[i].picks[0].toLowerCase()}.</p><div class="lines">${ids.map(j=>`<button aria-pressed="${j===second}" onclick="choose(${j})">${profiles[j].quote}</button>`).join('')}</div>`:''}${second===null?'':`<div id="reveal" tabindex="-1"><h2>${label(i,second)}</h2><small>${profiles[i].picks[0]} + ${profiles[second].picks[0]}</small><p>${heProfiles[cardID(i,second)].quote}</p><p>${heProfiles[cardID(i,second)].story}</p></div>`}</div>`}
+function blend(i,r){
+ const ids=runners(i);
+ const picker=ids.length>1?`<h2>What else sounds like you?</h2>
+  <p>These priorities tied. Choose one to explore alongside ${dimension(i)}.</p>
+  <div class="lines">${ids.map(j=>`<button aria-pressed="${j===second}" onclick="choose(${j})"><strong>${dimension(j)}</strong> ${profiles[j].quote}</button>`).join('')}</div>`:'';
+ const b=second===null?null:heProfiles[cardID(i,second)];
+ return `<div class="box mix${b?'':' unset'}"><small>Your blend</small>${picker}
+  ${b?`<div id="reveal" tabindex="-1"><h2>${b.name}</h2><small>${dimension(i)} + ${dimension(second)}</small>
+  <p class="companion">${r.companion} ${r.pairing}</p><small>One way this could look</small><p>${b.story}</p>${explore(b)}</div>`:''}</div>`;
+}
 function choose(j){second=j;result(last);const r=document.querySelector('#reveal');r.focus({preventScroll:true});r.scrollIntoView({block:'center'})}
 async function shareText(){let x=heProfiles[cardID(last,second)],s='My Human Equation today: '+x.name+'. '+x.quote+' What would you make time for?';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied. '+s}catch{m.textContent='Copy this to share it. '+s}}
 const waiting=()=>parent.document.documentElement.dataset.ready?'This card did not load. Save My Story before reloading the page.':'The card is still loading. Try again in a moment.'

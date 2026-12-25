@@ -111,6 +111,7 @@ def check(browser, engine, width, touch):
             if(!reader.open || reader.querySelector('h2').textContent!==data.name ||
                reader.querySelector('#readerPicks').textContent!==data.picks.join(' + ') ||
                reader.querySelector('#readerStory').textContent!==data.story ||
+               reader.querySelector('#readerReading').textContent!==data.reading ||
                reader.querySelector('#readerQuestion').textContent!==data.reflect ||
                reader.querySelector('img').src!=='data:image/png;base64,'+artFiles[id] ||
                reader.scrollWidth>reader.clientWidth+1) throw Error('Profile mismatch '+id);
@@ -126,9 +127,94 @@ def check(browser, engine, width, touch):
     activate(page.locator(".pcard summary").first)
     expect(page.locator(".pcard details p").first).to_have_text(data[0]["story"])
     assert not page.evaluate("myStory()")
+    # Follow an actual quiz path and select a tied blend using the visible controls.
+    page.evaluate("location.hash='profile'")
+    page.locator("#profile").wait_for()
+    quiz = page.frame_locator("#profileFrame")
+    for letter in "BCAAAAA":
+        activate(quiz.locator(".option").nth("ABC".index(letter)))
+    expect(quiz.locator("h1")).to_have_text("The Cushion Builder")
+    expect(quiz.locator(".personal")).to_contain_text("take a bigger paycheck")
+    expect(quiz.locator(".reason")).to_contain_text("3 of your seven choices")
+    expect(quiz.locator(".lines button")).to_have_count(4)
+    activate(quiz.locator(".lines button").first)
+    expect(quiz.locator("#reveal h2")).to_have_text("The Sunday Supper Club")
+    expect(quiz.locator("#reveal .reflection")).to_have_text(data[7]["reflect"])
+    activate(quiz.locator(".trail summary").last)
+    expect(quiz.locator(".trail li")).to_have_count(7)
+    frame = page.locator("#profileFrame").element_handle().content_frame()
+    assert frame.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    assert page.evaluate("myStory().card === 7")
+    activate(quiz.get_by_text("Clear quiz & restart", exact=True))
+    assert not page.evaluate("myStory()")
+    if width == 428:
+        paths = frame.evaluate(PATH_CHECK)
+        assert paths == {"tied": 1200, "results": 9309, "profiles": 28}, paths
+        print("PASS", engine, "2187 quiz paths and 9309 explanations", flush=True)
     assert not failures, failures
     page.close()
     print("PASS", engine, width, "touch" if touch else "mouse", "all 28 in both views", flush=True)
+
+
+PATH_CHECK = """() => {
+  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+  const primaries=new Set(), pairs=new Set(), seen=new Set(), possible=new Map();
+  let tied=0, results=0;
+  check(answers.length===0 && !story,'Expected a blank quiz');
+  for(let n=0;n<2187;n++){
+    const picks=questions.map((q,k)=>q[1+Math.floor(n/3**k)%3][0]);
+    answers.splice(0,7,...picks);
+    const count=profiles.map((_,id)=>picks.filter(d=>d===id).length);
+    const best=count.map((v,i)=>v===Math.max(...count)?i:-1).filter(i=>i>=0);
+    if(best.length>1)tied++;
+    check(best.join()===leaders().join(),'Lead changed');
+    for(const i of best){
+      primaries.add(i);
+      const max=Math.max(...count.filter((_,id)=>id!==i));
+      const next=count.map((v,k)=>v===max&&k!==i?k:-1).filter(k=>k>=0);
+      check(next.join()===runners(i).join(),'Blend changed');
+      for(const j of next.length>1?[null,...next]:next){
+        const r=explainChoices(i,j), card=cardID(i,j), d=heProfiles[card];
+        results++;
+        check(r.scores.join()===count.join(),'Counts changed');
+        if(j!==null){
+          pairs.add(card);
+          check([dimension(i),dimension(j)].sort().join()===d.picks.slice().sort().join(),'Wrong blend');
+        }
+        check(r.rows.length===7 && r.rows.every((row,k)=>row.id===picks[k] && row.answer===questions[k].slice(1).find(([id])=>id===row.id)[1] && row.why.includes(dimension(row.id))),'Answer explanation mismatch');
+        check(r.focus.id===i||r.focus.id===j,'Unrelated spotlight');
+        const direct=j!==null&&r.rows.some(x=>(x.id===i&&x.alternatives.includes(j))||(x.id===j&&x.alternatives.includes(i)));
+        check(!!r.across===(j!==null&&!direct),'False comparison');
+        for(const row of r.rows){
+          seen.add(row.q+'-'+row.id);
+          check(r.lead.includes(row.action)===(row.id===i),'Incorrect primary example');
+          check(r.companion.includes(row.action)===(row.id===j),'Incorrect blend example');
+        }
+        if(!possible.has(card))possible.set(card,{i,j,picks});
+      }
+    }
+  }
+  check(primaries.size===7 && pairs.size===21 && seen.size===21 && possible.size===28,'Insufficient coverage');
+  for(const [id,{i,j,picks}] of possible){
+    answers.splice(0,7,...picks);
+    second=null;result(i);
+    if(j!==null && second===null)choose(j);
+    const profile=heProfiles[id], r=explainChoices(i,j);
+    check(story.card===id && main.querySelector('.personal').textContent===r.lead,'Wrong primary');
+    check(main.querySelectorAll('.trail li').length===7 && main.querySelectorAll('.trail dt').length===7,'Incomplete breakdown');
+    check(main.querySelector(j===null?'.interpret .reflection':'#reveal .reflection').textContent===profile.reflect,'Wrong prompt');
+    check(main.querySelector(j===null?'.interpret':'#reveal').textContent.includes(profile.reading),'Wrong long reading');
+    check(!main.innerHTML.includes('undefined'),'Undefined content');
+    check(!r.rows.some(row=>JSON.stringify(story).includes(row.answer)),'Raw answer in story');
+    const savedStory=story;
+    result((i+1)%7,true);
+    check(story===savedStory && !main.querySelector('.moment') && !main.querySelector('.trail'),'Preview changed my story');
+  }
+  resetAll();
+  check(!story && !answers.length && second===null,'Quiz did not clear');
+  return {tied,results,profiles:possible.size};
+}
+"""
 
 
 if __name__ == "__main__":

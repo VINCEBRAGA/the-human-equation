@@ -46,3 +46,30 @@ p,ul{margin:5pt 0;max-width:none}
 .printfoot{display:block;border-top:1px solid #8DAB98;margin-top:14pt;padding-top:8pt;font-size:10pt;break-inside:avoid}
 .printfoot strong{display:block;font:14pt Georgia,serif;color:#183C34}
 }
+.hero figure{margin:0;min-width:0}
+.hero figcaption{font-size:.9em;text-align:center;margin-top:8px}
+.interpret,.moment,.trail,.limits{margin:24px auto;max-width:62ch}
+.moment{border-top:1px solid #b8c7b9;padding-top:20px}
+.trail summary{font-weight:650;min-height:46px;padding:10px 0}
+.trail{margin-block:4px;border-bottom:1px solid #b8c7b9}
+.trail dl{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.trail dt{font-weight:bold}
+.trail dd{margin:0}
+.trail li{margin:20px 0}
+.trail li p{margin:6px 0}
+.answer,.reflection{font:1.24em/1.32 Georgia,serif;margin:8px 0 20px}
+.reflection{padding-left:14px;border-left:3px solid #b48b4f}
+.reason,.limits{font-size:.93em}
+.hero .reason{color:#e5eee8}
+.mix #reveal{max-width:62ch;margin:auto}
+.mix #reveal:focus{outline-offset:6px}
+@media screen and (max-width:620px){.hero figure{grid-row:1}.hero .postcard{margin:auto;max-width:min(100%,290px)}}
+@media print{
+ .hero .reason{color:#183c34}
+ .interpret,.moment,.limits,.mix{margin:10pt 0;max-width:none;break-inside:avoid}
+ .moment{padding-top:8pt}
+ .reflection,.answer{margin:5pt 0;font-size:12pt}
+ .hero figure{max-width:105pt}
+ .hero figcaption{font-size:9pt}
+ .tools,.trail{display:none}
+}
