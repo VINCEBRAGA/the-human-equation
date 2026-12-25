@@ -8,8 +8,12 @@ def load(name, path):
     s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 v2 = load('v2', ROOT/'science-integrated-v2/run.py'); v3 = load('v3', ROOT/'science-integrated-v3/run.py')
 keep = lambda c: [('released=np.maximum(released,0);', f'released=np.maximum(released,0); released[:,0]*={c};')]
-# $20 a month, a published subscription price (EV05), split evenly over the four activities, same price for every AI mode
-FLAT = [('fees=T.fee.values.reshape(n,4,4)', 'fees=np.where(np.arange(4)[None,None,:]>0,20/4,0)*np.ones((n,4,1))')]
+# A $5 share per activity is the choice proxy and cash gate. Bill the subscription
+# once per person-month with any AI choice, even when a subsequent outage occurs.
+FLAT = [
+    ('fees=T.fee.values.reshape(n,4,4)', 'fees=np.where(np.arange(4)[None,None,:]>0,20/4,0)*np.ones((n,4,1))'),
+    ('fee=np.take_along_axis(fees,choice[:,:,None],2)[:,:,0].sum(1);', 'fee=20.0*(choice>0).any(1);'),
+]
 CASES = [('reference (v2 + privacy)', [], ''), ('half of saved work time goes back to work', keep(.5), 'EV02 EV03'),
          ('all saved work time goes back to work', keep(0), 'EV02 EV03')]
 def go(pop, root, base, cases, seeds):

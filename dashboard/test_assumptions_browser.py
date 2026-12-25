@@ -1,12 +1,14 @@
 """Verify the staged assumptions page and its links, without deployment."""
 import csv
+import shutil
+from publish_framework import render as stage_framework
 from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from publish_assumptions import ROOT, render
 
 @contextmanager
@@ -29,6 +31,8 @@ def main():
     with TemporaryDirectory() as tmp, serve(tmp) as url, sync_playwright() as pw:
         public = Path(tmp) / 'research'
         render(public)
+        stage_framework(public, use_staged=True)
+        shutil.copytree(ROOT / 'beta', Path(tmp) / 'beta')
         assert (public / 'assumptions.csv').read_bytes() == source.read_bytes()
         for engine in ('chromium', 'firefox', 'webkit'):
             with getattr(pw, engine).launch() as browser:
@@ -57,6 +61,27 @@ def main():
                     assert info.value.path().read_bytes() == source.read_bytes()
                     page.get_by_role('link', name='Back to dashboard').click()
                     assert page.url == url + '#about'
+                    if width == 390:
+                        page.goto(url + '#experiment-37')
+                        withdrawn = 'Withdrawn as a research finding.'
+                        expect(page.locator('#experiment-37')).to_contain_text(withdrawn)
+                        expect(page.locator('#experiment-37')).not_to_contain_text('Do not post')
+                        page.goto(url.replace('/research/index.html', '/beta/#experiment-37'))
+                        expect(page.locator('#researchList .scienceNote')).to_contain_text(withdrawn)
+                        expect(page.locator('#researchList .scienceNote')).to_be_visible()
+                        with page.expect_download() as observations:
+                            page.locator('a[download="observations.json"]').click()
+                        file = observations.value.path()
+                        assert file.read_bytes() == (ROOT / 'dashboard/observations.json').read_bytes()
+                        page.locator('#tools summary').click()
+                        page.locator('#importEvidence').set_input_files(file)
+                        expect(page.locator('#evidenceStatus')).to_contain_text('All 52 experiments loaded.')
+                        page.locator('#researchSearch').fill('52')
+                        expect(page.locator('#researchList .scienceNote')).to_contain_text('1,535 of 3,000')
+                        page.locator('#researchSearch').fill('37')
+                        expect(page.locator('#researchList .scienceNote')).to_contain_text(withdrawn)
+                        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                        print(f'PASS: {engine} withdrawal, download, verified import and search')
                     assert not errors, errors
                     page.close()
                     print(f'PASS: {engine} {width}px, {len(expected)-1} rows, CSV and navigation')
