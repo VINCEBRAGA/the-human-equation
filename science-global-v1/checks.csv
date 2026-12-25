@@ -1,0 +1,46 @@
+country,check,built,published,used_in_build
+PHL,"Below $3.00 a day, %",5.10,5.30,False
+PHL,"Below $8.30 a day, %",58.55,58.70,False
+PHL,"Average income a day, $",9.92,9.93,True
+PHL,"Online, %",67.30,67.30,True
+PHL,Average health,7.69,7.69,True
+PHL,Average money,5.38,5.38,True
+PHL,Average meaning,8.23,8.23,True
+PHL,Average connection,8.56,8.56,True
+PHL,"Volunteers, %",26.00,26.00,True
+IDN,"Below $3.00 a day, %",3.85,3.70,False
+IDN,"Below $8.30 a day, %",64.00,64.10,False
+IDN,"Average income a day, $",8.74,8.75,True
+IDN,"Online, %",77.60,77.60,True
+IDN,Average health,8.29,8.29,True
+IDN,Average money,6.08,6.08,True
+IDN,Average meaning,8.70,8.70,True
+IDN,Average connection,8.68,8.68,True
+IDN,"Volunteers, %",46.00,46.00,True
+USA,"Below $3.00 a day, %",0.05,1.10,False
+USA,"Below $8.30 a day, %",1.15,1.80,False
+USA,"Average income a day, $",95.55,95.60,True
+USA,"Online, %",94.70,94.70,True
+USA,Average health,6.81,6.81,True
+USA,Average money,6.49,6.49,True
+USA,Average meaning,7.15,7.15,True
+USA,Average connection,7.18,7.18,True
+USA,"Volunteers, %",27.00,27.00,True
+KEN,"Below $3.00 a day, %",47.05,45.50,False
+KEN,"Below $8.30 a day, %",90.40,90.10,False
+KEN,"Average income a day, $",4.34,4.34,True
+KEN,"Online, %",35.00,35.00,True
+KEN,Average health,8.06,8.06,True
+KEN,Average money,4.76,4.76,True
+KEN,Average meaning,7.86,7.86,True
+KEN,Average connection,7.88,7.88,True
+KEN,"Volunteers, %",40.00,40.00,True
+BRA,"Below $3.00 a day, %",3.55,3.00,False
+BRA,"Below $8.30 a day, %",20.30,20.60,False
+BRA,"Average income a day, $",26.51,26.55,True
+BRA,"Online, %",84.90,84.90,True
+BRA,Average health,7.60,7.16,False
+BRA,Average money,5.68,4.02,False
+BRA,Average meaning,7.99,7.83,False
+BRA,Average connection,8.08,7.46,False
+BRA,"Volunteers, %",34.75,19.00,False
