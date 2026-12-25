@@ -78,7 +78,7 @@ html:has(#profileReader[open]) {overflow:hidden}
 #readerText {padding:14px 0 4px;border-top:1px solid var(--line);scroll-margin-top:74px}
 #readerPicks {color:#405f53}
 #readerTitle {font:normal clamp(28px,6vw,36px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:6px 0 12px}
-#readerStory {font-size:1.08rem;line-height:1.5;margin:0 0 16px;color:#252c2a}
+#readerStory,#readerReading {font-size:1.08rem;line-height:1.5;margin:0 0 16px;color:#252c2a}
 #readerQuestion {font:normal 1.35rem/1.3 Georgia,serif;border-left:3px solid #c1a16d;margin:0 0 16px;padding:3px 0 3px 14px}
 .guideOpen {font:inherit;letter-spacing:inherit;line-height:inherit;display:block;text-align:left;padding:0;background:transparent;border:0}
 @media(max-width:360px) {#profileReader {padding-inline:12px}}
