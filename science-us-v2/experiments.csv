@@ -1,53 +1,53 @@
-week,headline,unit,original_1000,us_original_model,us_corrected,low,high,null,status,people_effect,model_effect,direction_same_in_all
-1,Spread in value when only priorities differ,points,1.682913,3.426539,3.426539,3.193587,3.578860,,Size changes,Size changes,Holds,
-2,Range of savings after ten years,months of income,2.800000,2.800000,2.800000,2.800000,2.800000,,Holds,Holds,Holds,
-3,"Value of money, good against poor health",ratio,2.400466,2.387031,2.387031,1.935992,2.700241,1.000000,Holds,Holds,Holds,True
-4,Variation explained by the top priority,%,45.267917,45.472872,45.472872,44.778415,46.513305,,Holds,Holds,Holds,
-5,Weakest area is not the best one to improve,% of people,84.100000,85.320000,85.320000,83.000000,88.600000,50.000000,Holds,Holds,Holds,True
-6,Best number of goals,median,2.000000,2.000000,2.000000,2.000000,2.000000,,Holds,Holds,Holds,
-7,Options left after comparing four outcomes,count,3.389000,2.754850,1.972100,1.892000,2.044000,,Size changes,Holds,Size changes,
-8,Gain from targeting against spreading effort,ratio,2.107485,2.108160,2.108160,2.082688,2.138704,1.000000,Holds,Holds,Holds,True
-9,Gap in open time between people,hours a day,2.912495,6.765229,6.765229,6.337306,7.249412,,Size changes,Size changes,Holds,
-10,Personal time gained with AI-First,hours a day,1.277042,0.588310,0.023152,0.019885,0.025571,0.000000,Size changes,Size changes,Size changes,True
-11,Daily against weekly practice,points,1.774220,1.607245,1.607245,1.567503,1.626710,0.000000,Holds,Holds,Holds,True
-12,Delay with batches of ten against one,ratio,1.550982,1.550982,1.550982,1.550982,1.550982,1.000000,Holds,Holds,Holds,True
-13,AI uses that never repay setup in 20 days,%,15.216667,34.322866,57.564636,56.178694,58.992312,50.000000,Reversed,Size changes,Reversed,True
-14,Personal time lost per task in an outage,hours a day,0.576096,0.745733,0.071384,0.065386,0.078891,0.000000,Size changes,Size changes,Size changes,True
-15,Share of a spare hour used for output,%,26.000000,36.750000,36.750000,34.000000,40.000000,50.000000,Size changes,Size changes,Holds,True
-16,Digital skill explained by resources,%,9.204279,1.736743,1.736743,0.585916,2.802281,,Size changes,Size changes,Holds,
-17,Top ten connectors found by sampling,of 10,3.000000,3.600000,3.600000,2.000000,6.000000,,Holds,Holds,Holds,
-18,Reach at 10% transmission,"people of 1,000",574.500000,449.400000,449.400000,422.000000,475.500000,,Holds,Holds,Holds,
-19,More contact but a larger shortfall,% of people,50.400000,29.060000,29.060000,26.400000,31.300000,50.000000,Reversed,Reversed,Holds,True
-20,"Similar against random match, similarity scored",points,18.643846,20.399083,20.399083,19.736725,21.055652,0.000000,Holds,Holds,Holds,True
-21,Interaction after the ceiling,points,-0.119895,-1.856666,-1.856666,-2.118536,-1.590810,0.000000,Size changes,Size changes,Holds,True
-22,Network still connected after losing its top tenth,%,100.000000,35.572222,35.572222,32.000000,41.777778,50.000000,Reversed,Reversed,Holds,True
-23,Typical distance from the average person,standard units,0.956695,0.925897,0.925897,0.914050,0.936531,,Holds,Holds,Holds,
-24,Confidence above accuracy,points,6.963942,0.082555,0.082555,-0.755316,0.565206,0.000000,Size changes,Size changes,Holds,False
-25,Own skill ends lower with AI-Native,% of people,42.200000,7.925000,26.910000,23.400000,29.600000,50.000000,Size changes,Size changes,Size changes,True
-26,"Faster but more effort, triple checking",% of tasks,39.525000,31.902032,24.071698,22.618061,25.443299,50.000000,Size changes,Holds,Holds,True
-27,Months saved by experience,months,3.223046,2.797446,2.797446,2.747054,2.842169,0.000000,Holds,Holds,Holds,True
-28,Top priority changes,% of people,29.200000,30.695000,30.695000,27.300000,32.900000,50.000000,Holds,Holds,Holds,True
-29,"AI-Native weaker in an outage, full fallback",% of tasks,38.550000,9.471250,10.553750,9.300000,11.975000,50.000000,Size changes,Size changes,Holds,True
-30,"Weakest skill is a best choice, geometric mean",% of people,100.000000,100.000000,100.000000,100.000000,100.000000,50.000000,Holds,Holds,Holds,True
-31,Slower learning ahead after a break,points,15.415043,16.873603,16.873603,16.703569,17.220754,0.000000,Holds,Holds,Holds,True
-32,Skill added by assistance today,points,2.467258,1.751661,0.835929,0.715288,0.898961,0.000000,Size changes,Size changes,Size changes,True
-33,Price after skills rise,ratio,0.545406,0.540180,0.540180,0.525843,0.558185,1.000000,Holds,Holds,Holds,True
-34,One person ahead on both skills,% of pairs,71.171171,71.399198,71.399198,68.706118,73.821464,50.000000,Holds,Holds,Holds,True
-35,Match at least one job at the widest cutoff,% of people,82.100000,93.180000,93.180000,92.000000,94.400000,50.000000,Holds,Holds,Holds,True
-36,"Spreading against specializing, separate shocks",points,5.372737,6.756051,6.756051,6.544772,7.072701,0.000000,Size changes,Size changes,Holds,True
-37,Average loss from a wrong decision,invented units,33.875529,33.991250,33.991250,33.229827,34.849791,,Holds,Holds,Holds,
-38,Forecast error removed by the model,Brier x 1000,22.194610,23.968883,23.968883,20.232343,27.280099,0.000000,Holds,Holds,Holds,True
-39,Average belief change,points,21.537052,19.352274,19.352274,19.182947,19.592839,,Holds,Holds,Holds,
-40,Gain from 10% exploration,points,0.166425,0.491830,0.491830,0.441558,0.530092,0.000000,Size changes,Size changes,Holds,True
-41,Best offer found by skipping first,% of people,40.333333,40.250000,40.250000,37.000000,46.333333,,Holds,Holds,Holds,
-42,Value of refusing,invented units,0.962636,0.979130,0.979130,0.912367,1.044212,0.000000,Holds,Holds,Holds,True
-43,Accuracy of a simple rule,%,62.077778,61.873611,61.873611,59.944444,63.361111,50.000000,Holds,Holds,Holds,True
-44,Net value of three offers against one,ratio,1.959288,2.066614,2.066614,1.961104,2.242884,1.000000,Holds,Holds,Holds,True
-45,AI-First chosen when privacy is free,% of tasks,88.525000,68.472310,44.193707,42.545305,45.649485,50.000000,Reversed,Holds,Reversed,True
-46,Top achievers below median satisfaction,%,21.200000,20.620000,20.620000,16.400000,24.000000,50.000000,Holds,Holds,Holds,True
-47,Value lost by improving only money,points,1.590623,1.643339,1.643339,1.554887,1.683486,0.000000,Holds,Holds,Holds,True
-48,Total change from transfers,utility units,6.718430,4.345820,4.345820,4.038858,4.555322,0.000000,Size changes,Size changes,Holds,True
-49,Average advice differs from personal advice,% of people,82.900000,83.470000,83.470000,81.300000,85.100000,50.000000,Holds,Holds,Holds,True
-50,Time given up for a privacy limit,hours a day,0.364009,0.245251,0.080814,0.076296,0.086704,0.000000,Size changes,Size changes,Size changes,True
-51,Mixing AI modes saves most time,% of people,23.500000,60.179114,75.223392,72.131148,77.922078,50.000000,Reversed,Reversed,Holds,True
-52,Adaptive gain over Human-led,points,0.957574,1.549692,-0.200917,-0.239300,-0.164586,0.000000,Reversed,Size changes,Reversed,True
+week,headline,unit,original_1000,us_original_model,us_corrected,us_final,low,high,null,status,people_effect,model_effect,priorities_effect,direction_same_in_all
+1,Spread in value when only priorities differ,points,1.682913,3.426539,3.426539,3.366274,3.096646,3.585099,,Size changes,Size changes,Holds,Holds,
+2,Range of savings after ten years,months of income,2.800000,2.800000,2.800000,2.800000,2.800000,2.800000,,Holds,Holds,Holds,Holds,
+3,"Value of money, good against poor health",ratio,2.400466,2.387031,2.387031,2.387031,1.935992,2.700241,1.000000,Holds,Holds,Holds,Holds,True
+4,Variation explained by the top priority,%,45.267917,45.472872,45.472872,53.307165,52.118876,54.123371,,Holds,Holds,Holds,Holds,
+5,Weakest area is not the best one to improve,% of people,84.100000,85.320000,85.320000,87.600000,85.900000,88.800000,50.000000,Holds,Holds,Holds,Holds,True
+6,Best number of goals,median,2.000000,2.000000,2.000000,1.000000,1.000000,1.000000,,Size changes,Holds,Holds,Size changes,
+7,Options left after comparing four outcomes,count,3.389000,2.754850,1.972100,1.972100,1.892000,2.044000,,Size changes,Holds,Size changes,Holds,
+8,Gain from targeting against spreading effort,ratio,2.107485,2.108160,2.108160,2.413503,2.365426,2.441148,1.000000,Holds,Holds,Holds,Holds,True
+9,Gap in open time between people,hours a day,2.912495,6.765229,6.765229,6.765229,6.337306,7.249412,,Size changes,Size changes,Holds,Holds,
+10,Personal time gained with AI-First,hours a day,1.277042,0.588310,0.023152,0.023152,0.019885,0.025571,0.000000,Size changes,Size changes,Size changes,Holds,True
+11,Daily against weekly practice,points,1.774220,1.607245,1.607245,1.607245,1.567503,1.626710,0.000000,Holds,Holds,Holds,Holds,True
+12,Delay with batches of ten against one,ratio,1.550982,1.550982,1.550982,1.550982,1.550982,1.550982,1.000000,Holds,Holds,Holds,Holds,True
+13,AI uses that never repay setup in 20 days,%,15.216667,34.322866,57.564636,57.564636,56.178694,58.992312,50.000000,Reversed,Size changes,Reversed,Holds,True
+14,Personal time lost per task in an outage,hours a day,0.576096,0.745733,0.071384,0.071384,0.065386,0.078891,0.000000,Size changes,Size changes,Size changes,Holds,True
+15,Share of a spare hour used for output,%,26.000000,36.750000,36.750000,11.825000,10.000000,13.500000,50.000000,Size changes,Size changes,Holds,Size changes,True
+16,Digital skill explained by resources,%,9.204279,1.736743,1.736743,1.736743,0.585916,2.802281,,Size changes,Size changes,Holds,Holds,
+17,Top ten connectors found by sampling,of 10,3.000000,3.600000,3.600000,3.600000,2.000000,6.000000,,Holds,Holds,Holds,Holds,
+18,Reach at 10% transmission,"people of 1,000",574.500000,449.400000,449.400000,449.400000,422.000000,475.500000,,Holds,Holds,Holds,Holds,
+19,More contact but a larger shortfall,% of people,50.400000,29.060000,29.060000,28.230000,25.400000,30.500000,50.000000,Reversed,Reversed,Holds,Holds,True
+20,"Similar against random match, similarity scored",points,18.643846,20.399083,20.399083,20.399083,19.736725,21.055652,0.000000,Holds,Holds,Holds,Holds,True
+21,Interaction after the ceiling,points,-0.119895,-1.856666,-1.856666,-1.856666,-2.118536,-1.590810,0.000000,Size changes,Size changes,Holds,Holds,True
+22,Network still connected after losing its top tenth,%,100.000000,35.572222,35.572222,35.572222,32.000000,41.777778,50.000000,Reversed,Reversed,Holds,Holds,True
+23,Typical distance from the average person,standard units,0.956695,0.925897,0.925897,0.925897,0.914050,0.936531,,Holds,Holds,Holds,Holds,
+24,Confidence above accuracy,points,6.963942,0.082555,0.082555,0.082555,-0.755316,0.565206,0.000000,Size changes,Size changes,Holds,Holds,False
+25,Own skill ends lower with AI-Native,% of people,42.200000,7.925000,26.910000,26.910000,23.400000,29.600000,50.000000,Size changes,Size changes,Size changes,Holds,True
+26,"Faster but more effort, triple checking",% of tasks,39.525000,31.902032,24.071698,24.071698,22.618061,25.443299,50.000000,Size changes,Holds,Holds,Holds,True
+27,Months saved by experience,months,3.223046,2.797446,2.797446,2.797446,2.747054,2.842169,0.000000,Holds,Holds,Holds,Holds,True
+28,Top priority changes,% of people,29.200000,30.695000,30.695000,24.875000,22.500000,27.700000,50.000000,Holds,Holds,Holds,Holds,True
+29,"AI-Native weaker in an outage, full fallback",% of tasks,38.550000,9.471250,10.553750,10.553750,9.300000,11.975000,50.000000,Size changes,Size changes,Holds,Holds,True
+30,"Weakest skill is a best choice, geometric mean",% of people,100.000000,100.000000,100.000000,100.000000,100.000000,100.000000,50.000000,Holds,Holds,Holds,Holds,True
+31,Slower learning ahead after a break,points,15.415043,16.873603,16.873603,16.873603,16.703569,17.220754,0.000000,Holds,Holds,Holds,Holds,True
+32,Skill added by assistance today,points,2.467258,1.751661,0.835929,0.835929,0.715288,0.898961,0.000000,Size changes,Size changes,Size changes,Holds,True
+33,Price after skills rise,ratio,0.545406,0.540180,0.540180,0.540180,0.525843,0.558185,1.000000,Holds,Holds,Holds,Holds,True
+34,One person ahead on both skills,% of pairs,71.171171,71.399198,71.399198,71.399198,68.706118,73.821464,50.000000,Holds,Holds,Holds,Holds,True
+35,Match at least one job at the widest cutoff,% of people,82.100000,93.180000,93.180000,93.180000,92.000000,94.400000,50.000000,Holds,Holds,Holds,Holds,True
+36,"Spreading against specializing, separate shocks",points,5.372737,6.756051,6.756051,6.756051,6.544772,7.072701,0.000000,Size changes,Size changes,Holds,Holds,True
+37,Average loss from a wrong decision,invented units,33.875529,33.991250,33.991250,33.991250,33.229827,34.849791,,Holds,Holds,Holds,Holds,
+38,Forecast error removed by the model,Brier x 1000,22.194610,23.968883,23.968883,23.968883,20.232343,27.280099,0.000000,Holds,Holds,Holds,Holds,True
+39,Average belief change,points,21.537052,19.352274,19.352274,19.352274,19.182947,19.592839,,Holds,Holds,Holds,Holds,
+40,Gain from 10% exploration,points,0.166425,0.491830,0.491830,0.491830,0.441558,0.530092,0.000000,Size changes,Size changes,Holds,Holds,True
+41,Best offer found by skipping first,% of people,40.333333,40.250000,40.250000,40.250000,37.000000,46.333333,,Holds,Holds,Holds,Holds,
+42,Value of refusing,invented units,0.962636,0.979130,0.979130,0.979130,0.912367,1.044212,0.000000,Holds,Holds,Holds,Holds,True
+43,Accuracy of a simple rule,%,62.077778,61.873611,61.873611,61.873611,59.944444,63.361111,50.000000,Holds,Holds,Holds,Holds,True
+44,Net value of three offers against one,ratio,1.959288,2.066614,2.066614,2.066614,1.961104,2.242884,1.000000,Holds,Holds,Holds,Holds,True
+45,AI-First chosen when privacy is free,% of tasks,88.525000,68.472310,44.193707,44.193707,42.545305,45.649485,50.000000,Reversed,Holds,Reversed,Holds,True
+46,Top achievers below median satisfaction,%,21.200000,20.620000,20.620000,19.320000,15.600000,24.400000,50.000000,Holds,Holds,Holds,Holds,True
+47,Value lost by improving only money,points,1.590623,1.643339,1.643339,1.811579,1.719577,1.864126,0.000000,Holds,Holds,Holds,Holds,True
+48,Total change from transfers,utility units,6.718430,4.345820,4.345820,4.345820,4.038858,4.555322,0.000000,Size changes,Size changes,Holds,Holds,True
+49,Average advice differs from personal advice,% of people,82.900000,83.470000,83.470000,69.180000,65.800000,71.400000,50.000000,Holds,Holds,Holds,Holds,True
+50,Time given up for a privacy limit,hours a day,0.364009,0.245251,0.080814,0.080814,0.076296,0.086704,0.000000,Size changes,Size changes,Size changes,Holds,True
+51,Mixing AI modes saves most time,% of people,23.500000,60.179114,75.223392,75.223392,72.131148,77.922078,50.000000,Reversed,Reversed,Holds,Holds,True
+52,Adaptive gain over Human-led,points,0.957574,1.549692,-0.200917,-0.229590,-0.270442,-0.194786,0.000000,Reversed,Size changes,Reversed,Holds,True
