@@ -116,6 +116,8 @@ def check(browser, engine, width, touch):
                reader.querySelector('img').src!=='data:image/png;base64,'+artFiles[id] ||
                reader.scrollWidth>reader.clientWidth+1) throw Error('Profile mismatch '+id);
             const sources=reader.querySelector('.profileSources');
+            if(!reader.querySelector('#readerAlternative').textContent.includes(data.alternative))
+              throw Error('Missing alternative '+id);
             if(!sources || sources.open || !data.picks.every(name=>sources.textContent.includes(name))
                || !sources.querySelector('a')) throw Error('Research mismatch '+id);
             const closed=new Promise(resolve=>reader.addEventListener('close',resolve,{once:true}));
@@ -140,7 +142,7 @@ def check(browser, engine, width, touch):
     expect(quiz.locator(".personal")).to_contain_text("take a bigger paycheck")
     expect(quiz.locator(".reason")).to_contain_text("3 of your seven choices")
     expect(quiz.locator(".lines button")).to_have_count(4)
-    expect(quiz.locator(".profileSources a")).to_have_count(2)
+    expect(quiz.locator(".profileSources a")).to_have_count(3)
     activate(quiz.locator(".lines button").first)
     expect(quiz.locator("#reveal h2")).to_have_text("The Sunday Supper Club")
     expect(quiz.locator("#reveal .reflection")).to_have_text(data[7]["reflect"])
@@ -150,14 +152,23 @@ def check(browser, engine, width, touch):
     assert frame.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     assert page.evaluate("myStory().card === 7")
     activate(quiz.locator(".profileSources summary"))
-    expect(quiz.locator(".profileSources a")).to_have_count(4)
+    expect(quiz.locator(".profileSources a")).to_have_count(6)
     expect(quiz.locator(".profileSources")).to_contain_text("Schwartz")
     assert frame.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     activate(quiz.locator(".openLibrary"))
     expect(page.locator("#profileLibrary details[open]")).to_be_visible()
     links = page.locator("#profileLibrary a")
-    expect(links).to_have_count(7)
-    assert links.evaluate_all("""links=>new Set(links.map(a=>a.href)).size===7 &&
+    expect(links).to_have_count(48)
+    groups = page.locator("#profileLibrary .researchGroup")
+    expect(groups).to_have_count(11)
+    for group in groups.all():
+        summary = group.locator("summary")
+        summary.press("Enter")
+        expect(group.locator("a").first).to_be_visible()
+        assert group.locator("a").count() == group.locator(".scope").count()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+        summary.press("Enter")
+    assert links.evaluate_all("""links=>new Set(links.map(a=>a.href)).size===48 &&
         links.every(a=>a.protocol==='https:' && a.target==='_blank' &&
         a.relList.contains('noreferrer') && a.relList.contains('noopener') && !a.search)""")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
@@ -168,8 +179,8 @@ def check(browser, engine, width, touch):
     assert not page.evaluate("myStory()")
     if width == 428:
         paths = frame.evaluate(PATH_CHECK)
-        assert paths == {"tied": 1200, "results": 9309, "profiles": 28}, paths
-        print("PASS", engine, "2187 quiz paths and 9309 explanations", flush=True)
+        assert paths == {"tied": 1200, "results": 9261, "profiles": 28}, paths
+        print("PASS", engine, "2187 quiz paths and 9261 possible result states", flush=True)
     assert not failures, failures
     page.close()
     print("PASS", engine, width, "touch" if touch else "mouse", "all 28 in both views", flush=True)
@@ -179,6 +190,11 @@ PATH_CHECK = """() => {
   const check=(ok,msg)=>{if(!ok)throw Error(msg)};
   const primaries=new Set(), pairs=new Set(), seen=new Set(), possible=new Map();
   let tied=0, results=0;
+  const pairKeys=new Set();
+  for(let col=1;col<=3;col++)check(new Set(questions.map(q=>q[col][0])).size===7,'Position imbalance');
+  for(const q of questions)for(const i of [1,2])for(let j=i+1;j<=3;j++)
+    pairKeys.add([q[i][0],q[j][0]].sort().join('-'));
+  check(pairKeys.size===21,'Pair imbalance');
   check(answers.length===0 && !story,'Expected a blank quiz');
   for(let n=0;n<2187;n++){
     const picks=questions.map((q,k)=>q[1+Math.floor(n/3**k)%3][0]);
@@ -224,6 +240,7 @@ PATH_CHECK = """() => {
     check(main.querySelector(j===null?'.interpret .reflection':'#reveal .reflection').textContent===profile.reflect,'Wrong prompt');
     check(main.querySelector(j===null?'.interpret':'#reveal').textContent.includes(profile.reading),'Wrong long reading');
     const sources=main.querySelector('.profileSources');
+    check(main.textContent.includes(profile.alternative),'Missing alternative');
     check(profile.picks.every(k=>sources.textContent.includes(k)),'Missing research');
     check(!r.rows.some(row=>sources.textContent.includes(row.answer)),'Answer in citations');
     check(!main.innerHTML.includes('undefined'),'Undefined content');

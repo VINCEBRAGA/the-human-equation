@@ -64,6 +64,7 @@ function setupProfileBrowser(){
   $('readerPicks').textContent=profile.picks.join(' + ');
   $('readerStory').textContent=profile.story;
   $('readerReading').textContent=profile.reading;
+  $('readerAlternative').textContent='Another possibility · '+profile.alternative;
   $('readerQuestion').textContent=profile.reflect;
   $('readerSources').innerHTML=window.profileResearch?.panel(profile.picks) || '';
   image.alt=profile.name+'. '+profile.caption;
@@ -129,7 +130,10 @@ document.querySelectorAll('#profiles .pcard').forEach(card=>{
  label.textContent=profile.reflect;question.append(label);
  const reading=document.createElement('p');
  reading.textContent=profile.reading;
- details.querySelector('p').after(reading,question);
+ const alternative=document.createElement('p');
+ alternative.className='alternate';
+ alternative.textContent='Another possibility · '+profile.alternative;
+ details.querySelector('p').after(reading,alternative,question);
  if(window.profileResearch) question.insertAdjacentHTML('afterend',window.profileResearch.panel(profile.picks,false,true));
  card.addEventListener('click',event=>{
   if(!details.contains(event.target))openGuideProfile(id);

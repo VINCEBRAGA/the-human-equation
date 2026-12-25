@@ -1,13 +1,13 @@
 // Seven choices, one profile, one blend. Content lives in profiles-data.js. Nothing leaves this tab.
 const profiles=heProfiles.slice(0,7),blends=heProfiles.slice(7),artFiles=parent.artFiles
 const questions=[
-['Your evening plans just fell through. What’s your first thought?',[0,'Who’s free for a last-minute dinner?'],[1,'Great, I can put tonight’s budget toward my rainy-day fund.'],[3,'Time to try that recipe I saved ages ago.']],
+['Your evening plans just fell through. What’s your first thought?',[3,'Time to try that recipe I saved ages ago.'],[1,'Great, I can put tonight’s budget toward my rainy-day fund.'],[0,'Who’s free for a last-minute dinner?']],
 ['You can pick one perk at a new job. Which wins?',[2,'Choose my own hours.'],[4,'A shorter week so I can recharge.'],[1,'A little more in every paycheck.']],
-['AI just turned a two-hour chore into ten minutes. Where does the time go?',[5,'Help a teammate who’s buried in work.'],[3,'Learn how the tool works so I can do more with it.'],[2,'Close the laptop. I’ll decide when I’m outside.']],
-['It’s been a long week. What would make Friday feel good?',[4,'A hot shower, fresh sheets and an early night.'],[6,'An hour on the personal project I keep putting off.'],[3,'Finally getting the hang of something tricky.']],
-['You’re moving out. What gets your last free hour?',[6,'Recording a few memories of this place before I go.'],[0,'One last coffee with my favorite neighbor.'],[5,'Putting together a handy guide for the next tenant.']],
-['A friend offers you a spare ticket to a big weekend event. Your favorite option?',[1,'Take a paid shift nearby instead and top up my savings.'],[5,'Join the volunteer crew and help run the day.'],[6,'Go for the speaker whose work changed how I see things.']],
-['You’ve got a day off in a town you’ve never visited. Where do you start?',[0,'Ask an old friend who lives nearby to show me around.'],[2,'Pick a street and follow whatever looks interesting.'],[4,'Find a quiet spot by the water and take it easy.']]
+['AI just turned a two-hour chore into ten minutes. Where does the time go?',[5,'Help a teammate who’s buried in work.'],[2,'Close the laptop. I’ll decide when I’m outside.'],[3,'Learn how the tool works so I can do more with it.']],
+['It’s been a long week. What would make Friday feel good?',[4,'A hot shower, fresh sheets and an early night.'],[3,'Finally getting the hang of something tricky.'],[6,'An hour on the personal project I keep putting off.']],
+['You’re moving out. What gets your last free hour?',[6,'Recording a few memories of this place before I go.'],[0,'One last coffee with my favorite neighbor.'],[2,'Keep the hour free and decide as I go.']],
+['A friend offers you a spare ticket to a big weekend event. Your favorite option?',[1,'Take a paid shift nearby instead and top up my savings.'],[6,'Go for the speaker whose work changed how I see things.'],[5,'Join the volunteer crew and help run the day.']],
+['You’ve got a day off in a town you’ve never visited. Where do you start?',[0,'Ask an old friend who lives nearby to show me around.'],[5,'Help out at a community garden open to visitors.'],[4,'Find a quiet spot by the water and take it easy.']]
 ]
 const logo='<svg class="logo" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#183C34" stroke-width="1.45"><circle cx="22" cy="22" r="20"/><circle cx="22" cy="13" r="4" fill="#183C34" stroke="none"/><path d="M2 20Q20 19 28 41M3 25Q15 24 22 42M6 33Q12 32 15 41M42 20Q30 19 22 29M41 26Q32 26 25 34M39 32Q31 33 28 40"/></svg>'
 const main=document.querySelector('main'),answers=[]
@@ -55,7 +55,7 @@ const moments = [
   ['Moving day', {
     6: ['record memories of the place you were leaving', 'We counted Meaning because you chose to keep a memory of a place before leaving it.', 'Which memory would you still want to keep if no one else ever saw it?'],
     0: ['have one last coffee with your neighbor', 'We counted Connection because you used the last hour to be with someone nearby.', 'Was it a chance to say goodbye, or a friendship you’d like to keep going?'],
-    5: ['leave a guide for the next tenant', 'We counted Contribution because the guide could help someone who comes after you.', 'What do you wish someone had told you when you first arrived?']
+    2: ['leave your last hour open on moving day', 'We counted Freedom because you kept the next decision in your hands.', 'Did you want room to improvise or a break from making plans?']
   }],
   ['A weekend event', {
     1: ['work a paid shift to add to your savings', 'We counted Money because this option turns the event into an opportunity to add to your savings.', 'Would the shift be as appealing if the event were one you’d been hoping to attend?'],
@@ -64,7 +64,7 @@ const moments = [
   }],
   ['A new town', {
     0: ['ask an old friend to show you around', 'We counted Connection because exploring the town also gave you a chance to spend time with an old friend.', 'Would you still meet up if your friend knew as little about the town as you did?'],
-    2: ['explore a new town without a route', 'We counted Freedom because you left yourself room to change direction along the way.', 'Was the appeal discovering a new place or being able to change your mind at any turn?'],
+    5: ['lend a hand at a community garden', 'We counted Contribution because your time goes toward a shared space.', 'Would you still go if you worked alone instead of meeting people?'],
     4: ['rest somewhere quiet by the water', 'We counted Wellbeing because this option puts a quiet pause at the start of your day off.', 'Would you still choose the quiet spot if you arrived feeling refreshed?']
   }]
 ];
@@ -119,6 +119,7 @@ function explainChoices(i,j) {
 
 function explore(profile) {
  return `<div class="further"><p>${profile.reading}</p>
+   <p class="alternate"><strong>Another possibility</strong> · ${profile.alternative}</p>
    <small>Explore your possibilities</small><p class="reflection">${profile.reflect}</p></div>`;
 }
 
@@ -133,7 +134,7 @@ function choiceDetails(r) {
    'A link to a memory, a purpose or something you care about.'
  ];
  return `<details class="trail"><summary>Your seven dimensions</summary>
-  <p>Each priority appeared in three questions. Each answer counted once. A tie-break helps you choose a card and adds no points. A zero means you chose something else each time this option appeared.</p>
+  <p>Each priority appeared in three questions and met each other priority once. A single changed answer can change which priority leads. Each answer counted once. A tie-break helps you choose a card and adds no points. A zero means you chose something else each time this option appeared.</p>
   <dl>${r.scores.map((n,id)=>`<div><dt>${dimension(id)} · ${n} of 3</dt><dd>${definitions[id]}</dd></div>`).join('')}</dl></details>
  <details class="trail"><summary>See all seven answers</summary>
   <p>Here’s how we counted each answer. You know best why you chose it.</p>
