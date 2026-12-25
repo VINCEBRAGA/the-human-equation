@@ -5,6 +5,7 @@
 - Bring the Prototype 11 discovery flow, My Story and optional weekly check-in into the modular beta, with the approved palette, copy and saved images.
 - Give each of the 21 blends its own quotation, trade-off, weekly step and AI idea. Add 28 original illustrated cards with their source.
 - Keep a profile when answers are reviewed, compared with a friend or left for another page. Keep one choice per fictional person.
+- Put the site address on all 28 cards and in copied results. Replace the link preview with a 1200×630 PNG of three cards.
 - Let visitors start before the research data and cards finish loading.
 - Add a full regression suite and a single-page build. Research data, results and licenses are unchanged.
 
