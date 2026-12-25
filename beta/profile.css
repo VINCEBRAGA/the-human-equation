@@ -73,3 +73,5 @@ p,ul{margin:5pt 0;max-width:none}
  .hero figcaption{font-size:9pt}
  .tools,.trail{display:none}
 }
+.printanswers{display:none}
+@media print{.printanswers{display:block;break-inside:avoid}.printanswers li{margin:2pt 0}}

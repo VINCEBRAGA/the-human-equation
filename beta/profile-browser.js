@@ -13,8 +13,8 @@ function setupProfileBrowser(){
   const image=document.createElement('img'), picks=document.createElement('small'), name=document.createElement('strong');
   image.dataset.art=id;image.width=1080;image.height=860;image.alt='';image.draggable=false;
   picks.textContent=profile.picks.join(' + ');name.textContent=profile.name;
-  card.append(image,picks,name);
-  card.setAttribute('aria-label',profile.name+', '+picks.textContent+', '+(index+1)+' of '+order.length);
+  card.append(image,picks,' ',name);
+  card.setAttribute('aria-label',picks.textContent+' '+profile.name+', '+(index+1)+' of '+order.length);
   card.setAttribute('aria-haspopup','dialog');
   card.tabIndex=index===0?0:-1;
   strip.append(card);
@@ -64,6 +64,7 @@ function setupProfileBrowser(){
   $('readerPicks').textContent=profile.picks.join(' + ');
   $('readerStory').textContent=profile.story;
   $('readerReading').textContent=profile.reading;
+  $('readerAlternative').textContent='Another possibility · '+profile.alternative;
   $('readerQuestion').textContent=profile.reflect;
   $('readerSources').innerHTML=window.profileResearch?.panel(profile.picks) || '';
   image.alt=profile.name+'. '+profile.caption;
@@ -129,7 +130,10 @@ document.querySelectorAll('#profiles .pcard').forEach(card=>{
  label.textContent=profile.reflect;question.append(label);
  const reading=document.createElement('p');
  reading.textContent=profile.reading;
- details.querySelector('p').after(reading,question);
+ const alternative=document.createElement('p');
+ alternative.className='alternate';
+ alternative.textContent='Another possibility · '+profile.alternative;
+ details.querySelector('p').after(reading,alternative,question);
  if(window.profileResearch) question.insertAdjacentHTML('afterend',window.profileResearch.panel(profile.picks,false,true));
  card.addEventListener('click',event=>{
   if(!details.contains(event.target))openGuideProfile(id);
