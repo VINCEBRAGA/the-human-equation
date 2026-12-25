@@ -10,7 +10,7 @@
 <script>window.artFiles=[];</script>
 <link rel="stylesheet" href="base.css?v=14">
 <link rel="stylesheet" href="discovery.css?v=16">
-<link rel="stylesheet" href="brand.css?v=14">
+<link rel="stylesheet" href="brand.css?v=18">
 </head><body><a class="skip" href="#main">Skip to content</a><header>
 <nav aria-label="Primary">
 <a class="wordmark" href="#home"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45">
@@ -44,7 +44,17 @@
 <p>Seven everyday choices. One illustrated profile that might sound a lot like you. Your answers stay in this tab.</p>
 <a href="#profile">Discover my profile →</a> <a href="#profiles">Meet all 28 →</a></div>
 </div>
-<a class="peek" href="#profiles" aria-label="Meet all 28 profiles"><img data-art="0" width="1080" height="1350" alt=""><img data-art="3" width="1080" height="1350" alt=""><img data-art="2" width="1080" height="1350" alt=""><img data-art="10" width="1080" height="1350" alt=""><img data-art="19" width="1080" height="1350" alt=""></a>
+<section class="peek" aria-label="Browse all 28 profiles">
+  <div class="peekTools">
+    <span>Swipe or use the arrows. Tap a card, then scroll down for its story.</span>
+    <div>
+      <button type="button" id="peekBack" aria-controls="profileStrip" aria-label="Show previous profiles" disabled>←</button>
+      <button type="button" id="peekNext" aria-controls="profileStrip" aria-label="Show next profiles">→</button>
+    </div>
+  </div>
+  <div id="profileStrip" role="group" aria-label="Profile cards" aria-describedby="peekKeys"></div>
+  <span class="sr" id="peekKeys">Use the left and right arrow keys to move between cards. Press Enter to read.</span>
+</section>
 <div class="dimensions"><h2>What matters most right now?</h2>
 <p>Pick a priority and carry it into a fictional life.</p><div class="values" id="homeValues"></div></div>
 <div class="chapters">
@@ -113,8 +123,8 @@
 &lt;header&gt;&lt;b&gt;&lt;svg viewBox=&quot;0 0 44 44&quot; aria-hidden=&quot;true&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot;&gt;&lt;circle cx=&quot;22&quot; cy=&quot;22&quot; r=&quot;20&quot;/&gt;&lt;circle cx=&quot;22&quot; cy=&quot;13&quot; r=&quot;4&quot; fill=&quot;currentColor&quot; stroke=&quot;none&quot;/&gt;&lt;path d=&quot;M2 20Q20 19 28 41M6 33Q12 32 15 41M42 20Q30 19 22 29M39 32Q31 33 28 40&quot;/&gt;&lt;/svg&gt;My profile&lt;/b&gt;&lt;button class=plain onclick=&quot;gallery()&quot;&gt;Meet the 7 profiles&lt;/button&gt;&lt;/header&gt;&lt;main&gt;&lt;/main&gt;
 &lt;footer&gt;For reflection, just for you. No sign-up, no tracking.
 &lt;details&gt;&lt;summary&gt;How your result works&lt;/summary&gt;Each of the seven priorities appears three times across the questions. Every choice adds one point to one priority. The most frequent leads your profile and the runner-up makes your blend. If there’s a tie, you decide. The stories are creative interpretations, not a validated personality test or a prediction. Your answers stay in this tab and disappear when you refresh.&lt;/details&gt;&lt;/footer&gt;
-&lt;script src=&quot;profiles-data.js?v=14&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=14&quot;&gt;&lt;/script&gt;&lt;/html&gt;
-"></iframe></section><section hidden class="view" id="profiles"><div class="eyebrow">The Human Equation · Field guide</div><h1>Which one sounds like you?</h1><p>Seven ways to spend your time, and 21 blends where two meet. Open one that catches your eye.</p><div class="row"><a href="#profile" class="btn primary">Find my profile →</a><a href="#blends" class="btn" onclick="event.preventDefault();document.getElementById('blends').scrollIntoView();document.getElementById('blends').focus({preventScroll:true})">See the 21 blends ↓</a></div><h2>Seven profiles</h2><div class="gallery" id="gallerySeven"></div><h2 id="blends" tabindex="-1">When two priorities meet</h2><div class="gallery" id="galleryBlends"></div></section></main><footer>
+&lt;script src=&quot;profiles-data.js?v=18&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=14&quot;&gt;&lt;/script&gt;&lt;/html&gt;
+"></iframe></section><section hidden class="view" id="profiles"><div class="eyebrow">The Human Equation · Field guide</div><h1>Which one sounds like you?</h1><p>Seven ways to spend your time, and 21 blends where two meet. Tap a card to see the illustration, then scroll down for its story.</p><div class="row"><a href="#profile" class="btn primary">Find my profile →</a><a href="#blends" class="btn" onclick="event.preventDefault();document.getElementById('blends').scrollIntoView();document.getElementById('blends').focus({preventScroll:true})">See the 21 blends ↓</a></div><h2>Seven profiles</h2><div class="gallery" id="gallerySeven"></div><h2 id="blends" tabindex="-1">When two priorities meet</h2><div class="gallery" id="galleryBlends"></div></section></main><footer>
 <details id="visitorFeedback" data-inbox="https://the-human-equation-feedback.avidpuffin513.chatgpt.site/api/feedback">
 <summary>Share feedback on the beta</summary>
 <div class="feedbackPanel">
@@ -154,6 +164,23 @@
   </div>
   <p id="storyMessage" role="status" aria-live="polite" aria-atomic="true"></p>
 </dialog>
+<dialog id="profileReader" aria-labelledby="readerTitle" aria-describedby="readerPicks readerStory readerQuestion">
+  <div class="readerTop">
+    <span id="readerCount"></span>
+    <button type="button" id="readerBack" aria-label="Previous profile">←</button>
+    <button type="button" id="readerNext" aria-label="Next profile">→</button>
+    <button type="button" id="readerClose" autofocus>Close</button>
+  </div>
+  <img id="readerImage" width="1080" height="1350" alt="">
+  <button type="button" id="readerJump">Read the story ↓</button>
+  <div id="readerText" aria-live="polite" aria-atomic="true">
+    <div class="eyebrow" id="readerPicks"></div>
+    <h2 id="readerTitle" tabindex="-1"></h2>
+    <p id="readerStory"></p>
+    <p id="readerQuestion"></p>
+  </div>
+  <small>For reflection, not prediction.</small>
+</dialog>
 <dialog id="cardShare" aria-labelledby="cardShareTitle" aria-describedby="cardSharePrivacy">
   <div class="shareHead">
     <h2 id="cardShareTitle">Share card</h2>
@@ -170,9 +197,9 @@
   <p id="shareStatus" role="status" aria-live="polite" aria-atomic="true"></p>
 </dialog>
 <script defer src="feedback.js?v=16"></script>
-<script defer src="profiles-data.js?v=14"></script>
+<script defer src="profiles-data.js?v=18"></script>
 <script defer src="brand.js?v=14"></script>
-<script defer src="app.js?v=14"></script>
+<script defer src="app.js?v=18"></script>
 <script defer src="choices.js?v=14"></script>
 <script defer src="assets/cards-0.js?v=14"></script>
 <script defer src="assets/cards-1.js?v=14"></script>
