@@ -13,8 +13,8 @@ function setupProfileBrowser(){
   const image=document.createElement('img'), picks=document.createElement('small'), name=document.createElement('strong');
   image.dataset.art=id;image.width=1080;image.height=860;image.alt='';image.draggable=false;
   picks.textContent=profile.picks.join(' + ');name.textContent=profile.name;
-  card.append(image,picks,name);
-  card.setAttribute('aria-label',profile.name+', '+picks.textContent+', '+(index+1)+' of '+order.length);
+  card.append(image,picks,' ',name);
+  card.setAttribute('aria-label',picks.textContent+' '+profile.name+', '+(index+1)+' of '+order.length);
   card.setAttribute('aria-haspopup','dialog');
   card.tabIndex=index===0?0:-1;
   strip.append(card);

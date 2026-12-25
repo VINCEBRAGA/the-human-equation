@@ -56,7 +56,7 @@ window.profileResearch = (() => {
     "url": "https://doi.org/10.1093/jcr/ucx109",
     "design": "Consumer narratives and surveys plus two experiments.",
     "finding": "Stress over current expenses and a sense of future security can differ.",
-    "limit": "Picking a paid shift tells us neither your income nor your financial stress."
+    "limit": "Choosing extra pay tells us neither your income nor your financial stress."
   },
   {
     "id": "bureau",
@@ -109,7 +109,7 @@ window.profileResearch = (() => {
     "journal": "The Journal of Positive Psychology",
     "url": "https://doi.org/10.1080/17439760.2022.2070528",
     "design": "Questionnaire studies.",
-    "finding": "The authors explored how feeling that life matters relates to overall meaning alongside purpose and coherence.",
+    "finding": "Significance, purpose and coherence were closely related but could be measured separately.",
     "limit": "These relationships do not tell us why a particular memory matters to you.",
     "id": "meaning-3"
   },
@@ -186,7 +186,7 @@ window.profileResearch = (() => {
     "journal": "Psychotherapy and Psychosomatics",
     "url": "https://doi.org/10.1159/000376585",
     "design": "Systematic review.",
-    "finding": "The authors reviewed how a short questionnaire measures subjective wellbeing in different settings.",
+    "finding": "Across 213 articles, a five-question scale was a valid short measure of wellbeing and a sensitive screen for depression.",
     "limit": "This quiz does not use or score that instrument.",
     "id": "wellbeing-2"
   },
@@ -230,7 +230,7 @@ window.profileResearch = (() => {
     "journal": "Personality and Social Psychology Bulletin",
     "url": "https://doi.org/10.1177/0146167203254602",
     "design": "Three studies.",
-    "finding": "The link between values and everyday behavior varied by value.",
+    "finding": "Some values were strongly tied to everyday behavior. Security and helping values were only marginally tied to it.",
     "limit": "A choice in a story cannot establish a lasting habit.",
     "id": "trade-offs-2"
   },
@@ -252,7 +252,7 @@ window.profileResearch = (() => {
     "journal": "Assessment",
     "url": "https://doi.org/10.1177/1073191121998760",
     "design": "Cross-cultural measurement study.",
-    "finding": "The researchers tested how consistently their questionnaire distinguished values across cultural groups.",
+    "finding": "In 49 cultural groups, the questionnaire reliably measured 15 of 19 values in most groups.",
     "limit": "This leaves the cross-cultural performance of our quiz open.",
     "id": "trade-offs-4"
   },
@@ -297,7 +297,7 @@ window.profileResearch = (() => {
     "url": "https://doi.org/10.1086/208899",
     "design": "Consumer choice experiments.",
     "finding": "Adding a less attractive option sometimes increased preference for another option.",
-    "limit": "These experiments do not establish an effect size for this quiz.",
+    "limit": "Later studies often failed to find this effect outside highly simplified choices. It may not apply here.",
     "id": "choice-context-4"
   },
   {
@@ -407,7 +407,7 @@ window.profileResearch = (() => {
     "url": "https://pubmed.ncbi.nlm.nih.gov/7473027/",
     "design": "Telephone interviews with 1,108 adults aged 25 and older.",
     "finding": "The responses supported a model in which personal growth is one of six aspects of wellbeing.",
-    "limit": "The study examined how answers clustered. It did not track how much people learned.",
+    "limit": "Later researchers disagreed about whether the six aspects, including growth and purpose, are truly separate.",
     "id": "growth-1"
   },
   {
@@ -423,13 +423,13 @@ window.profileResearch = (() => {
   },
   {
     "topic": "Growth",
-    "author": "Yeager et al. (2019)",
-    "title": "A national experiment reveals where a growth mindset improves achievement",
-    "journal": "Nature",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/31391586/",
-    "design": "National experiment in US secondary schools.",
-    "finding": "A brief online lesson about developing intellectual abilities improved grades among lower-achieving students.",
-    "limit": "An effect on school grades may not carry over to adults trying a hobby.",
+    "author": "Macnamara & Burgoyne (2023)",
+    "title": "Do growth mindset interventions impact students’ academic achievement? A systematic review and meta-analysis with recommendations for best practices",
+    "journal": "Psychological Bulletin",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36326645/",
+    "design": "Meta-analysis of 63 studies with 97,672 students.",
+    "finding": "Lessons about growth mindset had a very small average effect on grades. The strongest studies found no clear effect.",
+    "limit": "Another 2023 review found larger effects in some groups. Neither tells us whether you enjoy learning.",
     "id": "growth-3"
   },
   {
@@ -483,19 +483,19 @@ window.profileResearch = (() => {
     "journal": "Cochrane Database of Systematic Reviews",
     "url": "https://pubmed.ncbi.nlm.nih.gov/20166100/",
     "design": "Systematic review of ten controlled studies comparing conditions before and after workplace changes.",
-    "finding": "Some arrangements that gave workers more control over their schedules appeared to benefit wellbeing.",
-    "limit": "The studies had methodological weaknesses. Effects varied across arrangements.",
+    "finding": "Choosing your own shifts appeared to help wellbeing. The one study of flexible start and finish times found no significant effect.",
+    "limit": "That makes the link to our “choose my own hours” option unproven. The studies had methodological weaknesses.",
     "id": "freedom-4"
   },
   {
     "topic": "Contribution",
-    "author": "Dunn et al. (2008)",
-    "title": "Spending money on others promotes happiness",
-    "journal": "Science",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/18356530/",
-    "design": "Survey, field study and randomized spending experiment.",
-    "finding": "Participants assigned to spend money on others reported greater happiness than those assigned to spend it on themselves.",
-    "limit": "A short spending task tells us little about ongoing care or financial strain.",
+    "author": "Aknin et al. (2020)",
+    "title": "Does spending money on others promote happiness?: A registered replication report",
+    "journal": "Journal of Personality and Social Psychology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32250135/",
+    "design": "Three preregistered experiments with 712, 1,950 and 5,199 people.",
+    "finding": "Spending on others lifted happiness in two of the three experiments, though in the largest the difference was small. One found no clear difference.",
+    "limit": "A separate 2022 repeat of an earlier experiment gave mixed results. A short spending task tells us little about ongoing care or financial strain.",
     "id": "contribution-1"
   },
   {

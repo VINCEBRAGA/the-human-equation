@@ -6,17 +6,17 @@ Every pair appears together once in the revision. The number of paths with a tie
 
 ## What changed
 
-On moving day, Freedom replaces Contribution. In the unfamiliar town, Contribution replaces Freedom. The original repeated Freedom with Wellbeing and Contribution with Meaning. It omitted Freedom with Meaning and Wellbeing with Contribution. Each dimension still appears three times.
+For the new job, Meaning replaces Wellbeing. At the weekend event, Wellbeing replaces Meaning, and the Money answer is reworded. The original repeated Freedom with Wellbeing and Contribution with Meaning. It omitted Freedom with Meaning and Wellbeing with Contribution. Each dimension still appears three times.
 
 | Choices in A, B, C order | Original | Revision |
 |---|---:|---:|
 | Q1 | Connection, Money, Growth | Growth, Money, Connection |
-| Q2 | Freedom, Wellbeing, Money | Freedom, Wellbeing, Money |
-| Q3 | Contribution, Growth, Freedom | Contribution, Freedom, Growth |
-| Q4 | Wellbeing, Meaning, Growth | Wellbeing, Growth, Meaning |
-| Q5 | Meaning, Connection, Contribution | Meaning, Connection, Freedom |
-| Q6 | Money, Contribution, Meaning | Money, Meaning, Contribution |
-| Q7 | Connection, Freedom, Wellbeing | Connection, Contribution, Wellbeing |
+| Q2 | Freedom, Wellbeing, Money | Meaning, Freedom, Money |
+| Q3 | Contribution, Growth, Freedom | Contribution, Growth, Freedom |
+| Q4 | Wellbeing, Meaning, Growth | Wellbeing, Meaning, Growth |
+| Q5 | Meaning, Connection, Contribution | Connection, Contribution, Meaning |
+| Q6 | Money, Contribution, Meaning | Money, Wellbeing, Contribution |
+| Q7 | Connection, Freedom, Wellbeing | Freedom, Connection, Wellbeing |
 
 | Coverage | Original | Revision |
 |---|---:|---:|

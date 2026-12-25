@@ -55,3 +55,7 @@ The [question choices](../../beta/profile.js) determine which comparisons a visi
 - No seven-word sequence from the edited baseline passages was found in the static page after removing markup and normalizing apostrophes, spacing and case. The profile data remains the source for these passages.
 - Human review should ask whether a reader can tell what came from their own answers, which parts are imagined, and whether neither explanation fits. No participant testing, psychometric study, accessibility sign-off or release approval was performed in this review.
 - For rollback, remove the renderer’s use of the field and restore the baseline data as one change. Recheck the file manifest and the seven leads and 21 blend mappings.
+
+## Later wording revision
+
+An AI-generated review on 26 December 2026 led to new text for ten profiles: The Table Maker, The Cushion Builder, The Happy Beginner, The Story Keeper, The Family Archivist, The Quiet Payday, The Quiet Sponsor, The Scenic Route, The Tea Break Hero and The Morning Ritual. For those, the baseline comparison above no longer applies to every field. Names, quotes, captions and pairings are unchanged. No row has human sign-off.

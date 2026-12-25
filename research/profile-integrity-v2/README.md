@@ -15,7 +15,7 @@ The [source records](../../beta/profile-research.js) are the single register use
 | Reading | Evidence IDs | Supported interpretation | Unresolved inference |
 |---|---|---|---|
 | Meaning | purpose, meaning-1 | Purpose, coherence, significance and the difference between seeking and experiencing meaning | Recording a memory does not measure purpose |
-| Money | money, bureau, money-1 | Current financial stress, expected security and room to absorb a shock | A paid shift cannot reveal hardship |
+| Money | money, bureau, money-1 | Current financial stress, expected security and room to absorb a shock | Choosing extra pay or savings cannot reveal hardship |
 | Wellbeing | rest, wellbeing-4 | Recovery after work includes multiple experiences | Choosing rest cannot assess overall health |
 | Connection | needs, connection-4 | Relatedness and everyday social interaction | Contact frequency cannot establish belonging |
 | Growth | needs, growth-2 | Competence and personal growth initiatives | Trying one recipe cannot assess a growth mindset |

@@ -98,15 +98,15 @@ def generate():
     check_catalog()
     current = read_questions(SITE / 'profile.js')
     expected = [list(q) for q in BASE]
-    expected[4][2], expected[6][1] = expected[6][1], expected[4][2]
+    expected[1][1], expected[5][2] = expected[5][2], expected[1][1]
     require(list(map(set, current)) == list(map(set, expected)), 'Unexpected dimension assignments')
     designs = (BASE, current)
     results = list(map(analyze, designs))
     require(results[1][0]['pairs'] == 21, 'A pair is missing')
-    require(current == ((3, 1, 0), (2, 4, 1), (5, 2, 3), (4, 3, 6), (6, 0, 2), (1, 6, 5), (0, 5, 4)),
+    require(current == ((3, 1, 0), (6, 2, 1), (5, 3, 2), (4, 6, 3), (0, 5, 6), (1, 4, 5), (2, 0, 4)),
             'Review changes to the revised option order')
     require(results[1][0]['position'] == 7, 'Every dimension should appear once at A, B and C')
-    require(tuple(row['ABC'.index(c)] for row, c in zip(current, 'BCAAAAA')) == (1, 1, 5, 4, 6, 1, 0),
+    require(tuple(row['ABC'.index(c)] for row, c in zip(current, 'BCAAAAA')) == (1, 1, 5, 4, 0, 1, 2),
             'BCAAAAA changed its baseline profile')
     require([r[0]['total'] for r in results] == [9309, 9261], 'Recheck rendered states')
     lines = ['# Seven choices and the effect of changing one answer', '',
@@ -114,7 +114,7 @@ def generate():
              'Every pair appears together once in the revision. The number of paths with a tied lead stays at 1,200 of 2,187. '
              'One edit can still replace every candidate for the lead. The results give no basis to promise a more stable individual reading.', '',
              '## What changed', '',
-             'On moving day, Freedom replaces Contribution. In the unfamiliar town, Contribution replaces Freedom. '
+             'For the new job, Meaning replaces Wellbeing. At the weekend event, Wellbeing replaces Meaning, and the Money answer is reworded. '
              'The original repeated Freedom with Wellbeing and Contribution with Meaning. '
              'It omitted Freedom with Meaning and Wellbeing with Contribution. Each dimension still appears three times.', '']
 
