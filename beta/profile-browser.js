@@ -1,6 +1,7 @@
 'use strict';
 (() => {
 // Browse without touching quiz answers, planner selections or the share route.
+if(window.profileResearch) $('profileLibrary').innerHTML=window.profileResearch.library();
 function setupProfileBrowser(){
  const strip=$('profileStrip'), reader=$('profileReader');
  // Keep the original five featured cards first. Art and quiz IDs never change.
@@ -64,6 +65,7 @@ function setupProfileBrowser(){
   $('readerStory').textContent=profile.story;
   $('readerReading').textContent=profile.reading;
   $('readerQuestion').textContent=profile.reflect;
+  $('readerSources').innerHTML=window.profileResearch?.panel(profile.picks) || '';
   image.alt=profile.name+'. '+profile.caption;
   image.removeAttribute('src');image.dataset.art=id;
   fillArt(reader);
@@ -128,6 +130,7 @@ document.querySelectorAll('#profiles .pcard').forEach(card=>{
  const reading=document.createElement('p');
  reading.textContent=profile.reading;
  details.querySelector('p').after(reading,question);
+ if(window.profileResearch) question.insertAdjacentHTML('afterend',window.profileResearch.panel(profile.picks,false,true));
  card.addEventListener('click',event=>{
   if(!details.contains(event.target))openGuideProfile(id);
  });

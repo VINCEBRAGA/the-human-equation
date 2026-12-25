@@ -115,6 +115,9 @@ def check(browser, engine, width, touch):
                reader.querySelector('#readerQuestion').textContent!==data.reflect ||
                reader.querySelector('img').src!=='data:image/png;base64,'+artFiles[id] ||
                reader.scrollWidth>reader.clientWidth+1) throw Error('Profile mismatch '+id);
+            const sources=reader.querySelector('.profileSources');
+            if(!sources || sources.open || !data.picks.every(name=>sources.textContent.includes(name))
+               || !sources.querySelector('a')) throw Error('Research mismatch '+id);
             const closed=new Promise(resolve=>reader.addEventListener('close',resolve,{once:true}));
             reader.querySelector('#readerClose').click();
             await closed;
@@ -137,6 +140,7 @@ def check(browser, engine, width, touch):
     expect(quiz.locator(".personal")).to_contain_text("take a bigger paycheck")
     expect(quiz.locator(".reason")).to_contain_text("3 of your seven choices")
     expect(quiz.locator(".lines button")).to_have_count(4)
+    expect(quiz.locator(".profileSources a")).to_have_count(2)
     activate(quiz.locator(".lines button").first)
     expect(quiz.locator("#reveal h2")).to_have_text("The Sunday Supper Club")
     expect(quiz.locator("#reveal .reflection")).to_have_text(data[7]["reflect"])
@@ -144,6 +148,21 @@ def check(browser, engine, width, touch):
     expect(quiz.locator(".trail li")).to_have_count(7)
     frame = page.locator("#profileFrame").element_handle().content_frame()
     assert frame.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    assert page.evaluate("myStory().card === 7")
+    activate(quiz.locator(".profileSources summary"))
+    expect(quiz.locator(".profileSources a")).to_have_count(4)
+    expect(quiz.locator(".profileSources")).to_contain_text("Schwartz")
+    assert frame.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    activate(quiz.locator(".openLibrary"))
+    expect(page.locator("#profileLibrary details[open]")).to_be_visible()
+    links = page.locator("#profileLibrary a")
+    expect(links).to_have_count(7)
+    assert links.evaluate_all("""links=>new Set(links.map(a=>a.href)).size===7 &&
+        links.every(a=>a.protocol==='https:' && a.target==='_blank' &&
+        a.relList.contains('noreferrer') && a.relList.contains('noopener') && !a.search)""")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    page.evaluate("location.hash='profile'")
+    page.locator("#profile").wait_for()
     assert page.evaluate("myStory().card === 7")
     activate(quiz.get_by_text("Clear quiz & restart", exact=True))
     assert not page.evaluate("myStory()")
@@ -204,6 +223,9 @@ PATH_CHECK = """() => {
     check(main.querySelectorAll('.trail li').length===7 && main.querySelectorAll('.trail dt').length===7,'Incomplete breakdown');
     check(main.querySelector(j===null?'.interpret .reflection':'#reveal .reflection').textContent===profile.reflect,'Wrong prompt');
     check(main.querySelector(j===null?'.interpret':'#reveal').textContent.includes(profile.reading),'Wrong long reading');
+    const sources=main.querySelector('.profileSources');
+    check(profile.picks.every(k=>sources.textContent.includes(k)),'Missing research');
+    check(!r.rows.some(row=>sources.textContent.includes(row.answer)),'Answer in citations');
     check(!main.innerHTML.includes('undefined'),'Undefined content');
     check(!r.rows.some(row=>JSON.stringify(story).includes(row.answer)),'Raw answer in story');
     const savedStory=story;
