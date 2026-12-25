@@ -15,3 +15,10 @@ with sync_playwright() as pw:
    b.close()
   except Exception as e:results.append(dict(engine=engine,error=str(e)))
 (p/'browser-results.json').write_text(json.dumps(results,indent=2)); print(json.dumps(results,indent=2))
+
+# The public site also serves beta/ at its root. Exercise its profile cards
+# in the same three installed engines and propagate any failure to CI.
+if __name__ == "__main__":
+    import subprocess
+    import sys
+    subprocess.run([sys.executable, str(p.parent / "scripts/test_profile_browser.py")], check=True)

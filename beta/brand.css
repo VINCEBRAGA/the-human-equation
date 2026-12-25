@@ -45,12 +45,48 @@ input,select,textarea,#lens input,#lens select,#week input,#week select {font-we
 /* Prototype 11 */
 .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .landscape a.also:not(.btn) {display:table;margin-top:18px;padding:11px 0;color:#F5F1E8;text-underline-offset:5px}
-.peek {display:flex;gap:14px;padding:0 0 clamp(36px,5vw,72px);overflow:hidden;border:0}
+.peek {padding-bottom:clamp(32px,4vw,64px)}
 .story:has(+ .peek) {border-bottom:0}
-.peek img {width:calc(20% - 11.2px);height:auto;border-radius:12px;background:#C9D6CC;border:1px solid #D5DDD2}
+.peekTools,.readerTop {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.peekTools {color:#405f53;font-size:1rem;line-height:1.4;margin-bottom:10px}
+.peekTools span {flex:1 1 145px}
+.peekTools > div {display:flex;gap:8px}
+.peekTools button {width:46px;height:46px;border-radius:50%;padding:0;font-size:24px;line-height:1;background:#fffdf8}
+#profileStrip {display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-block:6px 14px;scrollbar-width:thin;scrollbar-color:#4f7164 #e3eae1}
+#profileStrip button {flex:0 0 calc(20% - 11.2px);scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0 0 14px;border:1px solid #c7d4ca;border-radius:13px;background:#fffdf8}
+#profileStrip button:is(:hover,:focus-visible) {border-color:#183c34;box-shadow:inset 0 0 0 1px #183c34}
+#profileStrip button:focus-visible {outline-offset:-5px;outline:3px solid #183c34;box-shadow:0 0 0 2px #fffdf8 inset}
+#profileStrip img {display:block;width:100%;height:auto;aspect-ratio:1080/860;object-fit:cover;object-position:top;background:#c9d6cc;border-radius:12px 12px 0 0}
+#profileStrip img {pointer-events:none}
+#profileStrip small {font-size:.82rem;line-height:1.35;margin:12px 12px 4px;color:#405f53}
+#profileStrip strong {font:normal clamp(19px,1.75vw,27px)/1.12 Georgia,serif;letter-spacing:-.02em;margin:0 12px;text-wrap:balance}
+@media (max-width:1080px) {#profileStrip button {flex-basis:calc(28% - 10px)}}
+@media (max-width:670px) {#profileStrip button {flex-basis:calc(45% - 7px)}}
+@media (max-width:365px) {#profileStrip button {flex-basis:60%}}
+.largePrint #profileStrip button {flex-basis:min(88%,340px)}
+#profileReader:not([open]) {display:none}
+#profileReader {position:fixed;inset:0;z-index:10000;margin:auto;width:min(92vw,420px);height:fit-content;max-height:90vh;max-height:90dvh;padding:0 20px 20px;border:0;border-radius:18px;background:#fffdf8;color:#183c34;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+#profileReader::backdrop {background:rgb(11 35 30 / 65%)}
+html:has(#profileReader[open]) {overflow:hidden}
+.readerTop {position:sticky;z-index:1;top:0;background:#fffdf8;padding:10px 0;font-size:.9rem;gap:6px;color:#405f53}
+.readerTop button {padding:4px 8px;min-width:44px;line-height:1.2}
+.readerTop span {margin-right:auto}
+#readerNext,#readerBack {font-size:1.28rem;border-radius:50%}
+#readerImage {display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;border:1px solid #d5ddd2;border-radius:10px;margin:0 auto;max-width:56vh}
+#readerImage:not([src]),#readerImage:not([src]) + #readerJump {display:none}
+#readerJump {display:block;margin:4px auto 12px;color:#315a4b;background:none;border:0;text-decoration:underline;text-underline-offset:4px}
+#readerText {padding:14px 0 4px;border-top:1px solid var(--line);scroll-margin-top:74px}
+#readerPicks {color:#405f53}
+#readerTitle {font:normal clamp(28px,6vw,36px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:6px 0 12px}
+#readerStory {font-size:1.08rem;line-height:1.5;margin:0 0 16px;color:#252c2a}
+#readerQuestion {font:normal 1.35rem/1.3 Georgia,serif;border-left:3px solid #c1a16d;margin:0 0 16px;padding:3px 0 3px 14px}
+.guideOpen {font:inherit;letter-spacing:inherit;line-height:inherit;display:block;text-align:left;padding:0;background:transparent;border:0}
+@media(max-width:360px) {#profileReader {padding-inline:12px}}
+@media(max-height:430px) {#readerImage {max-width:40vh}}
 .dimensions {border-top:1px solid var(--line)}
 .gallery {display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;align-items:start}
 .pcard {padding:14px 16px 8px}
+.pcard > :is(img,small,h3,p) {cursor:pointer}
 .card.pcard > img {display:block;width:calc(100% + 32px);max-width:none;height:auto;aspect-ratio:1080/860;object-fit:cover;object-position:top;margin:-14px -16px 14px;border-radius:12px 12px 0 0;background:#C9D6CC}
 .card.pcard h3 {font:normal 25px/1.15 Georgia,serif;margin:4px 0 6px}
 .pcard p {margin:6px 0}
@@ -75,7 +111,6 @@ input,select,textarea,#lens input,#lens select,#week input,#week select {font-we
   .card.pcard h3 {font-size:20px}
   .pcard p {font-size:15px;line-height:1.4}
   .pcard details p,.pcard dd {font-size:17px;line-height:1.5}
-  .peek img {width:calc(40% - 7px);flex:none}
   .landscape {min-height:760px;padding-bottom:370px}
 }
 @media(max-width:600px) {.storyCard {float:none;display:block;width:min(78%,260px);margin:0 auto 22px}}
