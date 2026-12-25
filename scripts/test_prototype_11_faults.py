@@ -32,7 +32,7 @@ def test(browser, missing='', slow=False):
         url = urlsplit(route.request.url)
         name = url.path.lstrip('/') or 'index.html'
         path = (BETA / name).resolve()
-        version = {'brand.css': 'v=18', 'app.js': 'v=18', 'profiles-data.js': 'v=18',
+        version = {'brand.css': 'v=18', 'profile-browser.js': 'v=18', 'profiles-data.js': 'v=18',
                    'discovery.css': 'v=16', 'feedback.js': 'v=16'}.get(name, 'v=14')
         if (url.netloc != 'fixture.test' or url.query not in ('', version) or route.request.method != 'GET'
                 or BETA not in path.parents or not path.is_file()):
