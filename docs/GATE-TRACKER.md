@@ -31,9 +31,7 @@ The public beta went live on 24 December 2026 without the scientific or accessib
 | **Deployment** | Isolated routes, same-revision CI | Pass | The publish workflow runs the checks first | Automated | 2026-12-24 |
 | | Rollback rehearsal | Not run | None found | Not assigned | |
 | | Founder approval | Not run | Given for the beta, not for a finished product | Vincent Braga | |
-| **Commercial** | Customer evidence | Not run | None found | Not assigned | |
-| | Pricing hypotheses tested | Not run | None found | Not assigned | |
-| | Support, legal, IP and privacy review | Not run | License scopes are documented; no qualified review found | Not assigned | |
+| **Public use** | Support, legal, IP and privacy review | Not run | License scopes are documented; no qualified review found | Not assigned | |
 | | No consequential ranking or unsupported predictions | Fail | Five site questions still read as personal, such as "How close are you to average?" | Claude | 2026-12-24 |
 
 "None found" means not found in this repository. Update the row if evidence exists elsewhere.
@@ -44,6 +42,5 @@ The public beta went live on 24 December 2026 without the scientific or accessib
 | Claim changes | Founder | Approve or edit the wording in the claims review |
 | Scientific review | Simulation or quantitative social science expert who did not build the models | Send the reviewer pack |
 | Accessibility review | Accessibility specialist, ideally with disabled testers | Use the brief in INDEPENDENT-REVIEW.md |
-| Privacy, legal and IP review | Qualified professional for the places you will operate | Before any pilot or sale |
-| Customer and pricing evidence | Founder, with consenting participants | After the privacy review |
+| Privacy, legal and IP review | Qualified professional for the places you will operate | Before any pilot |
 | Performance, negative-case and rollback evidence | Engineering | Can start now |
