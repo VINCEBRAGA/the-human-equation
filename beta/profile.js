@@ -177,7 +177,6 @@ function result(i,preview=false){
  const lead=preview?x.story:r.lead;
  const next=preview||first?'':`<div class="next">
    <button class=go onclick="parent.startWeek(priorities())">Plan one small change →</button>
-   <button onclick="parent.lifeChart.open()">Draw my spider chart ↓</button>
    <button onclick="parent.location.hash=&quot;summary&quot;">See my story</button>
    <p>Your profile is in My Story until you refresh or clear the quiz.</p></div>`;
  const nav=preview?'<button onclick="gallery()">← All profiles</button><button class=go onclick="'+(answers.length?'resume()':'quiz(0)')+'">'+(answers.length?'Back to my quiz':'Find my profile')+' →</button>':'<button onclick="shareText()">Copy as text</button><button onclick="print()">Print / save PDF with personal choices</button><button class=plain onclick="quiz(6)">Review choices</button><button class=plain onclick="resetAll()">Clear quiz &amp; restart</button>';
@@ -186,6 +185,7 @@ function result(i,preview=false){
    <h1>${x.name}</h1><h2>${x.quote}</h2><p class="personal">${lead}</p>
    ${preview?'':'<p class="reason">'+r.reason+'</p>'}</div>
    <figure>${picture(n,'postcard')}${n===i?'':'<figcaption>'+(runners(i).length>1?'The blend you picked':'Your blend')+' · '+heProfiles[n].name+'</figcaption>'}</figure></section>
+  ${preview||first?'':'<div class="next"><button class=go onclick="parent.lifeChart.open()">Draw my spider chart ↓</button><p>See where you are today and where you’d like to be.</p></div>'}
   <div class="interpret">${preview?'':'<small>One way this could look</small><p>'+x.story+'</p>'}${explore(x)}</div>
   ${preview?'':blend(i,r)}
   ${preview?'':spotlight(r)+choiceDetails(r)}

@@ -28,7 +28,13 @@ def check(browser, width):
         answer(page, 3 if i == 0 else 1, 2 if i in (0, 2) else 0)
     expect(page.locator('#lifeChartStep')).to_have_text('Your widest gap is in Wellbeing')
     expect(page.locator('#lifeChartPicture svg')).to_be_visible()
-    # Gaps are 1 + 4. Three hours add 1.5 points, or 30%.
+    # One widest gap: it is the suggested target. Three hours add 1.5 points.
+    expect(page.locator('#lifeChartWords')).to_contain_text('move Wellbeing from 4 to 5.5. Your goal is 8.')
+    page.locator('#lifeChartHours').fill('10')
+    expect(page.locator('#lifeChartWords')).to_contain_text('That leaves 2 hours for something else.')
+    page.locator('#lifeChartHours').fill('3')
+    # Shared out, the gaps are 1 + 4, so 1.5 points close 30%.
+    page.locator('[data-pick=""]').click()
     expect(page.locator('#lifeChartWords')).to_contain_text('about 30%')
     scores = page.locator('#lifeChartScores')
     expect(scores).to_contain_text('Meaning today 9, with saved time 9.3, goal 10')
@@ -37,12 +43,14 @@ def check(browser, width):
     expect(page.locator('#lifeChartWords')).to_contain_text('about 100%')
     expect(scores).to_contain_text('Wellbeing today 4, with saved time 8, goal 8')
     page.locator('#lifeChartHours').fill('0')
-    expect(page.locator('#lifeChartWords')).to_contain_text('Move the slider')
+    expect(page.locator('#lifeChartWords')).to_contain_text('No saved time right now')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.evaluate("location.hash='summary'")
     expect(page.locator('#discoverySummary')).to_contain_text('Where I am and where I want to be')
     page.evaluate("location.hash='profile'")
+    page.locator('[data-pick=Wellbeing]').click()
     page.locator('#lifeChartPlan').click()
+    expect(page.locator('#goal08')).to_have_value('Wellbeing')
     expect(page.locator('#ai')).to_be_visible()
     page.evaluate("location.hash='profile'")
     page.locator('#lifeChartClear').click()
@@ -67,6 +75,14 @@ def check(browser, width):
     page.locator('#lifeChartStart').click()
     for _ in range(7):
         answer(page, 1, 1)
+    # Every gap is equal, so no single area may be named the widest.
+    expect(page.locator('#lifeChartStep')).to_have_text('7 areas share your widest gap')
+    expect(page.locator('[data-pick=""]')).to_have_attribute('aria-pressed', 'true')
+    assert page.evaluate('''() => {const s=document.querySelector('#lifeChartPicture svg');
+      return parseFloat(getComputedStyle(s.querySelector('text')).fontSize)*s.getBoundingClientRect().width/440}''') >= 11
+    assert page.evaluate('''() => {const s=document.querySelector('#lifeChartPicture svg').getBoundingClientRect();
+      return [...document.querySelectorAll('#lifeChartPicture text')].every(t=>{const r=t.getBoundingClientRect();
+        return r.left>=s.left-1&&r.right<=s.right+1&&r.top>=s.top-1&&r.bottom<=s.bottom+1})}'''), 'clipped label'
     page.evaluate("location.hash='summary'")
     kickers = page.evaluate('discoverySections().map(x=>x.kicker)')
     assert kickers[:2] == ['My profile today', 'My spider chart'], kickers
