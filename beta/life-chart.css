@@ -1,0 +1,22 @@
+/* Life chart, below the profile quiz. Uses the brand palette. */
+#lifeChart {max-width:900px;margin:32px auto 48px;padding:clamp(20px,4vw,40px);background:#FFFDF8;border:1px solid #D5DDD2;border-radius:18px;scroll-margin-top:12px}
+#lifeChart h2 {font:normal clamp(29px,5vw,42px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:0 0 12px}
+#lifeChart h3 {font:normal clamp(23px,4vw,30px)/1.25 Georgia,serif;margin:12px 0}
+#lifeChart :is(h2,h3):focus {outline:none}
+#lifeChart fieldset {border:0;padding:0;margin:20px 0;background:none}
+#lifeChart legend {padding:0 0 8px;color:#252C2A}
+#lifeChartError {color:#8A2C1B;font-weight:600;min-height:1.6em;margin:0}
+#lifeChart svg {display:block;width:100%;max-width:560px;margin:auto}
+#lifeChart .web {fill:none;stroke:#C7D4CA}
+#lifeChart text {fill:#183C34;stroke:none;font:600 14px system-ui,sans-serif}
+@media(max-width:600px) {#lifeChart text {font-size:20.5px}}
+#lifeChart .today {fill:#183C34;fill-opacity:.2;stroke:#183C34;stroke-width:2.5}
+#lifeChart .saved {fill:#C1A16D;fill-opacity:.35;stroke:#8F6F39;stroke-width:2.5}
+#lifeChart .goal {fill:none;stroke:#A3422C;stroke-width:2.5;stroke-dasharray:7 5}
+.chartKey {display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;max-width:none}
+.chartKey span::before {content:"";display:inline-block;width:24px;margin-right:8px;vertical-align:middle;border-top:3px solid #183C34}
+.chartKey .k2::before {border-color:#8F6F39}
+.chartKey .k3::before {border-top-style:dashed;border-color:#A3422C}
+#lifeChartHours {width:100%;height:44px;accent-color:#183C34}
+#lifeChart details {margin-top:14px}
+#lifeChart summary {min-height:44px;padding:10px 0;cursor:pointer}

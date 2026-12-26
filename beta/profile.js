@@ -185,6 +185,7 @@ function result(i,preview=false){
    <h1>${x.name}</h1><h2>${x.quote}</h2><p class="personal">${lead}</p>
    ${preview?'':'<p class="reason">'+r.reason+'</p>'}</div>
    <figure>${picture(n,'postcard')}${n===i?'':'<figcaption>'+(runners(i).length>1?'The blend you picked':'Your blend')+' · '+heProfiles[n].name+'</figcaption>'}</figure></section>
+  ${preview||first?'':'<div class="next"><button class=go onclick="parent.lifeChart.open()">Draw my spider chart ↓</button><p>See where you are today and where you’d like to be.</p></div>'}
   <div class="interpret">${preview?'':'<small>One way this could look</small><p>'+x.story+'</p>'}${explore(x)}</div>
   ${preview?'':blend(i,r)}
   ${preview?'':spotlight(r)+choiceDetails(r)}
