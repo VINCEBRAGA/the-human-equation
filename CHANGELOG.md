@@ -1,5 +1,11 @@
 # Changelog
 
+## Spider chart (beta)
+
+- Add a spider chart below the profile quiz. It compares today, a goal and a what-if for hours saved by AI across the seven dimensions.
+- Include a completed chart in My Story. Answers stay in the tab.
+- Scoring values are illustrative and untested, and the page says so. Research data, models and results are unchanged.
+
 ## Prototype 11 (beta, unreleased)
 
 - Bring the Prototype 11 discovery flow, My Story and optional weekly check-in into the modular beta, with the approved palette, copy and saved images.

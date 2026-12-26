@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="discovery.css?v=16">
 <link rel="stylesheet" href="brand.css?v=19">
 <link rel="stylesheet" href="profile-research.css?v=22">
+<link rel="stylesheet" href="life-chart.css?v=1">
 </head><body><a class="skip" href="#main">Skip to content</a><header>
 <nav aria-label="Primary">
 <a class="wordmark" href="#home"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45">
@@ -131,8 +132,11 @@
 &lt;header&gt;&lt;b&gt;&lt;svg viewBox=&quot;0 0 44 44&quot; aria-hidden=&quot;true&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot;&gt;&lt;circle cx=&quot;22&quot; cy=&quot;22&quot; r=&quot;20&quot;/&gt;&lt;circle cx=&quot;22&quot; cy=&quot;13&quot; r=&quot;4&quot; fill=&quot;currentColor&quot; stroke=&quot;none&quot;/&gt;&lt;path d=&quot;M2 20Q20 19 28 41M6 33Q12 32 15 41M42 20Q30 19 22 29M39 32Q31 33 28 40&quot;/&gt;&lt;/svg&gt;My profile&lt;/b&gt;&lt;button class=plain onclick=&quot;gallery()&quot;&gt;Meet the 7 profiles&lt;/button&gt;&lt;/header&gt;&lt;main&gt;&lt;/main&gt;
 &lt;footer&gt;For reflection, just for you. No sign-up, no tracking.
 &lt;details&gt;&lt;summary&gt;How your result works&lt;/summary&gt;Each of the seven priorities appears three times across the questions. Every choice adds one point to one priority. The most frequent leads your profile and the runner-up makes your blend. If there’s a tie, you decide. The stories are creative interpretations, not a validated personality test or a prediction. Your answers stay in this tab and disappear when you refresh.&lt;/details&gt;&lt;/footer&gt;
-&lt;script src=&quot;profiles-data.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile-research.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=22&quot;&gt;&lt;/script&gt;&lt;/html&gt;
-"></iframe></section><section hidden class="view" id="profiles"><div class="eyebrow">The Human Equation · Field guide</div><h1>Which one sounds like you?</h1><p>Seven ways to spend your time, and 21 blends where two meet. Tap a card to see the illustration, then scroll down for its story.</p><div class="row"><a href="#profile" class="btn primary">Find my profile →</a><a href="#blends" class="btn" onclick="event.preventDefault();document.getElementById('blends').scrollIntoView();document.getElementById('blends').focus({preventScroll:true})">See the 21 blends ↓</a></div><h2>Seven profiles</h2><div class="gallery" id="gallerySeven"></div><h2 id="blends" tabindex="-1">When two priorities meet</h2><div class="gallery" id="galleryBlends"></div></section></main><footer>
+&lt;script src=&quot;profiles-data.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile-research.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=23&quot;&gt;&lt;/script&gt;&lt;/html&gt;
+"></iframe>
+<div id="lifeChart"><div class="eyebrow">My spider chart</div><h2 id="lifeChartTitle" tabindex="-1">Where are you today, and where would you like to be?</h2>
+<p>Answer two quick questions about each of the seven dimensions. See the gaps, then see what a few hours saved by AI could do. Your answers stay in this tab.</p>
+<div id="lifeChartBody"></div></div></section><section hidden class="view" id="profiles"><div class="eyebrow">The Human Equation · Field guide</div><h1>Which one sounds like you?</h1><p>Seven ways to spend your time, and 21 blends where two meet. Tap a card to see the illustration, then scroll down for its story.</p><div class="row"><a href="#profile" class="btn primary">Find my profile →</a><a href="#blends" class="btn" onclick="event.preventDefault();document.getElementById('blends').scrollIntoView();document.getElementById('blends').focus({preventScroll:true})">See the 21 blends ↓</a></div><h2>Seven profiles</h2><div class="gallery" id="gallerySeven"></div><h2 id="blends" tabindex="-1">When two priorities meet</h2><div class="gallery" id="galleryBlends"></div></section></main><footer>
 <details id="visitorFeedback" data-inbox="https://the-human-equation-feedback.avidpuffin513.chatgpt.site/api/feedback">
 <summary>Share feedback on the beta</summary>
 <div class="feedbackPanel">
@@ -212,6 +216,7 @@
 <script defer src="profiles-data.js?v=22"></script>
 <script defer src="brand.js?v=14"></script>
 <script defer src="app.js?v=14"></script>
+<script defer src="life-chart.js?v=1"></script>
 <script defer src="science-notes.js?v=1"></script>
 <script defer src="profile-research.js?v=22"></script>
 <script defer src="profile-browser.js?v=22"></script>
