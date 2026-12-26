@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>The Human Equation · A study with two paths</title>
+<style>
+*{box-sizing:border-box}
+:root{--dark:#153e35;--green:#225c50;--paper:#faf7ee;--line:#cdd8cc;--ink:#273f38;--sun:#f5d28b}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.58 system-ui,sans-serif}
+main{max-width:1030px;margin:auto;padding:0 clamp(17px,5vw,54px) 46px}
+header,.label,.step,.eyebrow{font-size:.74rem;font-weight:750;letter-spacing:.115em;text-transform:uppercase}
+header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:25px 0 21px;border-bottom:1px solid var(--line)}
+header span{display:flex;gap:12px;align-items:center}header b{color:#633d16;background:#f9e6bb;padding:6px 11px;border-radius:25px;letter-spacing:.06em}
+h1,h2,h3{font:normal 2rem/1.09 Georgia,serif;letter-spacing:-.03em;color:var(--dark);margin:0}
+h1{font-size:clamp(2.55rem,5.7vw,4.25rem);max-width:16ch}
+.hero{display:grid;grid-template-columns:1fr 30%;align-items:center;padding:clamp(20px,4vw,44px) 0 25px;gap:16px}
+.hero svg{width:100%;height:auto}.eyebrow{color:var(--green);margin-bottom:13px}
+p{margin:12px 0 0;max-width:65ch}.hero p{max-width:49ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.route{padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:19px;background:#fffefa}
+.route:first-child{background:var(--dark);color:#fffbed;border-color:var(--dark)}
+.route:first-child h2{color:#fffbed}.route:first-child .label{color:var(--sun)}
+.route h2{margin-top:10px}.route p{font-size:1rem}
+.route a{display:inline-block;font-weight:650;border-bottom:1px solid currentColor;text-decoration:none;padding:11px 0 4px;color:inherit;margin-top:12px}
+.route a:hover{border-bottom-width:3px}a:focus-visible,summary:focus-visible{outline:3px solid #9d4b10;outline-offset:4px;border-radius:4px}
+.route:first-child a:focus-visible{outline-color:var(--sun)}
+section{margin-top:46px;scroll-margin-top:18px}section h2{font-size:clamp(1.94rem,4vw,2.72rem)}
+details{border-top:1px solid var(--line);padding:1px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+details:first-of-type{margin-top:21px}
+summary{cursor:pointer;padding:18px 0;display:flex;gap:15px;align-items:center;line-height:1.4;font-weight:660;list-style:none;color:var(--dark)}
+summary::-webkit-details-marker{display:none}summary::after{content:'+';font:1.6rem/1 Georgia,serif;margin-left:auto}
+details[open]>summary::after{content:'−'}
+.step{color:var(--green);font-variant-numeric:tabular-nums}
+.inside{padding:0 6px 23px 36px}.inside p:first-child{margin-top:0}
+li{padding-bottom:.4em}li::marker{color:var(--green);font-weight:bold}
+.sample,.pair article{padding:21px;background:white;border:1px solid var(--line);border-radius:14px}
+.pair{margin-top:17px}.pair p,.sample em{font:1.32rem/1.41 Georgia,serif;color:var(--dark)}
+.note{background:#e8efe3;color:#244738;border-radius:9px;padding:14px 17px;font-size:1rem}
+.sample{margin-top:18px;border-left:5px solid #b87a33}.sample em{display:block;margin:10px 0}
+footer{border-top:1px solid var(--line);margin-top:38px;padding-top:15px;font-size:.9rem}
+footer a{color:var(--green);display:inline-block;padding:12px 0}
+@media(max-width:700px){body{font-size:1rem}.grid,.hero{grid-template-columns:1fr}.hero svg{display:none}.hero h1{max-width:18ch}.inside{padding-left:0}.route h2{font-size:1.67rem}section{margin-top:32px}header{padding:17px 0}summary{gap:9px}}
+@media print{body{background:white;font-size:11pt}main{padding:0}header{padding:0 0 9px}.hero{display:block;padding:16px 0}.hero svg,.route a,footer a,summary:after{display:none}h1{font-size:26pt;max-width:none}.route,.route:first-child,.sample,.pair article{padding:12px;background:white;color:#163c34}.route:first-child h2,.route:first-child .label{color:#163c34}.route p,.note{font-size:10pt}.route h2,section h2{font-size:18pt}.inside{padding:0 0 9px 28px}.pair p,.sample em{font-size:13pt}section{margin-top:17px}.sample,details,.pair,.route{break-inside:avoid}summary{padding:10px 0}p{margin-top:7px}footer{margin-top:10px}}
+</style></head>
+<body>
+<main id="start">
+<header><span><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="#225c50" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="20" cy="12" r="9"/><circle cx="16" cy="20" r="9"/></svg>The Human Equation</span><b>Preview · Enrollment closed</b></header>
+<div class="hero">
+<div><div class="eyebrow">Study design &nbsp; / &nbsp; 3.1</div>
+<h1>Does the reading really fit?</h1>
+<p>Follow Sam, a fictional visitor, through two possible paths. You can open each step without answering any questions. Nothing here is sent or saved by the study.</p></div>
+<svg viewBox="0 0 270 205" fill="none" aria-hidden="true">
+<circle cx="143" cy="103" r="92" fill="#e3ecde"/>
+<circle cx="194" cy="59" r="35" fill="#f5d28b"/>
+<path d="M26 167C75 109 122 192 158 139S220 93 249 111" stroke="#497e6f" stroke-width="2" stroke-dasharray="4 6"/>
+<g transform="rotate(-35 130 100)" stroke="#183c34" stroke-width="3.3" stroke-linejoin="round">
+<path d="M143 89H229V114H214V104H204V119H188V105H143" fill="#f2c277"/>
+<circle cx="104" cy="97" r="42" fill="#fae5b5"/><circle cx="104" cy="97" r="32" stroke-width="1.6"/>
+<circle cx="90" cy="97" r="10" fill="#e3ecde"/>
+<path d="M104 55C47 17 35 78 55 99S91 115 90 98" stroke-linecap="round"/>
+</g>
+<path d="M44 36V60M32 48H56M212 145V169M200 157H224" stroke="#225c50" stroke-width="2.5" stroke-linecap="round"/>
+</svg></div>
+<div class="grid">
+<article class="route"><div class="label">Path one · Free profile</div><h2>Just here to reflect</h2>
+<p>Sam wants a reading today. All seven choices and the full profile stay available without joining a study.</p>
+<a href="#free">See the free example ↓</a></article>
+<article class="route"><div class="label">Path two · Optional research</div><h2>Curious about the study</h2>
+<p>Sam wants to help test the readings. In this version of the story, Sam starts before seeing a profile.</p>
+<a href="#study">Walk through the study ↓</a></article>
+</div>
+<section id="study">
+<div class="eyebrow">An imagined first visit</div>
+<h2>Two readings, one comparison</h2>
+<p>In this example, Sam has never seen the profiles. The researchers would wait to reveal the result until after the comparison.</p>
+<details><summary><span class="step">01</span> A genuine choice about joining</summary>
+<div class="inside"><p>Sam is an eligible adult in this example. Before deciding, Sam would need to know the study’s purpose, what it keeps, who can see it, the risks, how to withdraw and when records are deleted.</p>
+<p>Sam could decline and get the same free profile. This page has no sign-up or consent form. Anyone who already saw a reading would take a different route from this first-time comparison.</p></div></details>
+<details><summary><span class="step">02</span> Sam’s seven choices</summary>
+<div class="inside"><p>These are shortened examples of the seven scenarios. No answers are imported from the free quiz.</p>
+<ol>
+<li>When plans fall through, Sam invites someone to dinner.</li>
+<li>At a new job, Sam chooses flexible hours.</li>
+<li>After finishing a chore early, Sam leaves the time open.</li>
+<li>On Friday, Sam practices a tricky skill.</li>
+<li>Before moving, Sam records memories of the old place.</li>
+<li>Instead of attending an event, Sam saves the travel money.</li>
+<li>In a new town, Sam wanders down an interesting street.</li>
+</ol><p>If Sam skipped a choice, there would be no complete score for this analysis. No one would fill in the missing answer.</p></div></details>
+<details><summary><span class="step">03</span> What else might explain the choices?</summary>
+<div class="inside"><p>Before seeing the result, Sam would be asked which two priorities matter most this week and whether a constraint influenced any decision. “It depends” and “Prefer not to say” are valid responses.</p>
+<p>For example, flexible hours could make caring for someone easier. A single answer cannot tell us the reason. The two extra questions would never change the free reading.</p></div></details>
+<details><summary><span class="step">04</span> Compare the two possibilities</summary>
+<div class="inside"><p>Which description fits Sam’s priorities this week? A future volunteer could choose A, B, both, neither or skip. There is no correct answer.</p>
+<div class="grid pair"><article><span class="label">Reading A</span><p>You might value the chance to get better at something. A week feels yours when there’s room to practice, even if progress is slow.</p></article>
+<article><span class="label">Reading B</span><p>You might value the chance to decide as you go. A week feels yours when there’s room to change course, even if plans are uncertain.</p></article></div>
+<p>These two drafts illustrate the idea. A real comparison would use reviewed passages of similar length and tone, with their order randomized.</p></div></details>
+<details><summary><span class="step">05</span> Reveal the fictional result</summary>
+<div class="inside"><p>Sam chose <b>Reading B</b>. Freedom led with three choices. Connection, Growth, Meaning and Money each appeared once. Four priorities tied for second place.</p>
+<p class="note">Reading B matched the leading priority. A single match does not establish accuracy. Choosing the other reading, both or neither would be equally important evidence.</p>
+<p>If first place had tied, Sam could still choose a reading for reflection. The study would keep that case separate from an automatic match.</p></div></details>
+<details><summary><span class="step">06</span> A second look, ten days later</summary>
+<div class="inside"><p>In this story, Sam agrees separately to a repeat and makes the same seven choices ten days later. A future study would hide earlier answers and ask whether circumstances had changed.</p>
+<p>Sam could decline the repeat or stop at any time. Withdrawal instructions would explain when a record could still be removed and when it could no longer be separated from published totals.</p></div></details>
+</section>
+<section id="free">
+<div class="eyebrow">An alternative first visit</div>
+<h2>What if Sam just wants the profile?</h2>
+<p>Sam goes straight to the free result. No research questions, consent request or follow-up. Seeing the reading now rules out a later first-time comparison with that reading.</p>
+<div class="sample"><span class="label">Freedom · The Spare Key</span>
+<em>“Let’s see how we feel when we get there.”</em>
+<p>Leaving a little room in a plan may matter to Sam. Flexible hours could also help protect a commitment. Which explanation fits depends on what was happening that week.</p></div>
+<p>The spider chart stays separate. Its illustrative scores and goals do not enter the study.</p>
+</section>
+<footer>Fictional walkthrough only. Neither route collects responses. The public quiz is unchanged.<br><a href="#start">Return to the two paths ↑</a></footer>
+</main>
+</body></html>
