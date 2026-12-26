@@ -33,7 +33,7 @@ def test(browser, missing='', slow=False):
         name = url.path.lstrip('/') or 'index.html'
         path = (BETA / name).resolve()
         version = {'brand.css': 'v=19', 'profile-browser.js': 'v=19', 'profiles-data.js': 'v=19',
-                   'profile.js': 'v=19', 'profile.css': 'v=19', 'discovery.css': 'v=16', 'feedback.js': 'v=16'}.get(name, 'v=14')
+                   'profile.js': 'v=19', 'profile.css': 'v=19', 'discovery.css': 'v=16', 'feedback.js': 'v=16', 'app.js': 'v=15'}.get(name, 'v=14')
         if (url.netloc != 'fixture.test' or url.query not in ('', version) or route.request.method != 'GET'
                 or BETA not in path.parents or not path.is_file()):
             errors.append('Unexpected request')

@@ -20,7 +20,6 @@ Every task records baseline SHA, owner, scope, acceptance criteria, evidence, ri
 - A09 [quality-assurance](.agents/quality-assurance.md)
 - A10 [governance](.agents/governance.md)
 - A11 [lean-startup](.agents/lean-startup.md)
-- A12 [commercial-strategy](.agents/commercial-strategy.md)
 - A13 [editorial](.agents/editorial.md)
 
 See [governance](AGENT-GOVERNANCE.md), [roadmap](PRODUCT-ROADMAP.md), [audit](REPOSITORY-AUDIT.md), [release gates](RELEASE-GATES.md).
