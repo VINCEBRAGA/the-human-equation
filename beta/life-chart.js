@@ -3,7 +3,7 @@
 window.lifeChart=(()=>{
 const items={
  Meaning:['What I do most days fits what I believe in.','something that matters to you'],
- Money:['My work pays for the life I need.','your next step at work'],
+ Money:['The money I have coming in covers the life I need.','your next step with work or money'],
  Wellbeing:['The places where I live and work leave me rested, not drained.','rest and a calmer space'],
  Connection:['I show up well for the people in my life, and they show up for me.','time with people you care about'],
  Growth:['I’m getting better at something I care about.','learning and practice'],
