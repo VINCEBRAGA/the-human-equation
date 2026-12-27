@@ -1,5 +1,11 @@
 # Changelog
 
+## Optional Umami analytics · 28 December 2026
+
+- Connect the educational beta to Umami Cloud only after the visitor chooses Allow analytics. Leaving, reloading or choosing Stop analytics ends permission.
+- Show whether Umami acknowledged the first page view. Keep quiz answers, results, notes, messages and shared links out of analytics.
+- Test the deployed configuration with intercepted requests, including Global Privacy Control and withdrawal. Commercial and scientific approval remain on HOLD.
+
 ## Educational beta · 28 December 2026
 
 - Describe the seven no-increase choices without inferring happiness. Hide time controls when there is no gap.

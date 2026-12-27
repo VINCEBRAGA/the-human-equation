@@ -44,18 +44,16 @@ def check(browser, device, simulate_consent=False):
                 or BETA not in src.parents or not src.is_file()):
             errors.append('Unexpected external request')
             return route.abort()
-        if simulate_consent and name == 'engagement.js':
-            js = src.read_text().replace('const enabled = false;', 'const enabled = true;')
-            js = js.replace("const website = '';", "const website = '11111111-1111-4111-8111-111111111111';")
-            return route.fulfill(body=js, content_type='application/javascript')
         route.fulfill(path=src)
 
     page.route('**/*', local)
+    if not simulate_consent:
+        page.add_init_script("Object.defineProperty(navigator,'globalPrivacyControl',{value:true})")
     page.add_init_script("""
         window.calls = [];
         window.fetch = async (url, init) => {
           window.calls.push([url, JSON.parse(init.body)]);
-          return new Response('{}');
+          return new Response('{"sessionId":"fixture","visitId":"fixture"}');
         };
         Object.defineProperty(navigator,'share',{value:async payload=>{
           window.shared=[Object.keys(payload),payload.files.length,payload.files[0].type,payload.files[0].size];
@@ -74,6 +72,7 @@ def check(browser, device, simulate_consent=False):
         assert page.evaluate('calls.length') == 0
         page.locator('#usageChange').press('Enter')
         page.locator('#usageAllow').press('Space')
+        expect(page.locator('#usageStatus')).to_have_text('Umami received this visit.')
         assert page.evaluate('calls.length') == 1
     else:
         expect(panel).to_be_hidden()
@@ -118,11 +117,13 @@ def check(browser, device, simulate_consent=False):
             'profile-start','profile-complete','chart-52']
         for url, event in calls:
             assert url == 'https://gateway.umami.is/api/send'
+            assert event['payload']['website'] == '02456fda-012c-4d26-9626-be75878da9b7'
             assert set(event['payload']) <= {'website','hostname','name','url','salt'}
             assert re.fullmatch(r'/the-human-equation/(profile|science)\?utm_source=linkedin&utm_campaign=he003',
                                 event['payload']['url'])
             assert 'SECRET' not in str(event) and 'Cushion' not in str(event)
         page.locator('#usageChange').press('Enter')
+        expect(page.locator('#usageStatus')).to_be_empty()
     page.evaluate("location.hash='summary'")
     expect(page.locator('#discoverySummary')).to_contain_text('I chose no increase for now')
     assert page.evaluate('calls.length') == (len(calls) if simulate_consent else 0)

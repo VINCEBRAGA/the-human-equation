@@ -1,18 +1,20 @@
 // Opt-in only. No external script, cookie, queue, durable ID or automatic event capture.
 (() => {
-  const enabled = false;
-  const website = '';
+  const enabled = true;
+  const website = '02456fda-012c-4d26-9626-be75878da9b7';
   const root = '/the-human-equation/';
   const eligible = () => enabled && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(website)
     && location.origin === 'https://vincebraga.github.io'
     && [root, root+'index.html', root+'beta/', root+'beta/index.html'].includes(location.pathname)
     && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1';
-  if (!eligible()) return;
+  if (!eligible() || typeof window.crypto?.randomUUID !== 'function'
+      || typeof AbortController !== 'function' || typeof fetch !== 'function') return;
 
   const panel = document.getElementById('usageChoice');
   const allow = document.getElementById('usageAllow');
   const decline = document.getElementById('usageDecline');
   const change = document.getElementById('usageChange');
+  const status = document.getElementById('usageStatus');
   const options = document.getElementById('usageOptions');
   const channels = new Map([['linkedin.com','linkedin'],['www.linkedin.com','linkedin'],
     ['lnkd.in','linkedin'],['github.com','github'],['www.google.com','google']]);
@@ -30,17 +32,29 @@
 
   let consent, view, campaign;
   const counted = new Set();
-  function send(name) {
+  async function send(name) {
     if (!consent || !eligible()) return;
+    const current = consent;
+    const first = !current.started;
+    current.started = true;
     const payload = {website, hostname:location.hostname, salt:consent.salt, url:root+view+campaign};
     if (name) payload.name = name;
     // Only the fixed fields above go to Umami. Never forward document URLs or text.
-    if (typeof fetch !== 'function') return;
-    fetch('https://gateway.umami.is/api/send', {
-      method:'POST', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error',
-      headers:{'Content-Type':'application/json'}, signal:consent.controller.signal,
-      body:JSON.stringify({type:'event', payload})
-    }).catch(() => {}); // A blocked request must never interrupt the experience.
+    let confirmed = false;
+    try {
+      const response = await fetch('https://gateway.umami.is/api/send', {
+        method:'POST', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error',
+        headers:{'Content-Type':'application/json'}, signal:current.controller.signal,
+        body:JSON.stringify({type:'event', payload})
+      });
+      if (first && response.ok) {
+        // Check the acknowledgement without retaining or forwarding any identifiers.
+        const ack = await response.json();
+        confirmed = !!(ack?.sessionId && ack?.visitId);
+      }
+    } catch { /* A blocked request must never interrupt the experience. */ }
+    if (first && consent === current)
+      status.textContent = confirmed ? 'Umami received this visit.' : 'Visit delivery unconfirmed.';
   }
   function page() {
     if (!consent) return;
@@ -64,6 +78,7 @@
   function stop() {
     consent?.controller.abort();
     consent = view = campaign = undefined;
+    status.textContent = '';
     counted.clear();
   }
   function choose(on) {
