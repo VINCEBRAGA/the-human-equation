@@ -6,9 +6,9 @@ const {randomUUID} = require('node:crypto');
 const vm = require('node:vm');
 const read = file => readFileSync(__dirname+'/../beta/'+file, 'utf8');
 const html = read('index.html');
-const id = '11111111-1111-4111-8111-111111111111';
+const id = '02456fda-012c-4d26-9626-be75878da9b7';
 const origin = 'https://vincebraga.github.io', root = '/the-human-equation/';
-function fixture({enabled=true,website=id, path=root, host=origin, privacy={}, fail=false,
+function fixture({enabled=true,website=id, path=root, host=origin, privacy={}, fail=false, reply,
                   search='?utm_source=linkedin&utm_campaign=he001&note=PRIVATE'}={}) {
   const nodes = {}, bus = new EventTarget(), sent = [], inbox = [];
   for (const [,key] of html.matchAll(/\bid="([^"]+)"/g)) {
@@ -31,22 +31,52 @@ function fixture({enabled=true,website=id, path=root, host=origin, privacy={}, f
       }
       sent.push({url,options,body});
       if(fail) throw Error('blocked');
-      return {ok:true};
+      return reply || {ok:true,json:async()=>({sessionId:'fixture',visitId:'fixture'})};
     }
   });
   ctx.window = ctx;
   vm.runInContext(read('feedback.js'),ctx);
-  vm.runInContext(read('engagement.js').replace('const enabled = false;', 'const enabled = '+enabled+';')
-    .replace("const website = '';", "const website = '"+website+"';"),ctx);
+  let code = read('engagement.js');
+  if (!enabled) code = code.replace('const enabled = true;', 'const enabled = false;');
+  if (website !== id) code = code.replace("const website = '"+id+"';", "const website = '"+website+"';");
+  vm.runInContext(code,ctx);
   function go(section){
     for(const key of ['home','life','profile','profiles','ai','science','summary']) nodes[key].hidden=key!==section;
     bus.dispatchEvent(new Event('hashchange'));
   }
   return {nodes,ctx,bus,sent,inbox,go,names:()=>sent.map(x=>x.body.payload.name).filter(Boolean)};
 }
+test('deployment needs explicit consent, with no automatic tracker',async()=>{
+  assert.doesNotMatch(html, /<script[^>]+(?:umami\.is|data-website-id)/i);
+  const {nodes:n,sent,go,ctx}=fixture();
+  assert.equal(n.usageChoice.hidden,false);
+  go('science');ctx.heMilestone('chart-1');
+  assert.equal(sent.length,0);
+  n.usageAllow.onclick();
+  await new Promise(setImmediate);
+  assert.equal(sent.length,1);
+  assert.equal(sent[0].body.payload.website,id);
+  assert.equal(sent[0].body.payload.name,undefined);
+  assert.equal(n.usageStatus.textContent,'Umami received this visit.');
+  n.usageChange.onclick();go('life');
+  assert.equal(n.usageStatus.textContent,'');
+  assert.equal(sent.length,1);
+});
+test('rejected or missing acknowledgement is never reported as a received visit',async()=>{
+  for (const opts of [{fail:true},{reply:{ok:false}},{reply:{ok:true,json:async()=>({})}}]) {
+    const {nodes:n}=fixture(opts);
+    n.usageAllow.onclick();
+    await new Promise(setImmediate);
+    assert.equal(n.usageStatus.textContent,'Visit delivery unconfirmed.');
+    n.usageChange.onclick();
+    assert.equal(n.usageStatus.textContent,'');
+  }
+  const {nodes:n}=fixture();
+  n.usageAllow.onclick();n.usageChange.onclick();
+  await new Promise(setImmediate);
+  assert.equal(n.usageStatus.textContent,'');
+});
 test('unconfigured, other sites, malformed ID, DNT and GPC are inert',()=>{
-  assert.match(read('engagement.js'),/const enabled = false;/);
-  assert.match(read('engagement.js'),/const website = '';/);
   for(const c of [{enabled:false},{website:''},{website:'bad'},{host:'https://example.org'},
     {path:'/something-else/'},{privacy:{doNotTrack:'1'}},{privacy:{globalPrivacyControl:true}}]){
     const f=fixture(c);
