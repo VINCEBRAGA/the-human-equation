@@ -8,7 +8,7 @@ const read = file => readFileSync(__dirname+'/../beta/'+file, 'utf8');
 const html = read('index.html');
 const id = '02456fda-012c-4d26-9626-be75878da9b7';
 const origin = 'https://vincebraga.github.io', root = '/the-human-equation/';
-function fixture({enabled=true,website=id, path=root, host=origin, privacy={}, fail=false, reply,
+function fixture({enabled=true,website=id, path=root, host=origin, privacy={}, fail=false, reply, missing,
                   search='?utm_source=linkedin&utm_campaign=he001&note=PRIVATE'}={}) {
   const nodes = {}, bus = new EventTarget(), sent = [], inbox = [];
   for (const [,key] of html.matchAll(/\bid="([^"]+)"/g)) {
@@ -36,6 +36,7 @@ function fixture({enabled=true,website=id, path=root, host=origin, privacy={}, f
   });
   ctx.window = ctx;
   vm.runInContext(read('feedback.js'),ctx);
+  if (missing) ctx[missing] = undefined;
   let code = read('engagement.js');
   if (!enabled) code = code.replace('const enabled = true;', 'const enabled = false;');
   if (website !== id) code = code.replace("const website = '"+id+"';", "const website = '"+website+"';");
@@ -78,6 +79,7 @@ test('rejected or missing acknowledgement is never reported as a received visit'
 });
 test('unconfigured, other sites, malformed ID, DNT and GPC are inert',()=>{
   for(const c of [{enabled:false},{website:''},{website:'bad'},{host:'https://example.org'},
+    {missing:'crypto'},{missing:'AbortController'},{missing:'fetch'},
     {path:'/something-else/'},{privacy:{doNotTrack:'1'}},{privacy:{globalPrivacyControl:true}}]){
     const f=fixture(c);
     assert.ok(f.nodes.usageChoice.hidden);

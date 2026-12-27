@@ -7,7 +7,8 @@
     && location.origin === 'https://vincebraga.github.io'
     && [root, root+'index.html', root+'beta/', root+'beta/index.html'].includes(location.pathname)
     && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1';
-  if (!eligible()) return;
+  if (!eligible() || typeof window.crypto?.randomUUID !== 'function'
+      || typeof AbortController !== 'function' || typeof fetch !== 'function') return;
 
   const panel = document.getElementById('usageChoice');
   const allow = document.getElementById('usageAllow');
