@@ -58,8 +58,15 @@ def check(browser, width):
     # No gaps: no plan button and no division by zero.
     page.locator('#lifeChartStart').click()
     for _ in range(7):
-        answer(page, 2, 0)
-    expect(page.locator('#lifeChartStep')).to_have_text('You’re happy where you are')
+        answer(page, 0, 0)
+    expect(page.locator('#lifeChartStep')).to_have_text('You chose no increase for now')
+    expect(page.locator('#lifeChartWords')).to_contain_text('Your goals match your current ratings')
+    expect(page.locator('#lifeChartHours')).to_have_count(0)
+    assert page.locator('#lifeChartScores').text_content().count('today 2, goal 2') == 7
+    assert 'happy' not in page.locator('#lifeChartBody').inner_text().lower()
+    page.evaluate("location.hash='summary'")
+    expect(page.locator('#discoverySummary')).to_contain_text('I chose no increase for now')
+    page.evaluate("location.hash='profile'")
     expect(page.locator('#lifeChartPlan')).to_have_count(0)
     assert 'NaN' not in page.locator('#lifeChart').inner_html()
     # The quiz result links to the chart.
