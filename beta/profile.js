@@ -1,4 +1,4 @@
-// Seven choices, one profile, one blend. Content lives in profiles-data.js. Nothing leaves this tab.
+// Seven choices, one profile, one blend. Content lives in profiles-data.js. Answers stay in this tab.
 const profiles=heProfiles.slice(0,7),blends=heProfiles.slice(7),artFiles=parent.artFiles
 const questions=[
 ['Your evening plans just fell through. What’s your first thought?',[3,'Time to try that recipe I saved ages ago.'],[1,'Great, I can put tonight’s budget toward my rainy-day fund.'],[0,'Who’s free for a last-minute dinner?']],
@@ -19,7 +19,7 @@ function draw(s){main.innerHTML=s;fillArt();let h=main.querySelector('h1');h.tab
 const picture=(n,cls='scene')=>`<img class="${cls}" width="1080" height="${cls==='scene'?860:1350}" alt="${cls==='scene'?'':heProfiles[n].name+', illustrated card. '+heProfiles[n].caption}" data-art="${n}">`
 function home(){mode='home';draw(`<section><div><small>7 profiles · 21 blends</small><h1>What do you make time for?</h1><p>A free evening. A little extra cash. A day with no plans. Find out what you keep choosing when you can’t have it all.</p><button class=go onclick="quiz(0)">${answers.length?'Pick up where I left off':'Find my profile'} →</button></div>${picture(0)}</section><p>Seven choices. About two minutes. Go with what you’d really do, even if it’s staying in your pajamas.</p>`)}
 // Changing an answer clears the old result. Looking back at an answer keeps it.
-function pick(n,id){if(answers[n]!==undefined&&answers[n]!==id){second=null;if(!first&&story){story=null;parent.forgetProfile?.()}}answers[n]=id;n===6?finish():quiz(n+1)}
+function pick(n,id){if(answers[n]!==undefined&&answers[n]!==id){second=null;if(!first&&story){story=null;parent.forgetProfile?.()}}if(n===0 && !first && answers[n]===undefined)parent.heMilestone?.('profile-start');answers[n]=id;n===6?finish():quiz(n+1)}
 function quiz(n){mode='quiz';current=n;let [q,...opts]=questions[n];draw(`<article><small>${first?'Player two · ':''}Choice ${n+1} of 7</small><progress aria-label="Profile quiz progress" aria-valuetext="Question ${n+1} of 7" value="${n+1}" max="7"></progress><h1><span class="sr">Question ${n+1} of 7. </span>${q}</h1>${opts.map(([id,t],j)=>`<button class=option aria-pressed="${answers[n]===id}" onclick="pick(${n},${id})"><i aria-hidden="true">${'ABC'[j]}</i><span>${t}${answers[n]===id?'<span class="selected" aria-hidden="true">✓ Selected</span>':''}</span></button>`).join('')}<button class=plain onclick="${n?'quiz('+(n-1)+')':first?'handoff()':'home()'}">← Back</button></article>`)}
 const tally=()=>profiles.map((_,i)=>answers.filter(x=>x===i).length)
 function leaders(){let t=tally();return t.flatMap((v,i)=>v===Math.max(...t)?[i]:[])}
@@ -165,6 +165,7 @@ function resume(){({compare,handoff,home,tie:finish,result:()=>result(last)}[sav
 const boxes=x=>`<div class=grid>${[['Worth noticing',x.notice],['Try this week',x.step],['You & AI',x.ai]].map(([k,t])=>`<div class=box><small>${k}</small><p>${t}</p></div>`).join('')}</div>`
 function cardActions(n,extra=''){const touch=navigator.maxTouchPoints>0;return `<div class="actions"><button style="${touch?'display:none':''}" onclick="keepCard(${n})">Save card ↓</button><button onclick="parent.openCardShare(${n})">Share card</button>${extra}</div><p id="notice" role="status">${touch?'Tap Share card to save or share the picture.':'Sharing sends only the picture.'} Your answers stay here.</p>`}
 function result(i,preview=false){
+ const justFinished=!preview && !first && (mode==='tie'||(mode==='quiz' && current===6));
  if(!preview){
   if(last!==i)second=null;
   last=i;mode='result';
@@ -174,6 +175,7 @@ function result(i,preview=false){
  const x=profiles[i],n=preview?i:cardID(i,second);
  const r=preview?null:explainChoices(i,second);
  if(!preview&&!first)remember(i,r);
+ if(justFinished)parent.heMilestone?.('profile-complete');
  const lead=preview?x.story:r.lead;
  const next=preview||first?'':`<div class="next">
    <button class=go onclick="parent.startWeek(priorities())">Plan one small change →</button>
@@ -209,7 +211,7 @@ function blend(i,r){
   <p class="companion">${r.companion} ${r.pairing}</p><small>One way this could look</small><p>${b.story}</p>${explore(b)}</div>`:''}</div>`;
 }
 function choose(j){second=j;result(last);const r=document.querySelector('#reveal');r.focus({preventScroll:true});r.scrollIntoView({block:'center'})}
-async function shareText(){let x=heProfiles[cardID(last,second)],s='My Human Equation today: '+x.name+'. '+x.quote+' What would you make time for?';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied. '+s}catch{m.textContent='Copy this to share it. '+s}}
+async function shareText(){let x=heProfiles[cardID(last,second)],s='My Human Equation today: '+x.name+'. '+x.quote+' What would you make time for? https://vincebraga.github.io/the-human-equation/#profile';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied. '+s}catch{m.textContent='Copy this to share it. '+s}}
 const waiting=()=>parent.document.documentElement.dataset.ready?'This card did not load. Save My Story before reloading the page.':'The card is still loading. Try again in a moment.'
 function keepCard(n){if(!parent.saveCard?.(n))document.querySelector('#notice').textContent=waiting()}
 

@@ -15,7 +15,9 @@ def check(browser, width):
     page.goto((ROOT / "beta/index.html").as_uri())
     expect(page.locator(".landscape .wrap")).to_have_css("background-color", "rgb(24, 60, 52)")
     page.locator("#visitorFeedback summary").press("Enter")
-    expect(page.locator("#feedbackPrivacy")).to_contain_text("privately")
+    for phrase in ("hosted on chatgpt.site", "the time and a random receipt number",
+                   "first cleanup after 90 days", "technical logs and temporary backups"):
+        expect(page.locator("#feedbackPrivacy")).to_contain_text(phrase)
     endpoint = page.locator("#visitorFeedback").get_attribute("data-inbox")
     assert endpoint == "https://the-human-equation-feedback.avidpuffin513.chatgpt.site/api/feedback"
     draft = page.locator("#feedbackText")
@@ -69,6 +71,8 @@ def check(browser, width):
     for answer in "BCAAAAA":
         options.nth("ABC".index(answer)).press("Space")
     expect(frame.get_by_text("This profile is for reflection only", exact=False)).to_be_visible()
+    frame.get_by_role("button", name="Copy as text").click()
+    expect(frame.locator("#message")).to_contain_text("https://vincebraga.github.io/the-human-equation/#profile")
 
     page.evaluate("location.hash='science'")
     page.locator("#modelGuide summary").press("Enter")
@@ -77,7 +81,10 @@ def check(browser, width):
     page.locator("#featured summary").press("Enter")
     expect(page.locator("#experiment52")).not_to_contain_text("57.5%")
     page.locator("#researchSearch").fill("52")
-    expect(page.locator("#researchList")).to_contain_text("Standard fees (1×)")
+    expect(page.locator("#researchList")).to_contain_text("1,535 of 3,000")
+    expect(page.locator("#researchList")).to_contain_text("reference fees")
+    page.locator("#researchSearch").fill("37")
+    expect(page.locator("#researchList")).to_contain_text("Withdrawn as a research finding")
     assert not requests, requests
 
     page.goto((ROOT / "dashboard/index.html").as_uri())

@@ -2,7 +2,9 @@
 #lifeChart {max-width:900px;margin:32px auto 48px;padding:clamp(20px,4vw,40px);background:#FFFDF8;border:1px solid #D5DDD2;border-radius:18px;scroll-margin-top:12px}
 #lifeChart h2 {font:normal clamp(29px,5vw,42px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:0 0 12px}
 #lifeChart h3 {font:normal clamp(23px,4vw,30px)/1.25 Georgia,serif;margin:12px 0}
-#lifeChart :is(h2,h3):focus {outline:none}
+#lifeChart :is(h2,h3,button,summary,input):focus-visible {outline:3px solid #785929;outline-offset:3px}
+#lifeChart button {min-height:44px;white-space:normal}
+#lifeChart fieldset {min-inline-size:0}
 #lifeChart fieldset {border:0;padding:0;margin:20px 0;background:none}
 #lifeChart legend {padding:0 0 8px;color:#252C2A}
 #lifeChartError {color:#8A2C1B;font-weight:600;min-height:1.6em;margin:0}

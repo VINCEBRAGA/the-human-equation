@@ -317,3 +317,10 @@ html{scroll-padding-block:48px 100px}footer{padding-bottom:calc(42px + env(safe-
 #visitorFeedback a {color:#183C34;text-decoration:underline}
 #visitorFeedback .feedbackPanel :focus-visible {outline:3px solid #785929;outline-offset:3px}
 @media print {#visitorFeedback {display:none}}
+
+#usageChoice {background:#f4f1e7;color:#183c34;padding:.55rem max(5vw,1rem);line-height:1.45;overflow-wrap:anywhere}
+#usageOptions {max-width:75ch;margin:auto}
+#usageChoice summary {cursor:pointer;text-decoration:underline;padding:.65rem 0}
+#usageChoice button {max-width:100%;margin:.15rem .25rem .15rem 0;min-height:44px}
+#usageChoice a {color:inherit}
+@media print {#usageChoice {display:none}}

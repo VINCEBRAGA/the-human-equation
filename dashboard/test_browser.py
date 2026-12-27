@@ -22,3 +22,9 @@ if __name__ == "__main__":
     import subprocess
     import sys
     subprocess.run([sys.executable, str(p.parent / "scripts/test_profile_browser.py")], check=True)
+
+    # Public beta checks use local files and intercepted requests only.
+    for test in ("test_public_beta.py", "test_life_chart.py", "test_prelaunch.py",
+                 "test_prototype_11_faults.py"):
+        subprocess.run([sys.executable, str(p.parent / "scripts" / test)], check=True)
+    subprocess.run(["node", "--test", str(p.parent / "scripts/test_engagement.cjs")], check=True)

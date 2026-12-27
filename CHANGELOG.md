@@ -1,5 +1,13 @@
 # Changelog
 
+## Educational beta · 28 December 2026
+
+- Describe the seven no-increase choices without inferring happiness. Hide time controls when there is no gap.
+- Explain where feedback goes, what the owner receives and when the active database is cleared of older messages.
+- Include a return address on 28 illustrated cards, a fixed quiz link in copied text and a three-card social preview.
+- Add optional, off-by-default engagement controls. No analytics destination is configured in this build.
+- Exercise mobile layouts, keyboard controls, simulated sharing, consent and privacy in the browser checks. Scientific and commercial decisions remain on HOLD.
+
 ## Spider chart (beta)
 
 - Add a spider chart below the profile quiz. It compares today, a goal and a what-if for hours saved by AI across the seven dimensions.
