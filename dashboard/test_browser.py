@@ -24,7 +24,11 @@ if __name__ == "__main__":
     subprocess.run([sys.executable, str(p.parent / "scripts/test_profile_browser.py")], check=True)
 
     # Public beta checks use local files and intercepted requests only.
+    failures = []
     for test in ("test_public_beta.py", "test_life_chart.py", "test_prelaunch.py",
                  "test_prototype_11_faults.py"):
-        subprocess.run([sys.executable, str(p.parent / "scripts" / test)], check=True)
+        if subprocess.run([sys.executable, str(p.parent / "scripts" / test)]).returncode:
+            failures.append(test)
     subprocess.run(["node", "--test", str(p.parent / "scripts/test_engagement.cjs")], check=True)
+    if failures:
+        raise SystemExit("Failed public beta suites " + ", ".join(failures))

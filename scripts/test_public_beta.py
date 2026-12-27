@@ -99,6 +99,14 @@ def check(browser, device, simulate_consent=False):
         page.locator('#lifeChartNext').press('Enter')
     expect(page.locator('#lifeChartStep')).to_have_text('You chose no increase for now')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    assert page.locator('#lifeChartPicture svg').evaluate('''svg => {
+      const box = svg.getBoundingClientRect(), labels = [...svg.querySelectorAll('text')];
+      return labels.length === 7 && labels.every(label => {
+        const b = label.getBoundingClientRect();
+        return b.left >= box.left - 1 && b.right <= box.right + 1 &&
+               b.top >= box.top - 1 && b.bottom <= box.bottom + 1;
+      });
+    }'''), 'Chart label outside SVG'
     page.evaluate("location.hash='science'")
     page.locator('#researchSearch').fill('52')
     page.locator('summary[aria-label="View scientific chart for experiment 52"]').press('Enter')

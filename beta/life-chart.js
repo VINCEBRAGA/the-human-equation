@@ -11,7 +11,7 @@ const items={
  Contribution:['I do things that make life easier for someone else.','helping someone']
 };
 const often=[['Rarely',2],['Sometimes',4],['Often',7],['Nearly always',9]],more=[['No increase for now',0],['A bit more',2],['A lot more',4]];
-const perHour=.5,box=$('lifeChartBody'),now={},want={},small=matchMedia('(max-width:600px)');let step=-1,hours=3,pick=null;
+const perHour=.5,box=$('lifeChartBody'),now={},want={};let step=-1,hours=3,pick=null;
 const today=v=>often[now[v]][1],goal=v=>Math.min(10,today(v)+more[want[v]][1]),gap=v=>goal(v)-today(v);
 const done=()=>values.every(v=>now[v]!==undefined&&want[v]!==undefined);
 const total=()=>values.reduce((sum,v)=>sum+gap(v),0);
@@ -29,12 +29,14 @@ function headline(){
  return w.length===1?'Your widest gap is in '+w[0]:w.length<4?'Your widest gaps are in '+list(w):w.length+' areas share your widest gap';
 }
 const round=n=>String(Math.round(n*10)/10);
-const point=(i,n)=>{const a=(i*360/7-90)*Math.PI/180;const r=small.matches?9.5:12.2;return [220+Math.cos(a)*r*n,172+Math.sin(a)*r*n]};
+const point=(i,n)=>{const a=(i*360/7-90)*Math.PI/180;const r=11.6;return [220+Math.cos(a)*r*n,172+Math.sin(a)*r*n]};
 const shape=f=>values.map((v,i)=>point(i,f(v)).map(n=>n.toFixed(1)).join()).join(' ');
 function drawing(){
- const axes=values.map((v,i)=>{const [x,y]=point(i,10),[tx,ty]=point(i,11.2),side=Math.abs(tx-220)<5?'middle':tx>220?'start':'end';
-  return `<line x1="220" y1="172" x2="${x}" y2="${y}"/><text x="${tx}" y="${ty}" dominant-baseline="central" text-anchor="${side}">${v}</text>`}).join('');
- return `<svg viewBox="${small.matches?'0 48 440 240':'0 0 440 325'}" role="img" aria-label="Spider chart with seven dimensions, each from 0 to 10. The scores are listed below the chart."><g class="web">${[2.5,5,7.5,10].map(n=>`<polygon points="${shape(()=>n)}"/>`).join('')}${axes}</g>${gaps().length?`<polygon class="saved" points="${shape(after)}"/>`:''}<polygon class="today" points="${shape(today)}"/><polygon class="goal" points="${shape(goal)}"/></svg>`;
+ // Centre each label in its own space outside the perimeter, including long phone labels.
+ const labels=[[220,25],[344,70],[363,228],[307,304],[133,304],[77,228],[96,70]];
+ const axes=values.map((v,i)=>{const [x,y]=point(i,10),[tx,ty]=labels[i];
+  return `<line x1="220" y1="172" x2="${x}" y2="${y}"/><text x="${tx}" y="${ty}" dominant-baseline="central" text-anchor="middle">${v}</text>`}).join('');
+ return `<svg viewBox="0 0 440 332" role="img" aria-label="Spider chart with seven dimensions, each from 0 to 10. The scores are listed below the chart."><g class="web">${[2.5,5,7.5,10].map(n=>`<polygon points="${shape(()=>n)}"/>`).join('')}${axes}</g>${gaps().length?`<polygon class="saved" points="${shape(after)}"/>`:''}<polygon class="today" points="${shape(today)}"/><polygon class="goal" points="${shape(goal)}"/></svg>`;
 }
 function words(){
  const v=target(),n=hours===1?'1 saved hour':hours+' saved hours';
@@ -96,7 +98,6 @@ box.addEventListener('click',e=>{
  if(b.id==='lifeChartClear'){values.forEach(x=>{delete now[x];delete want[x]});hours=3;pick=null;step=-1;show();$('lifeChartStart').focus()}
 });
 box.addEventListener('input',e=>{if(e.target.id==='lifeChartHours'){hours=+e.target.value;$('lifeChartOut').textContent=hours;refresh()}});
-small.addEventListener('change',()=>{if(step===7)refresh()});
 show();
 return {
  open(){$('lifeChart').scrollIntoView({block:'start'});$('lifeChartTitle').focus({preventScroll:true})},
