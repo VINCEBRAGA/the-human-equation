@@ -8,12 +8,12 @@ const read = file => readFileSync(__dirname+'/../beta/'+file, 'utf8');
 const html = read('index.html');
 const id = '02456fda-012c-4d26-9626-be75878da9b7';
 const origin = 'https://vincebraga.github.io', root = '/the-human-equation/';
-function fixture({enabled=true,website=id, path=root, host=origin, privacy={}, fail=false, reply, missing,
+function fixture({storage,enabled=true,website=id, path=root, host=origin, privacy={}, fail=false, reply, missing,
                   search='?utm_source=linkedin&utm_campaign=he001&note=PRIVATE'}={}) {
   const nodes = {}, bus = new EventTarget(), sent = [], inbox = [];
   for (const [,key] of html.matchAll(/\bid="([^"]+)"/g)) {
     const e = nodes[key] = new EventTarget();
-    Object.assign(e, {hidden:key!=='home',dataset:{},focus(){},removeAttribute(){},value:''});
+    Object.assign(e, {textContent:key==='usageMemory'?'remembered':'',hidden:key!=='home',dataset:{},focus(){},removeAttribute(){},value:''});
   }
   Object.assign(nodes.usageSettings, {open:false, showModal(){this.open=true},close(){this.open=false}});
   nodes.usageIntro.append=()=>{};
@@ -21,7 +21,7 @@ function fixture({enabled=true,website=id, path=root, host=origin, privacy={}, f
   panel.dataset.inbox='https://inbox.invalid/api/feedback';
   panel.querySelector = k => nodes[k.slice(1)];
   const ctx = vm.createContext({
-    URL, URLSearchParams, AbortController, crypto:{randomUUID}, navigator:privacy,
+    localStorage:storage, URL, URLSearchParams, AbortController, crypto:{randomUUID}, navigator:privacy,
     document:{getElementById:k=>nodes[k],referrer:'https://www.linkedin.com/in/PRIVATE'},
     location:new URL(host+path+search+'#card-27'), setTimeout, clearTimeout,
     addEventListener:bus.addEventListener.bind(bus),
@@ -174,4 +174,77 @@ test('actual feedback code requires matching receipt and never copies message or
     assert.ok(!item.options.body.includes(inbox[0].receipt));
     assert.ok(!item.options.body.includes('PRIVATE'));
   }
+});
+
+const preference = 'the-human-equation.analytics.v1';
+function preferences(value) {
+  const data = new Map(value ? [[preference,value]] : []);
+  return {data,getItem:key=>data.get(key) ?? null,setItem:(key,v)=>data.set(key,v),
+    removeItem:key=>data.delete(key)};
+}
+test('save only the choice, restore both outcomes and rotate the visit code',()=>{
+  const storage=preferences(), visit=()=>fixture({storage});
+  const first=visit();
+  assert.equal(first.nodes.usageIntro.hidden,false);
+  assert.equal(storage.data.size,0);
+  first.nodes.usageDecline.onclick();
+  assert.deepEqual([...storage.data],[[preference,'decline']]);
+  const second=visit();
+  assert.equal(second.nodes.usageIntro.hidden,true);
+  assert.equal(second.sent.length,0);
+  second.nodes.usageAllow.onclick();
+  assert.deepEqual([...storage.data],[[preference,'allow']]);
+  const third=visit();
+  assert.equal(third.nodes.usageIntro.hidden,true);
+  assert.equal(third.sent.length,1);
+  assert.notEqual(third.sent[0].body.payload.salt,second.sent[0].body.payload.salt);
+  third.nodes.usageChange.onclick();
+  assert.equal(visit().sent.length,0);
+  assert.deepEqual([...storage.data],[[preference,'decline']]);
+});
+test('privacy signals, corrupt values, blocked storage and failed writes',()=>{
+  for (const privacy of [{globalPrivacyControl:true},{doNotTrack:'1'}])
+    assert.equal(fixture({storage:preferences('allow'),privacy}).sent.length,0);
+  const blocked=()=>{throw Error('denied')};
+  for (const storage of [preferences('true'),{getItem:blocked,setItem:blocked,removeItem:blocked}]) {
+    const f=fixture({storage});
+    assert.equal(f.sent.length,0);
+    assert.equal(f.nodes.usageIntro.hidden,false);
+    f.nodes.usageAllow.onclick();
+    assert.equal(f.sent.length,1);
+    f.nodes.usageChange.onclick();
+    assert.equal(fixture({storage}).sent.length,0);
+  }
+  const storage=preferences('allow');
+  storage.setItem=blocked;
+  fixture({storage}).nodes.usageChange.onclick();
+  assert.equal(storage.data.size,0);
+  storage.data.set(preference,'allow');
+  storage.removeItem=blocked;
+  const f=fixture({storage});
+  f.nodes.usageSettings.open=true;
+  f.nodes.usageChange.onclick();
+  assert.equal(f.nodes.usageSettings.open,true);
+  assert.match(f.nodes.usageMemory.textContent,/Clear site data/);
+  f.nodes.usageDecline.onclick();
+  assert.equal(f.nodes.usageSettings.open,true);
+  assert.match(f.nodes.usageMemory.textContent,/Clear site data/);
+  assert.ok(f.sent[0].options.signal.aborted);
+});
+test('another tab can withdraw or clear permission, including while away',()=>{
+  const storage=preferences('allow'), f=fixture({storage});
+  storage.setItem(preference,'decline');
+  f.go('life');
+  assert.equal(f.sent.length,1);
+  assert.ok(f.sent[0].options.signal.aborted);
+  storage.removeItem(preference);
+  f.bus.dispatchEvent(Object.assign(new Event('storage'),{key:null}));
+  assert.equal(f.nodes.usageIntro.hidden,false);
+  f.nodes.usageAllow.onclick();
+  f.bus.dispatchEvent(new Event('pagehide'));
+  storage.setItem(preference,'decline');
+  f.bus.dispatchEvent(Object.assign(new Event('pageshow'),{persisted:true}));
+  assert.equal(f.nodes.usageIntro.hidden,true);
+  assert.equal(f.nodes.usageState.textContent,'Off');
+  assert.equal(f.sent.length,2);
 });

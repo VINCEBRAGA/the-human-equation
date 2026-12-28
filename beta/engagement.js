@@ -39,10 +39,37 @@
     return '';
   }
 
+  // Store one preference only. Neither visit codes nor answers are persisted here.
+  const key = 'the-human-equation.analytics.v1';
+  const memory = document.getElementById('usageMemory');
+  const remembered = memory.textContent;
+  const temporary = 'This browser cannot save your choice. It applies only to this page.';
+  const warning = 'Analytics stopped here. Clear site data to remove any previous permission.';
+  function readChoice() {
+    try {
+      const value = window.localStorage.getItem(key);
+      return value === 'allow' || value === 'decline' ? value : null;
+    } catch { return undefined; }
+  }
+  function saveChoice(value) {
+    try {
+      window.localStorage.setItem(key, value);
+      if (readChoice() === value) return true;
+    } catch { /* Storage may be blocked or full. */ }
+    if (value === 'decline') {
+      try { window.localStorage.removeItem(key); } catch { /* See warning below. */ }
+    }
+    return false;
+  }
+
   let consent, view, campaign;
   const counted = new Set();
   async function send(name) {
     if (!consent || !eligible()) return;
+    if (consent.saved && readChoice() !== 'allow') {
+      restore();
+      return;
+    }
     const current = consent;
     const first = !current.started;
     current.started = true;
@@ -90,25 +117,44 @@
     status.textContent = '';
     counted.clear();
   }
-  function renderChoice() {
+  function renderChoice(keepOpen = false) {
     options.hidden = !!consent;
     change.hidden = !consent;
     state.textContent = consent ? 'On' : 'Off';
     info.open = false;
-    if (settings.open) settings.close();
+    if (settings.open && !keepOpen) settings.close();
   }
-  function choose(on) {
+  function applyChoice(value, saved, keepOpen = false) {
     stop();
-    if (on && eligible()) {
+    intro.hidden = !!value;
+    if (!value) intro.append(panel);
+    if (value === 'allow' && eligible()) {
       campaign = source();
-      consent = {salt:crypto.randomUUID(), controller:new AbortController()};
+      consent = {saved, salt:crypto.randomUUID(), controller:new AbortController()};
       page();
     }
+    renderChoice(keepOpen);
+  }
+  function restore() {
+    const value = eligible() ? readChoice() : null;
+    if (value === 'allow' && consent?.saved) return;
+    memory.textContent = value === undefined ? temporary : remembered;
+    applyChoice(value, true);
+  }
+  function choose(on) {
     const fromIntro = !settings.open;
-    intro.hidden = true;
-    renderChoice();
+    const value = on && eligible() ? 'allow' : 'decline';
+    const saved = saveChoice(value);
+    const previous = !saved && !on ? readChoice() : null;
+    const revokeFailed = previous === 'allow' ||
+      (previous === undefined && (consent?.saved || memory.textContent === warning));
+    const note = saved ? remembered : revokeFailed ? warning : temporary;
+    memory.textContent = note;
+    applyChoice(value, saved, revokeFailed);
+    if (revokeFailed) memory.focus();
     if (fromIntro) document.getElementById('alexChoice').focus({preventScroll:true});
-    announcement.textContent = consent ? 'Analytics on for this visit.' : 'Analytics off.';
+    announcement.textContent = (consent ? 'Analytics on.' : 'Analytics off.') +
+      (saved ? '' : ' ' + note);
   }
   allow.onclick = () => choose(true);
   decline.onclick = change.onclick = () => choose(false);
@@ -127,7 +173,12 @@
     info.open = false;
     if (!intro.hidden) intro.append(panel);
   });
-  summary.hidden = intro.hidden = panel.hidden = false;
+  summary.hidden = panel.hidden = false;
+  restore();
+  addEventListener('storage', event => {
+    if (event.key === key || event.key === null) restore();
+  });
+  addEventListener('pageshow', event => { if (event.persisted) restore(); });
   // app.js has already selected the visible section when this listener runs.
   addEventListener('hashchange', page);
   addEventListener('pagehide', () => {
@@ -135,7 +186,7 @@
     announcement.textContent = '';
     renderChoice();
     intro.append(panel);
-    intro.hidden = false;
+    intro.hidden = true;
   });
   window.heMilestone = milestone;
   // Alex's shortcut selects a radio before navigating from home to life.
