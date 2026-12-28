@@ -32,6 +32,7 @@
       draft.focus();
       return;
     }
+    const onReceived = window.heFeedbackAck?.();
     pending = true;
     draft.readOnly = clear.disabled = send.disabled = true;
     send.textContent = 'Sending…';
@@ -59,6 +60,7 @@
       draft.value = previous = receipt = '';
       status.textContent = 'Feedback received. Thank you for helping shape The Human Equation.';
       status.focus();
+      onReceived?.();
     } catch {
       status.textContent = '';
       error.textContent = 'We couldn’t confirm delivery. Your draft is still here. Please try again.';

@@ -5,13 +5,21 @@
 <meta property="og:description" content="Explore the choices that shape your life. Discover alternative possibilities through interactive simulations. Not a prediction of your future.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vincebraga.github.io/the-human-equation/">
-<meta property="og:image" content="https://vincebraga.github.io/the-human-equation/assets/crossroads.webp">
+<meta property="og:image" content="https://vincebraga.github.io/the-human-equation/assets/share-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Which one are you? Three illustrated profile cards: The Table Maker, The Spare Key and The Slow Sunday.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vincebraga.github.io/the-human-equation/assets/share-preview.png">
+<meta name="twitter:image:alt" content="Which one are you? Three illustrated profile cards: The Table Maker, The Spare Key and The Slow Sunday.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%23183C34'/%3E%3Cg fill='none' stroke='%23C1A16D' stroke-width='2.4'%3E%3Ccircle cx='22' cy='13' r='4' fill='%23C1A16D'/%3E%3Cpath d='M4 21Q20 19 28 41M42 20Q30 19 22 29'/%3E%3C/g%3E%3C/svg%3E">
 <script>window.artFiles=[];</script>
 <link rel="stylesheet" href="base.css?v=14">
-<link rel="stylesheet" href="discovery.css?v=16">
+<link rel="stylesheet" href="discovery.css?v=19">
 <link rel="stylesheet" href="brand.css?v=19">
 <link rel="stylesheet" href="profile-research.css?v=22">
+<link rel="stylesheet" href="life-chart.css?v=21">
 </head><body><a class="skip" href="#main">Skip to content</a><header>
 <nav aria-label="Primary">
 <a class="wordmark" href="#home"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45">
@@ -19,8 +27,16 @@
 <path d="M2 20Q20 19 28 41M3 25Q15 24 22 42M6 33Q12 32 15 41M42 20Q30 19 22 29M41 26Q32 26 25 34M39 32Q31 33 28 40"/></svg>The Human Equation</a>
 <button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false">Menu ☰</button>
 <div id="links"><a href="#home">Discover</a><a href="#life">Explore Possibilities</a><a href="#profile">My Profile</a><a href="#ai">AI &amp; Me</a><a href="#science">The Science</a>
-<a href="#summary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3Q6 2 10 4Q14 2 18 3V17Q14 16 10 18Q6 16 2 17ZM10 4V18"/></svg>My Story</a></div>
+<a href="#summary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3Q6 2 10 4Q14 2 18 3V17Q14 16 10 18Q6 16 2 17ZM10 4V18"/></svg>My Story</a>
+<button type="button" id="usageSummary" title="Privacy settings" aria-haspopup="dialog" aria-controls="usageSettings" aria-label="Privacy settings" hidden><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="7.5" width="12" height="9" rx="2"/><path d="M4.5 7.5V5a3.5 3.5 0 1 1 7 0v2.5M8 11v2"/></svg><span>Privacy settings</span></button></div>
 </nav></header>
+<dialog id="usageSettings" aria-labelledby="usageTitle">
+  <div class="usageTitleBar">
+    <h2 id="usageTitle">Privacy settings</h2>
+    <button type="button" id="usageClose" aria-label="Close privacy settings" autofocus>×</button>
+  </div>
+</dialog>
+<span id="usageAnnouncement" class="sr" role="status" aria-atomic="true"></span>
 <main id="main" tabindex="-1">
 <section id="home" class="view">
 <div class="landscape">
@@ -32,6 +48,28 @@
 <a href="#profile" class="also">Or find your profile in seven choices</a>
 </div></div>
 <div class="wrap">
+<aside id="usageIntro" aria-label="Optional analytics" hidden>
+<div class="usagePanel" id="usageChoice" hidden>
+      <div class="usageRow">
+        <b>Analytics · <span id="usageState">Off</span></b>
+        <button type="button" id="usageChange" hidden>Stop analytics</button>
+      </div>
+      <p>If you allow analytics, Umami counts visits and actions now and on future visits. Everything works with analytics off.</p>
+      <p id="usageMemory" tabindex="-1">This browser remembers either choice until you change it in Privacy settings or clear site data.</p>
+      <p>Your answers, results, notes and messages stay out of analytics.</p>
+      <details id="usageInfo">
+        <summary>What gets counted?</summary>
+        <p>Umami receives the sections you visit, a broad referral source or LinkedIn post code, quiz progress, experiment numbers, trade-off views, save requests and feedback delivery status.</p>
+        <p>A random code groups actions during this visit. Umami uses your IP address and browser information to group activity and estimate location. Security logs may include your IP address.</p>
+        <p>To stop future counts, choose Privacy settings in the navigation menu and select Stop analytics. Earlier counts remain. <a href="https://umami.is/privacy" target="_blank" rel="noreferrer">Umami privacy policy (new tab)</a></p>
+        <span id="usageStatus" role="status"></span>
+      </details>
+      <div id="usageOptions">
+        <button type="button" id="usageDecline">No thanks</button>
+        <button type="button" id="usageAllow">Allow analytics</button>
+      </div>
+    </div>
+</aside>
 <div class="opening">
 <div class="kicker">Every choice changes the equation</div>
 <h2 id="alexChoice" tabindex="-1">Alex has five free hours. <em>How would you spend them?</em></h2>
@@ -125,20 +163,23 @@
 <p><strong>What would you look at first?</strong> The average, the number of people who gain, or the size of the largest losses?</p>
 <a href="https://vincebraga.github.io/the-human-equation/research/#fees" target="_blank" rel="noopener noreferrer">Compare original fee scenarios (new tab)</a>
 </article></details>
-<details id="tools"><summary>Data files and settings</summary><p>All 52 datasets are built in. The separate U.S. study of 10,000 simulated adults is excluded here. Research links open in a new tab.</p><label><input type="checkbox" id="embeddedOnly"> Available data only</label><div class="row"><button id="loadEvidence" disabled>Restore embedded observations</button><label>Import observations.json <input id="importEvidence" disabled type="file" accept=".json,application/json"></label></div><p id="evidenceStatus" role="status">Loading the original observations…</p></details><p id="researchCount" role="status" aria-atomic="true">Loading experiments…</p><button type="button" id="clearResearch" hidden>Clear search</button></div><div id="researchList" class="grid" aria-label="Experiment results" role="region"></div><button id="moreStudies" type="button" hidden>Show more experiments</button><article><p><a href="https://github.com/VINCEBRAGA/the-human-equation/blob/4dedbf878540485a518cbc83c8ad28e9377a1c26/dashboard/observations.json" id="obsSource" target="_blank" rel="noopener noreferrer">Observation source (new tab)</a> · <a href="data/observations.json" download="observations.json">Download all 52 observations (JSON)</a></p></article><article class="card section"><h2>Explore 1,000 fictional lives</h2><p>Original V4 population; synthetic profiles, not real people. Preference weights are not outcome scores.</p><label for="population">Choose profile</label><select id="population" disabled></select><div id="populationProfile">Loading fictional lives…</div><button id="populationExport" disabled>Export original population CSV</button></article><a class="btn primary" href="https://vincebraga.github.io/the-human-equation/research/" target="_blank" rel="noopener noreferrer">Open full research dashboard (new tab)</a> <a class="btn" href="#life">Return to life exploration</a></section><section class="view" id="summary" hidden><div class="eyebrow">My Story</div><h1>My story</h1><p>What you explored today, in one place. For reflection, not a prediction of your future.</p><div id="discoverySummary"></div><div class="card" id="summaryEmpty" hidden><h2>Your story starts with a choice.</h2><p>Find your profile in seven choices, step into a fictional life or plan one small change for your week.</p><div class="row"><a class="btn primary" href="#profile">Discover my profile →</a><a class="btn" href="#life">Try Alex’s choice →</a><a class="btn" href="#ai">Plan my AI week →</a></div></div><div id="summaryTools"><div class="row"><button class="primary" id="planStory" hidden></button><button id="summaryExport">Save as image</button><button id="summaryText">Save as text</button></div><p class="muted">Everything stays in this tab until you save it. Refreshing clears it.</p><p><a href="#profile">My profile and cards</a> · <a href="#life">Fictional choices</a> · <a href="#ai">AI plan</a></p></div></section><section class="view" id="profile" hidden inert><iframe id="profileFrame" title="My profile, seven choices" allow="web-share; clipboard-write" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=utf-8&gt;&lt;meta name=viewport content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;My cards • The Human Equation&lt;/title&gt;
+<details id="tools"><summary>Data files and settings</summary><p>All 52 datasets are built in. The separate U.S. study of 10,000 simulated adults is excluded here. Research links open in a new tab.</p><label><input type="checkbox" id="embeddedOnly"> Available data only</label><div class="row"><button id="loadEvidence" disabled>Restore embedded observations</button><label>Import observations.json <input id="importEvidence" disabled type="file" accept=".json,application/json"></label></div><p id="evidenceStatus" role="status">Loading the original observations…</p></details><p id="researchCount" role="status" aria-atomic="true">Loading experiments…</p><button type="button" id="clearResearch" hidden>Clear search</button></div><div id="researchList" class="grid" aria-label="Experiment results" role="region"></div><button id="moreStudies" type="button" hidden>Show more experiments</button><article><p><a href="https://github.com/VINCEBRAGA/the-human-equation/blob/4dedbf878540485a518cbc83c8ad28e9377a1c26/dashboard/observations.json" id="obsSource" target="_blank" rel="noopener noreferrer">Observation source (new tab)</a> · <a href="data/observations.json" download="observations.json">Download all 52 observations (JSON)</a></p></article><article class="card section"><h2>Explore 1,000 fictional lives</h2><p>Original V4 population; synthetic profiles, not real people. Preference weights are not outcome scores.</p><label for="population">Choose profile</label><select id="population" disabled></select><div id="populationProfile">Loading fictional lives…</div><button id="populationExport" disabled>Export original population CSV</button></article><a class="btn primary" href="https://vincebraga.github.io/the-human-equation/research/" target="_blank" rel="noopener noreferrer">Open full research dashboard (new tab)</a> <a class="btn" href="#life">Return to life exploration</a></section><section class="view" id="summary" hidden><div class="eyebrow">My Story</div><h1>My story</h1><p>What you explored today, in one place. For reflection, not a prediction of your future.</p><div id="discoverySummary"></div><div class="card" id="summaryEmpty" hidden><h2>Your story starts with a choice.</h2><p>Find your profile in seven choices, step into a fictional life or plan one small change for your week.</p><div class="row"><a class="btn primary" href="#profile">Discover my profile →</a><a class="btn" href="#life">Try Alex’s choice →</a><a class="btn" href="#ai">Plan my AI week →</a></div></div><div id="summaryTools"><div class="row"><button class="primary" id="planStory" hidden></button><button id="summaryExport">Save as image</button><button id="summaryText">Save as text</button></div><p class="muted">Everything stays in this tab until you save it. Refreshing clears it.</p><p><a href="#profile">My profile and cards</a> · <a href="#life">Fictional choices</a> · <a href="#ai">AI plan</a></p></div></section><section class="view" id="profile" hidden inert><button type="button" id="lcShortcut" aria-controls="lifeChart">Go straight to my spider chart ↓</button><iframe id="profileFrame" title="My profile, seven choices" allow="web-share; clipboard-write" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=utf-8&gt;&lt;meta name=viewport content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;My cards • The Human Equation&lt;/title&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;profile.css?v=22&quot;&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;profile-research.css?v=22&quot;&gt;
 &lt;header&gt;&lt;b&gt;&lt;svg viewBox=&quot;0 0 44 44&quot; aria-hidden=&quot;true&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot;&gt;&lt;circle cx=&quot;22&quot; cy=&quot;22&quot; r=&quot;20&quot;/&gt;&lt;circle cx=&quot;22&quot; cy=&quot;13&quot; r=&quot;4&quot; fill=&quot;currentColor&quot; stroke=&quot;none&quot;/&gt;&lt;path d=&quot;M2 20Q20 19 28 41M6 33Q12 32 15 41M42 20Q30 19 22 29M39 32Q31 33 28 40&quot;/&gt;&lt;/svg&gt;My profile&lt;/b&gt;&lt;button class=plain onclick=&quot;gallery()&quot;&gt;Meet the 7 profiles&lt;/button&gt;&lt;/header&gt;&lt;main&gt;&lt;/main&gt;
-&lt;footer&gt;For reflection, just for you. No sign-up, no tracking.
+&lt;footer&gt;For reflection. No sign-up. Your answers stay in this tab.
 &lt;details&gt;&lt;summary&gt;How your result works&lt;/summary&gt;Each of the seven priorities appears three times across the questions. Every choice adds one point to one priority. The most frequent leads your profile and the runner-up makes your blend. If there’s a tie, you decide. The stories are creative interpretations, not a validated personality test or a prediction. Your answers stay in this tab and disappear when you refresh.&lt;/details&gt;&lt;/footer&gt;
-&lt;script src=&quot;profiles-data.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile-research.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=22&quot;&gt;&lt;/script&gt;&lt;/html&gt;
-"></iframe></section><section hidden class="view" id="profiles"><div class="eyebrow">The Human Equation · Field guide</div><h1>Which one sounds like you?</h1><p>Seven ways to spend your time, and 21 blends where two meet. Tap a card to see the illustration, then scroll down for its story.</p><div class="row"><a href="#profile" class="btn primary">Find my profile →</a><a href="#blends" class="btn" onclick="event.preventDefault();document.getElementById('blends').scrollIntoView();document.getElementById('blends').focus({preventScroll:true})">See the 21 blends ↓</a></div><h2>Seven profiles</h2><div class="gallery" id="gallerySeven"></div><h2 id="blends" tabindex="-1">When two priorities meet</h2><div class="gallery" id="galleryBlends"></div></section></main><footer>
+&lt;script src=&quot;profiles-data.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile-research.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=24&quot;&gt;&lt;/script&gt;&lt;/html&gt;
+"></iframe>
+<div id="lifeChart"><div class="eyebrow">My spider chart</div><h2 id="lifeChartTitle" tabindex="-1">Where are you today, and where would you like to be?</h2>
+<p class="lead">For each of seven areas, choose how often a statement feels true and whether you’d like more. You can choose no increase at any rating. Your answers stay in this tab.</p>
+<div id="lifeChartBody"></div></div></section><section hidden class="view" id="profiles"><div class="eyebrow">The Human Equation · Field guide</div><h1>Which one sounds like you?</h1><p>Seven ways to spend your time, and 21 blends where two meet. Tap a card to see the illustration, then scroll down for its story.</p><div class="row"><a href="#profile" class="btn primary">Find my profile →</a><a href="#blends" class="btn" onclick="event.preventDefault();document.getElementById('blends').scrollIntoView();document.getElementById('blends').focus({preventScroll:true})">See the 21 blends ↓</a></div><h2>Seven profiles</h2><div class="gallery" id="gallerySeven"></div><h2 id="blends" tabindex="-1">When two priorities meet</h2><div class="gallery" id="galleryBlends"></div></section></main><footer>
 <details id="visitorFeedback" data-inbox="https://the-human-equation-feedback.avidpuffin513.chatgpt.site/api/feedback">
 <summary>Share feedback on the beta</summary>
 <div class="feedbackPanel">
   <h2>Help shape The Human Equation</h2>
   <p id="feedbackIntro">What helped you see a choice differently? Where did you get stuck? One sentence is enough.</p>
-  <p id="feedbackPrivacy">Your message goes privately to the site owner. No sign-in needed. Please leave out personal details, quiz answers and notes.</p>
+  <p id="feedbackPrivacy">Your message goes to the site owner through a form hosted on chatgpt.site, outside this website. We store your message, the time and a random receipt number. We automatically remove feedback from the active database at the first cleanup after 90 days. The hosting service may retain technical logs and temporary backups separately. Please leave out names, contact details, quiz answers and notes.</p>
   <div id="feedbackDraft" hidden>
     <label for="feedbackText">Your feedback</label>
     <textarea id="feedbackText" rows="4" maxlength="1200" autocomplete="off" spellcheck="false" aria-describedby="feedbackIntro feedbackPrivacy feedbackLimit feedbackError" required></textarea>
@@ -152,7 +193,9 @@
   </div>
   <p id="feedbackBackup"><a target="_blank" rel="noopener noreferrer" href="https://the-human-equation-feedback.avidpuffin513.chatgpt.site/">Open the private feedback form in a new tab</a></p>
 </div>
-</details><strong>One life. A thousand possibilities.</strong><p>Explore, reflect and discover. Not a prediction of your future.</p><p>Public beta 11 · Fictional lives · <a href="https://github.com/VINCEBRAGA/the-human-equation/blob/main/SCIENTIFIC-LIMITATIONS.md" target="_blank" rel="noopener noreferrer">Scientific limitations (new tab)</a></p></footer>
+</details><strong>One life. A thousand possibilities.</strong><p>Explore, reflect and discover. Not a prediction of your future.</p><p>Public beta 11 · Fictional lives · <a href="https://github.com/VINCEBRAGA/the-human-equation/blob/main/SCIENTIFIC-LIMITATIONS.md" target="_blank" rel="noopener noreferrer">Scientific limitations (new tab)</a></p>
+
+</footer>
 <dialog id="storySave" aria-labelledby="storySaveTitle" aria-describedby="storyPrivacy storySaveHint">
   <div class="storyHead">
     <h2 id="storySaveTitle">Save my story</h2>
@@ -208,19 +251,21 @@
   <button type="button" id="viewCard" aria-controls="sharePreview" aria-expanded="false" hidden>View larger picture</button>
   <p id="shareStatus" role="status" aria-live="polite" aria-atomic="true"></p>
 </dialog>
-<script defer src="feedback.js?v=16"></script>
+<script defer src="feedback.js?v=17"></script>
 <script defer src="profiles-data.js?v=22"></script>
 <script defer src="brand.js?v=14"></script>
 <script defer src="app.js?v=15"></script>
+<script defer src="life-chart.js?v=21"></script>
 <script defer src="science-notes.js?v=1"></script>
 <script defer src="profile-research.js?v=22"></script>
 <script defer src="profile-browser.js?v=22"></script>
 <script defer src="choices.js?v=14"></script>
-<script defer src="assets/cards-0.js?v=14"></script>
-<script defer src="assets/cards-1.js?v=14"></script>
-<script defer src="assets/cards-2.js?v=14"></script>
-<script defer src="assets/cards-3.js?v=14"></script>
+<script defer src="assets/cards-0.js?v=16"></script>
+<script defer src="assets/cards-1.js?v=16"></script>
+<script defer src="assets/cards-2.js?v=16"></script>
+<script defer src="assets/cards-3.js?v=16"></script>
 <script defer src="data/observations.js?v=14"></script>
 <script defer src="data/people.js?v=14"></script>
 <script defer src="data/population.js?v=14"></script>
-<script defer src="late.js?v=14"></script></body></html>
+<script defer src="late.js?v=14"></script>
+<script defer src="engagement.js?v=5"></script></body></html>
