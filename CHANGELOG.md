@@ -1,5 +1,10 @@
 # Changelog
 
+## Public address · 29 December 2026
+
+- Use www.lifny.com in shared text, saved images, the social preview, research links and documentation. Old github.io links still redirect.
+- Re-render the 28 profile cards and the social preview with the new address. The artwork and wording are unchanged.
+
 ## Remember analytics preferences · 28 December 2026
 
 - Remember Allow or No thanks in this browser until changed in Privacy settings or site data is cleared. Stop analytics saves a refusal.

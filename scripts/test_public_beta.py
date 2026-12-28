@@ -10,12 +10,15 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 BETA = ROOT / 'beta'
+SHARE_URL = 'https://www.lifny.com/'
 HOST = 'www.lifny.com'
 PATH = '/'
 URL = 'https://' + HOST + PATH
 
 
 def check_assets():
+    preview = (BETA/'assets/share-preview.png').read_bytes()
+    assert struct.unpack('>II', preview[16:24]) == (1200, 630)
     preview = (BETA/'assets/lifny-28-profiles.jpg').read_bytes()
     assert preview.startswith(b'\xff\xd8') and preview.endswith(b'\xff\xd9')
     assert len(preview) < 300_000
@@ -117,7 +120,7 @@ def check(browser, device, simulate_consent=False):
     for field in ('title', 'description', 'image', 'image:alt'):
         expected = page.locator(f'meta[property="og:{field}"]').get_attribute('content')
         assert expected and page.locator(f'meta[name="twitter:{field}"]').get_attribute('content') == expected
-    image_url = URL + 'assets/lifny-28-profiles.jpg'
+    image_url = SHARE_URL + 'assets/lifny-28-profiles.jpg'
     assert page.locator('link[rel="canonical"]').get_attribute('href') == URL
     for field, value in {'url': URL, 'image': image_url, 'image:secure_url': image_url,
                          'image:type': 'image/jpeg', 'image:width': '1200', 'image:height': '630'}.items():
@@ -147,7 +150,7 @@ def check(browser, device, simulate_consent=False):
     expect(frame.locator('h1')).to_have_text('The Cushion Builder')
     frame.get_by_role('button', name='Copy as text', exact=True).press('Enter')
     copied = page.locator('#profileFrame').element_handle().content_frame().evaluate('window.copied')
-    assert copied.endswith(URL+'#profile') and 'SECRET' not in copied and 'utm_' not in copied
+    assert copied.endswith(SHARE_URL+'#profile') and 'SECRET' not in copied and 'utm_' not in copied
     frame.get_by_role('button', name='Share card', exact=True).first.tap()
     expect(page.locator('#cardShare')).to_be_visible()
     expect(page.locator('#saveImage')).to_have_attribute('href', './cards/02.png')
