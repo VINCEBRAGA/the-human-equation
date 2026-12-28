@@ -28,7 +28,7 @@ nav{margin:20px 0}ul{padding-left:20px}.pairrow{margin:18px 0}
 @page{margin:14mm}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{background:#fff;color:#252C2A;font-size:11pt;line-height:1.45}
-header,footer,nav,button,details,.duo,.tools,.actions,.actions+p,.next,.unset,#message{display:none!important}
+header,footer,nav,button,details:not(.fold),.ways,.fold>summary,#keep,.past,.duo,.tools,.actions,.actions+p,.next,.unset,#message{display:none!important}
 main{width:100%;padding:0}
 .printbrand{display:flex;align-items:center;gap:10px;font:20pt Georgia,serif;letter-spacing:-.03em;color:#183C34;margin-bottom:14pt}
 .printbrand .logo{width:30pt;height:30pt;margin:0;flex:none}
@@ -75,3 +75,12 @@ p,ul{margin:5pt 0;max-width:none}
 }
 .printanswers{display:none}
 @media print{.printanswers{display:block;break-inside:avoid}.printanswers li{margin:2pt 0}}
+
+.share{margin-top:10px}
+.week{margin:18px 0}.week h2{margin:8px 0 16px}
+.fine{font-size:15px;color:#4A5F57;margin:10px 0 0}
+#keep:focus{outline:none}
+.past{font-size:16px;border-left:3px solid #8DAB98;padding-left:14px}
+.fold{margin:0;border-top:1px solid #b8c7b9}.fold>summary{min-height:48px;padding:12px 0;margin:0;font-weight:650}
+.mix .fold{margin-top:12px}
+.fold+.fold{border-bottom:1px solid #b8c7b9}

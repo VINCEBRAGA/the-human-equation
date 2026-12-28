@@ -14,29 +14,30 @@ from playwright.sync_api import sync_playwright
 BETA = Path(__file__).resolve().parents[1] / 'beta'
 VERSIONS = {
     'app.js': 'v=15',
-    'assets/cards-0.js': 'v=16',
-    'assets/cards-1.js': 'v=16',
-    'assets/cards-2.js': 'v=16',
-    'assets/cards-3.js': 'v=16',
+    'assets/cards-0.js': 'v=17',
+    'assets/cards-1.js': 'v=17',
+    'assets/cards-2.js': 'v=17',
+    'assets/cards-3.js': 'v=17',
     'base.css': 'v=14',
-    'brand.css': 'v=19',
+    'brand.css': 'v=20',
     'brand.js': 'v=15',
-    'choices.js': 'v=14',
+    'choices.js': 'v=15',
     'data/observations.js': 'v=14',
     'data/people.js': 'v=14',
     'data/population.js': 'v=14',
     'discovery.css': 'v=19',
-    'engagement.js': 'v=6',
+    'engagement.js': 'v=7',
     'feedback.js': 'v=17',
     'late.js': 'v=14',
-    'life-chart.css': 'v=21',
-    'life-chart.js': 'v=21',
+    'life-chart.css': 'v=22',
+    'life-chart.js': 'v=22',
     'profile-browser.js': 'v=22',
     'profile-research.css': 'v=22',
     'profile-research.js': 'v=22',
-    'profile.css': 'v=22',
-    'profile.js': 'v=25',
+    'profile.css': 'v=23',
+    'profile.js': 'v=26',
     'profiles-data.js': 'v=22',
+    'return.js': 'v=1',
     'science-notes.js': 'v=1',
 }
 CARDS = []
@@ -79,7 +80,9 @@ def test(browser, missing='', slow=False):
     if slow or not missing:
         for letter in 'BCAAAAA':
             quiz.locator('.option').nth('ABC'.index(letter)).click()
+        quiz.locator('.option', has_text='Sleep, a walk').click()
         assert quiz.locator('h1').inner_text() == 'The Cushion Builder'
+        quiz.locator('.ways > summary').click()
     if slow:
         quiz.get_by_text('Save card').click()
         assert 'loading' in quiz.locator('#notice').inner_text()
@@ -111,10 +114,9 @@ def test(browser, missing='', slow=False):
     else:
         assert page.locator('#researchList article').count() == (1 if slow else 52)
     if not slow and not missing:
-        quiz.get_by_text('Can we do breakfast').click()
         assert quiz.locator('#reveal h2').inner_text() == 'The Quiet Payday'
         assert download(page, quiz.get_by_text('Save The Cushion Builder instead')) == base64.b64decode(CARDS[1])
-        quiz.get_by_text('Plan one small change').click()
+        quiz.get_by_text('Plan my week').click()
         page.locator('#ai').wait_for()
         page.evaluate("location.hash='profile'")
         quiz.get_by_text('Pass to a friend').click()

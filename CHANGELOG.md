@@ -1,5 +1,14 @@
 # Changelog
 
+## Quiz first · 29 December 2026
+
+- Lead the home page with the quiz and say plainly what it is. The 28 profiles come next, then Alex’s choice.
+- Print www.lifny.com on all 28 cards in place of the GitHub address.
+- Ask up to three tie-breakers when a result is close. The seven original questions and their scoring are unchanged. A tie-break only separates priorities already in contention.
+- Give the result page two main actions, sharing the card and trying one small change. Readings, evidence and other tools stay on the page in folded sections.
+- Move The Science from the main menu to the footer. Its content and links are unchanged.
+- Add an optional one-week check-in. Pressing “Try this for a week” keeps the answers and profile in this browser until the visitor forgets them. Nothing is sent, and analytics are unchanged.
+
 ## Remember analytics preferences · 28 December 2026
 
 - Remember Allow or No thanks in this browser until changed in Privacy settings or site data is cleared. Stop analytics saves a refusal.

@@ -96,7 +96,7 @@ def check(browser, engine, width, touch):
     # Exhaustive matching on the rendered page, including the focus return path.
     for selector in ["#profileStrip button", ".pcard"]:
         if selector == ".pcard":
-            activate(page.locator('.story a[href="#profiles"]'))
+            activate(page.locator('.peek a[href="#profiles"]'))
             page.locator("#profiles").wait_for()
             activate(page.locator(".pcard img").first)
             expect(reader).to_be_visible()
@@ -138,14 +138,16 @@ def check(browser, engine, width, touch):
     quiz = page.frame_locator("#profileFrame")
     for letter in "BCAAAAA":
         activate(quiz.locator(".option").nth("ABC".index(letter)))
+    expect(quiz.locator("h1")).to_have_text("You get one free Saturday this month. What goes in first?")
+    expect(quiz.locator(".option")).to_have_count(4)
+    activate(quiz.locator(".option").first)
     expect(quiz.locator("h1")).to_have_text("The Cushion Builder")
     expect(quiz.locator(".personal")).to_contain_text("take a bigger paycheck")
     expect(quiz.locator(".reason")).to_contain_text("3 of your seven choices")
-    expect(quiz.locator(".lines button")).to_have_count(4)
-    expect(quiz.locator(".profileSources a")).to_have_count(3)
-    activate(quiz.locator(".lines button").first)
+    expect(quiz.locator("#reveal .companion")).to_contain_text("1 of your seven choices and 1 of your 1 tie-breaker")
     expect(quiz.locator("#reveal h2")).to_have_text("The Sunday Supper Club")
     expect(quiz.locator("#reveal .reflection")).to_have_text(data[7]["reflect"])
+    activate(quiz.locator(".fold > summary", has_text="Read more about my result"))
     activate(quiz.locator(".trail summary").last)
     expect(quiz.locator(".trail li")).to_have_count(7)
     frame = page.locator("#profileFrame").element_handle().content_frame()
@@ -231,9 +233,10 @@ PATH_CHECK = """() => {
   }
   check(primaries.size===7 && pairs.size===21 && seen.size===21 && possible.size===28,'Insufficient coverage');
   for(const [id,{i,j,picks}] of possible){
-    answers.splice(0,7,...picks);
+    // Tie-break points settle a result without changing the seven answers.
+    answers.splice(0,7,...picks);extra.splice(0,extra.length,...(j===null?[]:[i,i,j]));
     second=null;result(i);
-    if(j!==null && second===null)choose(j);
+    check(second===j,'Blend not settled');
     const profile=heProfiles[id], r=explainChoices(i,j);
     check(story.card===id && main.querySelector('.personal').textContent===r.lead,'Wrong primary');
     check(main.querySelectorAll('.trail li').length===7 && main.querySelectorAll('.trail dt').length===7,'Incomplete breakdown');
@@ -249,6 +252,25 @@ PATH_CHECK = """() => {
     result((i+1)%7,true);
     check(story===savedStory && !main.querySelector('.moment') && !main.querySelector('.trail'),'Preview changed my story');
   }
+  // Every close result must settle within three questions, with one lead and one blend.
+  let most=0;
+  for(let n=0;n<2187;n++){
+    const picks=questions.map((q,k)=>q[1+Math.floor(n/3**k)%3][0]);
+    answers.splice(0,7,...picks);
+    const walk=()=>{
+      const ids=contenders();
+      if(!ids.length){
+        check(leaders().length===1 && runners(leaders()[0]).length===1,'Unsettled result');
+        check(tally()[leaders()[0]]>0 && tally()[runners(leaders()[0])[0]]>0,'Profile without an answer');
+        check(Math.max(...tally())>2 || extra.length>0,'Close result skipped its tie-break');
+        most=Math.max(most,extra.length);return;
+      }
+      check(extra.length<deciders.length && ids.length>1,'Too many tie-breaks');
+      for(const id of ids){extra.push(id);walk();extra.pop()}
+    };
+    extra.length=0;walk();
+  }
+  check(most===3,'Unexpected tie-break depth');
   resetAll();
   check(!story && !answers.length && second===null,'Quiz did not clear');
   return {tied,results,profiles:possible.size};

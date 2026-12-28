@@ -48,6 +48,16 @@ class Site:
         for letter in answers:
             self.frame.locator('.option').nth('ABC'.index(letter)).click()
 
+    def settle(self, *wanted):
+        """Answer tie-breakers, preferring the priorities given in order."""
+        frame = self.page.frames[1]
+        while ids := frame.evaluate("mode === 'tie' ? contenders() : []"):
+            choice = next((i for i in wanted if i in ids), ids[0])
+            self.frame.locator('.option').nth(ids.index(choice)).click()
+
+    def unfold(self):
+        self.page.frames[1].evaluate("document.querySelectorAll('.fold').forEach(d => { d.open = true })")
+
     def save(self, locator):
         story = locator.get_attribute('id') in ('summaryExport', 'summaryText')
         if story:
@@ -94,14 +104,17 @@ def suite(browser, url, label):
     s.visit('home')
     p.click('#menu')
     links = p.locator('#links a')
-    say('AT02 menu opens with six links', links.count() == 6 and links.first.is_visible())
+    say('AT02 menu opens with five links', links.count() == 5 and links.first.is_visible())
     p.keyboard.press('Escape')
     say('AT02 Escape closes the menu and returns focus', p.evaluate('document.activeElement.id') == 'menu' and not links.first.is_visible())
-    for i, route in enumerate(['home', 'life', 'profile', 'ai', 'science', 'summary']):
+    for i, route in enumerate(['home', 'profile', 'life', 'ai', 'summary']):
         p.click('#menu')
         links.nth(i).click()
         p.wait_for_selector('#' + route + ':visible')
     say('AT02 every menu link reaches its page', True)
+    p.click('footer a[href="#science"]')
+    p.wait_for_selector('#science:visible')
+    say('AT02 the footer reaches The Science', True)
 
     # Fictional choices
     seen = []
@@ -127,6 +140,8 @@ def suite(browser, url, label):
     s.visit('summary')
     say('My Story starts empty with a next step', p.is_visible('#summaryEmpty') and p.is_hidden('#summaryTools'))
     s.quiz('BCAAAAA')
+    say('REG a close blend asks a tie-breaker', f.locator('h1').inner_text().startswith('You get one free Saturday') and f.locator('.option').count() == 4)
+    s.settle()
     say('REG BCAAAAA gives The Cushion Builder', f.locator('h1').inner_text() == 'The Cushion Builder')
     s.visit('summary')
     shown = p.inner_text('#discoverySummary')
@@ -145,18 +160,21 @@ def suite(browser, url, label):
     say('REG browsing profiles keeps the original result', 'The Cushion Builder' in p.inner_text('#discoverySummary'))
     s.visit('profile')
     f.get_by_text('Pick up where I left off').click()
-    tied = f.locator('.lines button')
     names = set()
-    for i in range(tied.count()):
-        tied.nth(i).click()
+    tied = p.frames[1].evaluate("(() => { const x = extra.splice(0); const c = contenders(); extra.push(...x); return c })()")
+    for k in tied:
+        f.get_by_text('Clear quiz').click()
+        f.get_by_text('Find my profile').click()
+        s.quiz('BCAAAAA')
+        s.settle(k)
         name = f.locator('#reveal h2').inner_text()
         names.add(name)
         text = s.text()
-        say('REG blend updates the summary: ' + name, 'The Cushion Builder' in text and name + ' (Money + ' in text)
+        say('REG tie-breaker sets the blend: ' + name, 'The Cushion Builder' in text and name + ' (Money + ' in text)
         s.visit('profile')
-    say('REG tied blends are all offered', len(names) == tied.count() > 1, names)
+    say('REG each tied priority leads to its own blend', len(names) == len(tied) == 4, names)
     p.emulate_media(media='print')
-    style = p.frames[1].evaluate('''() => ['section h1', '.printbrand', '.printfoot', '.actions', '.tools'].map(q => { const c = getComputedStyle(document.querySelector(q)); return c.display === 'none' ? 'none' : c.color })''')
+    style = p.frames[1].evaluate('''() => ['section h1', '.printbrand', '.printfoot', '.ways', '#keep'].map(q => { const c = getComputedStyle(document.querySelector(q)); return c.display === 'none' ? 'none' : c.color })''')
     p.emulate_media(media='screen')
     say('AT11 printed profile is dark on light, branded and free of controls', style[0] == 'rgb(24, 60, 52)' and 'none' not in style[:3] and style[3:] == ['none', 'none'], style)
     f.get_by_text('Review choices').click()
@@ -165,17 +183,18 @@ def suite(browser, url, label):
     s.visit('profile')
     f.locator('.option').first.click()
     say('Same final answer returns the same blend', f.locator('#reveal h2').inner_text() == name)
+    s.unfold()
     f.get_by_text('Pass to a friend').click()
     f.get_by_text('Take my turn').click()
     for _ in range(7):
         f.locator('.option').first.click()
-    if f.locator('.option').count():
-        f.locator('.option').first.click()
+    s.settle()
     say('A friend’s turn does not replace my story', 'The Cushion Builder' in s.text())
     s.visit('profile')
     f.get_by_text('Compare our answers').click()
     f.get_by_text('Finish, back to player one').click()
     say('Player one’s result returns after comparing', f.locator('h1').inner_text() == 'The Cushion Builder' and f.locator('#reveal h2').inner_text() == name)
+    s.unfold()
     f.get_by_text('Use my priorities').click()
     say('AT07 priorities carry into the fictional choice', 'Money' in p.inner_text('#priorityStatus'), p.inner_text('#priorityStatus'))
     s.visit('profile')
@@ -292,10 +311,8 @@ def suite(browser, url, label):
         if not path:
             i, j, path = j, i, other
         s.quiz(path)
-        if f.locator('h1').inner_text() == 'Which feels most like you today?':
-            f.locator('.option', has_text=data[i]['quote']).click()
-        if f.locator('.lines button').count():
-            f.locator('.lines button', has_text=data[j]['quote']).click()
+        s.settle(i, j)
+        s.unfold()
         blend = next(k for k, x in enumerate(data) if k > 6 and sorted(x['picks']) == sorted(data[i]['picks'] + data[j]['picks']))
         ok = f.locator('h1').inner_text() == data[i]['name'] and f.locator('#reveal h2').inner_text() == data[blend]['name']
         name, card = s.save(f.get_by_text('Save card'))
@@ -355,6 +372,55 @@ def suite(browser, url, label):
     loaded = p.evaluate('embeddedObservations') == json.loads((ROOT / 'dashboard/observations.json').read_text())
     say('Research observations match the repository', same or loaded)
     say('No page errors in profiles and science', not s.errors, s.errors)
+    p.close()
+
+    # Opt-in return visit
+    s = Site(browser, url)
+    p, f = s.page, s.frame
+    s.quiz('BCAAAAA')
+    s.settle(0)
+    say('RET nothing is kept before the visitor asks', p.evaluate('localStorage.length') == 0)
+    f.get_by_text('Try this for a week').click()
+    say('RET one record is kept after the visitor asks', p.evaluate('Object.keys(localStorage)') == ['the-human-equation.week.v1'] and 'Kept in this browser' in f.locator('#keep').inner_text())
+    name, ics = s.save(f.get_by_text('Add a calendar reminder'))
+    rows = ics.decode().split('\r\n')
+    say('RET calendar reminder is well formed and leaves answers out', name.endswith('check-in.ics') and rows[0] == 'BEGIN:VCALENDAR' and rows[-2] == 'END:VCALENDAR' and all(len(r.encode()) <= 75 for r in rows) and 'paycheck' not in ics.decode(), rows)
+    p.reload()
+    p.wait_for_selector('html[data-ready]', state='attached')
+    s.visit('home')
+    say('RET home greets a returning visitor', 'You were The Cushion Builder' in p.inner_text('#welcomeBack') and p.locator('#welcomeBack button').count() == 3)
+    p.get_by_role('button', name='See my last result').click()
+    say('RET the kept result reopens', f.locator('h1').inner_text() == 'The Cushion Builder' and f.locator('#reveal h2').inner_text() == 'The Sunday Supper Club')
+    age = "d => { const k = 'the-human-equation.week.v1', r = JSON.parse(localStorage[k]); r.at -= d * 864e5; localStorage[k] = JSON.stringify(r) }"
+    p.evaluate(age, 7)
+    p.reload()
+    p.wait_for_selector('html[data-ready]', state='attached')
+    s.visit('home')
+    say('RET a week later it asks how it went', 'How did your week go?' in p.inner_text('#welcomeBack'))
+    p.get_by_role('button', name='I did part of it').click()
+    say('RET the check-in is acknowledged', 'part of it' in p.inner_text('#welcomeTitle') and p.evaluate('document.activeElement.id') == 'welcomeTitle')
+    p.get_by_role('button', name='Take the quiz again').click()
+    for _ in range(7):
+        f.locator('.option').first.click()
+    s.settle()
+    say('RET a new result is compared with the last one', 'you were The Cushion Builder with The Sunday Supper Club' in f.locator('.past').inner_text())
+    s.visit('home')
+    wide = []
+    for w in WIDTHS:
+        p.set_viewport_size({'width': w, 'height': 844})
+        if p.evaluate('document.documentElement.scrollWidth > innerWidth'):
+            wide.append(w)
+    say('RET no horizontal overflow with the banner', not wide, wide)
+    p.get_by_role('button', name='Forget this').click()
+    say('RET Forget removes the record and the banner', p.evaluate('localStorage.length') == 0 and p.is_hidden('#welcomeBack'))
+    for junk in ['{', 'null', '{"v":1}', '{"v":1,"at":1,"answers":[9,9,9,9,9,9,9],"extra":[],"lead":0,"card":0,"said":null}', '{"v":1,"at":9e99,"answers":[0,0,0,0,0,0,0],"extra":[],"lead":0,"card":0,"said":null}']:
+        p.evaluate("v => localStorage.setItem('the-human-equation.week.v1', v)", junk)
+        p.reload()
+        p.wait_for_selector('html[data-ready]', state='attached')
+        if p.locator('#welcomeBack').is_visible():
+            say('RET damaged record ignored', False, junk)
+    p.evaluate('localStorage.clear()')
+    say('RET no errors or requests on the return path', not s.errors and not s.requests, s.errors or s.requests[:3])
     p.close()
 
     # Large text

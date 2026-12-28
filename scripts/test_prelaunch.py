@@ -70,7 +70,9 @@ def check(browser, width):
     expect(options.nth(1).locator(".selected")).to_be_visible()
     for answer in "BCAAAAA":
         options.nth("ABC".index(answer)).press("Space")
+    frame.locator(".option").first.press("Space")  # one tie-breaker
     expect(frame.get_by_text("This profile is for reflection only", exact=False)).to_be_visible()
+    frame.locator(".ways > summary").press("Enter")
     frame.get_by_role("button", name="Copy as text").click()
     expect(frame.locator("#message")).to_contain_text("https://www.lifny.com/#profile")
 
