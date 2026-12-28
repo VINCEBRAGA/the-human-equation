@@ -212,7 +212,7 @@ function blend(i,r){
 }
 function choose(j){second=j;result(last);const r=document.querySelector('#reveal');r.focus({preventScroll:true});r.scrollIntoView({block:'center'})}
 async function shareText(){let x=heProfiles[cardID(last,second)],s='My Human Equation today: '+x.name+'. '+x.quote+' What would you make time for? https://www.lifny.com/#profile';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied. '+s}catch{m.textContent='Copy this to share it. '+s}}
-const waiting=()=>parent.document.documentElement.dataset.ready?'This card did not load. Save My Story before reloading the page.':'The card is still loading. Try again in a moment.'
+const waiting=()=>parent.document.documentElement.dataset.cards?'This card did not load. Save My Story before reloading the page.':'The card is still loading. Try again in a moment.'
 function keepCard(n){if(!parent.saveCard?.(n))document.querySelector('#notice').textContent=waiting()}
 
 function line(a,j){return questions[j].slice(1).find(o=>o[0]===a[j])[1]}

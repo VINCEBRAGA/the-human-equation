@@ -171,8 +171,7 @@ function route(event){
   const id=Number(v.slice(5))-1,hash=location.hash;
   v='profiles';
   const revealCard=()=>requestAnimationFrame(()=>{if(location.hash===hash)openCardShare(id)});
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',revealCard,{once:true});
-  else revealCard();
+  loadCards().then(revealCard);
  }
  if(match){
   v='science';$('researchSearch').value=match[1]
@@ -180,6 +179,8 @@ function route(event){
   requestAnimationFrame(()=>{if(location.hash==='#'+match[0]){$('researchSearch').focus();$('researchSearch').scrollIntoView({block:'center'})}})
  }
  if(!['home','profile','profiles','life','ai','science','summary'].includes(v))v='home';document.querySelectorAll('.view').forEach(e=>{e.hidden=e.id!==v;e.inert=e.hidden});document.querySelectorAll('#links a').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(v==='summary')showDiscovery();
+ if(v==='science')loadScience();
+ if(v==='profile'||v==='profiles')loadCards();
  if(v==='ai'){checkin.visit(myStory());if(myStory())weekly.suggest(myStory().picks)}
  fillArt();
  const first=$(v).querySelector('h1');
@@ -308,12 +309,52 @@ function restoreEvidence(){integrate(embeddedObservations);$('evidenceStatus').t
 $('loadEvidence').onclick=restoreEvidence;
 function showProfile(){let p=populationRows.find(x=>x.person_id===$('population').value);let root=$('populationProfile');root.replaceChildren();let t=document.createElement('table');t.style.width='100%';for(const [k,v] of Object.entries(p)){let r=t.insertRow(),h=document.createElement('th');h.scope='row';h.style.textAlign='left';h.textContent=k.replaceAll('_',' ');r.append(h);r.insertCell().textContent=/\.\d{4,}/.test(v)?String(Number(Number(v).toFixed(3))):v;}root.append(t)}
 
-// A failed late.js request must not leave already downloaded content unavailable.
+// Keep both builds on the same paths: the single-page builder replaces src
+// with inline code inside these inert templates. Failed files are handled by
+// the existing per-card and per-dataset fallbacks, independently of each other.
+function loadGroup(id,ordered){
+ const sources=$(id).content.querySelectorAll('script');
+ return Promise.all(Array.from(sources,source=>new Promise(resolve=>{
+  const script=document.createElement('script');
+  if(source.hasAttribute('src')){
+   script.async=!ordered;
+   script.onload=script.onerror=resolve;
+   script.src=source.getAttribute('src');
+  }else script.textContent=source.textContent;
+  document.head.append(script);
+  if(!script.src)resolve();
+ })));
+}
+let cardLoad,scienceLoad;
+function loadCards(){
+ // Card bundles reserve successive slots in one array. Fetch in parallel
+ // but execute in order, even when a previous bundle fails.
+ return cardLoad??=loadGroup('cardScripts',true).then(()=>{
+  fillArt();
+  $('profileFrame').contentWindow?.fillArt?.();
+  document.documentElement.dataset.cards='true';
+ });
+}
+function loadScience(){
+ return scienceLoad??=loadGroup('scienceScripts',false).then(()=>{
+  startScience();
+  document.documentElement.dataset.science='true';
+ });
+}
 function finishLoading(){
  if(document.documentElement.dataset.ready)return;
- fillArt();
- $('profileFrame').contentWindow?.fillArt?.();
- startScience();
+ const strip=$('profileStrip');
+ if(window.IntersectionObserver){
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){
+    observer.disconnect();
+    loadCards();
+   }
+  },{rootMargin:'160px 0px'});
+  observer.observe(strip);
+  strip.addEventListener('focusin',loadCards,{once:true});
+  strip.addEventListener('click',loadCards,{once:true});
+ }else loadCards();
  document.documentElement.dataset.ready='true';
 }
 document.addEventListener('DOMContentLoaded',finishLoading,{once:true});
@@ -502,7 +543,7 @@ $('finishDiscovery').onclick=()=>{location.hash='summary'};
 heProfiles.forEach((x,n)=>{
  const card=document.createElement('article');card.className='card pcard';
  card.innerHTML='<img width="1080" height="860" alt="" data-art="'+n+'"><small>'+x.picks.join(' + ')+'</small><h3>'+x.name+'</h3><p>'+x.quote+'</p><details><summary>More<span class="sr"> about '+x.name+'</span></summary><p>'+x.story+'</p><dl><dt>Worth noticing</dt><dd>'+x.notice+'</dd><dt>Try this week</dt><dd>'+x.step+'</dd><dt>You &amp; AI</dt><dd>'+x.ai+'</dd></dl></details>';
- const plan=button('Plan a week around this →',()=>startWeek(x.picks)),save=button('Save card ↓',()=>{const text=save.firstChild;if(!saveCard(n)){text.textContent=document.documentElement.dataset.ready?'Card did not load. Save My Story before reloading.':'Still loading, try again';setTimeout(()=>text.textContent='Save card ↓',2500)}});
+ const plan=button('Plan a week around this →',()=>startWeek(x.picks)),save=button('Save card ↓',()=>{const text=save.firstChild;if(!saveCard(n)){text.textContent=document.documentElement.dataset.cards?'Card did not load. Save My Story before reloading.':'Still loading, try again';setTimeout(()=>text.textContent='Save card ↓',2500)}});
  const share=button('Share image',()=>openCardShare(n));
  plan.className='primary';for(const b of [plan,save,share]){const more=document.createElement('span');more.className='sr';more.textContent=' ('+x.name+')';b.append(more)}
  const row=document.createElement('div');row.className='row';row.append(plan,save,share);if(navigator.maxTouchPoints>0)save.hidden=true;card.querySelector('details').append(row);
@@ -520,14 +561,14 @@ window.saveCard=saveCard;
 function openCardShare(n){
  const dialog=$('cardShare'),image=$('sharePreview'),native=$('openSheet'),save=$('saveImage'),status=$('shareStatus');
  if(dialog.open||!heProfiles[n])return;
- const art=window.artFiles[n],name=heProfiles[n].name;
+ const name=heProfiles[n].name;
  const zoom=$('viewCard'),hint=$('photosHint'),hold=$('holdHelp');
  const manual='Press and hold the picture for save options, or download the PNG and check Files or Downloads.';
  const origin=document.activeElement;
  const trigger=origin===$('profileFrame')?origin.contentDocument.activeElement:origin;
  $('cardName').textContent=name;
- image.hidden=!art;image.removeAttribute('src');image.alt=name+' illustrated card';
- save.removeAttribute('href');zoom.hidden=!art;hint.hidden=hold.hidden=true;
+ image.hidden=true;image.removeAttribute('src');image.alt=name+' illustrated card';
+ save.removeAttribute('href');zoom.hidden=true;hint.hidden=hold.hidden=true;
  function enlarge(value){
   dialog.classList.toggle('largeCard',value);
   hold.hidden=!value;
@@ -537,7 +578,7 @@ function openCardShare(n){
   dialog.scrollTop=0;
  }
  enlarge(false);
- native.hidden=true;native.disabled=false;save.hidden=!art;
+ native.hidden=true;native.disabled=false;save.hidden=true;
  status.textContent='';
  let active=true;
  function close(){
@@ -556,9 +597,15 @@ function openCardShare(n){
  function escape(e){if(e.key==='Escape'){e.preventDefault();close()}}
  $('closeShare').onclick=close;dialog.onclose=cleanup;
  window.addEventListener('hashchange',close);
- if(!art){
-  status.textContent=document.documentElement.dataset.ready?'This card did not load. Save My Story before reloading.':'The card is still loading. Close this menu and try again in a moment.';
- }else{
+ function showArt(){
+  if(!active||!dialog.open)return;
+  const art=window.artFiles[n];
+  if(!art){
+   status.textContent='This card did not load. Save My Story before reloading.';
+   return;
+  }
+  status.textContent='';
+  image.hidden=zoom.hidden=save.hidden=false;
   image.src='data:image/png;base64,'+art;
   // A user-activated link requests a file. Only the user can verify where it landed.
   save.download='the-human-equation-'+name.toLowerCase().replaceAll(' ','-')+'.png';
@@ -600,6 +647,11 @@ function openCardShare(n){
   document.addEventListener('keydown',escape);$('closeShare').focus();
  }
  dialog.scrollTop=0;
+ if(window.artFiles[n]||document.documentElement.dataset.cards)showArt();
+ else{
+  status.textContent='The card is still loading…';
+  loadCards().then(showArt);
+ }
 }
 window.openCardShare=openCardShare;
 render();renderAI();route();
