@@ -103,6 +103,9 @@ def check(browser, device, simulate_consent=False):
         page.locator('#usageDecline').press('Enter')
         check_closed()
         expect(page.locator('#alexChoice')).to_be_focused()
+        page.reload()
+        check_closed()
+        assert page.evaluate('calls.length') == 0
     else:
         expect(intro).to_be_hidden()
         menu.tap()
@@ -185,6 +188,22 @@ def check(browser, device, simulate_consent=False):
     page.evaluate("location.hash='summary'")
     expect(page.locator('#discoverySummary')).to_contain_text('I chose no increase for now')
     assert page.evaluate('calls.length') == (len(calls) if simulate_consent else 0)
+    if simulate_consent:
+        page.goto(URL)
+        check_closed()
+        assert page.evaluate('calls.length') == 0
+        open_settings()
+        page.locator('#usageAllow').press('Enter')
+        salt = page.evaluate('calls[0][1].payload.salt')
+        page.reload()
+        check_closed()
+        assert page.evaluate('calls.length') == 1
+        assert page.evaluate('calls[0][1].payload.salt') != salt
+        open_settings()
+        change.press('Enter')
+        page.reload()
+        check_closed()
+        assert page.evaluate('calls.length') == 0
     assert not errors, errors
     print('PASS touch, keyboard, mocked sharing, chart and privacy', device['viewport'], simulate_consent)
     page.close()

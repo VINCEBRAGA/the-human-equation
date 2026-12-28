@@ -1,5 +1,10 @@
 # Changelog
 
+## Remember analytics preferences · 28 December 2026
+
+- Remember Allow or No thanks in this browser until changed in Privacy settings or site data is cleared. Stop analytics saves a refusal.
+- Keep visit codes temporary and honor browser privacy signals. If storage is blocked, use the choice for the current page only.
+
 ## Menu privacy settings · 28 December 2026
 
 - Keep the landscape directly under navigation. Place the optional first choice after the opening image.
