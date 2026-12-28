@@ -5,7 +5,7 @@ const brand = (() => {
   const C = {forest: '#183C34', sage: '#8DAB98', ivory: '#F5F1E8', gold: '#C1A16D', charcoal: '#252C2A', white: '#FFFDF8', line: '#D5DDD2', muted: '#4A5F57', gain: '#E3EAE1', cost: '#EFE6D6'};
   const tagline = 'One life. A thousand possibilities.';
   const disclaimer = 'Explore, reflect and discover. Not a prediction of your future.';
-  const site = 'vincebraga.github.io/the-human-equation';
+  const site = 'www.lifny.com';
   const serif = 'Georgia, "Times New Roman", serif', sans = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
   const clean = sections => sections.map(s => ({...s, rows: s.rows.filter(r => r[1])})).filter(s => s.rows.length);
 

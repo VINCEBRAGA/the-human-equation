@@ -20,7 +20,7 @@ VERSIONS = {
     'assets/cards-3.js': 'v=16',
     'base.css': 'v=14',
     'brand.css': 'v=19',
-    'brand.js': 'v=14',
+    'brand.js': 'v=15',
     'choices.js': 'v=14',
     'data/observations.js': 'v=14',
     'data/people.js': 'v=14',
@@ -35,7 +35,7 @@ VERSIONS = {
     'profile-research.css': 'v=22',
     'profile-research.js': 'v=22',
     'profile.css': 'v=22',
-    'profile.js': 'v=24',
+    'profile.js': 'v=25',
     'profiles-data.js': 'v=22',
     'science-notes.js': 'v=1',
 }
