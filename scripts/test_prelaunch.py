@@ -15,7 +15,7 @@ def check(browser, width):
     page.goto((ROOT / "beta/index.html").as_uri())
     expect(page.locator(".landscape .wrap")).to_have_css("background-color", "rgb(24, 60, 52)")
     page.locator("#visitorFeedback summary").press("Enter")
-    for phrase in ("hosted on chatgpt.site", "the time and a random receipt number",
+    for phrase in ("hosted on chatgpt.site, outside this website", "the time and a random receipt number",
                    "first cleanup after 90 days", "technical logs and temporary backups"):
         expect(page.locator("#feedbackPrivacy")).to_contain_text(phrase)
     endpoint = page.locator("#visitorFeedback").get_attribute("data-inbox")
