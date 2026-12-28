@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const read = file => readFileSync(__dirname+'/../beta/'+file, 'utf8');
 const html = read('index.html');
 const id = '02456fda-012c-4d26-9626-be75878da9b7';
-const origin = 'https://vincebraga.github.io', root = '/the-human-equation/';
+const origin = 'https://www.lifny.com', root = '/';
 function fixture({storage,enabled=true,website=id, path=root, host=origin, privacy={}, fail=false, reply, missing,
                   search='?utm_source=linkedin&utm_campaign=he001&note=PRIVATE'}={}) {
   const nodes = {}, bus = new EventTarget(), sent = [], inbox = [];
@@ -81,6 +81,8 @@ test('rejected or missing acknowledgement is never reported as a received visit'
 });
 test('unconfigured, other sites, malformed ID, DNT and GPC are inert',()=>{
   for(const c of [{enabled:false},{website:''},{website:'bad'},{host:'https://example.org'},
+    {host:'https://vincebraga.github.io',path:'/the-human-equation/'},
+    {host:'https://lifny.com'},{host:'http://www.lifny.com'},{host:'https://www.lifny.com.example.org'},
     {missing:'crypto'},{missing:'AbortController'},{missing:'fetch'},
     {path:'/something-else/'},{privacy:{doNotTrack:'1'}},{privacy:{globalPrivacyControl:true}}]){
     const f=fixture(c);
@@ -136,7 +138,8 @@ test('Alex, repeated chart opens, saves and campaign privacy',()=>{
     assert.equal(options.redirect,'error');
     assert.equal(body.type,'event');
     assert.equal(body.payload.website,id);
-    assert.match(body.payload.url,/^\/the-human-equation\/(home|science|life|ai)\?utm_source=linkedin&utm_campaign=he001$/);
+    assert.equal(body.payload.hostname,'www.lifny.com');
+    assert.match(body.payload.url,/^\/(home|science|life|ai)\?utm_source=linkedin&utm_campaign=he001$/);
     assert.ok(Object.keys(body.payload).every(k=>['website','url','hostname','salt','name'].includes(k)));
     assert.doesNotMatch(options.body,/PRIVATE|card-27/);
   }

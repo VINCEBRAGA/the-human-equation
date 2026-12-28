@@ -10,8 +10,9 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 BETA = ROOT / 'beta'
-HOST = 'vincebraga.github.io'
-PATH = '/the-human-equation/'
+SHARE_URL = 'https://vincebraga.github.io/the-human-equation/'
+HOST = 'www.lifny.com'
+PATH = '/'
 URL = 'https://' + HOST + PATH
 
 
@@ -116,7 +117,7 @@ def check(browser, device, simulate_consent=False):
     for field in ('image', 'image:alt'):
         expected = page.locator(f'meta[property="og:{field}"]').get_attribute('content')
         assert expected and page.locator(f'meta[name="twitter:{field}"]').get_attribute('content') == expected
-    assert page.locator('meta[property="og:image"]').get_attribute('content') == URL+'assets/share-preview.png'
+    assert page.locator('meta[property="og:image"]').get_attribute('content') == SHARE_URL+'assets/share-preview.png'
     assert page.evaluate('calls.length') == 0
     if simulate_consent:
         open_settings()
@@ -136,7 +137,7 @@ def check(browser, device, simulate_consent=False):
     expect(frame.locator('h1')).to_have_text('The Cushion Builder')
     frame.get_by_role('button', name='Copy as text', exact=True).press('Enter')
     copied = page.locator('#profileFrame').element_handle().content_frame().evaluate('window.copied')
-    assert copied.endswith(URL+'#profile') and 'SECRET' not in copied and 'utm_' not in copied
+    assert copied.endswith(SHARE_URL+'#profile') and 'SECRET' not in copied and 'utm_' not in copied
     frame.get_by_role('button', name='Share card', exact=True).first.tap()
     expect(page.locator('#cardShare')).to_be_visible()
     expect(page.locator('#saveImage')).to_have_attribute('href', './cards/02.png')
@@ -174,7 +175,7 @@ def check(browser, device, simulate_consent=False):
             assert url == 'https://gateway.umami.is/api/send'
             assert event['payload']['website'] == '02456fda-012c-4d26-9626-be75878da9b7'
             assert set(event['payload']) <= {'website','hostname','name','url','salt'}
-            assert re.fullmatch(r'/the-human-equation/(profile|science)\?utm_source=linkedin&utm_campaign=he003',
+            assert re.fullmatch(r'/(profile|science)\?utm_source=linkedin&utm_campaign=he003',
                                 event['payload']['url'])
             assert 'SECRET' not in str(event) and 'Cushion' not in str(event)
         check_closed()
