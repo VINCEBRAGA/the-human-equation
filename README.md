@@ -13,7 +13,7 @@ An exploratory computational research and data-visualization project using **1,0
 
 ## Explore
 
-- [Open the interactive lab](https://vincebraga.github.io/the-human-equation/)
+- [Open the interactive lab](https://www.lifny.com/)
 - [Model definitions and assumptions](MODEL.md)
 - [Assumptions register](ASSUMPTIONS.md) — documented model inputs, rationale gaps and sensitivity coverage.
 - [Conceptual framework: AI and human value](CONCEPTUAL-FRAMEWORK.md) — five engagement strategies, seven life dimensions and potential value creation and erosion.
