@@ -113,6 +113,9 @@ def check(browser, device, simulate_consent=False):
         menu.tap()
     page.locator('.landscape .also').tap()
     expect(page.locator('#profile')).to_be_visible()
+    for field in ('image', 'image:alt'):
+        expected = page.locator(f'meta[property="og:{field}"]').get_attribute('content')
+        assert expected and page.locator(f'meta[name="twitter:{field}"]').get_attribute('content') == expected
     assert page.locator('meta[property="og:image"]').get_attribute('content') == URL+'assets/share-preview.png'
     assert page.evaluate('calls.length') == 0
     if simulate_consent:
