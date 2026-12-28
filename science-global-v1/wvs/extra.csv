@@ -1,0 +1,17 @@
+check,value
+"Iraq: same answer to life satisfaction and finances, %",88.167
+"Typical country: same answer, %",32.455
+"Second highest country: same answer, %",52.369
+"model priorities (health .42, freedom .293, money .34): typical share of own-weights accuracy kept",0.898
+"model priorities (health .42, freedom .293, money .34): countries keeping 90%, %",47.692
+health only: typical share of own-weights accuracy kept,0.236
+"health only: countries keeping 90%, %",0.000
+freedom only: typical share of own-weights accuracy kept,0.527
+"freedom only: countries keeping 90%, %",0.000
+finances only: typical share of own-weights accuracy kept,0.763
+"finances only: countries keeping 90%, %",0.000
+"Without Iraq, shared weights: countries keeping 90%, %",96.923
+"Without Iraq, typical accuracy (squared correlation)",0.379
+"Shared weight, health, % of total",15.981
+"Shared weight, freedom, % of total",33.993
+"Shared weight, finances, % of total",50.026

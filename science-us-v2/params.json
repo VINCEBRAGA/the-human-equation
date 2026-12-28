@@ -1,0 +1,21 @@
+{
+  "savings_scale": 0.441,
+  "history_efficiency": 0.107,
+  "work_time_kept": 0.1,
+  "work_time_kept_range": [
+    0.0,
+    0.5
+  ],
+  "monthly_fee_usd": 20.0,
+  "monthly_fee_range": [
+    0.0,
+    60.0
+  ],
+  "connection_health": 0.184,
+  "connection_health_range": [
+    0.0,
+    0.293
+  ],
+  "health_gap_target_sd": 0.2235,
+  "work_saving_target": 0.054
+}

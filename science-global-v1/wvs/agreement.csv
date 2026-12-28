@@ -1,0 +1,5 @@
+check,wvs,flourishing,countries,passes
+"Country averages, health (rank correlation)",0.4135,,16,False
+Link: life_satisfaction and health,0.2962,0.4008,66,True
+Link: life_satisfaction and finances,0.5421,0.3347,66,False
+Link: health and finances,0.2700,0.2424,66,True

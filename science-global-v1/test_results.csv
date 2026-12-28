@@ -1,0 +1,11 @@
+dimension,model,countries,baseline_error,model_error,error_cut_pct,wins_pct,passes
+health,B,22,0.5976,0.4483,24.9858,68.1818,True
+health,C,22,0.5976,0.4095,31.4658,68.1818,True
+money,B,22,0.9086,0.7502,17.4335,68.1818,False
+money,C,22,0.9086,0.7865,13.4332,68.1818,False
+meaning,B,22,0.5500,0.4706,14.4344,72.7273,False
+meaning,C,22,0.5500,0.4695,14.6424,72.7273,False
+connection,B,22,0.4557,0.3822,16.1275,68.1818,False
+connection,C,22,0.4557,0.4285,5.9613,68.1818,False
+contribution,B,22,0.1011,0.1031,-1.9565,63.6364,False
+contribution,C,22,0.1011,0.1093,-8.1005,59.0909,False

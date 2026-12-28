@@ -1,0 +1,28 @@
+dimension,aspect,coefficient,standard_error,set
+meaning,your sense of purpose,0.25,0.017,close
+meaning,your sense that your life is meaningful and has value,0.32,0.017,close
+meaning,the extent to which you feel the things you do in your life are worthwhile,0.28,0.016,close
+meaning,you feeling that your life has direction,0.22,0.017,broad
+meaning,you feeling that you are part of something bigger than yourself,0.20,0.016,broad
+money,your financial security,0.34,0.017,close
+money,your material standard of living,0.11,0.016,broad
+wellbeing,your health,0.42,0.017,close
+wellbeing,your mental health and emotional stability,0.34,0.016,broad
+wellbeing,your physical comfort,0.23,0.015,broad
+wellbeing,the quality of your sleep,0.19,0.016,broad
+connection,you having people you can turn to in time of need,0.28,0.016,close
+connection,"your sense of community, belonging, and connection with other people",0.16,0.017,close
+connection,the quality of your family relationships,0.37,0.017,close
+connection,you not being lonely,0.15,0.016,close
+connection,how much love there is in your life,0.27,0.016,broad
+growth,"your knowledge, skills, and access to information",0.22,0.016,close
+growth,your personal growth,0.19,0.016,close
+growth,your sense that you are competent and capable in the activities that matter to you,0.23,0.017,close
+growth,your success at accomplishing your goals,0.23,0.017,broad
+growth,your ability to fulfill your potential,0.25,0.016,broad
+freedom,you having many options and possibilities in your life and the freedom to choose among them,0.32,0.017,close
+freedom,your sense of control over your life,0.27,0.017,close
+freedom,your feeling of independence and self-sufficiency,0.29,0.016,close
+freedom,your ability to shape and influence the things around you,0.23,0.016,broad
+contribution,"your sense that you are making a difference, actively contributing to the well-being of other people",0.29,0.017,close
+contribution,you having a role to play in society,0.10,0.016,close

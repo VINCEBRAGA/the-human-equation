@@ -1,0 +1,6 @@
+,health,money,meaning,connection,contribution
+health,1.000,0.242,0.424,0.345,0.319
+money,0.242,1.000,0.274,0.246,0.152
+meaning,0.424,0.274,1.000,0.556,0.476
+connection,0.345,0.246,0.556,1.000,0.386
+contribution,0.319,0.152,0.476,0.386,1.000
