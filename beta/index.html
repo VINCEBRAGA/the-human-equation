@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%23183C34'/%3E%3Cg fill='none' stroke='%23C1A16D' stroke-width='2.4'%3E%3Ccircle cx='22' cy='13' r='4' fill='%23C1A16D'/%3E%3Cpath d='M4 21Q20 19 28 41M42 20Q30 19 22 29'/%3E%3C/g%3E%3C/svg%3E">
 <script>window.artFiles=[];</script>
 <link rel="stylesheet" href="base.css?v=14">
-<link rel="stylesheet" href="discovery.css?v=17">
+<link rel="stylesheet" href="discovery.css?v=19">
 <link rel="stylesheet" href="brand.css?v=19">
 <link rel="stylesheet" href="profile-research.css?v=22">
 <link rel="stylesheet" href="life-chart.css?v=21">
@@ -25,22 +25,16 @@
 <path d="M2 20Q20 19 28 41M3 25Q15 24 22 42M6 33Q12 32 15 41M42 20Q30 19 22 29M41 26Q32 26 25 34M39 32Q31 33 28 40"/></svg>The Human Equation</a>
 <button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false">Menu ☰</button>
 <div id="links"><a href="#home">Discover</a><a href="#life">Explore Possibilities</a><a href="#profile">My Profile</a><a href="#ai">AI &amp; Me</a><a href="#science">The Science</a>
-<a href="#summary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3Q6 2 10 4Q14 2 18 3V17Q14 16 10 18Q6 16 2 17ZM10 4V18"/></svg>My Story</a></div>
+<a href="#summary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3Q6 2 10 4Q14 2 18 3V17Q14 16 10 18Q6 16 2 17ZM10 4V18"/></svg>My Story</a>
+<button type="button" id="usageSummary" title="Privacy settings" aria-haspopup="dialog" aria-controls="usageSettings" aria-label="Privacy settings" hidden><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="7.5" width="12" height="9" rx="2"/><path d="M4.5 7.5V5a3.5 3.5 0 1 1 7 0v2.5M8 11v2"/></svg><span>Privacy settings</span></button></div>
 </nav></header>
-<aside id="usageChoice" aria-label="Optional analytics" hidden>
-  <div id="usageOptions">
-    <strong>Help improve The Human Equation?</strong>
-    <span>Allow Umami to count visits and actions until you reload or leave. Your answers, results, notes and messages stay out of analytics.</span>
-    <details><summary>What gets counted?</summary>
-      <p>Umami receives sections visited, a broad source or LinkedIn post code, quiz progress, experiment numbers, trade-off views, save requests and feedback delivery status. A random code groups actions during this visit. Umami also uses your IP and browser to group activity and estimate location. Security logs may include your IP. You can stop future counts at any time. Stopping does not erase earlier counts.</p>
-      <p>You can use everything with analytics off. To opt out, choose Stop analytics at the top of this page. <a href="https://umami.is/privacy" target="_blank" rel="noreferrer">Umami privacy policy (new tab)</a></p>
-    </details>
-    <button type="button" id="usageDecline">No thanks</button>
-    <button type="button" id="usageAllow">Allow analytics</button>
+<dialog id="usageSettings" aria-labelledby="usageTitle">
+  <div class="usageTitleBar">
+    <h2 id="usageTitle">Privacy settings</h2>
+    <button type="button" id="usageClose" aria-label="Close privacy settings" autofocus>×</button>
   </div>
-  <button type="button" id="usageChange" hidden>Analytics off · Change</button>
-  <span id="usageStatus" role="status"></span>
-</aside>
+</dialog>
+<span id="usageAnnouncement" class="sr" role="status" aria-atomic="true"></span>
 <main id="main" tabindex="-1">
 <section id="home" class="view">
 <div class="landscape">
@@ -52,6 +46,27 @@
 <a href="#profile" class="also">Or find your profile in seven choices</a>
 </div></div>
 <div class="wrap">
+<aside id="usageIntro" aria-label="Optional analytics" hidden>
+<div class="usagePanel" id="usageChoice" hidden>
+      <div class="usageRow">
+        <b>Analytics · <span id="usageState">Off</span></b>
+        <button type="button" id="usageChange" hidden>Stop analytics</button>
+      </div>
+      <p>With your permission, Umami counts visits and actions until you reload or leave. You can explore everything with analytics off.</p>
+      <p>Your answers, results, notes and messages stay out of analytics.</p>
+      <details id="usageInfo">
+        <summary>What gets counted?</summary>
+        <p>Umami receives the sections you visit, a broad referral source or LinkedIn post code, quiz progress, experiment numbers, trade-off views, save requests and feedback delivery status.</p>
+        <p>A random code groups actions during this visit. Umami uses your IP address and browser information to group activity and estimate location. Security logs may include your IP address.</p>
+        <p>To stop future counts, choose Privacy settings in the navigation menu and select Stop analytics. Earlier counts remain. <a href="https://umami.is/privacy" target="_blank" rel="noreferrer">Umami privacy policy (new tab)</a></p>
+        <span id="usageStatus" role="status"></span>
+      </details>
+      <div id="usageOptions">
+        <button type="button" id="usageDecline">No thanks</button>
+        <button type="button" id="usageAllow">Allow analytics</button>
+      </div>
+    </div>
+</aside>
 <div class="opening">
 <div class="kicker">Every choice changes the equation</div>
 <h2 id="alexChoice" tabindex="-1">Alex has five free hours. <em>How would you spend them?</em></h2>
@@ -175,7 +190,9 @@
   </div>
   <p id="feedbackBackup"><a target="_blank" rel="noopener noreferrer" href="https://the-human-equation-feedback.avidpuffin513.chatgpt.site/">Open the private feedback form in a new tab</a></p>
 </div>
-</details><strong>One life. A thousand possibilities.</strong><p>Explore, reflect and discover. Not a prediction of your future.</p><p>Public beta 11 · Fictional lives · <a href="https://github.com/VINCEBRAGA/the-human-equation/blob/main/SCIENTIFIC-LIMITATIONS.md" target="_blank" rel="noopener noreferrer">Scientific limitations (new tab)</a></p></footer>
+</details><strong>One life. A thousand possibilities.</strong><p>Explore, reflect and discover. Not a prediction of your future.</p><p>Public beta 11 · Fictional lives · <a href="https://github.com/VINCEBRAGA/the-human-equation/blob/main/SCIENTIFIC-LIMITATIONS.md" target="_blank" rel="noopener noreferrer">Scientific limitations (new tab)</a></p>
+
+</footer>
 <dialog id="storySave" aria-labelledby="storySaveTitle" aria-describedby="storyPrivacy storySaveHint">
   <div class="storyHead">
     <h2 id="storySaveTitle">Save my story</h2>
@@ -248,4 +265,4 @@
 <script defer src="data/people.js?v=14"></script>
 <script defer src="data/population.js?v=14"></script>
 <script defer src="late.js?v=14"></script>
-<script defer src="engagement.js?v=2"></script></body></html>
+<script defer src="engagement.js?v=4"></script></body></html>
