@@ -1,24 +1,123 @@
-/* Life chart, below the profile quiz. Uses the brand palette. */
-#lifeChart {max-width:900px;margin:32px auto 48px;padding:clamp(20px,4vw,40px);background:#FFFDF8;border:1px solid #D5DDD2;border-radius:18px;scroll-margin-top:12px}
-#lifeChart h2 {font:normal clamp(29px,5vw,42px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:0 0 12px}
-#lifeChart h3 {font:normal clamp(23px,4vw,30px)/1.25 Georgia,serif;margin:12px 0}
-#lifeChart :is(h2,h3,button,summary,input):focus-visible {outline:3px solid #785929;outline-offset:3px}
-#lifeChart button {min-height:44px;white-space:normal}
-#lifeChart fieldset {min-inline-size:0}
-#lifeChart fieldset {border:0;padding:0;margin:20px 0;background:none}
-#lifeChart legend {padding:0 0 8px;color:#252C2A}
-#lifeChartError {color:#8A2C1B;font-weight:600;min-height:1.6em;margin:0}
-#lifeChart svg {display:block;width:100%;max-width:560px;margin:auto}
-#lifeChart .web {fill:none;stroke:#C7D4CA}
-#lifeChart text {fill:#183C34;stroke:none;font:600 14px system-ui,sans-serif}
-@media(max-width:600px) {#lifeChart text {font-size:20.5px}}
-#lifeChart .today {fill:#183C34;fill-opacity:.2;stroke:#183C34;stroke-width:2.5}
-#lifeChart .saved {fill:#C1A16D;fill-opacity:.35;stroke:#8F6F39;stroke-width:2.5}
-#lifeChart .goal {fill:none;stroke:#A3422C;stroke-width:2.5;stroke-dasharray:7 5}
-.chartKey {display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;max-width:none}
-.chartKey span::before {content:"";display:inline-block;width:24px;margin-right:8px;vertical-align:middle;border-top:3px solid #183C34}
-.chartKey .k2::before {border-color:#8F6F39}
-.chartKey .k3::before {border-top-style:dashed;border-color:#A3422C}
-#lifeChartHours {width:100%;height:44px;accent-color:#183C34}
-#lifeChart details {margin-top:14px}
-#lifeChart summary {min-height:44px;padding:10px 0;cursor:pointer}
+#lifeChart{--pine:#183c34;--muted:#465f55;--rule:#c9d3ca;--paper:#fffdf8;max-width:1020px;margin:2rem auto;padding:clamp(1rem,3vw,2.6rem);background:var(--paper);border:1px solid var(--rule);border-radius:1.25rem;color:#252c2a;line-height:1.5;overflow-wrap:anywhere;scroll-margin-top:2rem}
+#lifeChart *{box-sizing:border-box}
+#lifeChart [hidden]{display:none!important}
+#lifeChart :is(h1,h2,h3,h4){font:normal clamp(1.6rem,3.1vw,2.25rem)/1.17 Georgia,serif;letter-spacing:-.025em;color:var(--pine);margin:0 0 .9rem}
+#lifeChart #lifeChartTitle{font-size:clamp(1.95rem,4vw,3.25rem);max-width:26ch;text-wrap:balance}
+#lifeChart h4{font-size:1.55rem;margin-top:1.4rem}
+#lifeChart p{margin:.65rem 0 1.2rem;max-width:64ch;color:inherit}
+#lifeChart .lclabel,#lifeChart .eyebrow{display:block;text-transform:uppercase;letter-spacing:.13em;font:700 .78rem/1.6 system-ui,sans-serif;color:var(--muted);margin-bottom:.8rem}
+#lifeChart :is(button,summary,label,input){font:inherit;cursor:pointer}
+#lifeChart button,#lifeChart .lcchoices label{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;border:1.5px solid #587265;border-radius:.8rem;min-height:48px;max-width:100%;padding:.72rem 1rem;font-weight:600;line-height:1.35;background:var(--paper);color:var(--pine);margin:0;box-shadow:none;white-space:normal}
+#lifeChart .lcprimary{background:var(--pine);color:#fffdf8;border-color:var(--pine)}
+#lifeChart button:hover,#lifeChart .lcchoices label:hover{box-shadow:inset 0 0 0 2px #8dab98}
+#lifeChart :focus-visible,#lifeChart label:has(input[type=radio]:focus-visible){outline:3px solid #91432c;outline-offset:4px}
+#lifeChart :is(h1,h2,h3,h4):focus{outline:none;text-decoration:underline;text-decoration-color:#8dab98;text-underline-offset:.16em;text-decoration-thickness:2px}
+#lifeChart .lcchoices label:has(:checked){background:#e0ebe0;box-shadow:inset 0 0 0 1px var(--pine);border-color:var(--pine)}
+#lifeChart input[type=radio]{appearance:auto;display:block;width:1.1rem;height:1.1rem;min-height:0;flex:none;margin:0;accent-color:var(--pine);outline:none}
+#lifeChart fieldset{background:none;border:none;padding:0;margin:1.3rem 0;min-width:0}
+#lifeChart legend{float:none;display:block;font:650 1rem/1.5 system-ui,sans-serif;padding:0 0 .65rem;max-width:100%;color:var(--pine)}
+#lifeChart .lcchoices,#lifeChart .lcactions,#lifeChart .lckey{display:flex;gap:.75rem;flex-wrap:wrap}
+#lifeChart .lcactions{border-top:1px solid var(--rule);padding-top:1.2rem;margin-top:1.3rem}
+#lifeChart .lcsteps{display:flex;gap:6px;margin:1.5rem 0}
+#lifeChart .lcsteps i{flex:1;height:5px;border-radius:4px;background:#dfe6e0}
+#lifeChart .lcsteps .lcfilled{background:var(--pine)}
+#lifeChart #lifeChartError{font-weight:650;color:#8a2c1b}
+#lifeChart .lcresult{display:grid;grid-template-columns:1.15fr 1fr;gap:1.6rem;align-items:start}
+#lifeChart .lcresult>*{min-width:0}
+#lifeChart .lcpanel{background:#edf1e9;padding:clamp(1rem,2vw,1.5rem);border-radius:1rem}
+#lifeChart .lcpanel h4:first-child{margin-top:0}
+#lifeChart .lcpanel label{display:block;padding:0}
+#lifeChart .lcpanel .lcchoices label{display:flex;padding:.65rem .85rem}
+#lifeChart .lcnote,#lifeChart #lifeChartWords{padding:.75rem 1rem;background:#f5eddc;border-left:3px solid #8b6933}
+#lifeChart #lifeChartWords{background:#fffdf8;border-color:#4a695b}
+#lifeChart .lcfine,#lifeChart .lcends{font-size:.92rem;color:var(--muted)}
+#lifeChart .lcends{display:flex;justify-content:space-between;margin-top:-.5rem}
+#lifeChartHours{display:block;width:100%;height:44px;margin:0;accent-color:var(--pine)}
+#lifeChart textarea,#lifeChart input[type=text]{width:100%;border:1px solid var(--muted);border-radius:.5rem;font:inherit;color:#252c2a;background:#fffdf8;padding:.65rem;margin:.5rem 0;cursor:text}
+#lifeChart .lckey{justify-content:center;font-weight:650;color:var(--pine);gap:.45rem 1rem}
+#lifeChart .lckey span:nth-child(2){color:#963921}
+#lifeChart .lckey span:nth-child(3){color:#76531b}
+#lifeChart .lckey+p{text-align:center}
+#lifeChartPicture{container-type:inline-size}
+#lifeChartPicture svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+#lifeChartPicture .lcweb{stroke:#93aa9e;fill:none;stroke-width:1.35}
+#lifeChartPicture text{font:600 16px system-ui,sans-serif;fill:#183c34;stroke:none}
+@container (max-width:380px){#lifeChartPicture text{font-size:20px}}
+@container (max-width:300px){#lifeChartPicture text{font-size:23px}}
+#lifeChartPicture .lctoday{fill:#8dab98;fill-opacity:.32;stroke:#183c34;stroke-width:3}
+#lifeChartPicture .lcgoal{stroke:#a3422c;stroke-dasharray:8 6;stroke-width:3;fill:none}
+#lifeChartPicture .lcsaved{stroke:#795413;stroke-width:3;stroke-dasharray:2 5;fill:none}
+#lifeChartPicture .lcdots{fill:#183c34}
+#lifeChartPicture .lcmarks{fill:#fffdf8;stroke:#795413;stroke-width:2.6}
+#lifeChart details{border-block:1px solid var(--rule);margin-top:1.4rem;padding:.2rem 0}
+#lifeChart summary{color:var(--pine);min-height:48px;padding:.8rem 0;font-weight:650}
+#lifeChartScores{margin:0;padding:0;list-style:none}
+#lifeChartScores li{display:grid;grid-template-columns:9rem 1fr;gap:.4rem;padding:.85rem 0;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}
+#lifeChartScores strong{color:var(--pine)}
+@media(max-width:850px){#lifeChart .lcresult{grid-template-columns:1fr;gap:.5rem}}
+@media(max-width:620px){
+ #lifeChartScores li{grid-template-columns:1fr;gap:.2rem}
+ #lifeChart .lcchoices label{flex:1 1 100%;justify-content:flex-start}
+ #lifeChart .lcactions button{flex:auto}
+}
+@media(forced-colors:active){
+ #lifeChartPicture :is(.lcweb,.lcgoal,.lcsaved,.lcmarks,.lctoday){stroke:CanvasText;fill:none}
+ #lifeChartPicture text,#lifeChartPicture .lcdots{fill:CanvasText}
+ #lifeChart label:has(input:focus-visible){outline-color:Highlight}
+}
+
+#lcShortcut{width:100%;margin:0 0 .75rem;min-height:46px;padding:.6rem 1rem;background:#e4eee5;border:1px solid #526f63;border-radius:.8rem;color:#183c34;font-weight:650;white-space:normal}
+#lcShortcut:focus-visible{outline:3px solid #91432c;outline-offset:3px}
+#lifeChart.lcactive{scroll-margin-top:6px}
+#lifeChart.lcactive>.eyebrow,#lifeChart.lcactive>.lead{display:none}
+#lifeChart.lcactive #lifeChartTitle{font:700 .8rem/1.4 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#465f55;margin:0 0 .6rem}
+#lifeChart .lcsteps{margin:.35rem 0 .7rem}
+#lifeChart .lclabel{margin:0 0 .3rem}
+#lifeChart #lifeChartStep:focus{text-decoration:none}
+#lifeChart #lifeChartStep:focus-visible{outline:2px solid #795413;outline-offset:3px}
+#lifeChart #lifeChartError:empty{display:none}
+#lifeChart .lcresult p{margin:.45rem 0 .7rem}
+#lifeChart .lcresult h3{margin:0 0 .45rem}
+#lifeChart .lcpanel h4{margin:0 0 .45rem;font-size:1.35rem}
+#lifeChart .lcpanel label[for=lifeChartHours]{display:flex;flex-wrap:wrap;gap:.2rem;color:var(--pine)}
+#lifeChart .lcends+p{margin:.2rem 0}
+#lifeChart .lckey{font-size:.94rem;gap:.35rem .8rem}
+#lifeChart .lckey+p{margin:.3rem 0;font-size:.85rem}
+#lifeChart .lcresult .lcpanel{padding:1rem}
+#lifeChart .lcchoices label span{min-width:0}
+#lifeChart fieldset{margin:1rem 0}
+#lifeChart .lcactions{margin-top:.95rem;padding-top:.85rem}
+#lifeChart #lifeChartScores li{font-size:1rem}
+@media(max-width:620px){
+ #lifeChart.lcactive{padding:.95rem}
+ #lifeChart #lifeChartStep{font-size:1.4rem}
+ #lifeChart .lcchoices,#lifeChart .lcactions{gap:.48rem}
+ #lifeChart .lcsteps~fieldset .lcchoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lifeChart .lcsteps~fieldset:nth-of-type(2) .lcchoices label:first-child{grid-column:1/-1}
+ #lifeChart .lcsteps~fieldset .lcchoices label{padding:.5rem .38rem;gap:.35rem;font-size:.95rem;min-height:46px}
+ #lifeChart .lcsteps~fieldset legend{padding-bottom:.45rem}
+ #lifeChart .lcsteps~.lcactions button{min-height:46px;padding:.5rem .65rem}
+ #lifeChart .lcsteps~fieldset{margin:.85rem 0}
+ #lifeChart .lcpanel .lcchoices label{flex:1 1 7.5rem}
+ #lifeChart .lcpanel .lcchoices label:first-child{flex-basis:100%}
+ #lifeChart #lifeChartPicture svg{max-width:342px}
+ #lifeChart #lifeChartPicture text{font-size:20px}
+}
+@media(max-width:362px){
+ #lifeChart .lcsteps~fieldset .lcchoices label{font-size:.9rem}
+ #lifeChart #lifeChartPicture text{font-size:22.5px}
+ #lifeChart .lcsteps~fieldset{margin:.7rem 0}
+}
+
+#lifeChart .lcpanel>p:first-child{margin-top:0}
+#lifeChart .lcpanel label[for="lifeChartHours"]{display:block}
+#lifeChart .lcpanel #lifeChartOut{font-variant-numeric:tabular-nums}
+@media(max-width:365px){
+ #lifeChart.lcactive{padding:.75rem}
+ #lifeChart .lcresult .lcpanel{padding:.7rem}
+ #lifeChart .lcresult h3{font-size:1.25rem}
+ #lifeChart .lcresult p{margin:.3rem 0}
+ #lifeChart .lcresult .lcpanel>p:first-child{font-size:.93rem}
+ #lifeChart .lcresult .lckey{font-size:.88rem}
+ #lifeChart .lcresult #lifeChartPicture svg{max-width:245px}
+}

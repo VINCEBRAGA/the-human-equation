@@ -94,7 +94,8 @@ def check(browser, device, simulate_consent=False):
     for _ in range(7):
         expect(page.locator('#lifeChartStep')).to_be_focused()
         page.locator('[data-set=now]').first.press('Space')
-        page.locator('[data-set=want]').first.press('Enter')
+        page.locator('[data-set=want]').first.press('Space')
+        expect(page.locator('[data-set=want]').first).to_be_checked()
         page.locator('#lifeChartNext').press('Enter')
     expect(page.locator('#lifeChartStep')).to_have_text('You chose no increase for now')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
