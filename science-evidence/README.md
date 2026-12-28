@@ -2,7 +2,7 @@
 
 `evidence.sqlite` links each of the 52 experiments to its equation, assumptions, published evidence, stored results, math checks and public claim. It shows how the models work and how well each part is supported. **It does not validate them.** The people are fictional, and no outcome has been tested on real people.
 
-Existing data, models and results are unchanged. Prepared by Claude, which also wrote models v2 and v3. Independent review: pending.
+This revision corrects two subscription scenarios and clarifies the scoring rules. The original 52 experiment records are preserved. Independent review is pending.
 
 ## Look inside
 Open the file in any SQLite viewer, or run:
@@ -75,15 +75,17 @@ The models turn time saved at work into time for learning, people and rest. US t
 | All saved work time becomes personal time | -0.14 | +0.27 |
 | Half goes back to work | -0.35 | +0.00 |
 | All goes back to work | -0.55 | -0.30 |
-| US only: flat $20 monthly fee | | +0.39 |
-| US only: flat fee, and all goes back to work | | -0.19 |
+| US only: flat $20 monthly fee | | +0.30 |
+| US only: flat fee, and all goes back to work | | -0.28 |
 | Four times the normal fee (48.5% ahead) | -0.38 | |
+
+In both subscription scenarios, a person pays $20 once per month with any AI choice, including a subsequent outage, and zero otherwise. The choice rule still assigns $5 per activity when comparing modes and checking cash. This isolates billing and leaves joint subscription optimization untested. The US scenarios use one seed (2034). The earlier per-activity billing gave Adaptive +0.3946 and AI-Enabled +0.1248. The corrected figures are +0.2998 and −0.0229.
 
 These scenarios do not count any benefit of the extra work, such as higher pay or better output. The Danish study found no effect on earnings.
 
 ## How evidence was handled
 - Evidence that contradicts the model is recorded alongside evidence that supports it.
-- `verdict` separates support for the *shape* of an equation from support for its *value*. No value has direct support except the v2 time saving.
+- `verdict` separates support for the *shape* of an equation from support for its *value*. The v2 time target uses a survey benchmark. Its denominator and the effect of outages differ from the survey measure.
 - `read_level` says what was read. **Most entries rest on abstracts or summaries, not full papers**, and some are working papers or preprints. A reviewer should confirm each one.
 - `search_done = no` means no one has looked yet, not that no evidence exists.
 - The search was targeted, not a systematic review.

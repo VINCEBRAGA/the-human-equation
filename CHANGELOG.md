@@ -1,5 +1,36 @@
 # Changelog
 
+## Remember analytics preferences · 28 December 2026
+
+- Remember Allow or No thanks in this browser until changed in Privacy settings or site data is cleared. Stop analytics saves a refusal.
+- Keep visit codes temporary and honor browser privacy signals. If storage is blocked, use the choice for the current page only.
+
+## Menu privacy settings · 28 December 2026
+
+- Keep the landscape directly under navigation. Place the optional first choice after the opening image.
+- Remove the invitation after either choice. Use Menu → Privacy settings on mobile or the lock in desktop navigation to change it. A delivery receipt stays inside What gets counted?
+- Preserve opt-in, privacy signals, withdrawal and the existing reset on page exit or reload. Opening the menu sends nothing.
+
+## Optional Umami analytics · 28 December 2026
+
+- Connect the educational beta to Umami Cloud only after the visitor chooses Allow analytics. Leaving, reloading or choosing Stop analytics ends permission.
+- Show whether Umami acknowledged the first page view. Keep quiz answers, results, notes, messages and shared links out of analytics.
+- Test the deployed configuration with intercepted requests, including Global Privacy Control and withdrawal. Commercial and scientific approval remain on HOLD.
+
+## Educational beta · 28 December 2026
+
+- Describe the seven no-increase choices without inferring happiness. Hide time controls when there is no gap.
+- Explain where feedback goes, what the owner receives and when the active database is cleared of older messages.
+- Include a return address on 28 illustrated cards, a fixed quiz link in copied text and a three-card social preview.
+- Add optional, off-by-default engagement controls. No analytics destination is configured in this build.
+- Exercise mobile layouts, keyboard controls, simulated sharing, consent and privacy in the browser checks. Scientific and commercial decisions remain on HOLD.
+
+## Spider chart (beta)
+
+- Add a spider chart below the profile quiz. It compares today, a goal and a what-if for hours saved by AI across the seven dimensions.
+- Include a completed chart in My Story. Answers stay in the tab.
+- Scoring values are illustrative and untested, and the page says so. Research data, models and results are unchanged.
+
 ## Prototype 11 (beta, unreleased)
 
 - Bring the Prototype 11 discovery flow, My Story and optional weekly check-in into the modular beta, with the approved palette, copy and saved images.

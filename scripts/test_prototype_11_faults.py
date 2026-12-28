@@ -5,12 +5,40 @@ The synthetic HTTPS origin is intercepted locally. No server or external files a
 """
 import base64
 import json
+import os
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
 BETA = Path(__file__).resolve().parents[1] / 'beta'
+VERSIONS = {
+    'app.js': 'v=14',
+    'assets/cards-0.js': 'v=16',
+    'assets/cards-1.js': 'v=16',
+    'assets/cards-2.js': 'v=16',
+    'assets/cards-3.js': 'v=16',
+    'base.css': 'v=14',
+    'brand.css': 'v=19',
+    'brand.js': 'v=14',
+    'choices.js': 'v=14',
+    'data/observations.js': 'v=14',
+    'data/people.js': 'v=14',
+    'data/population.js': 'v=14',
+    'discovery.css': 'v=19',
+    'engagement.js': 'v=5',
+    'feedback.js': 'v=17',
+    'late.js': 'v=14',
+    'life-chart.css': 'v=21',
+    'life-chart.js': 'v=21',
+    'profile-browser.js': 'v=22',
+    'profile-research.css': 'v=22',
+    'profile-research.js': 'v=22',
+    'profile.css': 'v=22',
+    'profile.js': 'v=24',
+    'profiles-data.js': 'v=22',
+    'science-notes.js': 'v=1',
+}
 CARDS = []
 for bundle in sorted((BETA / 'assets').glob('cards-*.js')):
     CARDS.extend(json.loads(bundle.read_text().split('push(...')[1].strip()[:-2]))
@@ -32,7 +60,7 @@ def test(browser, missing='', slow=False):
         url = urlsplit(route.request.url)
         name = url.path.lstrip('/') or 'index.html'
         path = (BETA / name).resolve()
-        version = 'v=16' if name in ('discovery.css', 'feedback.js') else 'v=14'
+        version = VERSIONS.get(name)
         if (url.netloc != 'fixture.test' or url.query not in ('', version) or route.request.method != 'GET'
                 or BETA not in path.parents or not path.is_file()):
             errors.append('Unexpected request')
@@ -109,7 +137,7 @@ def test(browser, missing='', slow=False):
 
 if __name__ == '__main__':
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(executable_path=os.getenv('PLAYWRIGHT_CHROMIUM_EXECUTABLE'))
         for i in range(4):
             test(browser, missing=f'assets/cards-{i}.js')
         for name in ['late.js', 'data/observations.js', 'data/people.js', 'data/population.js']:
