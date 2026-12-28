@@ -2,9 +2,9 @@
 (() => {
   const enabled = true;
   const website = '02456fda-012c-4d26-9626-be75878da9b7';
-  const root = '/the-human-equation/';
+  const root = '/';
   const eligible = () => enabled && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(website)
-    && location.origin === 'https://vincebraga.github.io'
+    && location.origin === 'https://www.lifny.com'
     && [root, root+'index.html', root+'beta/', root+'beta/index.html'].includes(location.pathname)
     && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1';
   if (!eligible() || typeof window.crypto?.randomUUID !== 'function'
