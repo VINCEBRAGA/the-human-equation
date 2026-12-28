@@ -1,0 +1,111 @@
+--- a/beta/profile-research.js
++++ b/beta/profile-research.js
+@@ -32,8 +32,8 @@
+     "title": "Rewards of kindness? A meta-analysis of the link between prosociality and well-being",
+     "journal": "Psychological Bulletin",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32881540/",
+-    "design": "Meta-analysis of 201 independent samples with 198,213 participants.",
+-    "finding": "The average correlation between helping and wellbeing was small (r = 0.13, 95% confidence interval 0.12 to 0.15).",
++    "design": "Meta-analysis of 201 study-level estimates covering 198,213 participants.",
++    "finding": "Across studies, prosocial behavior and wellbeing had a small average association (r = 0.13, 95% confidence interval 0.12 to 0.15).",
+     "limit": "Results varied across studies. A correlation cannot show that helping caused the difference."
+   },
+   {
+@@ -108,7 +108,7 @@
+     "title": "The role of significance relative to the other dimensions of meaning in life – an examination utilizing the three dimensional meaning in life scale (3DM)",
+     "journal": "The Journal of Positive Psychology",
+     "url": "https://doi.org/10.1080/17439760.2022.2070528",
+-    "design": "Questionnaire studies.",
++    "design": "Scale development and questionnaire studies including a vignette experiment.",
+     "finding": "Significance, purpose and coherence were closely related but could be measured separately.",
+     "limit": "These relationships do not tell us why a particular memory matters to you.",
+     "id": "meaning-3"
+@@ -131,7 +131,7 @@
+     "journal": "Journal of Business Research",
+     "url": "https://doi.org/10.1016/j.jbusres.2017.03.013",
+     "design": "Conceptual review.",
+-    "finding": "The authors connect financial wellbeing to perceived security and the ability to sustain a desired lifestyle.",
++    "finding": "Financial wellbeing includes feeling able to maintain the standard of living you want and having financial freedom, both now and in the future.",
+     "limit": "This framework does not set a universal savings goal.",
+     "id": "money-1"
+   },
+@@ -164,8 +164,8 @@
+     "journal": "PNAS",
+     "url": "https://doi.org/10.1073/pnas.2016976118",
+     "design": "Repeated reports from employed US adults.",
+-    "finding": "Average daily emotional wellbeing rose across the income range studied.",
+-    "limit": "See the 2023 reanalysis of how this varied across people.",
++    "finding": "Employed US adults with higher incomes reported higher average wellbeing in the moment.",
++    "limit": "This does not show what a raise would change for you. The 2023 reanalysis used the same data.",
+     "id": "money-4"
+   },
+   {
+@@ -230,7 +230,7 @@
+     "journal": "Personality and Social Psychology Bulletin",
+     "url": "https://doi.org/10.1177/0146167203254602",
+     "design": "Three studies.",
+-    "finding": "Some values were strongly tied to everyday behavior. Security and helping values were only marginally tied to it.",
++    "finding": "Stimulation and tradition were strongly associated with corresponding behaviors. Security and benevolence showed only marginal associations.",
+     "limit": "A choice in a story cannot establish a lasting habit.",
+     "id": "trade-offs-2"
+   },
+@@ -296,8 +296,8 @@
+     "journal": "Journal of Consumer Research",
+     "url": "https://doi.org/10.1086/208899",
+     "design": "Consumer choice experiments.",
+-    "finding": "Adding a less attractive option sometimes increased preference for another option.",
+-    "limit": "Later studies often failed to find this effect outside highly simplified choices. It may not apply here.",
++    "finding": "Adding an option that was clearly worse than one alternative but not another sometimes shifted preferences toward the first alternative.",
++    "limit": "The effect may depend on how options are shown. We have not tested it in this quiz.",
+     "id": "choice-context-4"
+   },
+   {
+@@ -407,7 +407,7 @@
+     "url": "https://pubmed.ncbi.nlm.nih.gov/7473027/",
+     "design": "Telephone interviews with 1,108 adults aged 25 and older.",
+     "finding": "The responses supported a model in which personal growth is one of six aspects of wellbeing.",
+-    "limit": "Later researchers disagreed about whether the six aspects, including growth and purpose, are truly separate.",
++    "limit": "Growth and purpose can overlap. This six-part framework differs from our seven priorities.",
+     "id": "growth-1"
+   },
+   {
+@@ -428,8 +428,8 @@
+     "journal": "Psychological Bulletin",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36326645/",
+     "design": "Meta-analysis of 63 studies with 97,672 students.",
+-    "finding": "Lessons about growth mindset had a very small average effect on grades. The strongest studies found no clear effect.",
+-    "limit": "Another 2023 review found larger effects in some groups. Neither tells us whether you enjoy learning.",
++    "finding": "Growth mindset lessons had a very small average effect on academic achievement. The strongest studies found no clear effect.",
++    "limit": "Results vary across reviews, groups and how lessons are delivered. They cannot tell us whether you enjoy learning.",
+     "id": "growth-3"
+   },
+   {
+@@ -439,7 +439,7 @@
+     "journal": "Psychological Science",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29505339/",
+     "design": "Two meta-analyses. The first covered 365,915 students.",
+-    "finding": "Overall, beliefs about the ability to improve had a weak link to grades. Interventions also had small average effects.",
++    "finding": "Beliefs about the ability to improve had a weak overall link to academic achievement. Interventions also had small average effects.",
+     "limit": "Academic results tell us little about the pleasure of learning for its own sake.",
+     "id": "growth-4"
+   },
+@@ -494,8 +494,8 @@
+     "journal": "Journal of Personality and Social Psychology",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32250135/",
+     "design": "Three preregistered experiments with 712, 1,950 and 5,199 people.",
+-    "finding": "Spending on others lifted happiness in two of the three experiments, though in the largest the difference was small. One found no clear difference.",
+-    "limit": "A separate 2022 repeat of an earlier experiment gave mixed results. A short spending task tells us little about ongoing care or financial strain.",
++    "finding": "Students reported greater happiness after buying for a stranger. In two studies asking adults to recall spending, one found no clear difference and the larger found a small benefit.",
++    "limit": "Recall can differ from actual spending. These tasks tell us little about ongoing care or financial strain.",
+     "id": "contribution-1"
+   },
+   {
+@@ -540,7 +540,7 @@
+     Connection: ['Self-determination theory calls the feeling of belonging “relatedness.” A short coffee with a neighbor can offer a chance to feel close to someone.', 'needs'],
+     Growth: ['In self-determination theory, competence means feeling capable. Growth includes more than competence. The moment a difficult step finally makes sense is one example of what that can feel like.', 'needs'],
+     Freedom: ['Self-determination theory describes autonomy as feeling that a choice is your own. A carefully planned day can still feel free if you chose the plan.', 'needs'],
+-    Contribution: ['A review of 201 independent samples found a small average link between helping others and wellbeing. Results varied, so helping someone does not guarantee that you will feel better.', 'helping'],
++    Contribution: ['A review pooling 201 estimates found a small average link between helping others and wellbeing. Results varied, so helping someone does not guarantee that you will feel better.', 'helping'],
+     'Trade-offs': ['Schwartz describes how values can support each other or compete. The seven dimensions and 21 blends here are our own way of exploring those tensions.', 'values']
+   };
+   const limits = 'These sources explain related ideas. They do not validate the 28 profiles or tell us why you chose an answer.';
