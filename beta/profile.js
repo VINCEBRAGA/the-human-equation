@@ -192,7 +192,7 @@ function result(i,preview=false){
   ${preview?'':blend(i,r)}
   ${preview?'':spotlight(r)+choiceDetails(r)}
   ${window.profileResearch?.panel(preview?x.picks:priorities(),!preview) || ''}
-  ${preview?'':'<div class="printanswers"><h2>My seven answers</h2><ol>'+r.rows.map(row=>'<li>'+row.question+' “'+row.answer+'” ('+dimension(row.id)+')</li>').join('')+'</ol><p>Related research is listed at vincebraga.github.io/the-human-equation under The Science. It does not validate this profile.</p></div>'}
+  ${preview?'':'<div class="printanswers"><h2>My seven answers</h2><ol>'+r.rows.map(row=>'<li>'+row.question+' “'+row.answer+'” ('+dimension(row.id)+')</li>').join('')+'</ol><p>Related research is listed at www.lifny.com under The Science. It does not validate this profile.</p></div>'}
   <p class="limits">This profile is for reflection only. Seven choices can’t tell us your reasons or predict what you’ll do.</p>
   ${cardActions(n,n===i?'':'<button onclick="keepCard('+i+')">Save '+x.name+' instead</button>')}
   ${next}
@@ -211,7 +211,7 @@ function blend(i,r){
   <p class="companion">${r.companion} ${r.pairing}</p><small>One way this could look</small><p>${b.story}</p>${explore(b)}</div>`:''}</div>`;
 }
 function choose(j){second=j;result(last);const r=document.querySelector('#reveal');r.focus({preventScroll:true});r.scrollIntoView({block:'center'})}
-async function shareText(){let x=heProfiles[cardID(last,second)],s='My Human Equation today: '+x.name+'. '+x.quote+' What would you make time for? https://vincebraga.github.io/the-human-equation/#profile';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied. '+s}catch{m.textContent='Copy this to share it. '+s}}
+async function shareText(){let x=heProfiles[cardID(last,second)],s='My Human Equation today: '+x.name+'. '+x.quote+' What would you make time for? https://www.lifny.com/#profile';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied. '+s}catch{m.textContent='Copy this to share it. '+s}}
 const waiting=()=>parent.document.documentElement.dataset.ready?'This card did not load. Save My Story before reloading the page.':'The card is still loading. Try again in a moment.'
 function keepCard(n){if(!parent.saveCard?.(n))document.querySelector('#notice').textContent=waiting()}
 

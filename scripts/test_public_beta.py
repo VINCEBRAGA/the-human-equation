@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 BETA = ROOT / 'beta'
-SHARE_URL = 'https://vincebraga.github.io/the-human-equation/'
+SHARE_URL = 'https://www.lifny.com/'
 HOST = 'www.lifny.com'
 PATH = '/'
 URL = 'https://' + HOST + PATH
