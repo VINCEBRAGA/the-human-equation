@@ -560,7 +560,7 @@ window.saveCard=saveCard;
 // Make the native request directly on a fresh tap, with just one PNG.
 function openCardShare(n){
  const dialog=$('cardShare'),image=$('sharePreview'),native=$('openSheet'),save=$('saveImage'),status=$('shareStatus');
- if(dialog.open||!heProfiles[n])return;
+ if(dialog.hasAttribute('open')||!heProfiles[n])return;
  const name=heProfiles[n].name;
  const zoom=$('viewCard'),hint=$('photosHint'),hold=$('holdHelp');
  const manual='Press and hold the picture for save options, or download the PNG and check Files or Downloads.';
@@ -586,19 +586,26 @@ function openCardShare(n){
   else{dialog.removeAttribute('open');cleanup()}
  }
  function cleanup(){
+  if(dialog.hasAttribute('open'))return;
   active=false;
   document.removeEventListener('keydown',escape);
   window.removeEventListener('hashchange',close);
   image.removeAttribute('src');
   enlarge(false);save.removeAttribute('href');save.removeAttribute('download');
   native.onclick=save.onclick=zoom.onclick=$('closeShare').onclick=dialog.onclose=null;
-  if(trigger?.isConnected)trigger.focus({preventScroll:true});
+  // The native close event is queued. A fast next action may have already
+  // put focus on the chart or another control before this callback runs.
+  const focused=document.activeElement;
+  const emptyFrame=focused===$('profileFrame')&&focused.contentDocument.activeElement===focused.contentDocument.body;
+  if(trigger?.isConnected&&(focused===document.body||dialog.contains(focused)||emptyFrame)){
+   trigger.focus({preventScroll:true});
+  }
  }
  function escape(e){if(e.key==='Escape'){e.preventDefault();close()}}
  $('closeShare').onclick=close;dialog.onclose=cleanup;
  window.addEventListener('hashchange',close);
  function showArt(){
-  if(!active||!dialog.open)return;
+  if(!active||!dialog.hasAttribute('open'))return;
   const art=window.artFiles[n];
   if(!art){
    status.textContent='This card did not load. Save My Story before reloading.';

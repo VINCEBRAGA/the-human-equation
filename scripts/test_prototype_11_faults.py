@@ -113,6 +113,41 @@ def check_mobile(browser):
         print('PASS mobile loading', entry or 'homepage, scroll and revisit')
 
 
+def check_share_focus(browser):
+    page, _, errors, _ = fixture(browser)
+    page.goto('https://fixture.test/#profile')
+    page.wait_for_selector('html[data-cards]', state='attached')
+    trigger = page.frame_locator('#profileFrame').locator('.option').first
+    trigger.focus()
+    # Closing normally should return to the quiz. Starting the chart in the
+    # same task must keep focus on the new step after the queued close event.
+    for start_chart in (False, True):
+        page.evaluate("""async startChart => {
+            const dialog = document.getElementById('cardShare');
+            openCardShare(0);
+            const closed = new Promise(done => dialog.addEventListener('close', done, {once:true}));
+            dialog.close();
+            if (startChart) document.getElementById('lifeChartStart').click();
+            await closed;
+        }""", start_chart)
+        target = page.locator('#lifeChartStep') if start_chart else trigger
+        assert target.evaluate('el => el === el.ownerDocument.activeElement')
+    # The fallback uses the open attribute without native dialog APIs.
+    assert page.evaluate("""() => {
+        const dialog = document.getElementById('cardShare');
+        for (const name of ['open', 'showModal', 'close']) {
+            Object.defineProperty(dialog, name, {value:undefined});
+        }
+        openCardShare(0);
+        const ready = !document.getElementById('sharePreview').hidden;
+        document.getElementById('closeShare').click();
+        return ready && !dialog.hasAttribute('open');
+    }""")
+    assert not errors, errors
+    page.close()
+    print('PASS sharing returns focus unless the visitor has moved on')
+
+
 def test(browser, missing='', slow=False):
     page, requests, errors, held = fixture(browser, missing, slow)
     page.goto('https://fixture.test/#profile', wait_until='commit' if slow else 'load')
@@ -198,6 +233,7 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('PLAYWRIGHT_CHROMIUM_EXECUTABLE'))
         check_mobile(browser)
+        check_share_focus(browser)
         for i in range(4):
             test(browser, missing=f'assets/cards-{i}.js')
         for name in ['late.js', 'data/observations.js', 'data/people.js', 'data/population.js']:
