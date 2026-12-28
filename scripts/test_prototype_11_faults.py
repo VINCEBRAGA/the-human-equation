@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 
 BETA = Path(__file__).resolve().parents[1] / 'beta'
 VERSIONS = {
-    'app.js': 'v=16',
+    'app.js': 'v=17',
     'assets/cards-0.js': 'v=17',
     'assets/cards-1.js': 'v=17',
     'assets/cards-2.js': 'v=17',
@@ -35,7 +35,7 @@ VERSIONS = {
     'profile-research.css': 'v=22',
     'profile-research.js': 'v=22',
     'profile.css': 'v=22',
-    'profile.js': 'v=25',
+    'profile.js': 'v=26',
     'profiles-data.js': 'v=22',
     'science-notes.js': 'v=1',
 }
@@ -50,10 +50,10 @@ def download(page, button):
     return event.value.path().read_bytes()
 
 
-def test(browser, missing='', slow=False):
+def fixture(browser, missing='', slow=False):
     page = browser.new_page(viewport={'width': 375, 'height': 812}, service_workers='block')
     page.set_default_timeout(10000)
-    errors, held = [], []
+    errors, held, requests = [], {}, []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
 
     def local(route):
@@ -65,14 +65,91 @@ def test(browser, missing='', slow=False):
                 or BETA not in path.parents or not path.is_file()):
             errors.append('Unexpected request')
             return route.abort()
+        requests.append(name)
         if name == missing:
             return route.abort()
-        if slow and name == 'assets/cards-0.js':
-            held.append(route)
+        if slow and name in ('assets/cards-0.js', 'data/observations.js'):
+            held[name] = route
             return
         route.fulfill(path=path)
 
     page.route('**/*', local)
+    return page, requests, errors, held
+
+
+def check_mobile(browser):
+    cards = sorted(name for name in VERSIONS if name.startswith('assets/cards-'))
+    science = sorted(name for name in VERSIONS if name.startswith('data/'))
+    for entry in ('', '#card-28', '#experiment-52'):
+        page, requests, errors, _ = fixture(browser)
+        page.goto('https://fixture.test/' + entry)
+        page.wait_for_selector('html[data-ready]', state='attached')
+        if not entry:
+            page.evaluate('() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
+            assert not set(requests).intersection(cards + science), requests
+            assert requests.count('assets/crossroads.webp') == 1
+            page.locator('#profileStrip').scroll_into_view_if_needed()
+            page.wait_for_selector('html[data-cards]', state='attached')
+            assert not set(requests).intersection(science)
+            assert page.evaluate('artFiles') == CARDS
+            for route in ('science', 'profiles', 'science'):
+                page.evaluate('hash => location.hash = hash', route)
+                page.locator('#' + route).wait_for()
+            page.wait_for_selector('html[data-science]', state='attached')
+            assert page.locator('#population option').count() == 1000
+            assert page.locator('#researchList article').count() == 52
+            expected = cards + science
+        elif entry == '#card-28':
+            page.locator('#cardShare #sharePreview').wait_for()
+            assert page.locator('#sharePreview').get_attribute('src') == 'data:image/png;base64,' + CARDS[27]
+            expected = cards
+        else:
+            page.wait_for_selector('html[data-science]', state='attached')
+            assert page.locator('#study-title-52').count() == page.locator('#researchList article').count() == 1
+            expected = science
+        assert sorted(n for n in requests if n in cards + science) == expected, requests
+        assert not errors, errors
+        page.close()
+        print('PASS mobile loading', entry or 'homepage, scroll and revisit')
+
+
+def check_share_focus(browser):
+    page, _, errors, _ = fixture(browser)
+    page.goto('https://fixture.test/#profile')
+    page.wait_for_selector('html[data-cards]', state='attached')
+    trigger = page.frame_locator('#profileFrame').locator('.option').first
+    trigger.focus()
+    # Closing normally should return to the quiz. Starting the chart in the
+    # same task must keep focus on the new step after the queued close event.
+    for start_chart in (False, True):
+        page.evaluate("""async startChart => {
+            const dialog = document.getElementById('cardShare');
+            openCardShare(0);
+            const closed = new Promise(done => dialog.addEventListener('close', done, {once:true}));
+            dialog.close();
+            if (startChart) document.getElementById('lifeChartStart').click();
+            await closed;
+        }""", start_chart)
+        target = page.locator('#lifeChartStep') if start_chart else trigger
+        assert target.evaluate('el => el === el.ownerDocument.activeElement')
+    # The fallback uses the open attribute without native dialog APIs.
+    assert page.evaluate("""() => {
+        const dialog = document.getElementById('cardShare');
+        for (const name of ['open', 'showModal', 'close']) {
+            Object.defineProperty(dialog, name, {value:undefined});
+        }
+        openCardShare(0);
+        const ready = !document.getElementById('sharePreview').hidden;
+        document.getElementById('closeShare').click();
+        return ready && !dialog.hasAttribute('open');
+    }""")
+    assert not errors, errors
+    page.close()
+    print('PASS sharing returns focus unless the visitor has moved on')
+
+
+def test(browser, missing='', slow=False):
+    page, requests, errors, held = fixture(browser, missing, slow)
     page.goto('https://fixture.test/#profile', wait_until='commit' if slow else 'load')
     quiz = page.frame_locator('#profileFrame')
     page.wait_for_function("typeof saveCard === 'function'")
@@ -92,11 +169,26 @@ def test(browser, missing='', slow=False):
         assert 'Loading' in page.inner_text('#researchCount')
         for name in ['loadEvidence', 'populationExport', 'population', 'importEvidence']:
             assert page.is_disabled('#' + name)
-        assert len(held) == 1
-        held.pop().fulfill(path=BETA / 'assets/cards-0.js')
-        page.wait_for_load_state('load')
+        assert len(held) == 2
+        held.pop('data/observations.js').fulfill(path=BETA / 'data/observations.js')
+        page.wait_for_selector('html[data-science]', state='attached')
         assert page.locator('#study-title-52').count() == 1
         assert page.locator('#researchList article').count() == 1
+        assert not page.is_disabled('#population')
+        assert not page.evaluate('document.documentElement.dataset.cards')
+        page.evaluate("location.hash='profiles'")
+        page.locator('#profiles').wait_for()
+        page.evaluate('openCardShare(0)')
+        assert 'loading' in page.inner_text('#shareStatus')
+        held.pop('assets/cards-0.js').fulfill(path=BETA / 'assets/cards-0.js')
+        page.locator('#sharePreview').wait_for()
+        assert page.locator('#sharePreview').get_attribute('src') == 'data:image/png;base64,' + CARDS[0]
+        page.click('#closeShare')
+        page.wait_for_load_state('load')
+    else:
+        assert 'data/observations.js' not in requests
+        page.evaluate("location.hash='science'")
+    page.wait_for_selector('html[data-science][data-cards]', state='attached')
 
     assert page.evaluate("document.documentElement.dataset.ready === 'true'")
     actual = page.evaluate('artFiles')
@@ -111,6 +203,8 @@ def test(browser, missing='', slow=False):
     else:
         assert page.locator('#researchList article').count() == (1 if slow else 52)
     if not slow and not missing:
+        page.evaluate("location.hash='profile'")
+        page.locator('#profile').wait_for()
         quiz.get_by_text('Can we do breakfast').click()
         assert quiz.locator('#reveal h2').inner_text() == 'The Quiet Payday'
         assert download(page, quiz.get_by_text('Save The Cushion Builder instead')) == base64.b64decode(CARDS[1])
@@ -138,6 +232,8 @@ def test(browser, missing='', slow=False):
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('PLAYWRIGHT_CHROMIUM_EXECUTABLE'))
+        check_mobile(browser)
+        check_share_focus(browser)
         for i in range(4):
             test(browser, missing=f'assets/cards-{i}.js')
         for name in ['late.js', 'data/observations.js', 'data/people.js', 'data/population.js']:

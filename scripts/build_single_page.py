@@ -27,6 +27,8 @@ def inline(page):
 
 
 page = read('index.html')
+# The standalone page already includes this image through the embedded CSS.
+page = page.replace('<link rel="preload" as="image" href="assets/crossroads.webp" fetchpriority="high">', '')
 frame = re.search(r'srcdoc="([^"]*)"', page)
 page = page[:frame.start(1)] + html.escape(inline(html.unescape(frame[1]))) + page[frame.end(1):]
 page = inline(page)
