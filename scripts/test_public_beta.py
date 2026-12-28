@@ -1,0 +1,225 @@
+"""Exercise the public beta offline. Device presets and Web Share are simulations."""
+from base64 import b64decode
+from pathlib import Path
+from urllib.parse import urlsplit
+import json
+import os
+import re
+import struct
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+BETA = ROOT / 'beta'
+HOST = 'vincebraga.github.io'
+PATH = '/the-human-equation/'
+URL = 'https://' + HOST + PATH
+
+
+def check_assets():
+    preview = (BETA/'assets/share-preview.png').read_bytes()
+    assert struct.unpack('>II', preview[16:24]) == (1200, 630)
+    cards = []
+    for file in sorted((BETA/'assets').glob('cards-*.js')):
+        cards.extend(json.loads(file.read_text().split('push(...')[1].strip()[:-2]))
+    assert len(set(cards)) == len(cards) == 28
+    for i, card in enumerate(cards, 1):
+        data = (BETA/f'cards/{i:02d}.png').read_bytes()
+        assert data == b64decode(card)
+        assert struct.unpack('>II', data[16:24]) == (1080, 1350)
+    print('PASS 28 card downloads, four bundles and social preview')
+
+
+def check(browser, device, simulate_consent=False):
+    page = browser.new_page(**device, service_workers='block', reduced_motion='reduce')
+    page.set_default_timeout(7000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+
+    def local(route):
+        req = route.request
+        url = urlsplit(req.url)
+        name = url.path.removeprefix(PATH) or 'index.html'
+        src = (BETA/name).resolve()
+        if (req.method != 'GET' or url.netloc != HOST or not url.path.startswith(PATH)
+                or BETA not in src.parents or not src.is_file()):
+            errors.append('Unexpected external request')
+            return route.abort()
+        route.fulfill(path=src)
+
+    page.route('**/*', local)
+    if not simulate_consent:
+        page.add_init_script("Object.defineProperty(navigator,'globalPrivacyControl',{value:true})")
+    page.add_init_script("""
+        window.calls = [];
+        window.fetch = async (url, init) => {
+          window.calls.push([url, JSON.parse(init.body)]);
+          return new Response('{"sessionId":"fixture","visitId":"fixture"}');
+        };
+        Object.defineProperty(navigator,'share',{value:async payload=>{
+          window.shared=[Object.keys(payload),payload.files.length,payload.files[0].type,payload.files[0].size];
+        }});
+        Object.defineProperty(navigator,'canShare',{value:()=>true});
+        Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>window.copied=s}});
+    """)
+    page.goto(URL + '?utm_source=linkedin&utm_campaign=he003&private=SECRET')
+    page.wait_for_selector('html[data-ready]', state='attached')
+    # The first screen belongs to the introduction, regardless of privacy signals.
+    assert page.evaluate("""() => {
+        const bottom = selector => document.querySelector(selector).getBoundingClientRect().bottom;
+        const start = document.querySelector('.landscape').getBoundingClientRect().top;
+        return Math.abs(start - bottom('header')) < 2 && bottom('.begin') <= innerHeight;
+    }""")
+    intro = page.locator('#usageIntro')
+    menu = page.locator('#menu')
+    privacy = page.locator('#links #usageSummary')
+    dialog = page.locator('#usageSettings')
+    receipt = page.locator('#usageStatus')
+    change = page.locator('#usageChange')
+    info = page.locator('#usageInfo summary')
+
+    def open_settings():
+        menu.tap()
+        expect(privacy).to_be_visible()
+        privacy.press('Enter')
+        expect(menu).to_have_attribute('aria-expanded', 'false')
+        expect(dialog).to_be_visible()
+
+    def check_closed():
+        expect(intro).to_be_hidden()
+        expect(dialog).to_be_hidden()
+        expect(privacy).to_be_hidden()
+        expect(change).to_be_hidden()
+        expect(receipt).to_be_hidden()
+        expect(menu).to_have_attribute('aria-expanded', 'false')
+        assert page.evaluate("!document.body.innerText.includes('Umami')")
+
+    expect(dialog).to_be_hidden()
+    if simulate_consent:
+        expect(intro).to_be_visible()
+        open_settings()
+        page.keyboard.press('Escape')
+        expect(menu).to_be_focused()
+        expect(intro).to_be_visible()
+        page.locator('#usageDecline').press('Enter')
+        check_closed()
+        expect(page.locator('#alexChoice')).to_be_focused()
+        page.reload()
+        check_closed()
+        assert page.evaluate('calls.length') == 0
+    else:
+        expect(intro).to_be_hidden()
+        menu.tap()
+        expect(privacy).to_be_hidden()
+        menu.tap()
+    page.locator('.landscape .also').tap()
+    expect(page.locator('#profile')).to_be_visible()
+    for field in ('image', 'image:alt'):
+        expected = page.locator(f'meta[property="og:{field}"]').get_attribute('content')
+        assert expected and page.locator(f'meta[name="twitter:{field}"]').get_attribute('content') == expected
+    assert page.locator('meta[property="og:image"]').get_attribute('content') == URL+'assets/share-preview.png'
+    assert page.evaluate('calls.length') == 0
+    if simulate_consent:
+        open_settings()
+        expect(page.locator('#usageState')).to_have_text('Off')
+        info.press('Space')
+        expect(page.locator('#usageInfo a')).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        assert page.evaluate('calls.length') == 0
+        page.locator('#usageAllow').press('Space')
+        expect(menu).to_be_focused()
+        expect(receipt).to_have_text('Umami received this visit.')
+        check_closed()
+        assert page.evaluate('calls.length') == 1
+    frame = page.frame_locator('#profileFrame')
+    for letter in 'BCAAAAA':
+        frame.locator('.option').nth('ABC'.index(letter)).tap()
+    expect(frame.locator('h1')).to_have_text('The Cushion Builder')
+    frame.get_by_role('button', name='Copy as text', exact=True).press('Enter')
+    copied = page.locator('#profileFrame').element_handle().content_frame().evaluate('window.copied')
+    assert copied.endswith(URL+'#profile') and 'SECRET' not in copied and 'utm_' not in copied
+    frame.get_by_role('button', name='Share card', exact=True).first.tap()
+    expect(page.locator('#cardShare')).to_be_visible()
+    expect(page.locator('#saveImage')).to_have_attribute('href', './cards/02.png')
+    page.locator('#openSheet').tap()
+    assert page.evaluate('window.shared') == [['files'], 1, 'image/png', (BETA/'cards/02.png').stat().st_size]
+    page.keyboard.press('Escape')
+    expect(page.locator('#cardShare')).to_be_hidden()
+    page.locator('#lifeChartStart').press('Enter')
+    for _ in range(7):
+        expect(page.locator('#lifeChartStep')).to_be_focused()
+        page.locator('[data-set=now]').first.press('Space')
+        page.locator('[data-set=want]').first.press('Space')
+        expect(page.locator('[data-set=want]').first).to_be_checked()
+        page.locator('#lifeChartNext').press('Enter')
+    expect(page.locator('#lifeChartStep')).to_have_text('You chose no increase for now')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    assert page.locator('#lifeChartPicture svg').evaluate('''svg => {
+      const box = svg.getBoundingClientRect(), labels = [...svg.querySelectorAll('text')];
+      return labels.length === 7 && labels.every(label => {
+        const b = label.getBoundingClientRect();
+        return b.left >= box.left - 1 && b.right <= box.right + 1 &&
+               b.top >= box.top - 1 && b.bottom <= box.bottom + 1;
+      });
+    }'''), 'Chart label outside SVG'
+    page.evaluate("location.hash='science'")
+    page.locator('#researchSearch').fill('52')
+    page.locator('summary[aria-label="View scientific chart for experiment 52"]').press('Enter')
+    expect(page.locator('#study-title-52')).to_be_visible()
+    if simulate_consent:
+        page.wait_for_function("calls.some(([,e])=>e.payload.name==='chart-52')")
+        calls = page.evaluate('calls')
+        assert [e['payload']['name'] for _,e in calls if 'name' in e['payload']] == [
+            'profile-start','profile-complete','chart-52']
+        for url, event in calls:
+            assert url == 'https://gateway.umami.is/api/send'
+            assert event['payload']['website'] == '02456fda-012c-4d26-9626-be75878da9b7'
+            assert set(event['payload']) <= {'website','hostname','name','url','salt'}
+            assert re.fullmatch(r'/the-human-equation/(profile|science)\?utm_source=linkedin&utm_campaign=he003',
+                                event['payload']['url'])
+            assert 'SECRET' not in str(event) and 'Cushion' not in str(event)
+        check_closed()
+        open_settings()
+        expect(page.locator('#usageState')).to_have_text('On')
+        expect(change).to_be_visible()
+        expect(receipt).to_be_hidden()
+        info.press('Enter')
+        expect(receipt).to_be_visible()
+        change.press('Enter')
+        expect(menu).to_be_focused()
+        check_closed()
+        expect(receipt).to_be_empty()
+    page.evaluate("location.hash='summary'")
+    expect(page.locator('#discoverySummary')).to_contain_text('I chose no increase for now')
+    assert page.evaluate('calls.length') == (len(calls) if simulate_consent else 0)
+    if simulate_consent:
+        page.goto(URL)
+        check_closed()
+        assert page.evaluate('calls.length') == 0
+        open_settings()
+        page.locator('#usageAllow').press('Enter')
+        salt = page.evaluate('calls[0][1].payload.salt')
+        page.reload()
+        check_closed()
+        assert page.evaluate('calls.length') == 1
+        assert page.evaluate('calls[0][1].payload.salt') != salt
+        open_settings()
+        change.press('Enter')
+        page.reload()
+        check_closed()
+        assert page.evaluate('calls.length') == 0
+    assert not errors, errors
+    print('PASS touch, keyboard, mocked sharing, chart and privacy', device['viewport'], simulate_consent)
+    page.close()
+
+
+if __name__ == '__main__':
+    check_assets()
+    with sync_playwright() as pw:
+        for engine, model in [('chromium','Pixel 7'),('webkit','iPhone 13')]:
+            if engine not in os.getenv('HE_BROWSER','chromium webkit').split():
+                continue
+            binary = os.getenv('PLAYWRIGHT_CHROMIUM_EXECUTABLE') if engine=='chromium' else None
+            browser = getattr(pw,engine).launch(executable_path=binary)
+            for simulate in (False,True):
+                check(browser, pw.devices[model], simulate)
+            browser.close()

@@ -7,7 +7,12 @@ Run from the repository root: `python science-integrated-v2/run.py` (about 4 min
 ## Fixes
 1. **Social time counted once.** Contribution now uses baseline care hours / 6. Meaning uses baseline purpose. Both are held constant, because nothing in the repository shows how AI changes them.
 2. **Retirement applied once.** Cuts apply only to people who reach 67 during the ten years. The US run already did this.
-3. **Survey-based time savings.** Savings are scaled so net work time saved by adopters averages 5.4% of work hours, the average users reported in a November 2024 US survey (Bick, Blandin and Deming, https://www.stlouisfed.org/on-the-economy/2025/feb/impact-generative-ai-work-productivity). The original implied 11.5% (US run: 13.9%).
+3. **Survey benchmark.** We target a potential work saving of 5.4% before outages. The benchmark comes from self-reported savings among users in a US survey week in November 2024 (Bick, Blandin and Deming, https://www.stlouisfed.org/on-the-economy/2025/feb/impact-generative-ai-work-productivity). The original implied 11.5% (US run: 13.9%).
+
+### Potential and realized time
+In the archived `run.py` and `results.csv`, `net_work_saving_pct` subtracts setup and verification **before outages**. We pool person-months with positive work hours and an AI work choice across the three fixed AI policies. Each qualifying policy-person-month gets equal weight. Adaptive is excluded from the calibration. A survey of users and this simulated measure have different denominators.
+
+Run `python science-integrated-v2/time_savings.py` to rebuild [both measures](time_savings.csv). The realized numerator counts zero release during outages with the same denominator. The original scores already reflect outages. Across seeds 2034–2036 the original 1,000 give 5.401% potential and 5.184% realized. Recalibrating on seed 2034 to target realized savings raises the scale from 0.5209 to 0.5380. In that sensitivity run the Adaptive gap moves from −0.0684 to −0.0609 points. The archived v2 results remain the reference. The US comparison uses seed 2034 only.
 
 ## Mean Adaptive gain over Human-led, points out of 100
 | Version | Original 1,000 | US 10,000 |
