@@ -103,7 +103,7 @@ def check(browser, device, simulate_consent=False):
         expect(intro).to_be_visible()
         page.locator('#usageDecline').press('Enter')
         check_closed()
-        expect(page.locator('#alexChoice')).to_be_focused()
+        expect(page.locator('#peekTitle')).to_be_focused()
         page.reload()
         check_closed()
         assert page.evaluate('calls.length') == 0
@@ -112,7 +112,7 @@ def check(browser, device, simulate_consent=False):
         menu.tap()
         expect(privacy).to_be_hidden()
         menu.tap()
-    page.locator('.landscape .also').tap()
+    page.locator('.landscape .begin').tap()
     expect(page.locator('#profile')).to_be_visible()
     for field in ('title', 'description', 'image', 'image:alt'):
         expected = page.locator(f'meta[property="og:{field}"]').get_attribute('content')
@@ -144,17 +144,20 @@ def check(browser, device, simulate_consent=False):
     frame = page.frame_locator('#profileFrame')
     for letter in 'BCAAAAA':
         frame.locator('.option').nth('ABC'.index(letter)).tap()
+    frame.locator('.option').first.tap()  # tie-breaker, Connection
     expect(frame.locator('h1')).to_have_text('The Cushion Builder')
+    frame.locator('.ways > summary').tap()
     frame.get_by_role('button', name='Copy as text', exact=True).press('Enter')
     copied = page.locator('#profileFrame').element_handle().content_frame().evaluate('window.copied')
     assert copied.endswith(URL+'#profile') and 'SECRET' not in copied and 'utm_' not in copied
     frame.get_by_role('button', name='Share card', exact=True).first.tap()
     expect(page.locator('#cardShare')).to_be_visible()
-    expect(page.locator('#saveImage')).to_have_attribute('href', './cards/02.png')
+    expect(page.locator('#saveImage')).to_have_attribute('href', './cards/08.png')
     page.locator('#openSheet').tap()
-    assert page.evaluate('window.shared') == [['files'], 1, 'image/png', (BETA/'cards/02.png').stat().st_size]
+    assert page.evaluate('window.shared') == [['files'], 1, 'image/png', (BETA/'cards/08.png').stat().st_size]
     page.keyboard.press('Escape')
     expect(page.locator('#cardShare')).to_be_hidden()
+    page.locator('#lifeChartFold > summary').tap()
     page.locator('#lifeChartStart').press('Enter')
     for _ in range(7):
         expect(page.locator('#lifeChartStep')).to_be_focused()

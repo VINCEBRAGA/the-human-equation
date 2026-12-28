@@ -154,7 +154,7 @@ test('blocked delivery and invalid campaign leave controls usable',async()=>{
 test('actual profile code counts a completed quiz once and ignores previews',()=>{
   const {ctx,nodes:n,go,names}=fixture();
   go('profile');n.usageAllow.onclick();
-  const frame=vm.createContext({parent:ctx,frameElement:null,navigator:{},ResizeObserver:class{observe(){}},
+  const frame=vm.createContext({parent:ctx,frameElement:null,navigator:{},addEventListener(){},ResizeObserver:class{observe(){}},
     document:{querySelector:()=>({addEventListener(){},querySelector:()=>({})}),querySelectorAll:()=>[]}});
   frame.window=frame;
   vm.runInContext(read('profiles-data.js')+'\n'+read('profile.js'),frame);

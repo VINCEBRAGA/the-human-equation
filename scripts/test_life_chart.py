@@ -15,6 +15,7 @@ def check(browser,width):
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.goto((ROOT/'beta/index.html').as_uri()+'#profile')
     assert p.evaluate('lifeChart.summary().length')==0
+    p.click('#lifeChartFold > summary')
     p.click('#lifeChartStart')
     p.click('#lifeChartNext')
     expect(p.locator('#lifeChartError')).to_contain_text('Choose an answer')
@@ -68,7 +69,9 @@ def check(browser,width):
         p.click('#lifeChartClear')
     frame=p.frame_locator('#profileFrame')
     for _ in range(7):frame.locator('.option').first.click()
-    if frame.get_by_text('It’s a tie').count():frame.locator('.option').first.click()
+    while frame.locator('.option').count():frame.locator('.option').first.click()
+    p.click('#lifeChartFold > summary')
+    frame.locator('.ways > summary').click()
     frame.get_by_role('button',name='Draw my spider chart').click()
     expect(p.locator('#lifeChartTitle')).to_be_focused()
     p.click('#lifeChartStart')

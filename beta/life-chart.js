@@ -14,7 +14,6 @@ const often=['Rarely','Sometimes','Often','Nearly always'];
 const more=['No increase for now','A bit more','A lot more'];
 const current=[2,4,7,9], increment=[0,2,4], rate=0.5;
 const box=$('lifeChartBody'), demo=box.hasAttribute('data-offline');
-const jump=$('lcShortcut');
 const fmt=x=>String(Math.round(x*100)/100);
 const list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a.at(-1);
 const names=rows=>list(rows.map(r=>r.name));
@@ -131,7 +130,6 @@ function alignChart(){
  window.scrollBy({top:top-8,behavior:'instant'});
 }
 function show(move=true){
- if(jump)jump.textContent=step<0?'Go straight to my spider chart ↓':step<7?'Continue my spider chart ↓':'View my spider chart ↓';
  const title=$('lifeChartTitle');
  if(!title.dataset.initial)title.dataset.initial=title.textContent;
  title.textContent=step<0?title.dataset.initial:'My spider chart';
@@ -200,14 +198,8 @@ box.addEventListener('click',e=>{
  }else return;
  show();
 });
-if(jump)jump.addEventListener('click',()=>{
- if(step<0){step=0;show()}else{
-  $('lifeChartStep').focus({preventScroll:true});
-  alignChart();
- }
-});
 show(false);
-return {model,summary,open(){$('lifeChartTitle').focus();$('lifeChart').scrollIntoView({block:'start'})}};
+return {model,summary,open(){$('lifeChartFold').open=true;$('lifeChartTitle').focus();$('lifeChart').scrollIntoView({block:'start'})}};
 })();
 // app.js is a checksummed research input, so My Story is extended here.
 // The quiz sections stay first because My Story attaches the profile card to them.

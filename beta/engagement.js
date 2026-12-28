@@ -152,7 +152,7 @@
     memory.textContent = note;
     applyChoice(value, saved, revokeFailed);
     if (revokeFailed) memory.focus();
-    if (fromIntro) document.getElementById('alexChoice').focus({preventScroll:true});
+    if (fromIntro) document.getElementById('peekTitle').focus({preventScroll:true});
     announcement.textContent = (consent ? 'Analytics on.' : 'Analytics off.') +
       (saved ? '' : ' ' + note);
   }

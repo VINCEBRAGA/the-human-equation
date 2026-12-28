@@ -36,7 +36,6 @@ function showAlex(){
   $('alexChoice').focus({preventScroll:true});
   $('alexChoice').scrollIntoView({block:'start'});
 }
-document.querySelector('.begin').onclick=e=>{e.preventDefault();showAlex()};
 $('changeChoice').onclick=()=>{
  const pick=$('decisions').querySelector('input:checked') || $('decisions').querySelector('input');
  pick.focus({preventScroll:true});

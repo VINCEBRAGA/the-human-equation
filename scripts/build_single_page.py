@@ -32,7 +32,6 @@ page = page[:frame.start(1)] + html.escape(inline(html.unescape(frame[1]))) + pa
 page = inline(page)
 # Embed each picture once. The hero is a CSS variable, so its three uses share one copy.
 page = page.replace('--hero:url(assets/crossroads.webp)', '--hero:url(' + data('assets/crossroads.webp') + ')')
-page = page.replace('src="assets/friends.jpg"', 'src="' + data('assets/friends.jpg') + '"')
 page = page.replace('href="data/observations.json"', 'href="' + data('data/observations.json') + '"')
 left = re.findall(r'(?:src|href)="(?!https?:|#|data:)[^"$\'+]+"|url\(assets[^)]*\)', page)
 assert not left, left

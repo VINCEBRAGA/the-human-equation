@@ -123,3 +123,18 @@ html:has(#profileReader[open]) {overflow:hidden}
 @supports(padding:max(0px)) {
   header {padding-left:max(5%,env(safe-area-inset-left));padding-right:max(5%,env(safe-area-inset-right))}
 }
+
+/* Quiz-first home, and the opt-in return visit. */
+.landscape p.promise {font-size:1rem;margin:14px 0 0}
+.landscape a.also:not(.btn) {margin-top:8px}
+.peek {padding-top:clamp(32px,4vw,64px)}
+.peekLinks a {display:inline-flex;align-items:center;min-height:44px;margin-right:22px;font-weight:600;text-underline-offset:5px}
+.opening {border-top:1px solid var(--line)}
+.opening .values {justify-content:center}
+.opening #valuesHint {margin:28px auto 12px}
+@media(min-width:761px){.chapters {grid-template-columns:1fr 1fr}}
+#welcomeBack {padding-block:26px}
+#welcomeBack h2 {margin:8px 0}
+#welcomeBack p {max-width:62ch}
+#welcomeBack .row {margin-top:14px}
+#welcomeBack button.quiet {background:none;border:0;text-decoration:underline}
