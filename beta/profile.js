@@ -43,7 +43,11 @@ const deciders=[
 ['You can protect one hour a week for a whole year. What is it for?',['A standing call with someone I love.','Getting ahead with my money.','Keeping it open, so I can choose each time.','Getting better at one skill.','Real rest.','Being useful to someone who needs a hand.','Something I’ll be proud to look back on.']],
 ['Someone describes your week in one line. Which would please you most?',['“They made time for their people.”','“They’ve put something aside.”','“They did it their own way.”','“They tried something new.”','“They looked after themselves.”','“They made someone’s day easier.”','“They spent it on what they believe in.”']]
 ]
+// One priority stands alone when it has three or more points and nothing else came up twice.
+// That gives one of the seven single profiles. Every other result is a blend.
+function solo(){const t=totals().sort((a,b)=>b-a);return t[0]>=3&&t[1]<=1}
 function contenders(){
+ if(solo())return [];
  const base=tally();
  if(!extra.length&&Math.max(...base)<3)return base.flatMap((v,i)=>v?[i]:[]);
  const top=leaders();
@@ -119,7 +123,7 @@ function explainChoices(i,j) {
   const name = dimension(i);
   const lead = 'You chose to ' + actions(i) + '.';
   const times = id => scores[id] + ' of your seven choices' + (extra.includes(id)
-    ? ' and ' + extra.filter(x => x === id).length + ' of your ' + extra.length + (extra.length === 1 ? ' tie-breaker' : ' tie-breakers') : '');
+    ? (extra.length === 1 ? ' and your tie-breaker' : ' and ' + extra.filter(x => x === id).length + ' of your ' + extra.length + ' tie-breakers') : '');
   const reason = name + ' came up in ' + times(i) + '.';
   const companion = j === null ? '' : 'You also chose to ' + actions(j) + '.';
   const pairing = j === null ? '' : dimension(j) + ' came next, with ' + times(j) + '.';
@@ -172,35 +176,37 @@ function spotlight(r) {
     ${r.across?'<p>'+r.across+'</p>':''}<p class="reflection">${row.prompt}</p></div>`;
 }
 
+// One name everywhere: the blend when there is one, otherwise the single profile.
 function remember(i,r){
- const x=profiles[i],n=cardID(i,second),b=second===null?null:heProfiles[n],now=b||x
- story={name:x.name,picks:priorities(),card:n,caption:now.name,sections:[{kicker:'My profile today',title:x.name,rows:[
-  ['In a line',x.quote],['What I chose',r.lead+' '+r.reason],['One way this could look',x.story],['Another possibility',x.alternative],['My priority',x.picks[0]],
-  ['My blend',b&&b.name+' ('+priorities().join(' + ')+')'],['How they meet',b&&b.story],
-  ['Explore your possibilities',now.reflect],['Worth noticing',now.notice,'cost'],['Something to try',now.step,'gain'],['Where AI could help',now.ai],['Keep in mind','Seven choices can’t tell us your reasons or predict what you’ll do.']]}]}
+ const x=profiles[i],n=cardID(i,second),b=second===null?null:profiles[second],me=heProfiles[n];
+ story={name:me.name,picks:priorities(),card:n,caption:me.name,sections:[{kicker:'My profile today',title:me.name,rows:[
+  ['In a line',me.quote],['What I chose',[r.lead,r.companion].filter(Boolean).join(' ')],['How it was decided',[r.reason,r.pairing].filter(Boolean).join(' ')],['One way this could look',me.story],['Another possibility',me.alternative],
+  ['My priority',x.picks[0]],['What came next',b&&b.picks[0]],
+  ['Explore your possibilities',me.reflect],['Worth noticing',me.notice,'cost'],['Something to try',me.step,'gain'],['Where AI could help',me.ai],['Keep in mind','A few choices can’t tell us your reasons or predict what you’ll do.']]}]}
 }
 function gallery(){if(mode==='gallery')return;mode='gallery';draw(`<nav><small>Field guide</small><button class=plain onclick="resume()">← Return</button></nav><h1>Meet the seven profiles</h1><div class=grid>${profiles.map((x,i)=>`<button class="illustrated" onclick="result(${i},true)">${picture(i)}<small>${x.picks[0]}</small><h2>${x.name}</h2>${x.quote}</button>`).join('')}</div><button class=go onclick="${answers.length?'resume()':'quiz(0)'}">${answers.length?'Pick up where I left off':'Find my profile →'}</button>`)}
 document.querySelector('header button').addEventListener('click',()=>{if(mode!=='gallery'&&mode!=='preview')saved=mode},true)
 function resume(){({compare,handoff,home,tie:finish,result:()=>result(last)}[saved]||(()=>quiz(current)))()}
 const boxes=(x,own)=>`<div class=grid>${[['Worth noticing',x.notice],...(own?[]:[['Try this week',x.step]]),['You & AI',x.ai]].map(([k,t])=>`<div class=box><small>${k}</small><p>${t}</p></div>`).join('')}</div>`
-function cardActions(n){const touch=navigator.maxTouchPoints>0;return `<div class="actions"><button style="${touch?'display:none':''}" onclick="keepCard(${n})">Save card ↓</button><button onclick="parent.openCardShare(${n})">Share card</button></div><p id="notice" role="status">${touch?'Tap Share card to save or share the picture.':'Sharing sends only the picture.'} Your answers stay here.</p>`}
+function cardActions(n){const touch=navigator.maxTouchPoints>0;return `<div class="actions"><button style="${touch?'display:none':''}" onclick="keepCard(${n})">Save card ↓</button><button onclick="parent.openCardShare(${n})">Share card</button></div><p id="notice" role="status">${touch?'Tap Share card to save or share the picture.':'Sharing sends the picture, its name and a link to the quiz.'} Your answers stay here.</p>`}
 function result(i,preview=false){
  const justFinished=!preview && !first && (mode==='tie'||(mode==='quiz' && current===6));
  if(!preview){
   if(last!==i)second=null;
   last=i;mode='result';
   const ids=runners(i);
-  if(!ids.includes(second))second=ids.length>1?null:ids[0];
+  second=solo()||ids.length>1?null:ids[0];
  }else mode='preview';
  const x=profiles[i],n=preview?i:cardID(i,second);
  const r=preview?null:explainChoices(i,second);
  if(!preview&&!first)remember(i,r);
  if(justFinished)parent.heMilestone?.('profile-complete');
  const nav=preview?'<button onclick="gallery()">← All profiles</button><button class=go onclick="'+(answers.length?'resume()':'quiz(0)')+'">'+(answers.length?'Back to my quiz':'Find my profile')+' →</button>':'<button class=plain onclick="quiz(6)">Review choices</button><button class=plain onclick="resetAll()">Clear quiz &amp; restart</button>';
- const hero=`<section class="hero"><div><small>${preview?'Field guide':'Your profile today'} · ${dimension(i)}</small>
-   <h1>${x.name}</h1><h2>${x.quote}</h2><p class="personal">${preview?x.story:r.lead}</p>
-   ${preview?'':'<p class="reason">'+r.reason+'</p><button class="go share" onclick="parent.openCardShare('+n+')">Share card</button>'}</div>
-   <figure>${picture(n,'postcard')}${n===i?'':'<figcaption>Your blend · '+heProfiles[n].name+'</figcaption>'}</figure></section>`;
+ const me=heProfiles[n];
+ const hero=`<section class="hero"><div><small>${preview?'Field guide · '+dimension(i):'Your profile today'}</small>
+   <h1>${me.name}</h1>${preview?'':'<p class="led">Led by '+dimension(i)+(second===null?'':', with '+dimension(second))+'</p>'}<h2>${me.quote}</h2><p class="personal">${preview?x.story:me.story}</p>
+   ${preview?'':'<button class="go share" onclick="parent.openCardShare('+n+')">Share card</button>'}</div>
+   <figure>${picture(n,'postcard')}</figure></section>`;
  const research=window.profileResearch?.panel(preview?x.picks:priorities(),!preview) || '';
  if(preview)return draw(hero+`<div class="interpret">${explore(x)}</div>${research}
   <p class="limits">This profile is for reflection only.</p>${cardActions(n)}${boxes(x)}<nav>${nav}</nav>`);
@@ -210,31 +216,26 @@ function result(i,preview=false){
   ${past?'<p class="past">'+past+'</p>':''}
   <div class="box week"><small>One small change</small><h2>${heProfiles[n].step}</h2>${first?'':'<div id="keep" tabindex="-1"></div>'}</div>
   ${first?toolsPanel():''}
-  ${blend(i,r)}
+  <div class="box why"><small>Why this profile</small><p class="chose">${r.lead} ${r.companion}</p><p class="reason">${r.reason} ${second===null?'Nothing else came up more than once.':r.pairing}</p></div>
   <details class="fold"><summary>Read more about my result</summary>
-   <div class="interpret"><small>One way this could look</small><p>${x.story}</p>${explore(x)}</div>
+   <div class="interpret">${explore(me)}</div>
+   ${second===null?'':'<div class="moment behind"><small>The two priorities behind it</small>'+[i,second].map(k=>'<h2>'+dimension(k)+'</h2><p>'+profiles[k].reading+'</p>').join('')+'</div>'}
    ${spotlight(r)}${boxes(heProfiles[n],true)}${choiceDetails(r)}${research}</details>
   ${first?'':`<details class="fold ways"><summary>More ways to use my result</summary>
-   <div class="actions"><button style="${navigator.maxTouchPoints>0?'display:none':''}" onclick="keepCard(${n})">Save card ↓</button>${n===i?'':'<button onclick="keepCard('+i+')">Save '+x.name+' instead</button>'}<button onclick="parent.location.hash=&quot;summary&quot;">See my story</button><button onclick="parent.startWeek(priorities())">Plan my week →</button><button onclick="parent.lifeChart.open()">Draw my spider chart ↓</button><button onclick="shareText()">Copy as text</button><button onclick="print()">Print / save PDF with personal choices</button></div>
-   <p id="notice" role="status">Sharing sends only the picture. Your answers stay here.</p><div id=message role=status></div>${toolsPanel()}</details>`}
+   <div class="actions"><button style="${navigator.maxTouchPoints>0?'display:none':''}" onclick="keepCard(${n})">Save card ↓</button><button onclick="parent.location.hash=&quot;summary&quot;">See my story</button><button onclick="parent.startWeek(priorities())">Plan my week →</button><button onclick="parent.lifeChart.open()">Draw my spider chart ↓</button><button onclick="shareText()">Copy as text</button><button onclick="print()">Print / save PDF with personal choices</button></div>
+   <p id="notice" role="status">Sharing sends the picture, its name and a link to the quiz. Your answers stay here.</p><div id=message role=status></div>${toolsPanel()}</details>`}
   <div class="printanswers"><h2>My seven answers</h2><ol>${r.rows.map(row=>'<li>'+row.question+' “'+row.answer+'” ('+dimension(row.id)+')</li>').join('')}</ol>${extra.length?'<p>Tie-breakers: '+listOf(extra.map(dimension))+'.</p>':''}<p>Related research is listed at www.lifny.com under The Science. It does not validate this profile.</p></div>
   <p class="limits">This profile is for reflection only. A few choices can’t tell us your reasons or predict what you’ll do.</p>
   <nav>${nav}</nav><div class="printfoot"><strong>One life. A thousand possibilities.</strong>Explore, reflect and discover.</div>`);
  if(!first)keepPanel(n);
-}
-function blend(i,r){
- if(second===null)return '';
- const b=heProfiles[cardID(i,second)];
- return `<div class="box mix" id="reveal"><small>Your blend · ${dimension(i)} + ${dimension(second)}</small><h2>${b.name}</h2>
-  <p>${b.story}</p><p class="companion">${r.companion} ${r.pairing}</p>
-  <details class="fold"><summary>Read more about this blend</summary>${explore(b)}</details></div>`;
 }
 // Opt-in only. Nothing is kept until the visitor presses the button.
 function keepPanel(n,focus){
  const box=document.querySelector('#keep'),keep=parent.heReturn;
  if(!box||!keep)return;
  const due=keep.dueFor(answers,extra);
- box.innerHTML=due?`<p role="status"><strong>Kept in this browser.</strong> Come back on ${due} to check in.</p><div class="actions"><button class=go onclick="parent.heReturn.calendar()">Add a calendar reminder ↓</button><button class=plain onclick="parent.heReturn.forget();keepPanel(${n},true)">Forget this</button></div><p class="fine">The reminder file includes this small change. Your answers aren’t in it.</p>`
+ document.querySelector('.week h2').textContent=keep.stepFor(answers,extra)||heProfiles[n].step;
+ box.innerHTML=due?`<p role="status"><strong>Kept in this browser.</strong> Come back on ${due} to check in.</p><div class="actions"><button class=go onclick="parent.heReturn.calendar()">Add a calendar reminder ↓</button><button onclick="parent.startWeek(priorities())">Plan it →</button><button class=plain onclick="parent.heReturn.forget();keepPanel(${n},true)">Forget this</button></div><p class="fine">The reminder file includes this small change. Your answers aren’t in it.</p>`
   :`<button class=go onclick="tryWeek(${n})">Try this for a week →</button><p class="fine" id="keepNote">This keeps your answers and profile in this browser, so you can check in next week. Nothing is sent to us. Anyone using this browser could see it, and you can forget it at any time.</p>`;
  if(focus)box.focus({preventScroll:true});
 }
@@ -243,6 +244,13 @@ function tryWeek(n){
  else document.querySelector('#keepNote').textContent='This browser can’t keep your result. Share or save your card instead.';
 }
 // Called from the home page for a returning visitor.
+// The planner in AI & Me keeps and updates the same weekly record as this page.
+window.current=()=>{
+ if(!story)return null;
+ const a=first||{a:answers,x:extra,i:last,s:second};
+ return {answers:[...a.a],extra:[...a.x],lead:a.i,card:cardID(a.i,a.s)};
+}
+window.refreshKeep=()=>{if(mode==='result'&&!first)keepPanel(cardID(last,second))}
 window.openSaved=(a,x)=>{mode='home';first=null;story=null;second=null;answers.splice(0,answers.length,...a);extra.splice(0,extra.length,...x);current=6;result(leaders()[0])}
 window.retake=()=>{first=null;story=null;second=null;answers.length=extra.length=0;parent.forgetProfile?.();quiz(0)}
 // A printed copy includes the folded reading.

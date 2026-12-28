@@ -140,9 +140,6 @@ def suite(browser, url, label):
     s.visit('summary')
     say('My Story starts empty with a next step', p.is_visible('#summaryEmpty') and p.is_hidden('#summaryTools'))
     s.quiz('BCAAAAA')
-    say('REG a close blend asks a tie-breaker', f.locator('h1').inner_text().startswith('You get one free Saturday') and f.locator('.option').count() == 4)
-    s.settle()
-    say('REG BCAAAAA gives The Cushion Builder', f.locator('h1').inner_text() == 'The Cushion Builder')
     s.visit('summary')
     shown = p.inner_text('#discoverySummary')
     say('REG My Story has the profile at once', 'The Cushion Builder' in shown and p.locator('.storyCard').count() == 1 and p.evaluate("document.querySelector('.storyCard').naturalWidth") == 1080)
@@ -160,19 +157,24 @@ def suite(browser, url, label):
     say('REG browsing profiles keeps the original result', 'The Cushion Builder' in p.inner_text('#discoverySummary'))
     s.visit('profile')
     f.get_by_text('Pick up where I left off').click()
+    say('REG a clear single profile needs no tie-breaker', f.locator('.led').inner_text() == 'Led by Money' and p.evaluate("myStory().card") == 1)
     names = set()
-    tied = p.frames[1].evaluate("(() => { const x = extra.splice(0); const c = contenders(); extra.push(...x); return c })()")
-    for k in tied:
+    for k, name in ((2, 'The Getaway Fund'), (6, 'The Careful Collector')):
         f.get_by_text('Clear quiz').click()
         f.get_by_text('Find my profile').click()
-        s.quiz('BCAAAAA')
+        s.quiz('BCCBCAA')
         s.settle(k)
-        name = f.locator('#reveal h2').inner_text()
-        names.add(name)
+        say('ONE result, card, story and share window agree: ' + name, f.locator('h1').inner_text() == name and name in f.locator('.postcard').get_attribute('alt') and p.evaluate('myStory().name') == name)
+        f.get_by_role('button', name='Share card').click()
+        say('ONE share window names ' + name, p.inner_text('#cardName') == name and p.is_visible('#copyLink'))
+        p.click('#closeShare')
         text = s.text()
-        say('REG tie-breaker sets the blend: ' + name, 'The Cushion Builder' in text and name + ' (Money + ' in text)
+        say('REG tie-breaker sets the blend: ' + name, name in text and 'What came next' in text)
         s.visit('profile')
-    say('REG each tied priority leads to its own blend', len(names) == len(tied) == 4, names)
+    f.get_by_text('Clear quiz').click()
+    f.get_by_text('Find my profile').click()
+    s.quiz('BCAAAAA')
+    name = 'The Cushion Builder'
     p.emulate_media(media='print')
     style = p.frames[1].evaluate('''() => ['section h1', '.printbrand', '.printfoot', '.ways', '#keep'].map(q => { const c = getComputedStyle(document.querySelector(q)); return c.display === 'none' ? 'none' : c.color })''')
     p.emulate_media(media='screen')
@@ -182,7 +184,7 @@ def suite(browser, url, label):
     say('Looking back at answers keeps the result', 'The Cushion Builder' in p.inner_text('#discoverySummary'))
     s.visit('profile')
     f.locator('.option').first.click()
-    say('Same final answer returns the same blend', f.locator('#reveal h2').inner_text() == name)
+    say('Same final answer returns the same blend', f.locator('h1').inner_text() == name)
     s.unfold()
     f.get_by_text('Pass to a friend').click()
     f.get_by_text('Take my turn').click()
@@ -193,7 +195,7 @@ def suite(browser, url, label):
     s.visit('profile')
     f.get_by_text('Compare our answers').click()
     f.get_by_text('Finish, back to player one').click()
-    say('Player one’s result returns after comparing', f.locator('h1').inner_text() == 'The Cushion Builder' and f.locator('#reveal h2').inner_text() == name)
+    say('Player one’s result returns after comparing', f.locator('h1').inner_text() == 'The Cushion Builder' and p.evaluate('myStory().name') == name)
     s.unfold()
     f.get_by_text('Use my priorities').click()
     say('AT07 priorities carry into the fictional choice', 'Money' in p.inner_text('#priorityStatus'), p.inner_text('#priorityStatus'))
@@ -206,6 +208,7 @@ def suite(browser, url, label):
 
     # Planner
     s.visit('ai')
+    say('AT08 optional tools start closed', p.locator('#ai details[open]').count() == 0)
     say('AT08 planner opens with an empty week, day counts closed', p.is_visible('#form08') and p.locator('#counts11[open]').count() == 0 and p.is_disabled('#save08'))
     p.fill('#cost08', NOTE)
     p.select_option('#goal08', 'Growth')
@@ -219,7 +222,7 @@ def suite(browser, url, label):
     say('AT09 a note alone can be saved', png(data) and name == 'the-human-equation-my-week-connection.png', name)
     p.locator('#counts11 > summary').click()
     p.select_option('#day080', '2')
-    say('AT09 partial check-in is labelled', p.inner_text('#save08') == 'Save partial check-in')
+    say('AT09 the picture button keeps one label', p.inner_text('#save08') == 'Save this plan as a picture')
     text = s.text()
     say('AT09 partial check-in reaches My Story', '· PARTIAL' in text.upper() and 'Last week: 2 days' in text and 'My target: Not set' in text)
     s.visit('ai')
@@ -235,6 +238,8 @@ def suite(browser, url, label):
     text = s.text()
     say('AT11 summary matches the counts entered', 'Last week: 2 days\nMy target: 5 days\nNext week: 3 days' in text and 'Last week: 3 days\nMy target: 0 days\nNext week: 0 days' in text)
     s.visit('ai')
+    if not p.locator('#counts11[open]').count():
+        p.click('#counts11 > summary')
     p.click('#demo08')
     p.click('#demo08')
     say('AT08 the example never replaces my entries', p.input_value('#cost08') == NOTE)
@@ -314,18 +319,31 @@ def suite(browser, url, label):
         s.settle(i, j)
         s.unfold()
         blend = next(k for k, x in enumerate(data) if k > 6 and sorted(x['picks']) == sorted(data[i]['picks'] + data[j]['picks']))
-        ok = f.locator('h1').inner_text() == data[i]['name'] and f.locator('#reveal h2').inner_text() == data[blend]['name']
+        ok = f.locator('h1').inner_text() == data[blend]['name']
         name, card = s.save(f.get_by_text('Save card'))
         text = s.text()
-        ok = ok and png(card) and name.startswith('the-human-equation-') and all(x in text for x in [data[i]['name'], data[blend]['name'], data[blend]['step'], data[blend]['notice']])
+        ok = ok and png(card) and name.startswith('the-human-equation-') and all(x in text for x in [data[blend]['name'], data[blend]['step'], data[blend]['notice']])
         s.visit('ai')
         ok = ok and p.input_value('#goal08') == data[i]['picks'][0]
-        for n, kind in ((i, 'profile'), (blend, 'blend')):
+        for n, kind in ((blend, 'blend'),):
             if n not in done:
                 done.add(n)
                 x = data[n]
                 full = all(len(x[k]) > 8 for k in ('name', 'quote', 'story', 'notice', 'step', 'ai'))
                 matrix.append({'id': n + 1, 'type': kind, 'name': x['name'], 'priorities': ' + '.join(x['picks']), 'answers': path, 'path': ok, 'content': full})
+        s.visit('profile')
+        f.get_by_text('Clear quiz').click()
+        f.get_by_text('Find my profile').click()
+    # The seven single profiles come from answers where nothing else came up twice.
+    singles = inner.evaluate('''() => { const out = {}; for (let n = 0; n < 2187; n++) { let k = n; const a = []; for (let q = 0; q < 7; q++) { a.push(k % 3); k = Math.floor(k / 3); }
+      answers.length = 0; a.forEach((x, q) => answers.push(questions[q][x + 1][0])); if (solo()) out[leaders()[0]] ??= a.map(x => 'ABC'[x]).join(''); } answers.length = 0; return out; }''')
+    for i, path in singles.items():
+        x = data[int(i)]
+        s.quiz(path)
+        ok = f.locator('h1').inner_text() == x['name'] and x['name'] in s.text()
+        s.visit('ai')
+        ok = ok and p.inner_text('#weekStep') == x['step']
+        matrix.append({'id': int(i) + 1, 'type': 'profile', 'name': x['name'], 'priorities': x['picks'][0], 'answers': path, 'path': ok, 'content': all(len(x[k]) > 8 for k in ('name', 'quote', 'story', 'notice', 'step', 'ai'))})
         s.visit('profile')
         f.get_by_text('Clear quiz').click()
         f.get_by_text('Find my profile').click()
@@ -377,8 +395,8 @@ def suite(browser, url, label):
     # Opt-in return visit
     s = Site(browser, url)
     p, f = s.page, s.frame
-    s.quiz('BCAAAAA')
-    s.settle(0)
+    s.quiz('BCCBCAA')
+    s.settle(2)
     say('RET nothing is kept before the visitor asks', p.evaluate('localStorage.length') == 0)
     f.get_by_text('Try this for a week').click()
     say('RET one record is kept after the visitor asks', p.evaluate('Object.keys(localStorage)') == ['the-human-equation.week.v1'] and 'Kept in this browser' in f.locator('#keep').inner_text())
@@ -388,9 +406,24 @@ def suite(browser, url, label):
     p.reload()
     p.wait_for_selector('html[data-ready]', state='attached')
     s.visit('home')
-    say('RET home greets a returning visitor', 'You were The Cushion Builder' in p.inner_text('#welcomeBack') and p.locator('#welcomeBack button').count() == 3)
+    say('RET home greets a returning visitor', 'You were The Getaway Fund' in p.inner_text('#welcomeBack') and p.locator('#welcomeBack button').count() == 3)
     p.get_by_role('button', name='See my last result').click()
-    say('RET the kept result reopens', f.locator('h1').inner_text() == 'The Cushion Builder' and f.locator('#reveal h2').inner_text() == 'The Sunday Supper Club')
+    say('RET the kept result reopens', f.locator('h1').inner_text() == 'The Getaway Fund')
+    step = f.locator('.week h2').inner_text()
+    s.visit('ai')
+    say('ADV AI & Me gives the same small change as the result', p.inner_text('#weekStep') == step == p.evaluate("heProfiles.find(x => x.name === 'The Getaway Fund').step"))
+    say('CHK AI & Me shows the same weekly check-in', 'Kept in this browser' in p.inner_text('#weekKeep'))
+    before = p.evaluate("JSON.parse(localStorage['the-human-equation.week.v1']).at")
+    p.fill('#cost08', NOTE)
+    p.get_by_role('button', name='Update my plan').click()
+    kept = p.evaluate("JSON.parse(localStorage['the-human-equation.week.v1'])")
+    say('CHK updating the plan keeps one record and its date', kept['at'] == before and kept['time'] == NOTE and p.evaluate('localStorage.length') == 1)
+    say('ADV My Story repeats the same small change', step in s.text() and 'Review spending' not in s.text())
+    s.visit('ai')
+    p.select_option('#goal08', 'Growth')
+    say('ADV another priority gets its own idea', p.inner_text('#weekStep') == 'Practice a skill on your own.')
+    s.visit('home')
+    say('CHK the welcome banner includes the plan', NOTE in p.inner_text('#welcomeBack'))
     age = "d => { const k = 'the-human-equation.week.v1', r = JSON.parse(localStorage[k]); r.at -= d * 864e5; localStorage[k] = JSON.stringify(r) }"
     p.evaluate(age, 7)
     p.reload()
@@ -403,7 +436,7 @@ def suite(browser, url, label):
     for _ in range(7):
         f.locator('.option').first.click()
     s.settle()
-    say('RET a new result is compared with the last one', 'you were The Cushion Builder with The Sunday Supper Club' in f.locator('.past').inner_text())
+    say('RET a new result is compared with the last one', 'you were The Getaway Fund.' in f.locator('.past').inner_text())
     s.visit('home')
     wide = []
     for w in WIDTHS:

@@ -84,3 +84,8 @@ p,ul{margin:5pt 0;max-width:none}
 .fold{margin:0;border-top:1px solid #b8c7b9}.fold>summary{min-height:48px;padding:12px 0;margin:0;font-weight:650}
 .mix .fold{margin-top:12px}
 .fold+.fold{border-bottom:1px solid #b8c7b9}
+
+.hero .led{color:#C9D6CC;font-weight:650;margin:-6px 0 0}
+.why{margin:18px 0}.why p{margin:10px 0 0}
+.behind h2{margin:14px 0 4px}
+@media print{.hero .led{color:#183C34}}

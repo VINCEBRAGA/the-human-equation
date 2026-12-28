@@ -19,7 +19,7 @@ VERSIONS = {
     'assets/cards-2.js': 'v=17',
     'assets/cards-3.js': 'v=17',
     'base.css': 'v=14',
-    'brand.css': 'v=20',
+    'brand.css': 'v=21',
     'brand.js': 'v=15',
     'choices.js': 'v=15',
     'data/observations.js': 'v=14',
@@ -34,11 +34,12 @@ VERSIONS = {
     'profile-browser.js': 'v=22',
     'profile-research.css': 'v=22',
     'profile-research.js': 'v=22',
-    'profile.css': 'v=23',
-    'profile.js': 'v=26',
+    'profile.css': 'v=24',
+    'profile.js': 'v=27',
     'profiles-data.js': 'v=22',
-    'return.js': 'v=1',
+    'return.js': 'v=2',
     'science-notes.js': 'v=1',
+    'share.js': 'v=1',
 }
 CARDS = []
 for bundle in sorted((BETA / 'assets').glob('cards-*.js')):
@@ -80,7 +81,6 @@ def test(browser, missing='', slow=False):
     if slow or not missing:
         for letter in 'BCAAAAA':
             quiz.locator('.option').nth('ABC'.index(letter)).click()
-        quiz.locator('.option', has_text='Sleep, a walk').click()
         assert quiz.locator('h1').inner_text() == 'The Cushion Builder'
         quiz.locator('.ways > summary').click()
     if slow:
@@ -114,8 +114,7 @@ def test(browser, missing='', slow=False):
     else:
         assert page.locator('#researchList article').count() == (1 if slow else 52)
     if not slow and not missing:
-        assert quiz.locator('#reveal h2').inner_text() == 'The Quiet Payday'
-        assert download(page, quiz.get_by_text('Save The Cushion Builder instead')) == base64.b64decode(CARDS[1])
+        assert download(page, quiz.get_by_text('Save card')) == base64.b64decode(CARDS[1])
         quiz.get_by_text('Plan my week').click()
         page.locator('#ai').wait_for()
         page.evaluate("location.hash='profile'")
