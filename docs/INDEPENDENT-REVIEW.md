@@ -2,7 +2,7 @@
 
 Status on 24 December 2026: **neither review has been done.** The founder chose to launch the public beta without them. Automated checks and AI-assisted review do not count as independent review.
 
-Site: https://vincebraga.github.io/the-human-equation/ · Dashboard: https://vincebraga.github.io/the-human-equation/research/
+Site: https://www.lifny.com/ · Dashboard: https://www.lifny.com/research/
 
 ## Scientific review
 

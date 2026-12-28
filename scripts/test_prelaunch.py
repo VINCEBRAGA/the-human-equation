@@ -72,7 +72,7 @@ def check(browser, width):
         options.nth("ABC".index(answer)).press("Space")
     expect(frame.get_by_text("This profile is for reflection only", exact=False)).to_be_visible()
     frame.get_by_role("button", name="Copy as text").click()
-    expect(frame.locator("#message")).to_contain_text("https://vincebraga.github.io/the-human-equation/#profile")
+    expect(frame.locator("#message")).to_contain_text("https://www.lifny.com/#profile")
 
     page.evaluate("location.hash='science'")
     page.locator("#modelGuide summary").press("Enter")
