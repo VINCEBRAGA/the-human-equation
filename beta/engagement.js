@@ -11,10 +11,19 @@
       || typeof AbortController !== 'function' || typeof fetch !== 'function') return;
 
   const panel = document.getElementById('usageChoice');
+  const settings = document.getElementById('usageSettings');
+  const summary = document.getElementById('usageSummary');
+  const intro = document.getElementById('usageIntro');
+  const menu = document.getElementById('menu');
+  const close = document.getElementById('usageClose');
+  if (typeof settings.showModal !== 'function') return;
+  const state = document.getElementById('usageState');
+  const info = document.getElementById('usageInfo');
   const allow = document.getElementById('usageAllow');
   const decline = document.getElementById('usageDecline');
   const change = document.getElementById('usageChange');
   const status = document.getElementById('usageStatus');
+  const announcement = document.getElementById('usageAnnouncement');
   const options = document.getElementById('usageOptions');
   const channels = new Map([['linkedin.com','linkedin'],['www.linkedin.com','linkedin'],
     ['lnkd.in','linkedin'],['github.com','github'],['www.google.com','google']]);
@@ -81,6 +90,13 @@
     status.textContent = '';
     counted.clear();
   }
+  function renderChoice() {
+    options.hidden = !!consent;
+    change.hidden = !consent;
+    state.textContent = consent ? 'On' : 'Off';
+    info.open = false;
+    if (settings.open) settings.close();
+  }
   function choose(on) {
     stop();
     if (on && eligible()) {
@@ -88,25 +104,38 @@
       consent = {salt:crypto.randomUUID(), controller:new AbortController()};
       page();
     }
-    options.hidden = true;
-    change.hidden = false;
-    change.textContent = consent ? 'Stop analytics' : 'Analytics off · Change';
-    change.focus({preventScroll:true});
+    const fromIntro = !settings.open;
+    intro.hidden = true;
+    renderChoice();
+    if (fromIntro) document.getElementById('alexChoice').focus({preventScroll:true});
+    announcement.textContent = consent ? 'Analytics on for this visit.' : 'Analytics off.';
   }
   allow.onclick = () => choose(true);
-  decline.onclick = () => choose(false);
-  change.onclick = () => {
-    if (consent) return choose(false);
-    change.hidden = true;
-    options.hidden = false;
-    decline.focus({preventScroll:true});
+  decline.onclick = change.onclick = () => choose(false);
+  // Share one set of controls between the first invitation and the menu.
+  summary.onclick = () => {
+    if (menu.getAttribute('aria-expanded') === 'true') menu.click();
+    (menu.offsetWidth ? menu : summary).focus({preventScroll:true});
+    info.open = false;
+    settings.append(panel);
+    settings.showModal();
+    settings.scrollTop = 0;
   };
+  close.onclick = () => settings.close();
+  settings.addEventListener('close', () => {
+    if (settings.open) return;
+    info.open = false;
+    if (!intro.hidden) intro.append(panel);
+  });
+  summary.hidden = intro.hidden = panel.hidden = false;
   // app.js has already selected the visible section when this listener runs.
   addEventListener('hashchange', page);
   addEventListener('pagehide', () => {
     stop();
-    options.hidden = false;
-    change.hidden = true;
+    announcement.textContent = '';
+    renderChoice();
+    intro.append(panel);
+    intro.hidden = false;
   });
   window.heMilestone = milestone;
   // Alex's shortcut selects a radio before navigating from home to life.
@@ -134,5 +163,4 @@
     const match = /^View scientific chart for experiment ([0-9]{1,2})$/.exec(label);
     if (match) milestone('chart-'+match[1]);
   }, true);
-  panel.hidden = false;
 })();

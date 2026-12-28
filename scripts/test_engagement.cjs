@@ -15,6 +15,8 @@ function fixture({enabled=true,website=id, path=root, host=origin, privacy={}, f
     const e = nodes[key] = new EventTarget();
     Object.assign(e, {hidden:key!=='home',dataset:{},focus(){},removeAttribute(){},value:''});
   }
+  Object.assign(nodes.usageSettings, {open:false, showModal(){this.open=true},close(){this.open=false}});
+  nodes.usageIntro.append=()=>{};
   const panel = nodes.visitorFeedback;
   panel.dataset.inbox='https://inbox.invalid/api/feedback';
   panel.querySelector = k => nodes[k.slice(1)];
@@ -89,16 +91,31 @@ test('unconfigured, other sites, malformed ID, DNT and GPC are inert',()=>{
 });
 test('consent, decline, withdrawal, fresh salt, stale feedback and page exit',()=>{
   const {ctx,nodes:n,go,bus,sent}=fixture();
+  n.usageSettings.open=true;
   n.usageDecline.onclick();go('profile');ctx.heMilestone('profile-start');
   assert.equal(sent.length,0);
-  n.usageChange.onclick();n.usageAllow.onclick();
+  assert.equal(n.usageSettings.open,false);
+  assert.equal(n.usageIntro.hidden,true);
+  assert.equal(n.usageState.textContent,'Off');
+  n.usageSettings.open=true;
+  n.usageAllow.onclick();
+  assert.equal(n.usageState.textContent,'On');
+  assert.equal(n.usageSettings.open,false);
+  assert.equal(n.usageIntro.hidden,true);
+  assert.equal(n.usageChange.hidden,false);
   const late=ctx.heFeedbackAck();
   n.usageChange.onclick();go('life');
   assert.ok(sent[0].options.signal.aborted);
-  n.usageChange.onclick();n.usageAllow.onclick();late();
+  assert.equal(n.usageChange.hidden,true);
+  n.usageSettings.open=true;
+  n.usageAllow.onclick();late();
   assert.notEqual(sent[0].body.payload.salt,sent[1].body.payload.salt);
   bus.dispatchEvent(new Event('pagehide'));go('science');
   assert.equal(sent.length,2);
+  assert.equal(n.usageState.textContent,'Off');
+  assert.equal(n.usageSettings.open,false);
+  assert.equal(n.usageChange.hidden,true);
+  assert.equal(n.usageOptions.hidden,false);
 });
 test('Alex, repeated chart opens, saves and campaign privacy',()=>{
   const {ctx,nodes:n,sent,names,go}=fixture();

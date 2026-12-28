@@ -61,21 +61,69 @@ def check(browser, device, simulate_consent=False):
         Object.defineProperty(navigator,'canShare',{value:()=>true});
         Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>window.copied=s}});
     """)
-    page.goto(URL + '?utm_source=linkedin&utm_campaign=he003&private=SECRET#profile')
+    page.goto(URL + '?utm_source=linkedin&utm_campaign=he003&private=SECRET')
     page.wait_for_selector('html[data-ready]', state='attached')
+    # The first screen belongs to the introduction, regardless of privacy signals.
+    assert page.evaluate("""() => {
+        const bottom = selector => document.querySelector(selector).getBoundingClientRect().bottom;
+        const start = document.querySelector('.landscape').getBoundingClientRect().top;
+        return Math.abs(start - bottom('header')) < 2 && bottom('.begin') <= innerHeight;
+    }""")
+    intro = page.locator('#usageIntro')
+    menu = page.locator('#menu')
+    privacy = page.locator('#links #usageSummary')
+    dialog = page.locator('#usageSettings')
+    receipt = page.locator('#usageStatus')
+    change = page.locator('#usageChange')
+    info = page.locator('#usageInfo summary')
+
+    def open_settings():
+        menu.tap()
+        expect(privacy).to_be_visible()
+        privacy.press('Enter')
+        expect(menu).to_have_attribute('aria-expanded', 'false')
+        expect(dialog).to_be_visible()
+
+    def check_closed():
+        expect(intro).to_be_hidden()
+        expect(dialog).to_be_hidden()
+        expect(privacy).to_be_hidden()
+        expect(change).to_be_hidden()
+        expect(receipt).to_be_hidden()
+        expect(menu).to_have_attribute('aria-expanded', 'false')
+        assert page.evaluate("!document.body.innerText.includes('Umami')")
+
+    expect(dialog).to_be_hidden()
+    if simulate_consent:
+        expect(intro).to_be_visible()
+        open_settings()
+        page.keyboard.press('Escape')
+        expect(menu).to_be_focused()
+        expect(intro).to_be_visible()
+        page.locator('#usageDecline').press('Enter')
+        check_closed()
+        expect(page.locator('#alexChoice')).to_be_focused()
+    else:
+        expect(intro).to_be_hidden()
+        menu.tap()
+        expect(privacy).to_be_hidden()
+        menu.tap()
+    page.locator('.landscape .also').tap()
+    expect(page.locator('#profile')).to_be_visible()
     assert page.locator('meta[property="og:image"]').get_attribute('content') == URL+'assets/share-preview.png'
     assert page.evaluate('calls.length') == 0
-    panel = page.locator('#usageChoice')
     if simulate_consent:
-        expect(panel).to_be_visible()
-        page.locator('#usageDecline').press('Enter')
+        open_settings()
+        expect(page.locator('#usageState')).to_have_text('Off')
+        info.press('Space')
+        expect(page.locator('#usageInfo a')).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         assert page.evaluate('calls.length') == 0
-        page.locator('#usageChange').press('Enter')
         page.locator('#usageAllow').press('Space')
-        expect(page.locator('#usageStatus')).to_have_text('Umami received this visit.')
+        expect(menu).to_be_focused()
+        expect(receipt).to_have_text('Umami received this visit.')
+        check_closed()
         assert page.evaluate('calls.length') == 1
-    else:
-        expect(panel).to_be_hidden()
     frame = page.frame_locator('#profileFrame')
     for letter in 'BCAAAAA':
         frame.locator('.option').nth('ABC'.index(letter)).tap()
@@ -123,8 +171,17 @@ def check(browser, device, simulate_consent=False):
             assert re.fullmatch(r'/the-human-equation/(profile|science)\?utm_source=linkedin&utm_campaign=he003',
                                 event['payload']['url'])
             assert 'SECRET' not in str(event) and 'Cushion' not in str(event)
-        page.locator('#usageChange').press('Enter')
-        expect(page.locator('#usageStatus')).to_be_empty()
+        check_closed()
+        open_settings()
+        expect(page.locator('#usageState')).to_have_text('On')
+        expect(change).to_be_visible()
+        expect(receipt).to_be_hidden()
+        info.press('Enter')
+        expect(receipt).to_be_visible()
+        change.press('Enter')
+        expect(menu).to_be_focused()
+        check_closed()
+        expect(receipt).to_be_empty()
     page.evaluate("location.hash='summary'")
     expect(page.locator('#discoverySummary')).to_contain_text('I chose no increase for now')
     assert page.evaluate('calls.length') == (len(calls) if simulate_consent else 0)

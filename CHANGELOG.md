@@ -1,5 +1,11 @@
 # Changelog
 
+## Menu privacy settings · 28 December 2026
+
+- Keep the landscape directly under navigation. Place the optional first choice after the opening image.
+- Remove the invitation after either choice. Use Menu → Privacy settings on mobile or the lock in desktop navigation to change it. A delivery receipt stays inside What gets counted?
+- Preserve opt-in, privacy signals, withdrawal and the existing reset on page exit or reload. Opening the menu sends nothing.
+
 ## Optional Umami analytics · 28 December 2026
 
 - Connect the educational beta to Umami Cloud only after the visitor chooses Allow analytics. Leaving, reloading or choosing Stop analytics ends permission.
