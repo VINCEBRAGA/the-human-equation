@@ -57,7 +57,7 @@ def check(browser, device, simulate_consent=False):
           return new Response('{"sessionId":"fixture","visitId":"fixture"}');
         };
         Object.defineProperty(navigator,'share',{value:async payload=>{
-          window.shared=[Object.keys(payload),payload.files.length,payload.files[0].type,payload.files[0].size];
+          window.shared=[Object.keys(payload),payload.files.length,payload.files[0].type,payload.files[0].size,payload.text];
         }});
         Object.defineProperty(navigator,'canShare',{value:()=>true});
         Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>window.copied=s}});
@@ -144,7 +144,6 @@ def check(browser, device, simulate_consent=False):
     frame = page.frame_locator('#profileFrame')
     for letter in 'BCAAAAA':
         frame.locator('.option').nth('ABC'.index(letter)).tap()
-    frame.locator('.option').first.tap()  # tie-breaker, Connection
     expect(frame.locator('h1')).to_have_text('The Cushion Builder')
     frame.locator('.ways > summary').tap()
     frame.get_by_role('button', name='Copy as text', exact=True).press('Enter')
@@ -152,9 +151,12 @@ def check(browser, device, simulate_consent=False):
     assert copied.endswith(URL+'#profile') and 'SECRET' not in copied and 'utm_' not in copied
     frame.get_by_role('button', name='Share card', exact=True).first.tap()
     expect(page.locator('#cardShare')).to_be_visible()
-    expect(page.locator('#saveImage')).to_have_attribute('href', './cards/08.png')
+    expect(page.locator('#saveImage')).to_have_attribute('href', './cards/02.png')
     page.locator('#openSheet').tap()
-    assert page.evaluate('window.shared') == [['files'], 1, 'image/png', (BETA/'cards/08.png').stat().st_size]
+    assert page.evaluate('window.shared') == [['files', 'text'], 1, 'image/png', (BETA/'cards/02.png').stat().st_size,
+        'I got The Cushion Builder. What do you really make time for? ' + URL + '#profile']
+    page.locator('#copyLink').tap()
+    assert page.evaluate('window.copied') == URL + '#profile'
     page.keyboard.press('Escape')
     expect(page.locator('#cardShare')).to_be_hidden()
     page.locator('#lifeChartFold > summary').tap()

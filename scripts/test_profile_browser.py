@@ -136,23 +136,21 @@ def check(browser, engine, width, touch):
     page.evaluate("location.hash='profile'")
     page.locator("#profile").wait_for()
     quiz = page.frame_locator("#profileFrame")
-    for letter in "BCAAAAA":
+    for letter in "BCCBCAA":
         activate(quiz.locator(".option").nth("ABC".index(letter)))
     expect(quiz.locator("h1")).to_have_text("You get one free Saturday this month. What goes in first?")
-    expect(quiz.locator(".option")).to_have_count(4)
+    expect(quiz.locator(".option")).to_have_count(2)
     activate(quiz.locator(".option").first)
-    expect(quiz.locator("h1")).to_have_text("The Cushion Builder")
-    expect(quiz.locator(".personal")).to_contain_text("take a bigger paycheck")
-    expect(quiz.locator(".reason")).to_contain_text("3 of your seven choices")
-    expect(quiz.locator("#reveal .companion")).to_contain_text("1 of your seven choices and 1 of your 1 tie-breaker")
-    expect(quiz.locator("#reveal h2")).to_have_text("The Sunday Supper Club")
-    expect(quiz.locator("#reveal .reflection")).to_have_text(data[7]["reflect"])
+    expect(quiz.locator("h1")).to_have_text("The Getaway Fund")
+    expect(quiz.locator(".led")).to_have_text("Led by Money, with Freedom")
+    expect(quiz.locator(".chose")).to_contain_text("take a bigger paycheck")
+    expect(quiz.locator(".why .reason")).to_contain_text("Money came up in 3 of your seven choices. Freedom came next, with 2 of your seven choices and your tie-breaker.")
     activate(quiz.locator(".fold > summary", has_text="Read more about my result"))
     activate(quiz.locator(".trail summary").last)
     expect(quiz.locator(".trail li")).to_have_count(7)
     frame = page.locator("#profileFrame").element_handle().content_frame()
     assert frame.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
-    assert page.evaluate("myStory().card === 7")
+    assert page.evaluate("myStory().card === 13")
     activate(quiz.locator(".profileSources summary"))
     expect(quiz.locator(".profileSources a")).to_have_count(6)
     expect(quiz.locator(".profileSources")).to_contain_text("Schwartz")
@@ -176,7 +174,7 @@ def check(browser, engine, width, touch):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     page.evaluate("location.hash='profile'")
     page.locator("#profile").wait_for()
-    assert page.evaluate("myStory().card === 7")
+    assert page.evaluate("myStory().card === 13")
     activate(quiz.get_by_text("Clear quiz & restart", exact=True))
     assert not page.evaluate("myStory()")
     if width == 428:
@@ -238,10 +236,10 @@ PATH_CHECK = """() => {
     second=null;result(i);
     check(second===j,'Blend not settled');
     const profile=heProfiles[id], r=explainChoices(i,j);
-    check(story.card===id && main.querySelector('.personal').textContent===r.lead,'Wrong primary');
+    check(story.card===id && main.querySelector('h1').textContent===profile.name && story.name===profile.name && main.querySelector('.personal').textContent===profile.story && main.querySelector('.chose').textContent===(r.lead+' '+r.companion),'Wrong primary');
     check(main.querySelectorAll('.trail li').length===7 && main.querySelectorAll('.trail dt').length===7,'Incomplete breakdown');
-    check(main.querySelector(j===null?'.interpret .reflection':'#reveal .reflection').textContent===profile.reflect,'Wrong prompt');
-    check(main.querySelector(j===null?'.interpret':'#reveal').textContent.includes(profile.reading),'Wrong long reading');
+    check(main.querySelector('.interpret .reflection').textContent===profile.reflect,'Wrong prompt');
+    check(main.querySelector('.interpret').textContent.includes(profile.reading),'Wrong long reading');
     const sources=main.querySelector('.profileSources');
     check(main.textContent.includes(profile.alternative),'Missing alternative');
     check(profile.picks.every(k=>sources.textContent.includes(k)),'Missing research');
@@ -253,15 +251,17 @@ PATH_CHECK = """() => {
     check(story===savedStory && !main.querySelector('.moment') && !main.querySelector('.trail'),'Preview changed my story');
   }
   // Every close result must settle within three questions, with one lead and one blend.
-  let most=0;
+  let most=0;const reached=new Set();
   for(let n=0;n<2187;n++){
     const picks=questions.map((q,k)=>q[1+Math.floor(n/3**k)%3][0]);
     answers.splice(0,7,...picks);
     const walk=()=>{
       const ids=contenders();
       if(!ids.length){
-        check(leaders().length===1 && runners(leaders()[0]).length===1,'Unsettled result');
-        check(tally()[leaders()[0]]>0 && tally()[runners(leaders()[0])[0]]>0,'Profile without an answer');
+        const lead=leaders(),next=runners(lead[0]);
+        check(lead.length===1 && (solo() || next.length===1),'Unsettled result');
+        check(tally()[lead[0]]>0 && (solo() || tally()[next[0]]>0),'Profile without an answer');
+        reached.add(cardID(lead[0],solo()?null:next[0]));
         check(Math.max(...tally())>2 || extra.length>0,'Close result skipped its tie-break');
         most=Math.max(most,extra.length);return;
       }
@@ -271,6 +271,7 @@ PATH_CHECK = """() => {
     extra.length=0;walk();
   }
   check(most===3,'Unexpected tie-break depth');
+  check(reached.size===28,'A profile can no longer be reached');
   resetAll();
   check(!story && !answers.length && second===null,'Quiz did not clear');
   return {tied,results,profiles:possible.size};

@@ -1,5 +1,14 @@
 # Changelog
 
+## One name, one link, one check-in · 29 December 2026
+
+- Use one name for a result on the page, card, share window, My Story and return visit. The blend is the headline, with its leading priority beneath.
+- Give a single profile when one priority has at least three points and nothing else came up twice. All 28 profiles can be reached. The seven questions are unchanged.
+- Share the picture with a short message and the quiz address. Add a Copy quiz link button. The link has no answers or tracking codes.
+- Show the same small change in AI & Me and My Story as on the result page.
+- Use one weekly check-in on both pages. The two planner notes are kept with it only when the visitor presses the button.
+- Fold the day count, minutes estimate and five ways to use AI, so AI & Me opens on the planner.
+
 ## Quiz first · 29 December 2026
 
 - Lead the home page with the quiz and say plainly what it is. The 28 profiles come next, then Alex’s choice.

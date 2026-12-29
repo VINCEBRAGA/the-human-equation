@@ -5,29 +5,37 @@ const key='the-human-equation.week.v1', home=$('welcomeBack');
 const said={yes:'I did it',part:'I did part of it',no:'Not this time'};
 const id=(v,n)=>Number.isInteger(v)&&v>=0&&v<n;
 const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+// The step and the two planner notes are optional.
+const text=(v,max)=>v===undefined||(typeof v==='string'&&v.length<=max);
 const day=d=>d.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long'});
 // Storage can hold anything, so accept only a complete, well-formed record.
 function load(){
  try{
   const r=JSON.parse(localStorage.getItem(key));
   const ok=r&&r.v===1&&Number.isFinite(r.at)&&Array.isArray(r.answers)&&r.answers.length===7&&r.answers.every(v=>id(v,7))
-   &&Array.isArray(r.extra)&&r.extra.length<=3&&r.extra.every(v=>id(v,7))&&id(r.lead,7)&&id(r.card,28)&&(r.said===null||Object.hasOwn(said,r.said));
+   &&Array.isArray(r.extra)&&r.extra.length<=3&&r.extra.every(v=>id(v,7))&&id(r.lead,7)&&id(r.card,28)&&(r.said===null||Object.hasOwn(said,r.said))
+   &&text(r.step,200)&&text(r.time,110)&&text(r.keep,110);
   return ok&&!Number.isNaN(new Date(r.at).getTime())?r:null;
  }catch{return null}
 }
 function write(r){try{localStorage.setItem(key,JSON.stringify(r));return !!load()}catch{return false}}
 // Check in on the seventh calendar day, whatever the time of day.
 function due(r){const d=new Date(r.at);d.setHours(0,0,0,0);d.setDate(d.getDate()+7);return d}
-function save(answers,extra,lead,card){
- const ok=write({v:1,at:Date.now(),answers:[...answers],extra:[...extra],lead,card,said:null});
- show();return ok;
+const stepOf=r=>r.step||heProfiles[r.card].step;
+const frame=()=>$('profileFrame').contentWindow;
+function changed(){show();planner();frame().refreshKeep?.()}
+function save(answers,extra,lead,card,plan={}){
+ const ok=write({v:1,at:Date.now(),answers:[...answers],extra:[...extra],lead,card,said:null,...plan});
+ changed();return ok;
 }
-function forget(){try{localStorage.removeItem(key)}catch{/* Nothing was kept. */}show()}
-function dueFor(answers,extra){const r=load();return r&&same(r.answers,answers)&&same(r.extra,extra)?day(due(r)):''}
+function forget(){try{localStorage.removeItem(key)}catch{/* Nothing was kept. */}changed()}
+function mine(answers,extra){const r=load();return r&&same(r.answers,answers)&&same(r.extra,extra)?r:null}
+function stepFor(answers,extra){const r=mine(answers,extra);return r?stepOf(r):''}
+function dueFor(answers,extra){const r=mine(answers,extra);return r?day(due(r)):''}
 function previous(answers,extra){
  const r=load();
  if(!r||(same(r.answers,answers)&&same(r.extra,extra)))return '';
- return 'Last time, on '+day(new Date(r.at))+', you were '+heProfiles[r.lead].name+(r.lead===r.card?'':' with '+heProfiles[r.card].name+' as your blend')+'.';
+ return 'Last time, on '+day(new Date(r.at))+', you were '+heProfiles[r.card].name+'.';
 }
 function calendar(){
  const r=load();if(!r)return;
@@ -38,7 +46,7 @@ function calendar(){
  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Human Equation//Weekly check-in//EN','BEGIN:VEVENT',
   'UID:'+r.at+'@www.lifny.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),
   'DTSTART:'+date+'T090000','DTEND:'+date+'T091500','SUMMARY:How did my small change go?',
-  'DESCRIPTION:'+safe(heProfiles[r.card].step+' Check in at https://www.lifny.com/ in the same browser.'),
+  'DESCRIPTION:'+safe(stepOf(r)+' Check in at https://www.lifny.com/ in the same browser.'),
   'URL:https://www.lifny.com/','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:How did my small change go?','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
  brand.download(new Blob([lines.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}),'check-in.ics');
 }
@@ -47,15 +55,16 @@ function show(focus){
  home.replaceChildren();home.hidden=!r;
  if(!r)return;
  const add=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;home.append(e);return e};
- const open=!r.said&&Date.now()>=due(r).getTime(), step=heProfiles[r.card].step;
+ const open=!r.said&&Date.now()>=due(r).getTime(), step=stepOf(r);
  add('div','Welcome back','kicker');
- const title=add('h2',r.said?'You said: '+said[r.said].toLowerCase().replace(/^i /,'I ')+'.':open?'How did your week go?':'You were '+heProfiles[r.lead].name+'.');
+ const title=add('h2',r.said?'You said: '+said[r.said].toLowerCase().replace(/^i /,'I ')+'.':open?'How did your week go?':'You were '+heProfiles[r.card].name+'.');
  title.id='welcomeTitle';title.tabIndex=-1;
  add('p',r.said?{yes:'What made room for it? See if your priorities still look the same.',part:'Part of it counts. See if your priorities still look the same.',no:'That tells you something too. Maybe another priority came first. See if your profile has changed.'}[r.said]:(open?'Your small change was: ':'This week you’re trying: ')+step);
+ if(!r.said&&r.time)add('p','Where you planned to find the time: '+r.time);
+ if(!r.said&&r.keep)add('p','What you wanted to keep doing yourself: '+r.keep);
  if(!open&&!r.said)add('p','Check in on '+day(due(r))+'.');
  const row=add('div','','row');
  const put=(text,fn,cls)=>{const b=button(text,fn);if(cls)b.className=cls;row.append(b)};
- const frame=()=>$('profileFrame').contentWindow;
  if(open)for(const k of Object.keys(said))put(said[k],()=>{write({...r,said:k});show(true)});
  const again=()=>put('Take the quiz again →',()=>{frame().retake?.();location.hash='profile'},r.said?'primary':'');
  const reopen=()=>put('See my last result',()=>{frame().openSaved?.(r.answers,r.extra);location.hash='profile'},!open&&!r.said?'primary':'');
@@ -65,7 +74,47 @@ function show(focus){
  put('Forget this',()=>{forget();$('main').focus({preventScroll:true})},'quiet');
  if(focus)title.focus({preventScroll:true});
 }
-show();
-addEventListener('storage',e=>{if(e.key===key||e.key===null)show()});
-return {save,forget,dueFor,previous,calendar};
+// AI & Me: the same small change as the result page, and the same weekly record.
+function advice(){
+ const s=myStory(),own=s&&s.picks.includes($('goal08').value);
+ if(!own)return $('idea11').textContent.replace(/^Try this — /,'').replace(/ Write down one idea below\..*$/,'');
+ return heProfiles[s.card].step;
+}
+function planner(focus){
+ const box=$('weekKeep'),demo=$('goal08').disabled;
+ $('idea11').hidden=true;$('weekStep').textContent=advice();
+ box.replaceChildren();box.hidden=demo;
+ if(demo)return;
+ const add=(tag,value,cls,to=box)=>{const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;to.append(e);return e};
+ const me=frame().current?.();
+ if(!me){
+  const p=add('p','Want to check in next week? '),a=add('a','Find my profile first →','',p);a.href='#profile';return;
+ }
+ $('note08').hidden=!!mine(me.answers,me.extra);
+ const kept=mine(me.answers,me.extra),plan=()=>({step:advice().slice(0,200),time:$('cost08').value.trim().slice(0,110),keep:$('human08').value.trim().slice(0,110)});
+ const status=add('p',kept?'Kept in this browser. Check in on '+day(due(kept))+'.':'');status.setAttribute('role','status');status.tabIndex=-1;status.hidden=!kept;
+ const row=add('div','','row'),put=(label,fn,cls)=>{const b=button(label,fn);if(cls)b.className=cls;row.append(b)};
+ const failed=()=>{status.hidden=false;status.textContent='This browser can’t keep your plan. Save it as a picture instead.'};
+ if(kept){
+  put('Update my plan',()=>{if(write({...kept,...plan()})){changed();planner(true)}else failed()});
+  put('Add a calendar reminder ↓',calendar,'primary');
+  put('Forget this',()=>{forget();planner(true)},'quiet');
+ }else put('Try this for a week →',()=>{if(save(me.answers,me.extra,me.lead,me.card,plan()))planner(true);else failed()},'primary');
+ add('p','This keeps your answers, profile and the two notes above in this browser until you forget them. Nothing is sent to us. Anyone using this browser could see it.','muted');
+ if(focus){const target=kept?status:row.querySelector('button');target.focus({preventScroll:true})}
+}
+// app.js is a checksummed research input, so its planner is adjusted from here.
+// The picture and My Story carry the step shown on screen instead of a second one.
+const sections=checkin.summary;
+checkin.summary=()=>sections().map(s=>({...s,kicker:s.kicker.replace('My seven-day check-in','My day count'),
+ rows:s.rows.map(row=>row[0]==='One small change'&&myStory()?.picks.includes(s.title)?[row[0],heProfiles[myStory().card].step,row[2]]:row)}));
+$('save08').onclick=()=>brand.saveImage('my-week-'+$('goal08').value.toLowerCase(),'My week',checkin.summary().filter(s=>s.title===$('goal08').value));
+const label=()=>{if($('save08').textContent!=='Save this plan as a picture')$('save08').textContent='Save this plan as a picture'};
+new MutationObserver(label).observe($('save08'),{childList:true,characterData:true,subtree:true});label();
+$('counts11').addEventListener('input',e=>{if(!$('form08').contains(e.target))$('form08').oninput(e)});
+$('goal08').addEventListener('change',()=>planner());$('demo08').addEventListener('click',()=>planner());
+addEventListener('hashchange',()=>{if(location.hash==='#ai')planner()});
+show();planner();
+addEventListener('storage',e=>{if(e.key===key||e.key===null){show();planner()}});
+return {save,forget,dueFor,stepFor,previous,calendar};
 })();
