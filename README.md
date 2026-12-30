@@ -1,55 +1,77 @@
-# the-human-equation
-Central repository for The Human Equation — research, intellectual property, frameworks, documentation and development.
+# Lifny · The Human Equation
 
----
+**A free two-minute quiz about what you make time for, backed by an open simulation lab.**
 
-# The Human Equation · v1.1.0-beta
+[![Tests](https://github.com/VINCEBRAGA/the-human-equation/actions/workflows/dashboard.yml/badge.svg?branch=main)](https://github.com/VINCEBRAGA/the-human-equation/actions/workflows/dashboard.yml)
 
-**The science of living. The possibilities of intelligence.**
+**[Try it at lifny.com →](https://www.lifny.com)** · No sign-up · Public beta
 
-An exploratory computational research and data-visualization project using **1,000 fictional adults**, **52 experiments**, and a ten-year synthetic AI decision model. Its purpose is to help the general public explore personal priorities, the costs and benefits of AI, and what data can—and cannot—tell us about life decisions.
+![Lifny on a phone: the home page, the first quiz question and an illustrated result](docs/images/lifny-screens.jpg)
 
-**Be curious about data. Be conscious about AI. Be intentional about life.**
+## What it does
 
-## Explore
+Seven everyday choices lead to one of 28 illustrated profiles and one small change to try this week. Visitors can also compare trade-offs, plan how to use time saved by AI, and save or share their result.
 
-- [Open the interactive lab](https://vincebraga.github.io/the-human-equation/)
-- [Model definitions and assumptions](MODEL.md)
-- [Assumptions register](ASSUMPTIONS.md) — documented model inputs, rationale gaps and sensitivity coverage.
-- [Conceptual framework: AI and human value](CONCEPTUAL-FRAMEWORK.md) — five engagement strategies, seven life dimensions and potential value creation and erosion.
-- [Download the unchanged V4 history](https://github.com/VINCEBRAGA/the-human-equation/releases/download/v1.0.0-beta/THE-06-full-history-release.zip) and extract it at the repository root.
+It is a tool for reflection. It is not a personality test or a prediction, and the site says so.
 
-- [US synthetic adult population v1.1](science-us-v1/README.md): 10,000 fictional US adults calibrated to published statistics, with Human Equation results for each person. The dashboard and 52 experiments still use the original 1,000 adults. Independent review pending.
-- [Interactive dashboard](dashboard/index.html) — self-contained HTML with 52 chart views and individual fictional profiles. On GitHub Pages this is published at the site root.
-- [52 LinkedIn editorial drafts](editorial/posts.md) — drafts requiring review before posting.
-- [Research index and models](human-equation-release/README.md) and [model reproducibility](research/README.md).
-- [Experimental assumptions and scientific caveats](SCIENTIFIC-LIMITATIONS.md).
-- [Original core framework](01-core-framework/README.md) — preserved without modification.
-- [Full dataset rebuild instructions](science-v4/README.md).
+## Highlights
 
-## Rebuild the full synthetic history database
+| Area | What to look at |
+|---|---|
+| **Product** | A mobile-first quiz with tie-breaker questions, shareable cards and a weekly plan |
+| **Front end** | Plain HTML, CSS and JavaScript, with no framework or build step. Card images and research data load only when needed |
+| **Privacy** | No accounts. Quiz answers stay on the visitor's device, and analytics are off until the visitor allows them |
+| **Testing** | All 2,187 combinations of the seven answers are checked on every push. The research dashboard is tested in Chromium, Firefox and WebKit |
+| **Data** | 52 Python experiments on 1,000 fictional adults, with checksummed inputs and an automated rebuild check |
 
-The source repository **intentionally excludes** `science-v4/life.sqlite` (approximately 121 MB), which exceeds GitHub's 100 MiB single-file push limit. The 1,000-person `science-v4/people.csv` and relationship network `science-v4/relationships.csv` are included, along with the deterministic history builder, model source and derived results. The builder reads the frozen population and network; it does not reconstruct their original generating distributions or correlations. Run `python science-v4/build.py` to regenerate the large database locally (this operation also runs stress cases and writes derived files). The linked ZIP contains the frozen history database.
+## Good places to start reading
 
-See [reproduction instructions](research/README.md) for required inputs. To reproduce the research index use `python human-equation-release/build_release.py` (see folder README). To rerun eight model batches from frozen inputs: `python research/reproduce.py` (see [limitations](SCIENTIFIC-LIMITATIONS.md)). To rebuild the HTML: `python dashboard/build.py human-equation-release/research_index.sqlite`.
+- [`beta/life-chart.js`](beta/life-chart.js): input validation and the model behind the spider chart
+- [`beta/load.js`](beta/load.js): on-demand loading of images and research data
+- [`scripts/test_prototype_11.py`](scripts/test_prototype_11.py): browser tests for layout, quiz paths and downloads
+- [`research/verify_build.py`](research/verify_build.py): rebuilds the research index from scratch and compares it with the published version
+- [`SCIENTIFIC-LIMITATIONS.md`](SCIENTIFIC-LIMITATIONS.md): what the simulation can and cannot show
 
-## Install and test
-
-Run `python publication_verify.py` from the repository root before using the V5 database. It restores `science-v5/extensions.sqlite` from the included gzip file if missing and checks its SHA-256 before writing it.
+## Run it locally
 
 ```bash
-python -m pip install -r requirements.txt
-python -m compileall -q dashboard research science-v4 science-v5 science-integrated science-batch3 science-batch4 science-batch5 science-corrections science-corrections2 science-execution science-validation
-python dashboard/test_browser.py  # requires browser engines installed via Playwright
-python dashboard/test_interactions.py
+git clone --depth 1 https://github.com/VINCEBRAGA/the-human-equation.git
+cd the-human-equation
+python -m http.server 8000 -d beta
 ```
 
-## Scope, scientific status and intellectual property
+Open <http://localhost:8000>. To run the quick checks (Python 3.12 and Node):
 
-**This project is not empirical research into real people and cannot predict individual life outcomes.** All simulated findings depend on assumed equations, utility weights, outcomes and policy heuristics. See [SCIENTIFIC-LIMITATIONS.md](SCIENTIFIC-LIMITATIONS.md) before drawing conclusions. Reproducibility is not independent validation. Check the [scientific review](research/review/README.md) and [current publication decisions](research/experiment_register.csv) before using any editorial draft.
+```bash
+pip install numpy==2.3.5 pandas==2.2.3
+python publication_verify.py
+python research/verify_build.py
+node scripts/test_lifny_week.cjs
+```
 
-Original `01-core-framework/` materials retain the original **all-rights-reserved** statement. Newly contributed source code is licensed under [MIT](LICENSE) except as expressly excluded. Newly released fictional datasets are under [CC BY 4.0](DATA-LICENSE.md). Original brand assets, project names, visual identity, LinkedIn content and videos are not relicensed; see [BRAND-RIGHTS.md](BRAND-RIGHTS.md). Third-party components retain their own licenses. The purpose of these scoped licenses is to avoid changing the existing core's rights without consent.
+## Repository map
 
-## Deployment
+| Folder | Contents |
+|---|---|
+| `beta/` | The live Lifny site |
+| `scripts/` | Site tests and the single-page build |
+| `dashboard/` | Interactive research dashboard and its tests |
+| `research/` | Reproduction, robustness checks and scientific review |
+| `science-*/` | Simulation models and their frozen inputs and results |
+| `docs/` | [Research guide](docs/RESEARCH-GUIDE.md), validation plan and release gates |
+| `01-core-framework/` | The original written framework |
 
-The Pages workflow accepts manual dispatch from main after the research and browser checks pass. To preview the research dashboard with both additions, run `python dashboard/publish_assumptions.py public/research` followed by `python dashboard/publish_framework.py public/research --staged`. Open `public/research/index.html`.
+The `science-*` folders keep their original names because the reproducibility checks verify them by path.
+
+## How AI was used
+
+Vincent Braga is the founder. He sets the scope and approves releases. AI coding assistants, including Claude, contributed code, tests, documentation and review, and some commits carry Claude's name. The rules they work under are in [`AGENTS.md`](AGENTS.md).
+
+## Limits
+
+- Every person in the data is fictional, and the results depend on assumed equations.
+- The models have not been validated against real people or independently reviewed. See the [gate tracker](docs/GATE-TRACKER.md).
+
+## License
+
+Code is [MIT](LICENSE). Fictional datasets are [CC BY 4.0](DATA-LICENSE.md). The core framework, brand and editorial content are [all rights reserved](BRAND-RIGHTS.md).

@@ -12,7 +12,6 @@ from playwright.sync_api import expect, sync_playwright
 REPO = Path(__file__).resolve().parents[1]
 PREFIX = "/the-human-equation/"
 ROUTES = {
-    "production/index.html": "index.html",
     "beta/index.html": "beta/index.html",
     "dashboard/index.html": "research/index.html",
     "research-beta/index.html": "research-beta/index.html",

@@ -26,7 +26,7 @@ The baseline exercise uses U=100 sum(w_i*x_i), with x_i normalized baseline prox
 | Freedom | Autonomy | Autonomy, released time and delegation |
 | Contribution | Capped social hours / 4 | Capped social hours / 4 |
 
-See [MODEL.md](MODEL.md), [integrated model](science-integrated/README.md) and [scientific limitations](SCIENTIFIC-LIMITATIONS.md) for operational detail. Baseline priority changes do not regenerate the integrated simulation.
+See [MODEL.md](../MODEL.md), [integrated model](../science-integrated/README.md) and [scientific limitations](../SCIENTIFIC-LIMITATIONS.md) for operational detail. Baseline priority changes do not regenerate the integrated simulation.
 
 V4 generates the fictional population and network; V5 adds extensions. The integrated model compares Human-led, AI-Enabled, AI-First, AI-Native (a parameterized proxy) and Adaptive (local heuristic) across 120 months, three efficiency levels and three seeds. These are strategies, not maturity stages. The 52 experiments also include separate mathematical and synthetic demonstrations. Shared people and events make repeated runs dependent.
 

@@ -1,7 +1,7 @@
 # Release gate tracker
 
 Position on trial: an AI literacy and reflection tool, not a life predictor.
-Gates come from [RELEASE-GATES.md](../RELEASE-GATES.md). Assessed 24 December 2026 at `main` 6043be6 by Claude, which also wrote models v2 and v3. **This is not an independent review.** A pass here means recorded evidence exists, not that a qualified person signed off.
+Gates come from [RELEASE-GATES.md](RELEASE-GATES.md). Assessed 24 December 2026 at `main` 6043be6 by Claude, which also wrote models v2 and v3. **This is not an independent review.** A pass here means recorded evidence exists, not that a qualified person signed off.
 
 **Overall: no gate passes in full. Release as a finished product is blocked.**
 
