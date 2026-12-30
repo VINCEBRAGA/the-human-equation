@@ -17,12 +17,17 @@ let first=null,second=null,story=null
 const extra=[]
 window.readStory=()=>story
 function fillArt(){document.querySelectorAll('[data-art]').forEach(x=>{const art=artFiles[x.dataset.art];if(art&&!x.getAttribute('src'))x.src='data:image/png;base64,'+art})}
-function draw(s){main.innerHTML=s;fillArt();let h=main.querySelector('h1');h.tabIndex=-1;if(frameElement&&frameElement.getBoundingClientRect().width&&!frameElement.closest('[hidden],[inert]')){h.focus({preventScroll:true});scrollTo(0,0);parent.scrollTo(0,0)}}
+// A shared link opens on the first question, so that screen says what the quiz is and has no way out but forward.
+function draw(s){
+ const arriving=mode==='quiz'&&current===0&&!first;
+ document.querySelector('header .welcome').hidden=!arriving;
+ for(const e of document.querySelectorAll('header b,header button'))e.hidden=arriving;
+ main.innerHTML=s;fillArt();let h=main.querySelector('h1');h.tabIndex=-1;if(frameElement&&frameElement.getBoundingClientRect().width&&!frameElement.closest('[hidden],[inert]')){h.focus({preventScroll:true});scrollTo(0,0);parent.scrollTo(0,0)}}
 const picture=(n,cls='scene')=>`<img class="${cls}" width="1080" height="${cls==='scene'?860:1350}" alt="${cls==='scene'?'':heProfiles[n].name+', illustrated card. '+heProfiles[n].caption}" data-art="${n}">`
 function home(){mode='home';draw(`<section><div><small>7 profiles · 21 blends</small><h1>What do you make time for?</h1><p>A free evening. A little extra cash. A day with no plans. Find out what you keep choosing when you can’t have it all.</p><button class=go onclick="quiz(0)">${answers.length?'Pick up where I left off':'Find my profile'} →</button></div>${picture(0)}</section><p>Seven choices, plus up to three more if it’s close. About two minutes. Go with what you’d really do, even if it’s staying in your pajamas.</p>`)}
 // Changing an answer clears the old result. Looking back at an answer keeps it.
 function pick(n,id){if(answers[n]!==undefined&&answers[n]!==id){second=null;extra.length=0;if(!first&&story){story=null;parent.forgetProfile?.()}}if(n===0 && !first && answers[n]===undefined)parent.heMilestone?.('profile-start');answers[n]=id;n===6?finish():quiz(n+1)}
-function quiz(n){mode='quiz';current=n;let [q,...opts]=questions[n];draw(`<article><small>${first?'Player two · ':''}Choice ${n+1} of 7</small><progress aria-label="Profile quiz progress" aria-valuetext="Question ${n+1} of 7" value="${n+1}" max="7"></progress><h1><span class="sr">Question ${n+1} of 7. </span>${q}</h1>${opts.map(([id,t],j)=>`<button class=option aria-pressed="${answers[n]===id}" onclick="pick(${n},${id})"><i aria-hidden="true">${'ABC'[j]}</i><span>${t}${answers[n]===id?'<span class="selected" aria-hidden="true">✓ Selected</span>':''}</span></button>`).join('')}<button class=plain onclick="${n?'quiz('+(n-1)+')':first?'handoff()':'home()'}">← Back</button></article>`)}
+function quiz(n){mode='quiz';current=n;let [q,...opts]=questions[n];draw(`<article><small>${first?'Player two · ':''}Choice ${n+1} of 7</small><progress aria-label="Profile quiz progress" aria-valuetext="Question ${n+1} of 7" value="${n+1}" max="7"></progress><h1><span class="sr">Question ${n+1} of 7. </span>${q}</h1>${opts.map(([id,t],j)=>`<button class=option aria-pressed="${answers[n]===id}" onclick="pick(${n},${id})"><i aria-hidden="true">${'ABC'[j]}</i><span>${t}${answers[n]===id?'<span class="selected" aria-hidden="true">✓ Selected</span>':''}</span></button>`).join('')}${n||first?`<button class=plain onclick="${n?'quiz('+(n-1)+')':'handoff()'}">← Back</button>`:''}</article>`)}
 const tally=()=>profiles.map((_,i)=>answers.filter(x=>x===i).length)
 // An answer that picks the lead adds one. An answer that only picks the blend adds a half,
 // so choosing a runner-up can never reopen the question of who leads.

@@ -1,5 +1,12 @@
 # Changelog
 
+## A better arrival from a shared link · 30 December 2026
+
+- Say what the quiz is above question 1, where shared links open. Hide the profile guide and Back there, and keep both on later questions.
+- Show the share confirmation directly under the main button, in friendlier words.
+- Shorten the iPhone Photos tip and move it below the share and download buttons.
+- Match the AI & Me examples to the small change from the quiz.
+
 ## One name, one link, one check-in · 29 December 2026
 
 - Use one name for a result on the page, card, share window, My Story and return visit. The blend is the headline, with its leading priority beneath.

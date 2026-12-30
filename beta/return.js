@@ -80,7 +80,14 @@ function advice(){
  if(!own)return $('idea11').textContent.replace(/^Try this — /,'').replace(/ Write down one idea below\..*$/,'');
  return heProfiles[s.card].step;
 }
+// Examples that suit any small change from the quiz. Other priorities keep their own.
+function hints(){
+ if($('goal08').disabled||!myStory()?.picks.includes($('goal08').value))return;
+ $('timeHint').textContent='For example, I’ll use the first half hour after dinner on Thursday.';
+ $('humanHint').textContent='For example, AI can suggest ideas, but I’ll make the final choice.';
+}
 function planner(focus){
+ hints();
  const box=$('weekKeep'),demo=$('goal08').disabled;
  $('idea11').hidden=true;$('weekStep').textContent=advice();
  box.replaceChildren();box.hidden=demo;

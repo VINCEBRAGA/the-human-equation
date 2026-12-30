@@ -155,6 +155,9 @@ def check(browser, device, simulate_consent=False):
     page.locator('#openSheet').tap()
     assert page.evaluate('window.shared') == [['files', 'text'], 1, 'image/png', (BETA/'cards/02.png').stat().st_size,
         'I got The Cushion Builder. What do you really make time for? ' + URL + '#profile']
+    expect(page.locator('#shareDone')).to_have_text('All set. Need the link again? Tap Copy quiz link.')
+    assert page.evaluate("""() => { const d = document.querySelector('#cardShare').getBoundingClientRect(),
+      r = document.querySelector('#shareDone').getBoundingClientRect(); return r.top >= d.top && r.bottom <= d.bottom && r.bottom <= innerHeight }""")
     page.locator('#copyLink').tap()
     assert page.evaluate('window.copied') == URL + '#profile'
     page.keyboard.press('Escape')
