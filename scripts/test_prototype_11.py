@@ -392,6 +392,15 @@ def suite(browser, url, label):
     say('No page errors in profiles and science', not s.errors, s.errors)
     p.close()
 
+    # Arrival from a shared link
+    s = Site(browser, url)
+    p, f = s.page, s.frame
+    s.visit('profile')
+    say('ARR question 1 says what the quiz is and offers no exits', f.locator('.welcome').is_visible() and f.locator('header button').is_hidden() and f.get_by_text('← Back').count() == 0)
+    f.locator('.option').first.click()
+    say('ARR question 2 has the guide and Back', f.locator('.welcome').is_hidden() and f.locator('header button').is_visible() and f.get_by_text('← Back').is_visible())
+    p.close()
+
     # Opt-in return visit
     s = Site(browser, url)
     p, f = s.page, s.frame
@@ -418,6 +427,7 @@ def suite(browser, url, label):
     p.get_by_role('button', name='Update my plan').click()
     kept = p.evaluate("JSON.parse(localStorage['the-human-equation.week.v1'])")
     say('CHK updating the plan keeps one record and its date', kept['at'] == before and kept['time'] == NOTE and p.evaluate('localStorage.length') == 1)
+    say('ADV planner examples suit the small change', 'budget' not in p.inner_text('#timeHint') + p.inner_text('#humanHint'))
     say('ADV My Story repeats the same small change', step in s.text() and 'Review spending' not in s.text())
     s.visit('ai')
     p.select_option('#goal08', 'Growth')

@@ -89,3 +89,6 @@ p,ul{margin:5pt 0;max-width:none}
 .why{margin:18px 0}.why p{margin:10px 0 0}
 .behind h2{margin:14px 0 4px}
 @media print{.hero .led{color:#183C34}}
+
+header [hidden]{display:none}
+header .welcome{margin:0;color:#4A5F57}.welcome strong{color:#183C34;display:block}

@@ -5,14 +5,15 @@ const link='https://www.lifny.com/#profile', open=openCardShare, copy=$('copyLin
 const words=n=>(myStory()?.card===n?'I got '+heProfiles[n].name+'.':'Meet '+heProfiles[n].name+', one of 28 profiles.')+' What do you really make time for? '+link;
 openCardShare=n=>{
  open(n);
- const dialog=$('cardShare'),native=$('openSheet'),status=$('shareStatus'),art=window.artFiles[n],profile=heProfiles[n];
+ $('shareDone').textContent='';
+ const dialog=$('cardShare'),native=$('openSheet'),status=$('shareDone'),art=window.artFiles[n],profile=heProfiles[n];
  if(!profile||!dialog.hasAttribute('open'))return;
  copy.onclick=async()=>{
   try{await navigator.clipboard.writeText(link);status.textContent='Link copied. Paste it next to the picture.'}
   catch{status.textContent='Copy this link. '+link}
  };
  if(native.hidden||!art){
-  if(art)status.textContent='Download the picture and paste the link next to it.';
+  if(art){$('shareStatus').textContent='';status.textContent='Download the picture and paste the link next to it.'}
   return;
  }
  const file=new File([Uint8Array.from(atob(art),c=>c.charCodeAt(0))],profile.name.toLowerCase().replaceAll(' ','-')+'.png',{type:'image/png'});
@@ -24,7 +25,7 @@ openCardShare=n=>{
   native.disabled=true;status.textContent='Opening the share sheet…';
   try{
    await navigator.share(payload);
-   status.textContent='Share sheet closed. If the link is missing from your post, copy it here.';
+   status.textContent='All set. Need the link again? Tap Copy quiz link.';
   }catch(error){
    status.textContent=error?.name==='AbortError'?'Sharing stopped. You can try again.':'The share sheet couldn’t open. Download the picture and copy the link instead.';
   }finally{native.disabled=false}
