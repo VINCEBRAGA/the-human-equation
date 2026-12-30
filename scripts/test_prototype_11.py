@@ -352,7 +352,7 @@ def suite(browser, url, label):
         card = p.locator('.pcard').nth(m['id'] - 1)
         card.locator('summary').click()
         name, blob = s.save(card.get_by_role('button', name='card'))
-        m['card'] = png(blob) and struct.unpack('>I', blob[20:24])[0] == 1350
+        m['card'] = png(blob) and struct.unpack('>I', blob[20:24])[0] == 1512 and blob == (ROOT / 'beta' / 'deck' / f"{m['id']:02d}.png").read_bytes()
         m['file'] = name
         card.locator('summary').click()
     matrix.sort(key=lambda m: m['id'])

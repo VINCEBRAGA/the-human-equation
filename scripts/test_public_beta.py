@@ -27,7 +27,26 @@ def check_assets():
         data = (BETA/f'cards/{i:02d}.png').read_bytes()
         assert data == b64decode(card)
         assert struct.unpack('>II', data[16:24]) == (1080, 1350)
-    print('PASS 28 card downloads, four bundles and social preview')
+    deck = []
+    for part, file in enumerate(sorted((BETA/'assets').glob('deck-*.js'))):
+        payload = file.read_text().strip()
+        start = f'window.deckFiles.splice({part * 7},7,...'
+        assert payload.startswith(start) and payload.endswith(');')
+        group = json.loads(payload[len(start):-2])
+        assert len(group) == 7
+        deck.extend(group)
+    assert len(set(deck)) == len(deck) == 28
+    stories = json.loads(re.search(r'deckStories=(\[.*?\n\]);', (BETA/'share.js').read_text(), re.S)[1])
+    profiles = json.loads(re.search(r'heProfiles = (\[.*?\n\]);', (BETA/'profiles-data.js').read_text(), re.S)[1])
+    assert len(stories) == len(profiles) == 28
+    for i, (encoded, (name, story, action), profile) in enumerate(zip(deck, stories, profiles), 1):
+        assert name == profile['name'] and len(story.split()) >= 25 and len(action.split()) >= 7
+        data = (BETA/f'deck/{i:02d}.png').read_bytes()
+        assert data == b64decode(encoded) and data.startswith(b'\x89PNG')
+        assert struct.unpack('>II', data[16:24]) == (1080, 1512)
+        x, y, unit = struct.unpack_from('>IIB', data, data.index(b'pHYs')+4)
+        assert unit == 1 and max(abs(x-17008), abs(y-17008)) <= 1
+    print('PASS 28 original posters, 28 expanded downloads, offline bundles and social preview')
 
 
 def check_week(page):
@@ -212,9 +231,10 @@ def check(browser, device, simulate_consent=False, week_only=False):
     assert copied.endswith(URL+'#profile') and 'SECRET' not in copied and 'utm_' not in copied
     frame.get_by_role('button', name='Share card', exact=True).first.tap()
     expect(page.locator('#cardShare')).to_be_visible()
-    expect(page.locator('#saveImage')).to_have_attribute('href', './cards/02.png')
+    expect(page.locator('#saveImage')).to_have_attribute('href', './deck/02.png')
+    expect(page.locator('#sharePreview')).to_have_attribute('alt', re.compile('The Cushion Builder.*washer.*Try this week'))
     page.locator('#openSheet').tap()
-    assert page.evaluate('window.shared') == [['files', 'text'], 1, 'image/png', (BETA/'cards/02.png').stat().st_size,
+    assert page.evaluate('window.shared') == [['files', 'text'], 1, 'image/png', (BETA/'deck/02.png').stat().st_size,
         'I got The Cushion Builder. What will you make time for this week? Try Lifny. ' + URL + '#profile']
     expect(page.locator('#shareDone')).to_have_text('All set. Need the link again? Tap Copy quiz link.')
     assert page.evaluate("""() => { const d = document.querySelector('#cardShare').getBoundingClientRect(),

@@ -208,7 +208,7 @@ if(!/^(#home)?$/.test(location.hash)){
 &lt;header&gt;&lt;b&gt;&lt;svg viewBox=&quot;0 0 44 44&quot; aria-hidden=&quot;true&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot;&gt;&lt;circle cx=&quot;22&quot; cy=&quot;22&quot; r=&quot;20&quot;/&gt;&lt;circle cx=&quot;22&quot; cy=&quot;13&quot; r=&quot;4&quot; fill=&quot;currentColor&quot; stroke=&quot;none&quot;/&gt;&lt;path d=&quot;M2 20Q20 19 28 41M6 33Q12 32 15 41M42 20Q30 19 22 29M39 32Q31 33 28 40&quot;/&gt;&lt;/svg&gt;My profile&lt;/b&gt;&lt;button class=plain onclick=&quot;gallery()&quot;&gt;Meet the 7 main profiles&lt;/button&gt;&lt;p class=welcome hidden&gt;&lt;strong&gt;What do you really make time for?&lt;/strong&gt; 7 quick questions, about two minutes.&lt;/p&gt;&lt;/header&gt;&lt;main&gt;&lt;/main&gt;
 &lt;footer&gt;For reflection. No sign-up. Your answers stay on this device.
 &lt;details&gt;&lt;summary&gt;How your result works&lt;/summary&gt;Each of the seven priorities appears three times across the questions. Every choice adds one point to one priority. The two most frequent make your profile. If one stands alone, with nothing else chosen twice, it becomes your profile by itself. If the result is close, up to three extra questions separate the priorities that are still in the running. The stories are creative interpretations, not a validated personality test or a prediction. Your answers disappear when you refresh, unless you choose to keep them in this browser.&lt;/details&gt;&lt;/footer&gt;
-&lt;script src=&quot;profiles-data.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile-research.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=30&quot;&gt;&lt;/script&gt;&lt;/html&gt;
+&lt;script src=&quot;profiles-data.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile-research.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=31&quot;&gt;&lt;/script&gt;&lt;/html&gt;
 "></iframe>
 <details id="lifeChartFold"><summary>Go deeper: draw a spider chart of your life today</summary><div id="lifeChart"><div class="eyebrow">My spider chart</div><h2 id="lifeChartTitle" tabindex="-1">Where are you today, and where would you like to be?</h2>
 <p class="lead">For each of seven areas, choose how often a statement feels true and whether you’d like more. You can choose no increase at any rating. Your answers stay in this tab.</p>
@@ -280,16 +280,16 @@ if(!/^(#home)?$/.test(location.hash)){
     <h2 id="cardShareTitle">Share card</h2>
     <button type="button" id="closeShare" autofocus>Close</button>
   </div>
-  <img id="sharePreview" alt="" width="1080" height="1350" hidden>
+  <img id="sharePreview" alt="" width="1080" height="1512" hidden>
   <p id="holdHelp" hidden>Press and hold the picture for save options.</p>
   <h3 id="cardName"></h3>
-  <p id="cardSharePrivacy">This shares the picture, its name and a link to the quiz. Your notes and answers stay here.</p>
+  <p id="cardSharePrivacy">The card includes a story and one thing to try. Your answers and notes stay private.</p>
   <button type="button" id="openSheet" class="primary">Share card and link</button>
   <p id="shareDone" role="status" aria-live="polite" aria-atomic="true"></p>
   <button type="button" id="copyLink">Copy quiz link</button>
-  <a class="btn" id="saveImage" download hidden>Download PNG</a>
+  <a class="btn" id="saveImage" download hidden>Download profile card (PNG)</a>
   <p id="photosHint" hidden>On iPhone, press and hold the picture to save it to Photos.</p>
-  <button type="button" id="viewCard" aria-controls="sharePreview" aria-expanded="false" hidden>View larger picture</button>
+  <button type="button" id="viewCard" aria-controls="sharePreview" aria-expanded="false" hidden>Read the full card</button>
   <p id="shareStatus" role="status" aria-live="polite" aria-atomic="true"></p>
 </dialog>
 <template id="cardScripts">
@@ -297,6 +297,12 @@ if(!/^(#home)?$/.test(location.hash)){
 <script defer src="assets/cards-1.js?v=17"></script>
 <script defer src="assets/cards-2.js?v=17"></script>
 <script defer src="assets/cards-3.js?v=17"></script>
+</template>
+<template id="deckScripts">
+<script defer src="assets/deck-0.js?v=1"></script>
+<script defer src="assets/deck-1.js?v=1"></script>
+<script defer src="assets/deck-2.js?v=1"></script>
+<script defer src="assets/deck-3.js?v=1"></script>
 </template>
 <template id="scienceScripts">
 <script defer src="data/observations.js?v=14"></script>
@@ -313,6 +319,6 @@ if(!/^(#home)?$/.test(location.hash)){
 <script defer src="profile-browser.js?v=22"></script>
 <script defer src="choices.js?v=15"></script>
 <script defer src="return.js?v=4"></script>
-<script defer src="share.js?v=4"></script>
-<script defer src="load.js?v=1"></script>
+<script defer src="share.js?v=5"></script>
+<script defer src="load.js?v=2"></script>
 <script defer src="engagement.js?v=7"></script></body></html>

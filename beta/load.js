@@ -17,10 +17,22 @@ document.removeEventListener('DOMContentLoaded',finishLoading);
 const hosted=location.protocol.startsWith('http')&&scripts('cardScripts').every(s=>s.hasAttribute('src'));
 if(!hosted){
  // Each bundle appends seven cards to one list, so keep their order.
- Promise.all([run('cardScripts',true),run('scienceScripts',false)]).then(finishLoading);
+ // Keep the original illustrations for the gallery. The share dialog, downloads
+ // and native share all use the same expanded 5:7 PNG for each profile.
+ window.deckFiles=new Array(28);
+ Promise.all([run('cardScripts',true),run('deckScripts',false),run('scienceScripts',false)]).then(()=>{
+  window.posterFiles=window.artFiles;
+  window.artFiles=window.deckFiles;
+  fillArt=(scope=document)=>scope.querySelectorAll('[data-art]:not([src])').forEach(image=>{
+   const poster=window.posterFiles[image.dataset.art];
+   if(poster)image.src='data:image/png;base64,'+poster;
+  });
+  finishLoading();
+ });
  return;
 }
 
+window.deckURL=n=>'./deck/'+String(Number(n)+1).padStart(2,'0')+'.png';
 window.cardURL=n=>new URL('cards/'+String(Number(n)+1).padStart(2,'0')+'.png',location.href).href;
 fillArt=(scope=document)=>scope.querySelectorAll('[data-art]:not([src])').forEach(image=>{
  image.loading='lazy';image.src=cardURL(image.dataset.art);
@@ -30,7 +42,7 @@ fillArt=(scope=document)=>scope.querySelectorAll('[data-art]:not([src])').forEac
 const pending={};
 window.needCard=n=>window.artFiles[n]?Promise.resolve(true):pending[n]??=new Promise(done=>{
  const request=new XMLHttpRequest(),fail=()=>{delete pending[n];done(false)};
- request.open('GET',cardURL(n));request.responseType='blob';request.timeout=15000;
+ request.open('GET',deckURL(n));request.responseType='blob';request.timeout=15000;
  request.onerror=request.ontimeout=fail;
  request.onload=()=>{
   if(request.status!==200)return fail();

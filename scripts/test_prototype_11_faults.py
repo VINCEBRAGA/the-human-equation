@@ -28,22 +28,20 @@ VERSIONS = {
     'discovery.css': 'v=19',
     'engagement.js': 'v=7',
     'feedback.js': 'v=17',
-    'load.js': 'v=1',
+    'load.js': 'v=2',
     'life-chart.css': 'v=22',
     'life-chart.js': 'v=22',
     'profile-browser.js': 'v=22',
     'profile-research.css': 'v=22',
     'profile-research.js': 'v=22',
     'profile.css': 'v=26',
-    'profile.js': 'v=30',
+    'profile.js': 'v=31',
     'profiles-data.js': 'v=22',
     'return.js': 'v=4',
     'science-notes.js': 'v=1',
-    'share.js': 'v=4',
+    'share.js': 'v=5',
 }
-CARDS = []
-for bundle in sorted((BETA / 'assets').glob('cards-*.js')):
-    CARDS.extend(json.loads(bundle.read_text().split('push(...')[1].strip()[:-2]))
+CARDS = [base64.b64encode((BETA / f'deck/{i:02d}.png').read_bytes()).decode() for i in range(1, 29)]
 
 
 def download(page, button):
@@ -80,7 +78,7 @@ def fixture(browser, missing='', slow=''):
 
 
 def heavy(requests):
-    return [n for n in requests if n.startswith(('assets/cards-', 'data/', 'cards/'))]
+    return [n for n in requests if n.startswith(('assets/cards-', 'assets/deck-', 'data/', 'cards/', 'deck/'))]
 
 
 def check_on_demand(browser):
@@ -98,7 +96,7 @@ def check_on_demand(browser):
     for letter in 'BCAAAAA':
         quiz.locator('.option').nth('ABC'.index(letter)).click()
     page.wait_for_function('artFiles[1]')
-    assert set(heavy(requests)) == {'cards/02.png'}, heavy(requests)
+    assert set(heavy(requests)) == {'cards/02.png', 'deck/02.png'}, heavy(requests)
     quiz.get_by_role('button', name='Share card').click()
     assert page.locator('#sharePreview').get_attribute('src') == 'data:image/png;base64,' + CARDS[1]
     page.click('#closeShare')
@@ -116,7 +114,7 @@ def check_on_demand(browser):
     page.goto('https://fixture.test/')
     page.wait_for_selector('html[data-ready]', state='attached')
     page.wait_for_timeout(300)
-    assert not [n for n in requests if n.startswith(('assets/cards-', 'data/'))], requests
+    assert not [n for n in requests if n.startswith(('assets/cards-', 'assets/deck-', 'data/', 'deck/'))], requests
     assert requests.count('assets/crossroads.webp') == 1
     # Every card in the field guide arrives as the visitor scrolls.
     page.evaluate("location.hash='profiles'")
@@ -133,12 +131,20 @@ def check_on_demand(browser):
     assert page.locator('#sharePreview').get_attribute('src') == 'data:image/png;base64,' + CARDS[27]
     assert not errors, errors
     page.close()
-    print('PASS pictures and research load only on demand')
+    page, requests, errors, _ = fixture(browser)
+    page.goto('https://fixture.test/#card-16')
+    page.locator('#sharePreview').wait_for()
+    assert 'The Quiet Payday' in page.locator('#sharePreview').get_attribute('alt')
+    assert 'extra shift' in page.locator('#sharePreview').get_attribute('alt')
+    assert download(page, page.locator('#saveImage')) == (BETA / 'deck/16.png').read_bytes()
+    assert not errors, errors
+    page.close()
+    print('PASS on-demand loading and The Quiet Payday download')
 
 
 def check_card_faults(browser):
     # A missing picture explains itself, and a later try can succeed.
-    page, requests, errors, _ = fixture(browser, missing='cards/02.png')
+    page, requests, errors, _ = fixture(browser, missing='deck/02.png')
     page.goto('https://fixture.test/#profile')
     page.wait_for_selector('html[data-ready]', state='attached')
     quiz = page.frame_locator('#profileFrame')
@@ -149,14 +155,14 @@ def check_card_faults(browser):
     page.locator('#cardShare').wait_for()
     assert 'did not load' in page.inner_text('#shareStatus')
     page.click('#closeShare')
-    page.route('**/cards/02.png', lambda r: r.fulfill(path=BETA / 'cards/02.png'))
+    page.route('**/deck/02.png', lambda r: r.fulfill(path=BETA / 'deck/02.png'))
     quiz.get_by_role('button', name='Share card').click()
     page.locator('#sharePreview').wait_for()
     assert not errors, errors
     page.close()
     # A slow picture opens the share window when it arrives, but not over another page.
     for leave in (False, True):
-        page, _, errors, held = fixture(browser, slow='cards/01.png')
+        page, _, errors, held = fixture(browser, slow='deck/01.png')
         page.goto('https://fixture.test/#ai')
         page.wait_for_selector('html[data-ready]', state='attached')
         page.evaluate('openCardShare(0)')
@@ -165,7 +171,7 @@ def check_card_faults(browser):
         if leave:
             page.evaluate("location.hash='life'")
             page.locator('#life').wait_for()
-        held.pop().fulfill(path=BETA / 'cards/01.png')
+        held.pop().fulfill(path=BETA / 'deck/01.png')
         page.wait_for_function('artFiles[0]')
         page.wait_for_timeout(100)
         assert page.is_visible('#cardShare') != leave
