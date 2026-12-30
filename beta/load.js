@@ -19,6 +19,15 @@ if(!hosted){
  // Each bundle appends seven cards to one list, so keep their order.
  // Keep the original illustrations for the gallery. The share dialog, downloads
  // and native share all use the same expanded 5:7 PNG for each profile.
+ // Raw file previews can be tapped before all local script tags finish.
+ // Until the deck is available, never hand a gallery poster to the share sheet.
+ const share=openCardShare, saveLocal=saveCard;
+ let queued;
+ window.openCardShare=openCardShare=n=>{queued={n,route:location.hash}};
+ window.saveCard=saveCard=n=>{
+  if(navigator.maxTouchPoints>0){openCardShare(n);return true}
+  return false;
+ };
  window.deckFiles=new Array(28);
  Promise.all([run('cardScripts',true),run('deckScripts',false),run('scienceScripts',false)]).then(()=>{
   window.posterFiles=window.artFiles;
@@ -27,7 +36,10 @@ if(!hosted){
    const poster=window.posterFiles[image.dataset.art];
    if(poster)image.src='data:image/png;base64,'+poster;
   });
+  window.openCardShare=openCardShare=share;
+  window.saveCard=saveCard=saveLocal;
   finishLoading();
+  if(queued&&queued.route===location.hash&&!$('cardShare').hasAttribute('open'))share(queued.n);
  });
  return;
 }

@@ -16,8 +16,8 @@ const deckStories=[
   ["The Two-Person Book Club", "At the café, a friend reads out the sentence you skipped. Now it’s the only line you want to talk about. You like discovering what someone else sees. Keeping pace can be the tricky part.", "Pick one page to read together. Which words did each of you underline?"],
   ["The Sofa Social Club", "Halfway through the film, you hit pause. An hour later you’re still talking. You like the kind of company that lets you put your feet up. A late night out can feel like the price of catching up.", "Invite someone over for one episode. Tell them what time you’ll be in pajamas."],
   ["The Good Neighbor", "You go next door to lend a hand with the boxes. By teatime you’re sitting on the floor swapping stories. Helping gives you a way to get close. Asking for help yourself can feel strangely hard.", "Let a neighbor return the favor. What small job would be nicer with two?"],
-  ["The Family Archivist", "After dinner, someone tells the story of how they met. You know the ending. Tonight you notice the smile before the first line. Sometimes the best part is what nobody thought to write down.", "Ask someone, “What do you remember about that day that I’ve never heard?”"],
-  ["The Getaway Fund", "When a friend texts about a weekend away, you know what the fare costs. You’ve been saving for the freedom to say yes. Now the money’s there and every Saturday on the calendar is full.", "Find a date for one outing you can already afford. Keep it free of other plans."],
+  ["The Family Archivist", "After dinner at the kitchen table, you ask how they met. You know the ending. You want to remember the smile before the first line. Some of the best parts never make it into the family album.", "Ask someone, “What do you remember about that day that I’ve never heard?”"],
+  ["The Getaway Fund", "At the station you get a text about a weekend away. You know the fare by heart. You’ve saved for the freedom to say yes. Now the money’s there and every Saturday on the calendar is full.", "Find a date for one outing you can already afford. Keep it free of other plans."],
   ["The Practical Apprentice", "Under the kitchen sink on Saturday, you finally see how the tap fits together. You wanted to save a repair bill. Now you want to know what else you can fix. The tools alone could cost a bit.", "Pick one small repair. Compare the cost of learning with the cost of getting help."],
   ["The Quiet Payday", "You know what an extra shift pays. You also know what it costs. Say yes, and there goes your one slow Tuesday morning in bed. Part of what you’re saving for is the freedom to rest.", "Before payday, let the laundry wait ten minutes. Put your feet up and leave the clock alone."],
   ["The Quiet Sponsor", "At the ticket counter, you notice a friend checking the price twice. You’d love them to come, and you’d rather spare them the awkward conversation. Your own budget deserves a quiet word too.", "Offer a choice you can afford. “I’ve got the tickets, or we could take a walk.”"],
@@ -27,7 +27,7 @@ const deckStories=[
   ["The Friendly Free Agent", "Your friend needs the kitchen painted. You’re happy to turn up on Saturday with a roller. It’s the thought of losing every weekend that makes you hesitate. A clear finish helps you say yes.", "Try a small, clear offer. “I can do the first coat from nine to eleven.”"],
   ["The Scenic Route", "On the way home you take a turn past the street where you grew up. You’ve got time today. The shop has gone, but you still remember the smell of warm bread. Some roads tell you where you’ve been.", "Take a familiar detour. What do you notice now that you missed the first time?"],
   ["The Gentle Rookie", "Last week at the pool you stopped halfway. Today you reach the far wall and climb out smiling. You want to get better and still feel like coming back. Another lap could go either way.", "Choose a stopping point before you start. How do you want to feel at the end?"],
-  ["The Kitchen Table Coach", "Last night it took you six tries. Today a friend pulls up a chair at your table. You know just where they’ll get stuck. It’s still fresh in your mind. Can you wait while they try?", "Show the first step, then hand it over. Ask what they’d like to figure out alone."],
+  ["The Kitchen Table Coach", "Last night it took six tries to fold a paper crane. Today a friend pulls up a chair at your table. You know which fold will give them trouble. Can you wait while they try?", "Show the first step, then hand it over. Ask what they’d like to figure out alone."],
   ["The Deep Diver", "A name on an old photo sends you to the library. By closing time you know where the family lived. Now you wonder why they left. For you, a good answer opens another door.", "Write down one discovery to share and one question you can leave until tomorrow."],
   ["The Tea Break Hero", "When the same argument starts up again, you put the kettle on. By the time everyone sits down, there’s room to listen. You can tell when others need a break. Did you get to take one too?", "Ask someone else to pour. Sit down while your own cup is still hot."],
   ["The Morning Ritual", "Before the house wakes up, you sit by the window with your cup. For a few minutes you can hear yourself think. It feels like your day again. Then one rushed morning breaks the rhythm.", "Find the smallest version of your ritual. Would one quiet sip still count?"],
@@ -42,7 +42,10 @@ const show=n=>{
  if(!profile||!dialog.hasAttribute('open'))return;
  if(art){
   const [title,story,action]=deckStories[n];
-  if(title===profile.name)$('sharePreview').alt=[title,profile.picks.join(' + '),'“'+profile.caption+'”',story,'Try this week. '+action].join(' · ');
+  if(title===profile.name)$('sharePreview').alt=[title,profile.picks.join(' + '),'“'+profile.caption+'”',story,'Try this week. '+action,'For reflection'].join(' · ');
+  const enlarge=$('viewCard'),toggle=enlarge.onclick;
+  const label=()=>{if(enlarge.getAttribute('aria-expanded')==='false')enlarge.textContent='Read the full card'};
+  enlarge.onclick=()=>{toggle();label()};label();
   // Local and single-file previews use their embedded bytes.
   $('saveImage').href=window.deckURL&&navigator.onLine!==false?deckURL(n):$('sharePreview').src;
  }

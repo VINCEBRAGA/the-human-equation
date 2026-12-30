@@ -1,10 +1,12 @@
 """Offline Prototype 11 regressions for partial loads, cleared results and exports.
 
 Run from the repository root with python scripts/test_prototype_11_faults.py.
-The synthetic HTTPS origin is intercepted locally. No server or external files are used.
+Faults use an intercepted origin. A loopback-only server exercises real browser downloads.
 """
 import base64
-import json
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -136,10 +138,47 @@ def check_on_demand(browser):
     page.locator('#sharePreview').wait_for()
     assert 'The Quiet Payday' in page.locator('#sharePreview').get_attribute('alt')
     assert 'extra shift' in page.locator('#sharePreview').get_attribute('alt')
-    assert download(page, page.locator('#saveImage')) == (BETA / 'deck/16.png').read_bytes()
+    assert 'For reflection' in page.locator('#sharePreview').get_attribute('alt')
+    assert page.inner_text('#viewCard') == 'Read the full card'
+    page.click('#viewCard')
+    assert page.inner_text('#viewCard') == 'Back to save options'
+    page.click('#viewCard')
+    assert page.inner_text('#viewCard') == 'Read the full card'
+    assert page.locator('#saveImage').get_attribute('href') == './deck/16.png'
+    assert page.locator('#sharePreview').get_attribute('src') == 'data:image/png;base64,' + CARDS[15]
     assert not errors, errors
     page.close()
-    print('PASS on-demand loading and The Quiet Payday download')
+    print('PASS on-demand loading and The Quiet Payday preview')
+
+
+def check_http_downloads(browser):
+    # Chromium's download manager can bypass Playwright routing. Serve the exact
+    # static files on loopback and compare the bytes actually written to disk.
+    handler = partial(SimpleHTTPRequestHandler, directory=str(BETA))
+    with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        page = browser.new_page(accept_downloads=True, service_workers='block')
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        try:
+            page.goto(f'http://127.0.0.1:{server.server_port}/#card-16')
+            page.locator('#sharePreview').wait_for()
+            for i in [16] + [n for n in range(1, 29) if n != 16]:
+                if i != 16:
+                    page.evaluate('i => openCardShare(i - 1)', i)
+                    page.locator('#sharePreview').wait_for()
+                assert page.locator('#saveImage').get_attribute('href') == f'./deck/{i:02d}.png'
+                data = download(page, page.locator('#saveImage'))
+                assert data == (BETA / f'deck/{i:02d}.png').read_bytes()
+                page.click('#closeShare')
+                page.wait_for_function('!document.querySelector("#sharePreview").hasAttribute("src")')
+            assert not errors, errors
+        finally:
+            page.close()
+            server.shutdown()
+            thread.join()
+    print('PASS 28 full HTTP downloads matched their deck files')
 
 
 def check_card_faults(browser):
@@ -254,6 +293,7 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('PLAYWRIGHT_CHROMIUM_EXECUTABLE'))
         check_on_demand(browser)
+        check_http_downloads(browser)
         check_card_faults(browser)
         for name in ['load.js', 'data/observations.js', 'data/people.js', 'data/population.js']:
             test(browser, missing=name)
