@@ -22,7 +22,11 @@ window.readStory=()=>{
  const [section,...rest]=story.sections;
  return {...story,sections:[{...section,rows:[...section.rows,['My chosen day',dateLabel(on)]]},...rest]};
 }
-function fillArt(){document.querySelectorAll('[data-art]').forEach(x=>{const art=artFiles[x.dataset.art];if(art&&!x.getAttribute('src'))x.src='data:image/png;base64,'+art})}
+function fillArt(){document.querySelectorAll('[data-art]').forEach(x=>{if(x.getAttribute('src'))return;
+ const n=x.dataset.art,art=artFiles[n];
+ if(parent.cardURL){if(x.className==='scene')x.loading='lazy';x.src=parent.cardURL(n)}
+ else if(art)x.src='data:image/png;base64,'+art;
+})}
 // A shared link opens on the first question, so that screen says what the quiz is and has no way out but forward.
 function draw(s){
  const arriving=mode==='quiz'&&current===0&&!first;
@@ -239,6 +243,8 @@ function result(i,preview=false){
   <p class="limits">This profile is for reflection only. A few choices can’t tell us your reasons or predict what you’ll do.</p>
   <nav>${nav}</nav><div class="printfoot"><strong>One life. A thousand possibilities.</strong>Explore, reflect and discover.</div>`);
  if(!first)keepPanel(n);
+ // Have the picture ready before someone taps Share card.
+ parent.needCard?.(n);
 }
 // Opt-in only. Nothing is kept until the visitor presses the button.
 // Local dates keep their meaning across daylight-saving changes.
