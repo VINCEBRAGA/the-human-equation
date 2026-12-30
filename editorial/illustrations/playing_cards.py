@@ -52,7 +52,7 @@ def wrap(s,f,size,w,balance=False):
             if delta<0:break
             cost,lines=solve(j)
             penalty=delta**2
-            if j==len(words) and not balance:penalty=0 if len(row)>10 else 560
+            if j==len(words) and not balance:penalty=0 if len(row)>12 else 1800
             if cost+penalty<best[0]:best=(cost+penalty,[row]+lines)
         return best
     val,lines=solve(0)
@@ -84,7 +84,7 @@ def mark(x,y,k):
     c.restoreState()
 stream=io.BytesIO()
 c=canvas.Canvas(stream,pagesize=(180,252),invariant=True)
-for i,(name,story,action) in enumerate(readings):
+for i,(name,story,question) in enumerate(readings):
     card=profiles[i]
     assert name==card['name']
     rect(0,0,180,252,ivory)
@@ -96,24 +96,27 @@ for i,(name,story,action) in enumerate(readings):
     text(170,79.8,f'{i+1:02} / 28','Bold',6.35,gold,'right',.28)
     ts,t=fit(name,'Title',160,1,16.6,10)
     text(9.7,96.4-(16.6-ts)*.32,name,'Title',ts,forest)
-    bs,b=fit(story,'Body',160,7,9.45,8.25)
+    bs,b=fit(story,'Body',160,6,9.4,8.75)
     step=min(11.45,bs*1.218)
     for j,line in enumerate(b):text(10,110+j*step,line,'Body',bs,ink)
     bottom=110+(len(b)-1)*step+bs*.24
-    assert bottom<182
-    rule=(bottom+191)/2
+    assert bottom<170 and question.endswith('?')
+    rule=174.5
     rect(10,rule,160,.55,'#C1A16D')
-    text(10,rule+10.7,'TRY THIS WEEK','Bold',6.8,gold,space=.85)
-    acts,act=fit(action,'Body',160,3,9.3,8.2)
-    for j,line in enumerate(act):text(10,rule+22.2+j*acts*1.18,line,'Body',acts,forest)
-    end=rule+22.2+(len(act)-1)*acts*1.18+acts*.23
-    assert end<234,(name,end)
-    rect(0,235,180,17,'#E0E8DF')
-    mark(9.5,238.45,.23)
-    text(23,246,'The Human Equation','Bold',6.3,forest)
-    text(111,246,'For reflection','Quote',6.8,forest,'center')
-    text(170,246,'lifny.com','Bold',6.65,forest,'right')
-    print(i+1,ts,qs,len(q),bs,len(b),acts,len(act),round(end,2))
+    text(10,rule+10.7,'A QUESTION WORTH ASKING','Bold',6.65,gold,space=.72)
+    size,lines=fit(question,'Title',160,3,9.9,8.75)
+    lead=size*1.16
+    y=rule+23.2+(3-len(lines))*3
+    for j,line in enumerate(lines):text(10,y+j*lead,line,'Title',size,forest)
+    end=y+(len(lines)-1)*lead+size*.27
+    assert end<224,(name,end)
+    rect(0,227,180,25,'#E0E8DF')
+    mark(9.4,231.7,.355)
+    text(28,237.1,'The Human Equation','Bold',7.15,forest)
+    text(28,246.1,'One life. A thousand possibilities.','Quote',6.95,forest)
+    text(170,246.1,'lifny.com','Bold',6.75,forest,'right')
+    text(170,237.1,'For reflection','Body',6.75,forest,'right')
+    print(i+1,ts,qs,len(q),bs,len(b),size,len(lines),round(end,2))
     c.showPage()
 c.save()
 doc=fitz.open(stream=stream.getvalue(),filetype='pdf')

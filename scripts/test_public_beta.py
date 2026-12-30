@@ -39,8 +39,10 @@ def check_assets():
     stories = json.loads(re.search(r'deckStories=(\[.*?\n\]);', (BETA/'share.js').read_text(), re.S)[1])
     profiles = json.loads(re.search(r'heProfiles = (\[.*?\n\]);', (BETA/'profiles-data.js').read_text(), re.S)[1])
     assert len(stories) == len(profiles) == 28
-    for i, (encoded, (name, story, action), profile) in enumerate(zip(deck, stories, profiles), 1):
-        assert name == profile['name'] and len(story.split()) >= 25 and len(action.split()) >= 7
+    assert len({row[2] for row in stories}) == len({row[1] for row in stories}) == 28
+    for i, (encoded, (name, story, question), profile) in enumerate(zip(deck, stories, profiles), 1):
+        assert name == profile['name'] and len(story.split()) >= 25 and len(question.split()) >= 7
+        assert question.endswith('?') and question.count('?') == 1
         data = (BETA/f'deck/{i:02d}.png').read_bytes()
         assert data == b64decode(encoded) and data.startswith(b'\x89PNG')
         assert struct.unpack('>II', data[16:24]) == (1080, 1512)
@@ -232,7 +234,7 @@ def check(browser, device, simulate_consent=False, week_only=False):
     frame.get_by_role('button', name='Share card', exact=True).first.tap()
     expect(page.locator('#cardShare')).to_be_visible()
     expect(page.locator('#saveImage')).to_have_attribute('href', './deck/02.png')
-    expect(page.locator('#sharePreview')).to_have_attribute('alt', re.compile('The Cushion Builder.*washer.*Try this week'))
+    expect(page.locator('#sharePreview')).to_have_attribute('alt', re.compile('The Cushion Builder.*washer.*A question worth asking.*One life'))
     page.locator('#openSheet').tap()
     assert page.evaluate('window.shared') == [['files', 'text'], 1, 'image/png', (BETA/'deck/02.png').stat().st_size,
         'I got The Cushion Builder. What will you make time for this week? Try Lifny. ' + URL + '#profile']

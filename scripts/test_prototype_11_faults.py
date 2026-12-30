@@ -41,7 +41,7 @@ VERSIONS = {
     'profiles-data.js': 'v=22',
     'return.js': 'v=4',
     'science-notes.js': 'v=1',
-    'share.js': 'v=5',
+    'share.js': 'v=6',
 }
 CARDS = [base64.b64encode((BETA / f'deck/{i:02d}.png').read_bytes()).decode() for i in range(1, 29)]
 
@@ -138,7 +138,9 @@ def check_on_demand(browser):
     page.locator('#sharePreview').wait_for()
     assert 'The Quiet Payday' in page.locator('#sharePreview').get_attribute('alt')
     assert 'extra shift' in page.locator('#sharePreview').get_attribute('alt')
-    assert 'For reflection' in page.locator('#sharePreview').get_attribute('alt')
+    alt = page.locator('#sharePreview').get_attribute('alt')
+    assert 'For reflection' in alt and 'A question worth asking.' in alt
+    assert 'One life. A thousand possibilities.' in alt and 'Try this week' not in alt
     assert page.inner_text('#viewCard') == 'Read the full card'
     page.click('#viewCard')
     assert page.inner_text('#viewCard') == 'Back to save options'
