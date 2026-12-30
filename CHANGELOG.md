@@ -1,5 +1,13 @@
 # Changelog
 
+## Faster on phones · 30 December 2026
+
+- Load each card picture when it comes into view, from its own file, instead of all 28 at the start.
+- Load the research data only when someone opens The Science.
+- Fetch the home picture first, and not at all for visitors who arrive on the quiz.
+- Open the quiz directly from a shared link, without the home page flashing by first.
+- Copies opened from disk and the single-page build still contain everything.
+
 ## A better arrival from a shared link · 30 December 2026
 
 - Say what the quiz is above question 1, where shared links open. Hide the profile guide and Back there, and keep both on later questions.

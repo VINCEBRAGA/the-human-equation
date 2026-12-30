@@ -3,7 +3,7 @@
 (()=>{
 const link='https://www.lifny.com/#profile', open=openCardShare, copy=$('copyLink');
 const words=n=>(myStory()?.card===n?'I got '+heProfiles[n].name+'.':'Meet '+heProfiles[n].name+', one of 28 profiles.')+' What do you really make time for? '+link;
-openCardShare=n=>{
+const show=n=>{
  open(n);
  $('shareDone').textContent='';
  const dialog=$('cardShare'),native=$('openSheet'),status=$('shareDone'),art=window.artFiles[n],profile=heProfiles[n];
@@ -30,6 +30,11 @@ openCardShare=n=>{
    status.textContent=error?.name==='AbortError'?'Sharing stopped. You can try again.':'The share sheet couldn’t open. Download the picture and copy the link instead.';
   }finally{native.disabled=false}
  };
+};
+openCardShare=n=>{
+ if(window.artFiles[n]||!heProfiles[n]||!window.needCard)return show(n);
+ const page=location.hash;
+ needCard(n).then(()=>{if(location.hash===page&&!$('cardShare').hasAttribute('open'))show(n)});
 };
 window.openCardShare=openCardShare;
 })();

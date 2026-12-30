@@ -28,18 +28,18 @@ VERSIONS = {
     'discovery.css': 'v=19',
     'engagement.js': 'v=7',
     'feedback.js': 'v=17',
-    'late.js': 'v=14',
+    'load.js': 'v=1',
     'life-chart.css': 'v=22',
     'life-chart.js': 'v=22',
     'profile-browser.js': 'v=22',
     'profile-research.css': 'v=22',
     'profile-research.js': 'v=22',
     'profile.css': 'v=25',
-    'profile.js': 'v=28',
+    'profile.js': 'v=29',
     'profiles-data.js': 'v=22',
     'return.js': 'v=3',
     'science-notes.js': 'v=1',
-    'share.js': 'v=2',
+    'share.js': 'v=3',
 }
 CARDS = []
 for bundle in sorted((BETA / 'assets').glob('cards-*.js')):
@@ -52,10 +52,10 @@ def download(page, button):
     return event.value.path().read_bytes()
 
 
-def test(browser, missing='', slow=False):
+def fixture(browser, missing='', slow=''):
     page = browser.new_page(viewport={'width': 375, 'height': 812}, service_workers='block')
     page.set_default_timeout(10000)
-    errors, held = [], []
+    errors, held, requests = [], [], []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
 
     def local(route):
@@ -67,15 +67,116 @@ def test(browser, missing='', slow=False):
                 or BETA not in path.parents or not path.is_file()):
             errors.append('Unexpected request')
             return route.abort()
+        requests.append(name)
         if name == missing:
             return route.abort()
-        if slow and name == 'assets/cards-0.js':
+        if name == slow:
             held.append(route)
             return
         route.fulfill(path=path)
 
     page.route('**/*', local)
-    page.goto('https://fixture.test/#profile', wait_until='commit' if slow else 'load')
+    return page, requests, errors, held
+
+
+def heavy(requests):
+    return [n for n in requests if n.startswith(('assets/cards-', 'data/', 'cards/'))]
+
+
+def check_on_demand(browser):
+    """Nothing large may load before it is needed, and nothing twice."""
+    page, requests, errors, _ = fixture(browser)
+    page.add_init_script("""window.flash=false;const look=()=>{const home=document.getElementById('home');
+        if(home&&home.getClientRects().length)window.flash=true;requestAnimationFrame(look)};look()""")
+    page.goto('https://fixture.test/#profile')
+    page.wait_for_selector('html[data-ready]', state='attached')
+    quiz = page.frame_locator('#profileFrame')
+    quiz.locator('.option').first.wait_for()
+    page.wait_for_timeout(300)
+    assert not heavy(requests) and 'assets/crossroads.webp' not in requests, requests
+    assert not page.evaluate('window.flash')
+    for letter in 'BCAAAAA':
+        quiz.locator('.option').nth('ABC'.index(letter)).click()
+    page.wait_for_function('artFiles[1]')
+    assert set(heavy(requests)) == {'cards/02.png'}, heavy(requests)
+    quiz.get_by_role('button', name='Share card').click()
+    assert page.locator('#sharePreview').get_attribute('src') == 'data:image/png;base64,' + CARDS[1]
+    page.click('#closeShare')
+    for _ in range(2):
+        page.evaluate("location.hash='science'")
+        page.wait_for_selector('html[data-science]', state='attached')
+        page.evaluate("location.hash='ai'")
+        page.locator('#ai').wait_for()
+    assert sorted(n for n in requests if n.startswith('data/')) == ['data/observations.js', 'data/people.js', 'data/population.js']
+    assert page.locator('#population option').count() == 1000
+    assert not errors, errors
+    page.close()
+
+    page, requests, errors, _ = fixture(browser)
+    page.goto('https://fixture.test/')
+    page.wait_for_selector('html[data-ready]', state='attached')
+    page.wait_for_timeout(300)
+    assert not [n for n in requests if n.startswith(('assets/cards-', 'data/'))], requests
+    assert requests.count('assets/crossroads.webp') == 1
+    # Every card in the field guide arrives as the visitor scrolls.
+    page.evaluate("location.hash='profiles'")
+    for i in range(28):
+        image = page.locator(f'#profiles img[data-art="{i}"]')
+        image.scroll_into_view_if_needed()
+        page.wait_for_function('el => el.complete && el.naturalWidth === 1080', arg=image.element_handle())
+    assert not errors, errors
+    page.close()
+
+    page, requests, errors, _ = fixture(browser)
+    page.goto('https://fixture.test/#card-28')
+    page.locator('#sharePreview').wait_for()
+    assert page.locator('#sharePreview').get_attribute('src') == 'data:image/png;base64,' + CARDS[27]
+    assert not errors, errors
+    page.close()
+    print('PASS pictures and research load only on demand')
+
+
+def check_card_faults(browser):
+    # A missing picture explains itself, and a later try can succeed.
+    page, requests, errors, _ = fixture(browser, missing='cards/02.png')
+    page.goto('https://fixture.test/#profile')
+    page.wait_for_selector('html[data-ready]', state='attached')
+    quiz = page.frame_locator('#profileFrame')
+    for letter in 'BCAAAAA':
+        quiz.locator('.option').nth('ABC'.index(letter)).click()
+    assert quiz.locator('h1').inner_text() == 'The Cushion Builder'
+    quiz.get_by_role('button', name='Share card').click()
+    page.locator('#cardShare').wait_for()
+    assert 'did not load' in page.inner_text('#shareStatus')
+    page.click('#closeShare')
+    page.route('**/cards/02.png', lambda r: r.fulfill(path=BETA / 'cards/02.png'))
+    quiz.get_by_role('button', name='Share card').click()
+    page.locator('#sharePreview').wait_for()
+    assert not errors, errors
+    page.close()
+    # A slow picture opens the share window when it arrives, but not over another page.
+    for leave in (False, True):
+        page, _, errors, held = fixture(browser, slow='cards/01.png')
+        page.goto('https://fixture.test/#ai')
+        page.wait_for_selector('html[data-ready]', state='attached')
+        page.evaluate('openCardShare(0)')
+        page.wait_for_timeout(100)
+        assert len(held) == 1 and page.is_hidden('#cardShare')
+        if leave:
+            page.evaluate("location.hash='life'")
+            page.locator('#life').wait_for()
+        held.pop().fulfill(path=BETA / 'cards/01.png')
+        page.wait_for_function('artFiles[0]')
+        page.wait_for_timeout(100)
+        assert page.is_visible('#cardShare') != leave
+        assert not errors, errors
+        page.close()
+    print('PASS missing and slow pictures')
+
+
+def test(browser, missing='', slow=False):
+    page, requests, errors, held = fixture(browser, missing, 'data/observations.js' if slow else '')
+    page.goto('https://fixture.test/#profile')
     quiz = page.frame_locator('#profileFrame')
     page.wait_for_function("typeof saveCard === 'function'")
     if slow or not missing:
@@ -84,8 +185,6 @@ def test(browser, missing='', slow=False):
         assert quiz.locator('h1').inner_text() == 'The Cushion Builder'
         quiz.locator('.ways > summary').click()
     if slow:
-        quiz.get_by_text('Save card').click()
-        assert 'loading' in quiz.locator('#notice').inner_text()
         quiz.get_by_text('See my story').click()
         page.click('#summaryText')
         assert b'The Cushion Builder' in download(page, page.locator('#storyLink'))
@@ -96,16 +195,23 @@ def test(browser, missing='', slow=False):
         for name in ['loadEvidence', 'populationExport', 'population', 'importEvidence']:
             assert page.is_disabled('#' + name)
         assert len(held) == 1
-        held.pop().fulfill(path=BETA / 'assets/cards-0.js')
-        page.wait_for_load_state('load')
+        held.pop().fulfill(path=BETA / 'data/observations.js')
+        page.wait_for_selector('html[data-science]', state='attached')
         assert page.locator('#study-title-52').count() == 1
         assert page.locator('#researchList article').count() == 1
 
     assert page.evaluate("document.documentElement.dataset.ready === 'true'")
-    actual = page.evaluate('artFiles')
-    for i, expected in enumerate(CARDS):
-        image = actual[i] if i < len(actual) else None
-        assert image == (None if missing == f'assets/cards-{i // 7}.js' else expected), i
+    if not slow and missing != 'load.js':
+        page.evaluate("location.hash='science'")
+        page.wait_for_selector('html[data-science]', state='attached')
+    if missing == 'load.js':
+        # The page still works. Pictures and research explain that they did not load.
+        assert page.evaluate("document.documentElement.dataset.ready === 'true'")
+        assert 'reload' in page.text_content('#researchCount')
+        assert not errors, errors
+        page.close()
+        print('PASS', missing)
+        return
     assert page.is_disabled('#populationExport') == (missing == 'data/population.js')
     assert page.is_disabled('#population') == (missing == 'data/people.js')
     if missing == 'data/observations.js':
@@ -114,6 +220,8 @@ def test(browser, missing='', slow=False):
     else:
         assert page.locator('#researchList article').count() == (1 if slow else 52)
     if not slow and not missing:
+        page.evaluate("location.hash='profile'")
+        page.locator('#profile').wait_for()
         assert download(page, quiz.get_by_text('Save card')) == base64.b64decode(CARDS[1])
         quiz.get_by_text('Plan my week').click()
         page.locator('#ai').wait_for()
@@ -133,15 +241,15 @@ def test(browser, missing='', slow=False):
         assert long_note.encode() in download(page, page.locator('#export'))
     assert not errors, errors
     page.close()
-    print('PASS', missing or ('delayed bundle' if slow else 'clear, card and notes'))
+    print('PASS', missing or ('delayed research' if slow else 'clear, card and notes'))
 
 
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('PLAYWRIGHT_CHROMIUM_EXECUTABLE'))
-        for i in range(4):
-            test(browser, missing=f'assets/cards-{i}.js')
-        for name in ['late.js', 'data/observations.js', 'data/people.js', 'data/population.js']:
+        check_on_demand(browser)
+        check_card_faults(browser)
+        for name in ['load.js', 'data/observations.js', 'data/people.js', 'data/population.js']:
             test(browser, missing=name)
         test(browser, slow=True)
         test(browser)

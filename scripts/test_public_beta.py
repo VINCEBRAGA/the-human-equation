@@ -101,7 +101,11 @@ def check(browser, device, simulate_consent=False):
         page.keyboard.press('Escape')
         expect(menu).to_be_focused()
         expect(intro).to_be_visible()
-        page.locator('#usageDecline').press('Enter')
+        # The dialog's queued close handler moves this same button back into
+        # the introduction. A visible container alone does not make it usable.
+        decline = intro.locator('#usageDecline')
+        expect(decline).to_be_visible()
+        decline.press('Enter')
         check_closed()
         expect(page.locator('#peekTitle')).to_be_focused()
         page.reload()
