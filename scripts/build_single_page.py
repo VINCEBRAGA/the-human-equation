@@ -7,7 +7,7 @@ import sys
 
 beta = Path(__file__).resolve().parent.parent / 'beta'
 read = lambda name: (beta / name.split('?')[0]).read_text(encoding='utf-8')  # drop the ?v= cache version
-MIME = {'.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg'}
+MIME = {'.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png'}
 
 
 def data(name):
@@ -32,6 +32,7 @@ page = page[:frame.start(1)] + html.escape(inline(html.unescape(frame[1]))) + pa
 page = inline(page)
 # Embed each picture once. The hero is a CSS variable, so its three uses share one copy.
 page = page.replace('--hero:url(assets/crossroads.webp)', '--hero:url(' + data('assets/crossroads.webp') + ')')
+page = page.replace('href="assets/lifny-icon.png"', 'href="' + data('assets/lifny-icon.png') + '"')
 page = page.replace('href="data/observations.json"', 'href="' + data('data/observations.json') + '"')
 left = re.findall(r'(?:src|href)="(?!https?:|#|data:)[^"$\'+]+"|url\(assets[^)]*\)', page)
 assert not left, left
