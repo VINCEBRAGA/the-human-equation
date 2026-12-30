@@ -7,6 +7,7 @@ import base64
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
+from time import sleep
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -168,6 +169,9 @@ def check_http_downloads(browser):
             page.locator('#sharePreview').wait_for()
             for i in [16] + [n for n in range(1, 29) if n != 16]:
                 if i != 16:
+                    # Space out saves so a fast runner cannot trigger Chromium’s
+                    # burst download limit. Keep every file and byte assertion.
+                    sleep(0.2)
                     page.evaluate('i => openCardShare(i - 1)', i)
                     page.locator('#sharePreview').wait_for()
                 assert page.locator('#saveImage').get_attribute('href') == f'./deck/{i:02d}.png'
