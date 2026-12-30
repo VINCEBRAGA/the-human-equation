@@ -19,7 +19,7 @@ VERSIONS = {
     'assets/cards-2.js': 'v=17',
     'assets/cards-3.js': 'v=17',
     'base.css': 'v=14',
-    'brand.css': 'v=22',
+    'brand.css': 'v=23',
     'brand.js': 'v=15',
     'choices.js': 'v=15',
     'data/observations.js': 'v=14',
@@ -34,12 +34,12 @@ VERSIONS = {
     'profile-browser.js': 'v=22',
     'profile-research.css': 'v=22',
     'profile-research.js': 'v=22',
-    'profile.css': 'v=25',
-    'profile.js': 'v=28',
+    'profile.css': 'v=26',
+    'profile.js': 'v=29',
     'profiles-data.js': 'v=22',
-    'return.js': 'v=3',
+    'return.js': 'v=4',
     'science-notes.js': 'v=1',
-    'share.js': 'v=2',
+    'share.js': 'v=3',
 }
 CARDS = []
 for bundle in sorted((BETA / 'assets').glob('cards-*.js')):

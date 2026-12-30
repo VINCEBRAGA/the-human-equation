@@ -92,3 +92,16 @@ p,ul{margin:5pt 0;max-width:none}
 
 header [hidden]{display:none}
 header .welcome{margin:0;color:#4A5F57}.welcome strong{color:#183C34;display:block}
+.dateRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.dateRow label,.friendDraft label{font-weight:600}
+.dateRow select,.friendDraft textarea{font:inherit;color:#183c34;background:#fffdf8;border:1px solid #62786c;border-radius:12px;min-height:46px;max-width:100%;padding:10px 12px}
+.dateRow select{min-width:0}
+.friendDraft textarea{display:block;width:100%;max-width:38em;resize:vertical;margin-top:6px}
+.weekTools{margin-top:15px;border-top:1px solid #9bb1a4}
+.weekTools .planTime,.friendDraft summary{margin:0;padding:12px 0;min-height:48px;font-weight:600}
+.weekTools .planTime{background:none;border:0;text-decoration:underline;text-underline-offset:4px}
+.friendDraft summary{border-top:1px solid #b8c7b9}
+.friendDraft label{display:block;margin-top:8px}
+#keep [role=status]:empty{margin:0}
+#keep select:focus-visible,#keep textarea:focus-visible{outline:3px solid #805c2a;outline-offset:2px}
+@media(max-width:560px){.dateRow select{width:100%}.week h2{font-size:25px;line-height:1.2}}

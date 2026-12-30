@@ -145,3 +145,15 @@ html:has(#profileReader[open]) {overflow:hidden}
 #cardShare #copyLink {width:100%;margin-top:8px}
 #cardShare #shareDone {margin:12px 0 4px;font-weight:600;color:#183C34}
 #cardShare #shareDone:empty {margin:0}
+
+/* The consumer name and the original framework travel together. */
+header nav .wordmark .lifnyName{display:grid;font:normal 31px/1 Georgia,serif;letter-spacing:-.03em}
+header nav .wordmark .lifnyName span{font:500 12px/1.4 system-ui;letter-spacing:.03em;color:#ead5b3;margin-top:2px}
+.landscape .quizLength{font:normal 15px/1.45 system-ui;color:#e5eae6;margin:5px 0 0;max-width:38ch}
+#whenStep{color:#405f53;font-weight:650}
+#findMinutes{padding:8px 0;min-height:44px;background:none;border:0;text-decoration:underline;text-underline-offset:4px;text-align:left;color:#183c34}
+@media(max-width:760px){
+ header nav .wordmark .lifnyName{font-size:26px}
+ header nav .wordmark .lifnyName span{font-size:11px}
+ .landscape .quizLength{font-size:14px}
+}
