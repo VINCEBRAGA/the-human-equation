@@ -4,7 +4,7 @@
 
 [![Tests](https://github.com/VINCEBRAGA/the-human-equation/actions/workflows/dashboard.yml/badge.svg?branch=main)](https://github.com/VINCEBRAGA/the-human-equation/actions/workflows/dashboard.yml)
 
-**[Try it at lifny.com →](https://www.lifny.com)** · No sign-up · Public beta
+**[Try it at lifny.com →](https://www.lifny.com)** · [Read the case study](docs/CASE-STUDY.md) · No sign-up · Public beta
 
 ![Lifny on a phone: the home page, the first quiz question and an illustrated result](docs/images/lifny-screens.jpg)
 
