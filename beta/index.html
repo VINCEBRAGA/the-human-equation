@@ -1,9 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Human Equation | What do you really make time for?</title>
-<meta name="description" content="Find out what you really make time for. Seven everyday questions, one illustrated profile. Free, with no sign-up. For reflection, not prediction.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lifny | The Human Equation – Free Life Priorities Quiz</title>
+<meta name="description" content="Take Lifny’s free two-minute quiz about time, money and relationships. See which of 28 illustrated profiles sounds most like you. No sign-up.">
 <meta name="theme-color" content="#183C34">
 <link rel="canonical" href="https://www.lifny.com/">
-<meta property="og:title" content="The Human Equation | Which of the 28 profiles are you?">
-<meta property="og:description" content="Explore the choices you make about time, money and relationships. Find your profile and see whether it feels like you.">
+<meta property="og:site_name" content="Lifny">
+<meta property="og:title" content="Lifny | What will you make time for?">
+<meta property="og:description" content="Discover one of 28 illustrated profiles and a small change to try this week. Free, with no sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.lifny.com/">
 <meta property="og:image" content="https://www.lifny.com/assets/lifny-28-profiles.jpg">
@@ -13,29 +14,56 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Human Equation. 28 profiles. Which one are you? All 28 illustrated cards surround the question.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Human Equation | Which of the 28 profiles are you?">
-<meta name="twitter:description" content="Explore the choices you make about time, money and relationships. Find your profile and see whether it feels like you.">
+<meta name="twitter:title" content="Lifny | What will you make time for?">
+<meta name="twitter:description" content="Discover one of 28 illustrated profiles and a small change to try this week. Free, with no sign-up.">
 <meta name="twitter:image" content="https://www.lifny.com/assets/lifny-28-profiles.jpg">
 <meta name="twitter:image:alt" content="The Human Equation. 28 profiles. Which one are you? All 28 illustrated cards surround the question.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%23183C34'/%3E%3Cg fill='none' stroke='%23C1A16D' stroke-width='2.4'%3E%3Ccircle cx='22' cy='13' r='4' fill='%23C1A16D'/%3E%3Cpath d='M4 21Q20 19 28 41M42 20Q30 19 22 29'/%3E%3C/g%3E%3C/svg%3E">
-<script>window.artFiles=[];
+<link rel="icon" href="assets/lifny-icon.png" type="image/png" sizes="96x96">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Lifny",
+  "alternateName": [
+    "The Human Equation",
+    "lifny.com"
+  ],
+  "url": "https://www.lifny.com/",
+  "description": "Lifny is home to The Human Equation, a free quiz about everyday choices involving time, money and relationships."
+}
+</script>
+<script>
+window.artFiles=[];
 // Fetch the home picture early. A visitor who arrives on another page never sees the home page flash by.
 if(!/^(#home)?$/.test(location.hash)){
  const wait=document.createElement('style');wait.textContent='#home{display:none}';document.head.append(wait);
  document.addEventListener('DOMContentLoaded',()=>wait.remove(),{once:true});
 }else if(location.protocol.startsWith('http')){
  const hero=document.createElement('link');hero.rel='preload';hero.as='image';hero.fetchPriority='high';hero.href='assets'+'/crossroads.webp';document.head.append(hero);
-}</script>
+}
+// Preserve the HTML title on the home view. The router sets shorter titles for other views.
+{
+  const homeTitle = document.title;
+  document.addEventListener('DOMContentLoaded', () => {
+    const home = document.getElementById('home');
+    function restoreHomeTitle() {
+      if (!home.hidden) document.title = homeTitle;
+    }
+    restoreHomeTitle();
+    window.addEventListener('hashchange', restoreHomeTitle);
+  });
+}
+</script>
 <link rel="stylesheet" href="base.css?v=14">
 <link rel="stylesheet" href="discovery.css?v=19">
-<link rel="stylesheet" href="brand.css?v=22">
+<link rel="stylesheet" href="brand.css?v=23">
 <link rel="stylesheet" href="profile-research.css?v=22">
 <link rel="stylesheet" href="life-chart.css?v=22">
 </head><body><a class="skip" href="#main">Skip to content</a><header>
 <nav aria-label="Primary">
 <a class="wordmark" href="#home"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45">
 <circle cx="22" cy="22" r="20"/><circle cx="22" cy="13" r="4" fill="currentColor" stroke="none"/>
-<path d="M2 20Q20 19 28 41M3 25Q15 24 22 42M6 33Q12 32 15 41M42 20Q30 19 22 29M41 26Q32 26 25 34M39 32Q31 33 28 40"/></svg>The Human Equation</a>
+<path d="M2 20Q20 19 28 41M3 25Q15 24 22 42M6 33Q12 32 15 41M42 20Q30 19 22 29M41 26Q32 26 25 34M39 32Q31 33 28 40"/></svg><span class="lifnyName">Lifny<span>The Human Equation</span></span></a>
 <button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false">Menu ☰</button>
 <div id="links"><a href="#home">Discover</a><a href="#profile">My Profile</a><a href="#life">Explore Possibilities</a><a href="#ai">AI &amp; Me</a>
 <a href="#summary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 3Q6 2 10 4Q14 2 18 3V17Q14 16 10 18Q6 16 2 17ZM10 4V18"/></svg>My Story</a>
@@ -54,10 +82,11 @@ if(!/^(#home)?$/.test(location.hash)){
 <div class="landscape">
 <div class="wrap">
 <div class="kicker">A free quiz for reflection</div>
-<h1>What do you <em>really</em><br>make time for?</h1>
-<p>Answer seven everyday questions. Get one illustrated profile to agree with, or argue with.</p>
+<h1>What will you<br>make <em>time</em> for?</h1>
+<p>Discover your illustrated profile and one small change to try this week.</p>
 <a href="#profile" class="begin">Find my profile <span aria-hidden="true">→</span></a>
-<p class="promise">About two minutes. No sign-up.</p>
+<p class="promise">About two minutes · No sign-up</p>
+<p class="quizLength">Seven choices, plus up to three more if it’s close.</p>
 <a href="#profiles" class="also">Or see all 28 profiles</a>
 </div></div>
 <div class="wrap">
@@ -116,7 +145,7 @@ if(!/^(#home)?$/.test(location.hash)){
 <p id="from08" role="status"></p>
 
 <div class="card" id="form08">
-<h2>One small change</h2><p id="weekStep"></p><p id="idea11" hidden></p>
+<h2>One small change</h2><p id="weekStep"></p><p id="whenStep" hidden></p><button type="button" id="findMinutes">Could AI free up time? Check the minutes ↓</button><p id="idea11" hidden></p>
 <label for="cost08">Where could you find the time?</label><p class="hint" id="timeHint"></p><textarea maxlength="110" rows="2" id="cost08" aria-describedby="timeHint"></textarea>
 <label for="human08">What would you like to keep doing yourself?</label><p class="hint" id="humanHint"></p><textarea maxlength="110" rows="2" id="human08" aria-describedby="humanHint"></textarea>
 <div id="weekKeep"></div>
@@ -174,12 +203,12 @@ if(!/^(#home)?$/.test(location.hash)){
 <a href="https://vincebraga.github.io/the-human-equation/research/#fees" target="_blank" rel="noopener noreferrer">Compare original fee scenarios (new tab)</a>
 </article></details>
 <details id="tools"><summary>Data files and settings</summary><p>All 52 datasets are built in. The separate U.S. study of 10,000 simulated adults is excluded here. Research links open in a new tab.</p><label><input type="checkbox" id="embeddedOnly"> Available data only</label><div class="row"><button id="loadEvidence" disabled>Restore embedded observations</button><label>Import observations.json <input id="importEvidence" disabled type="file" accept=".json,application/json"></label></div><p id="evidenceStatus" role="status">Loading the original observations…</p></details><p id="researchCount" role="status" aria-atomic="true">Loading experiments…</p><button type="button" id="clearResearch" hidden>Clear search</button></div><div id="researchList" class="grid" aria-label="Experiment results" role="region"></div><button id="moreStudies" type="button" hidden>Show more experiments</button><article><p><a href="https://github.com/VINCEBRAGA/the-human-equation/blob/4dedbf878540485a518cbc83c8ad28e9377a1c26/dashboard/observations.json" id="obsSource" target="_blank" rel="noopener noreferrer">Observation source (new tab)</a> · <a href="data/observations.json" download="observations.json">Download all 52 observations (JSON)</a></p></article><article class="card section"><h2>Explore 1,000 fictional lives</h2><p>Original V4 population; synthetic profiles, not real people. Preference weights are not outcome scores.</p><label for="population">Choose profile</label><select id="population" disabled></select><div id="populationProfile">Loading fictional lives…</div><button id="populationExport" disabled>Export original population CSV</button></article><a class="btn primary" href="https://vincebraga.github.io/the-human-equation/research/" target="_blank" rel="noopener noreferrer">Open full research dashboard (new tab)</a> <a class="btn" href="#life">Return to life exploration</a></section><section class="view" id="summary" hidden><div class="eyebrow">My Story</div><h1>My story</h1><p>What you explored today, in one place. For reflection, not a prediction of your future.</p><div id="discoverySummary"></div><div class="card" id="summaryEmpty" hidden><h2>Your story starts with a choice.</h2><p>Find your profile in seven choices, step into a fictional life or plan one small change for your week.</p><div class="row"><a class="btn primary" href="#profile">Discover my profile →</a><a class="btn" href="#life">Try Alex’s choice →</a><a class="btn" href="#ai">Plan my AI week →</a></div></div><div id="summaryTools"><div class="row"><button class="primary" id="planStory" hidden></button><button id="summaryExport">Save as image</button><button id="summaryText">Save as text</button></div><p class="muted">This page stays in this tab until you save a copy. Refreshing clears it. If you kept your profile on this device, you can reopen it from the home page.</p><p><a href="#profile">My profile and cards</a> · <a href="#life">Fictional choices</a> · <a href="#ai">AI plan</a></p></div></section><section class="view" id="profile" hidden inert><iframe id="profileFrame" title="My profile, seven choices" allow="web-share; clipboard-write" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=utf-8&gt;&lt;meta name=viewport content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;My cards • The Human Equation&lt;/title&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;profile.css?v=25&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;profile.css?v=26&quot;&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;profile-research.css?v=22&quot;&gt;
 &lt;header&gt;&lt;b&gt;&lt;svg viewBox=&quot;0 0 44 44&quot; aria-hidden=&quot;true&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot;&gt;&lt;circle cx=&quot;22&quot; cy=&quot;22&quot; r=&quot;20&quot;/&gt;&lt;circle cx=&quot;22&quot; cy=&quot;13&quot; r=&quot;4&quot; fill=&quot;currentColor&quot; stroke=&quot;none&quot;/&gt;&lt;path d=&quot;M2 20Q20 19 28 41M6 33Q12 32 15 41M42 20Q30 19 22 29M39 32Q31 33 28 40&quot;/&gt;&lt;/svg&gt;My profile&lt;/b&gt;&lt;button class=plain onclick=&quot;gallery()&quot;&gt;Meet the 7 main profiles&lt;/button&gt;&lt;p class=welcome hidden&gt;&lt;strong&gt;What do you really make time for?&lt;/strong&gt; 7 quick questions, about two minutes.&lt;/p&gt;&lt;/header&gt;&lt;main&gt;&lt;/main&gt;
 &lt;footer&gt;For reflection. No sign-up. Your answers stay on this device.
 &lt;details&gt;&lt;summary&gt;How your result works&lt;/summary&gt;Each of the seven priorities appears three times across the questions. Every choice adds one point to one priority. The two most frequent make your profile. If one stands alone, with nothing else chosen twice, it becomes your profile by itself. If the result is close, up to three extra questions separate the priorities that are still in the running. The stories are creative interpretations, not a validated personality test or a prediction. Your answers disappear when you refresh, unless you choose to keep them in this browser.&lt;/details&gt;&lt;/footer&gt;
-&lt;script src=&quot;profiles-data.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile-research.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=29&quot;&gt;&lt;/script&gt;&lt;/html&gt;
+&lt;script src=&quot;profiles-data.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile-research.js?v=22&quot;&gt;&lt;/script&gt;&lt;script src=&quot;profile.js?v=30&quot;&gt;&lt;/script&gt;&lt;/html&gt;
 "></iframe>
 <details id="lifeChartFold"><summary>Go deeper: draw a spider chart of your life today</summary><div id="lifeChart"><div class="eyebrow">My spider chart</div><h2 id="lifeChartTitle" tabindex="-1">Where are you today, and where would you like to be?</h2>
 <p class="lead">For each of seven areas, choose how often a statement feels true and whether you’d like more. You can choose no increase at any rating. Your answers stay in this tab.</p>
@@ -203,7 +232,7 @@ if(!/^(#home)?$/.test(location.hash)){
   </div>
   <p id="feedbackBackup"><a target="_blank" rel="noopener noreferrer" href="https://the-human-equation-feedback.avidpuffin513.chatgpt.site/">Open the private feedback form in a new tab</a></p>
 </div>
-</details><strong>One life. A thousand possibilities.</strong><p>Explore, reflect and discover. Not a prediction of your future.</p><p>The Human Equation lives at www.lifny.com</p><p>Public beta 11 · Fictional lives · <a href="#science">The Science</a> · <a href="https://github.com/VINCEBRAGA/the-human-equation/blob/main/SCIENTIFIC-LIMITATIONS.md" target="_blank" rel="noopener noreferrer">Scientific limitations (new tab)</a></p>
+</details><strong>One life. A thousand possibilities.</strong><p>Explore, reflect and discover. Not a prediction of your future.</p><p>Lifny (www.lifny.com) is home to The Human Equation, a free quiz about time, money and relationships.</p><p>Public beta 11 · Fictional lives · <a href="#science">The Science</a> · <a href="https://github.com/VINCEBRAGA/the-human-equation/blob/main/SCIENTIFIC-LIMITATIONS.md" target="_blank" rel="noopener noreferrer">Scientific limitations (new tab)</a></p>
 
 </footer>
 <dialog id="storySave" aria-labelledby="storySaveTitle" aria-describedby="storyPrivacy storySaveHint">
@@ -283,7 +312,7 @@ if(!/^(#home)?$/.test(location.hash)){
 <script defer src="profile-research.js?v=22"></script>
 <script defer src="profile-browser.js?v=22"></script>
 <script defer src="choices.js?v=15"></script>
-<script defer src="return.js?v=3"></script>
-<script defer src="share.js?v=3"></script>
+<script defer src="return.js?v=4"></script>
+<script defer src="share.js?v=4"></script>
 <script defer src="load.js?v=1"></script>
 <script defer src="engagement.js?v=7"></script></body></html>

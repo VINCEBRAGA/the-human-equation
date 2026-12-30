@@ -30,7 +30,58 @@ def check_assets():
     print('PASS 28 card downloads, four bundles and social preview')
 
 
-def check(browser, device, simulate_consent=False):
+def check_week(page):
+    """Run against local files with network requests intercepted and a fake clipboard."""
+    def saved():
+        return page.evaluate("JSON.parse(localStorage.getItem('the-human-equation.week.v1'))")
+
+    page.goto(URL)
+    page.wait_for_selector('html[data-ready]', state='attached')
+    expect(page).to_have_title(re.compile(r'^Lifny .*Free Life Priorities Quiz$'))
+    page.locator('.landscape .begin').click()
+    frame = page.frame_locator('#profileFrame')
+    for letter in 'CBCABAB':
+        frame.locator('.option').nth('ABC'.index(letter)).click()
+    frame.locator('.option').filter(has_text='Lunch with someone I miss').click()
+    expect(frame.locator('h1')).to_have_text('The Open Invitation')
+    day = frame.locator('#tryDate')
+    expect(day.locator('option')).to_have_count(8)
+    chosen, = day.select_option(index=3)
+    frame.locator('.friendDraft summary').click()
+    draft = frame.locator('#inviteText')
+    assert day.locator('option:checked').inner_text() in draft.input_value()
+    assert frame.locator('html').evaluate('e => e.scrollWidth <= e.clientWidth + 1')
+    draft.fill('Lunch? WEEKLY_TEST')
+    frame.locator('#copyInvite').click()
+    expect(frame.locator('#inviteStatus')).to_contain_text('Invitation copied')
+    assert draft.evaluate('el => el.ownerDocument.defaultView.copied') == 'Lunch? WEEKLY_TEST'
+    assert saved() is None
+    frame.locator('#keep .go').click()
+    record = saved()
+    assert record['on'] == chosen and 'WEEKLY_TEST' not in str(record)
+    expect(draft).to_have_value('Lunch? WEEKLY_TEST')
+    revised, = day.select_option(index=4)
+    frame.locator('#saveDate').press('Enter')
+    expect(frame.locator('#dateStatus')).to_have_text('Day updated.')
+    assert saved()['on'] == revised and saved()['at'] == record['at']
+    frame.locator('#keep .planTime').click()
+    label = page.evaluate("""iso => new Date(iso+'T12:00:00').toLocaleDateString(
+        'en',{weekday:'long',day:'numeric',month:'long'})""", revised)
+    expect(page.locator('#whenStep')).to_contain_text(label)
+    page.locator('#findMinutes').click()
+    page.locator('#sample').click()
+    expect(page.locator('#balance')).to_contain_text('1 h 30 min back each week')
+    assert page.evaluate("calls.length === 0 && document.documentElement.scrollWidth <= innerWidth + 1")
+    page.goto(URL)
+    welcome = page.locator('#welcomeBack')
+    expect(welcome).to_contain_text(label)
+    welcome.get_by_role('button', name='Forget this').click()
+    expect(welcome).to_be_hidden()
+    assert saved() is None and page.evaluate("calls.length") == 0
+    print('PASS weekly plan, invitation privacy, minutes, return and deletion', page.viewport_size)
+
+
+def check(browser, device, simulate_consent=False, week_only=False):
     page = browser.new_page(**device, service_workers='block', reduced_motion='reduce')
     page.set_default_timeout(7000)
     errors = []
@@ -62,6 +113,12 @@ def check(browser, device, simulate_consent=False):
         Object.defineProperty(navigator,'canShare',{value:()=>true});
         Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>window.copied=s}});
     """)
+    if not simulate_consent:
+        check_week(page)
+        assert not errors, errors
+        if week_only:
+            page.close()
+            return
     page.goto(URL + '?utm_source=linkedin&utm_campaign=he003&private=SECRET')
     page.wait_for_selector('html[data-ready]', state='attached')
     # The first screen belongs to the introduction, regardless of privacy signals.
@@ -158,7 +215,7 @@ def check(browser, device, simulate_consent=False):
     expect(page.locator('#saveImage')).to_have_attribute('href', './cards/02.png')
     page.locator('#openSheet').tap()
     assert page.evaluate('window.shared') == [['files', 'text'], 1, 'image/png', (BETA/'cards/02.png').stat().st_size,
-        'I got The Cushion Builder. What do you really make time for? ' + URL + '#profile']
+        'I got The Cushion Builder. What will you make time for this week? Try Lifny. ' + URL + '#profile']
     expect(page.locator('#shareDone')).to_have_text('All set. Need the link again? Tap Copy quiz link.')
     assert page.evaluate("""() => { const d = document.querySelector('#cardShare').getBoundingClientRect(),
       r = document.querySelector('#shareDone').getBoundingClientRect(); return r.top >= d.top && r.bottom <= d.bottom && r.bottom <= innerHeight }""")
@@ -245,4 +302,9 @@ if __name__ == '__main__':
             browser = getattr(pw,engine).launch(executable_path=binary)
             for simulate in (False,True):
                 check(browser, pw.devices[model], simulate)
+            browser.close()
+
+        if 'firefox' in os.getenv('HE_BROWSER', 'chromium firefox webkit').split():
+            browser = pw.firefox.launch()
+            check(browser, {'viewport': {'width': 1280, 'height': 800}}, week_only=True)
             browser.close()

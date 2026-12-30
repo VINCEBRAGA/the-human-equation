@@ -2,7 +2,7 @@
 // so its share window is extended here. The link has no answers, names or tracking codes.
 (()=>{
 const link='https://www.lifny.com/#profile', open=openCardShare, copy=$('copyLink');
-const words=n=>(myStory()?.card===n?'I got '+heProfiles[n].name+'.':'Meet '+heProfiles[n].name+', one of 28 profiles.')+' What do you really make time for? '+link;
+const words=n=>(myStory()?.card===n?'I got '+heProfiles[n].name+'.':'Meet '+heProfiles[n].name+', one of 28 profiles.')+' What will you make time for this week? Try Lifny. '+link;
 const show=n=>{
  open(n);
  $('shareDone').textContent='';

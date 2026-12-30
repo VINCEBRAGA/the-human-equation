@@ -15,7 +15,13 @@ let current=0,mode='home',last=0,saved='home'
 let first=null,second=null,story=null
 // Points from the tie-break questions. They count toward the lead and the blend, never toward the seven answers.
 const extra=[]
-window.readStory=()=>story
+window.readStory=()=>{
+ if(!story)return null;
+ const a=window.current?.(), on=a&&parent.heReturn?.dateFor(a.answers,a.extra);
+ if(!on)return story;
+ const [section,...rest]=story.sections;
+ return {...story,sections:[{...section,rows:[...section.rows,['My chosen day',dateLabel(on)]]},...rest]};
+}
 function fillArt(){document.querySelectorAll('[data-art]').forEach(x=>{if(x.getAttribute('src'))return;
  const n=x.dataset.art,art=artFiles[n];
  if(parent.cardURL){if(x.className==='scene')x.loading='lazy';x.src=parent.cardURL(n)}
@@ -221,7 +227,7 @@ function result(i,preview=false){
   <p class="limits">This profile is for reflection only.</p>${cardActions(n)}${boxes(x)}<nav>${nav}</nav>`);
  const past=first?null:parent.heReturn?.previous(answers,extra);
  // Two things to do: share the card, or try one small change. Everything else is a tap away.
- draw(`<div class="printbrand">${logo}The Human Equation</div>${hero}
+ draw(`<div class="printbrand">${logo}Lifny · The Human Equation</div>${hero}
   ${past?'<p class="past">'+past+'</p>':''}
   <div class="box week"><small>One small change</small><h2>${heProfiles[n].step}</h2>${first?'':'<div id="keep" tabindex="-1"></div>'}</div>
   ${first?toolsPanel():''}
@@ -241,21 +247,108 @@ function result(i,preview=false){
  parent.needCard?.(n);
 }
 // Opt-in only. Nothing is kept until the visitor presses the button.
+// Local dates keep their meaning across daylight-saving changes.
+const weekDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const dateLabel=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
+// Each line corresponds to a card in profiles-data.js. Messages are editable drafts,
+// separate from profile sharing. No personal notes or answers are interpolated.
+const invitations=[
+ 'Dinner together? You choose the place this time.',
+ 'Can we swap one idea for making everyday expenses easier to manage?',
+ 'Coffee together? Let’s keep the rest of the day open.',
+ 'Want to spend twenty minutes trying something new together?',
+ 'I’d love to join you for the first half hour. Would that work?',
+ 'I have an hour to lend a hand. What would help?',
+ 'What’s something you love doing just for yourself?',
+ 'Supper at mine? I’ll make the main dish. Could you bring a side?',
+ 'Lunch at noon? Let’s leave the afternoon open.',
+ 'Want to learn something together and compare notes?',
+ 'A quiet evening at home together? I’ll put the kettle on.',
+ 'I’m running errands. Is there anything I could pick up for you?',
+ 'Is there a family story you’d like to tell me over tea?',
+ 'How about a short outing close to home? Let’s keep it simple.',
+ 'Can I ask how you learned to do a small repair yourself?',
+ 'Want to take a break together? A short walk would be lovely.',
+ 'I’ve got a little time to spare. Would a lift be useful?',
+ 'I’m bringing out a favorite old keepsake. Want to show me one of yours?',
+ 'Want to explore somewhere new for an hour and see what we discover?',
+ 'Shall we head out for a walk and pick the route as we go?',
+ 'I can help with one thing. Can we agree on a finish time?',
+ 'Want to visit a place that means something to us? We can leave the rest open.',
+ 'Want to try a beginner session with me? We can go at our own pace.',
+ 'Can I show you something I just learned? Then you can have a go.',
+ 'I’ve been looking into something interesting. Could I share a short note with you?',
+ 'Shall we take a proper tea break together?',
+ 'Would you like to join me for ten quiet minutes?',
+ 'Want to spend a little time fixing up something in our neighborhood?'
+];
+function addWeekTools(n,keep,box){
+ const saved=keep.dateFor(answers,extra), date=box.querySelector('#tryDate');
+ const next=new Date();next.setHours(12,0,0,0);
+ for(let i=0;i<7;i++){
+  const iso=weekDate(next);
+  if(keep.withinWeek(answers,extra,iso))date.add(new Option(dateLabel(iso),iso));
+  next.setDate(next.getDate()+1);
+ }
+ if(saved && !Array.from(date.options).some(o=>o.value===saved))date.add(new Option(dateLabel(saved),saved));
+ date.value=saved;
+ const edit=box.querySelector('#saveDate'), message=box.querySelector('#inviteText'),status=box.querySelector('#inviteStatus');
+ const draft=()=>date.value&&n===8?'Lunch at noon on '+dateLabel(date.value)+'? Let’s leave the afternoon open.':
+  invitations[n]+(date.value?' Would '+dateLabel(date.value)+' work for you?':'');
+ const reset=()=>{message.value=draft();message.dataset.edited='';status.textContent=''};
+ reset();
+ date.onchange=()=>{
+  if(edit)edit.hidden=date.value===saved;
+  if(!message.dataset.edited)reset();
+  else status.textContent='Check the day in your edited message before copying.';
+ };
+ if(edit)edit.onclick=()=>{
+  if(!keep.changeDate(answers,extra,date.value))box.querySelector('#dateStatus').textContent='Couldn’t update this browser. Please try again.';
+  else {const s=box.querySelector('#dateStatus');s.textContent='Day updated.';s.focus()}
+ };
+ box.querySelector('#resetInvite').onclick=()=>{reset();message.focus()};
+ message.oninput=()=>{message.dataset.edited='yes';status.textContent=''};
+ box.querySelector('#copyInvite').onclick=async()=>{
+  const words=message.value.trim();
+  if(!words){status.textContent='Write a message first.';message.focus();return}
+  try{await navigator.clipboard.writeText(words);status.textContent='Invitation copied. Paste it into a chat when you’re ready.'}
+  catch{message.focus();message.select();status.textContent='The message is selected. Use Copy on your device.'}
+ };
+}
+const datePicker=kept=>`<div class="dateRow"><label for="tryDate">When could you try it?</label>
+<select id="tryDate"><option value="">I’ll decide later</option></select>
+${kept?'<button id="saveDate" hidden>Update day</button>':''}</div><p class="fine" tabindex="-1" id="dateStatus" role="status"></p>`;
+const extraTools=`<div class="weekTools"><button class="planTime" onclick="parent.startWeek(priorities())">Find time with or without AI →</button>
+<details class="friendDraft"><summary>Invite a friend</summary>
+<label for="inviteText">Your message</label><textarea id="inviteText" rows="4" maxlength="400" autocomplete="off" aria-describedby="inviteHelp"></textarea>
+<p id="inviteHelp" class="fine">Only this message is copied. Nothing is sent. Your draft stays in this tab.</p>
+<div class="actions"><button id="copyInvite">Copy invitation</button><button id="resetInvite" class="plain">Reset message</button></div>
+<p id="inviteStatus" class="fine" role="status"></p></details></div>`;
+
 function keepPanel(n,focus){
  const box=document.querySelector('#keep'),keep=parent.heReturn;
  if(!box||!keep)return;
  const due=keep.dueFor(answers,extra);
+ const custom=box.querySelector('#inviteText'), wasOpen=box.querySelector('.friendDraft')?.open;
  document.querySelector('.week h2').textContent=keep.stepFor(answers,extra)||heProfiles[n].step;
- box.innerHTML=due?`<p role="status"><strong>Kept in this browser.</strong> Come back on ${due} to check in.</p><div class="actions"><button class=go onclick="parent.heReturn.calendar()">Add a calendar reminder ↓</button><button onclick="parent.startWeek(priorities())">Plan it →</button><button class=plain onclick="parent.heReturn.forget();keepPanel(${n},true)">Forget this</button></div><p class="fine">The reminder file includes this small change. Your answers aren’t in it.</p>`
-  :`<button class=go onclick="tryWeek(${n})">Try this for a week →</button><p class="fine" id="keepNote">This keeps your answers and profile in this browser, so you can check in next week. Nothing is sent to us. Anyone using this browser could see it, and you can forget it at any time.</p>`;
+ box.innerHTML=datePicker(!!due)+(due?`<p role="status"><strong>Kept in this browser.</strong> Come back on ${due} to check in.</p><div class="actions"><button class=go onclick="parent.heReturn.calendar()">Add a calendar reminder ↓</button><button class=plain onclick="parent.heReturn.forget();keepPanel(${n},true)">Forget this</button></div><p class="fine">This reminder is for your check-in seven days after saving. It includes your small change and leaves out your answers.</p>`
+  :`<button class=go onclick="tryWeek(${n})">Try this for a week →</button><p class="fine" id="keepNote">Keep your profile, answers and chosen day in this browser for a check-in next week. Anyone using this browser can see them. You can forget them at any time.</p>`)+extraTools;
+ addWeekTools(n,keep,box);
+ if(due&&wasOpen)box.querySelector('.friendDraft').open=true;
+ if(due&&custom?.dataset.edited){
+  const input=box.querySelector('#inviteText');
+  input.value=custom.value;input.dataset.edited='yes';
+  box.querySelector('.friendDraft').open=wasOpen;
+ }
  if(focus)box.focus({preventScroll:true});
 }
 function tryWeek(n){
- if(parent.heReturn.save(answers,extra,last,n))keepPanel(n,true);
+ if(parent.heReturn.save(answers,extra,last,n,{on:document.querySelector("#tryDate").value}))keepPanel(n,true);
  else document.querySelector('#keepNote').textContent='This browser can’t keep your result. Share or save your card instead.';
 }
 // Called from the home page for a returning visitor.
 // The planner in AI & Me keeps and updates the same weekly record as this page.
+window.draftDay=()=>mode==="result"&&!first?document.querySelector("#tryDate")?.value||"":"";
 window.current=()=>{
  if(!story)return null;
  const a=first||{a:answers,x:extra,i:last,s:second};
@@ -267,7 +360,7 @@ window.retake=()=>{first=null;story=null;second=null;answers.length=extra.length
 // A printed copy includes the folded reading.
 addEventListener('beforeprint',()=>document.querySelectorAll('.fold:not(.ways):not([open])').forEach(d=>{d.open=true;d.dataset.shut=''}))
 addEventListener('afterprint',()=>document.querySelectorAll('[data-shut]').forEach(d=>{d.open=false;delete d.dataset.shut}))
-async function shareText(){let x=heProfiles[cardID(last,second)],s='My Human Equation today: '+x.name+'. '+x.quote+' What would you make time for? https://www.lifny.com/#profile';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied. '+s}catch{m.textContent='Copy this to share it. '+s}}
+async function shareText(){let x=heProfiles[cardID(last,second)],s='My Lifny profile today: '+x.name+'. '+x.quote+' What will you make time for this week? https://www.lifny.com/#profile';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied. '+s}catch{m.textContent='Copy this to share it. '+s}}
 const waiting=()=>parent.document.documentElement.dataset.ready?'This card did not load. Save My Story before reloading the page.':'The card is still loading. Try again in a moment.'
 function keepCard(n){if(!parent.saveCard?.(n))document.querySelector('#notice').textContent=waiting()}
 
