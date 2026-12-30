@@ -23,7 +23,7 @@ window.readStory=()=>{
  return {...story,sections:[{...section,rows:[...section.rows,['My chosen day',dateLabel(on)]]},...rest]};
 }
 function fillArt(){document.querySelectorAll('[data-art]').forEach(x=>{if(x.getAttribute('src'))return;
- const n=x.dataset.art,art=artFiles[n];
+ const n=x.dataset.art,art=(parent.posterFiles||artFiles)[n];
  if(parent.cardURL){if(x.className==='scene')x.loading='lazy';x.src=parent.cardURL(n)}
  else if(art)x.src='data:image/png;base64,'+art;
 })}
