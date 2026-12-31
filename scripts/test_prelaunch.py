@@ -14,6 +14,31 @@ def check(browser, width):
     page.on("request", lambda r: requests.append(r.url) if r.url.startswith("http") else None)
     page.goto((ROOT / "beta/index.html").as_uri())
     expect(page.locator(".landscape .wrap")).to_have_css("background-color", "rgb(24, 60, 52)")
+    # Measure the text itself so centering inside a left-aligned box fails.
+    assert page.evaluate("""() => {
+        const rect = selector => document.querySelector(selector).getBoundingClientRect();
+        const left = rect('.landscape h1').left;
+        const aligned = ['.nameRow', '.byline'].every(selector => {
+            const range = document.createRange();
+            range.selectNodeContents(document.querySelector(selector).firstChild);
+            return Math.abs(range.getBoundingClientRect().left - left) < 1;
+        });
+        return aligned && ['.kicker', '.intro', '.begin', '.also'].every(selector =>
+            Math.abs(rect('.landscape ' + selector).left - left) < 1
+        ) && rect('.begin').bottom <= innerHeight && rect('.also').height >= 44;
+    }""")
+    if width <= 760:
+        menu = page.locator('#menu')
+        menu.click()
+        expect(menu).to_have_attribute('aria-expanded', 'true')
+        assert page.locator('#links a').evaluate_all("""links => {
+            const [a, b] = links.map(el => el.getBoundingClientRect());
+            return a.top === b.top && a.right < b.left &&
+                links.every(el => el.getBoundingClientRect().height >= 44);
+        }""")
+        page.keyboard.press('Escape')
+        expect(menu).to_be_focused()
+        expect(page.locator('#links')).to_be_hidden()
     page.locator("#visitorFeedback summary").press("Enter")
     for phrase in ("hosted on chatgpt.site, outside this website", "the time and a random receipt number",
                    "first cleanup after 90 days", "technical logs and temporary backups"):
