@@ -60,7 +60,7 @@ if(!/^(#home)?$/.test(location.hash)){
 <link rel="stylesheet" href="brand.css?v=26">
 <link rel="stylesheet" href="profile-research.css?v=22">
 <link rel="stylesheet" href="life-chart.css?v=22">
-</head><body><a class="skip" href="#main">Skip to content</a><header>
+<link rel="stylesheet" href="weeks.css?v=1"></head><body><a class="skip" href="#main">Skip to content</a><header>
 <nav aria-label="Primary">
 <a class="wordmark" aria-label="Lifny · My Life with AI" href="#home"><span class="lifnyName"><span class="nameRow">Lifny<svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45">
 <circle cx="22" cy="22" r="20"/><circle cx="22" cy="13" r="4" fill="currentColor" stroke="none"/>
@@ -85,7 +85,8 @@ if(!/^(#home)?$/.test(location.hash)){
 <div class="kicker">A free two-minute quiz</div>
 <h1>Being better<br> at being <em>human.</em></h1>
 <p class="intro"><span class="aiPrompt">If AI gave you an hour back, how would you spend it?</span> Discover your priorities and try one small change this week.</p>
-<a href="#profile" class="begin">Find my profile <span aria-hidden="true">→</span></a>
+<div class="weekActions"><a href="#profile" class="begin">Find my profile <span aria-hidden="true">→</span></a>
+<button id="readWeek" type="button">Weekly stories <span aria-hidden="true">→</span></button></div>
 <p class="promise">7–10 questions · No sign-up</p>
 <a href="#profiles" class="also">Explore all 28 illustrated profiles</a>
 </div></div>
@@ -144,7 +145,7 @@ if(!/^(#home)?$/.test(location.hash)){
 <div class="row"><label>Your priority <select id="goal08"></select></label></div>
 <p id="from08" role="status"></p>
 
-<div class="card" id="form08">
+<div id="weekPlans"></div><div class="card" id="form08">
 <h2>One small change</h2><p id="weekStep"></p><p id="whenStep" hidden></p><button type="button" id="findMinutes">Could AI free up time? Check the minutes ↓</button><p id="idea11" hidden></p>
 <label for="cost08">Where could you find the time?</label><p class="hint" id="timeHint"></p><textarea maxlength="110" rows="2" id="cost08" aria-describedby="timeHint"></textarea>
 <label for="human08">What would you like to keep doing yourself?</label><p class="hint" id="humanHint"></p><textarea maxlength="110" rows="2" id="human08" aria-describedby="humanHint"></textarea>
@@ -321,4 +322,4 @@ if(!/^(#home)?$/.test(location.hash)){
 <script defer src="return.js?v=5"></script>
 <script defer src="share.js?v=7"></script>
 <script defer src="load.js?v=3"></script>
-<script defer src="engagement.js?v=7"></script></body></html>
+<script defer src="engagement.js?v=7"></script><dialog id="weekly" aria-labelledby="wTitle"></dialog><script defer src="weeks.js?v=1"></script></body></html>
