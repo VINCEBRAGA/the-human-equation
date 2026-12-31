@@ -4,6 +4,7 @@ Usage: python scripts/test_prototype_11.py [page.html] [--json results.json]
 Without a page it tests beta/index.html, then the single-file build.
 """
 import itertools
+import os
 import json
 from pathlib import Path
 import struct
@@ -492,6 +493,19 @@ def main():
             single = Path(tmp) / 'index.html'
             subprocess.run([sys.executable, str(ROOT / 'scripts/build_single_page.py'), str(single)], check=True)
             pages['single file'] = single
+        # The Pages runner installs all three engines. Keep local Chromium-only runs available.
+        if 'beta' in pages and (os.getenv('GITHUB_ACTIONS') == 'true' or os.getenv('LIFNY_PALETTE_BROWSERS')):
+            from test_prelaunch import check_palette
+            engines = ('chromium', 'firefox', 'webkit') if os.getenv('GITHUB_ACTIONS') == 'true' else os.environ['LIFNY_PALETTE_BROWSERS'].split()
+            for name in engines:
+                with getattr(playwright, name).launch() as engine:
+                    page = engine.new_page(offline=True)
+                    page.goto(pages['beta'].as_uri())
+                    for width, height in [(320, 568), (390, 844), (844, 390), (1440, 900)]:
+                        page.set_viewport_size({'width': width, 'height': height})
+                        check_palette(page)
+                        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    print(f'PASS {name} palette, tagline and width at four sizes')
         browser = playwright.chromium.launch()
         matrix = [suite(browser, page.as_uri(), label) for label, page in pages.items()][0]
         version = browser.version
