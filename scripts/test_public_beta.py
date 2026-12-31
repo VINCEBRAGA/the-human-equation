@@ -13,12 +13,17 @@ BETA = ROOT / 'beta'
 HOST = 'www.lifny.com'
 PATH = '/'
 URL = 'https://' + HOST + PATH
+PREVIEW = 'assets/lifny-mountain-55e6abd0.jpg'
 
 
 def check_assets():
-    preview = (BETA/'assets/lifny-28-profiles.jpg').read_bytes()
+    preview = (BETA / PREVIEW).read_bytes()
     assert preview.startswith(b'\xff\xd8') and preview.endswith(b'\xff\xd9')
-    assert len(preview) < 300_000
+    assert len(preview) < 100_000
+    # Link previews read the initial HTML without running the quiz.
+    head = (BETA / 'index.html').read_text(encoding='utf-8').split('<script', 1)[0]
+    for key in ('property="og:image"', 'property="og:image:secure_url"', 'name="twitter:image"'):
+        assert head.count(key) == 1 and f'{key} content="{URL}{PREVIEW}"' in head
     cards = []
     for file in sorted((BETA/'assets').glob('cards-*.js')):
         cards.extend(json.loads(file.read_text().split('push(...')[1].strip()[:-2]))
@@ -199,7 +204,8 @@ def check(browser, device, simulate_consent=False, week_only=False):
     for field in ('title', 'description', 'image', 'image:alt'):
         expected = page.locator(f'meta[property="og:{field}"]').get_attribute('content')
         assert expected and page.locator(f'meta[name="twitter:{field}"]').get_attribute('content') == expected
-    image_url = URL + 'assets/lifny-28-profiles.jpg'
+    assert page.locator('meta[name="twitter:card"]').get_attribute('content') == 'summary_large_image'
+    image_url = URL + PREVIEW
     assert page.locator('link[rel="canonical"]').get_attribute('href') == URL
     for field, value in {'url': URL, 'image': image_url, 'image:secure_url': image_url,
                          'image:type': 'image/jpeg', 'image:width': '1200', 'image:height': '630'}.items():
