@@ -13,7 +13,7 @@ BETA = ROOT / 'beta'
 HOST = 'www.lifny.com'
 PATH = '/'
 URL = 'https://' + HOST + PATH
-PREVIEW = 'assets/lifny-mountain-55e6abd0.jpg'
+PREVIEW = 'assets/lifny-ai-c1248607.jpg'
 
 
 def check_assets():
@@ -24,6 +24,8 @@ def check_assets():
     head = (BETA / 'index.html').read_text(encoding='utf-8').split('<script', 1)[0]
     for key in ('property="og:image"', 'property="og:image:secure_url"', 'name="twitter:image"'):
         assert head.count(key) == 1 and f'{key} content="{URL}{PREVIEW}"' in head
+    assert '<meta property="og:title" content="Lifny | My Life with AI">' in head
+    assert 'Being better at being human.' in head
     cards = []
     for file in sorted((BETA/'assets').glob('cards-*.js')):
         cards.extend(json.loads(file.read_text().split('push(...')[1].strip()[:-2]))
@@ -63,8 +65,12 @@ def check_week(page):
 
     page.goto(URL)
     page.wait_for_selector('html[data-ready]', state='attached')
-    expect(page).to_have_title(re.compile(r'^Lifny .*Free Life Priorities Quiz$'))
+    expect(page).to_have_title(re.compile(r'^Lifny \| My Life with AI – Free Life Priorities Quiz$'))
+    expect(page.locator('.lifnyName span')).to_have_text('My Life with AI')
+    expect(page.locator('.landscape h1')).to_have_text('Being better at being human.')
+    expect(page.locator('footer > strong')).to_have_text('Being better at being human.')
     page.locator('.landscape .begin').click()
+    expect(page).to_have_title('My Profile | Lifny · My Life with AI')
     frame = page.frame_locator('#profileFrame')
     for letter in 'CBCABAB':
         frame.locator('.option').nth('ABC'.index(letter)).click()
@@ -239,11 +245,11 @@ def check(browser, device, simulate_consent=False, week_only=False):
     assert copied.endswith(URL+'#profile') and 'SECRET' not in copied and 'utm_' not in copied
     frame.get_by_role('button', name='Share card', exact=True).first.tap()
     expect(page.locator('#cardShare')).to_be_visible()
-    expect(page.locator('#saveImage')).to_have_attribute('href', './deck/02.png')
-    expect(page.locator('#sharePreview')).to_have_attribute('alt', re.compile('The Cushion Builder.*washer.*A question worth asking.*One life'))
+    expect(page.locator('#saveImage')).to_have_attribute('href', './deck/02.png?v=3')
+    expect(page.locator('#sharePreview')).to_have_attribute('alt', re.compile('The Cushion Builder.*washer.*A question worth asking.*My Life with AI.*Being better at being human'))
     page.locator('#openSheet').tap()
     assert page.evaluate('window.shared') == [['files', 'text'], 1, 'image/png', (BETA/'deck/02.png').stat().st_size,
-        'I got The Cushion Builder. What will you make time for this week? Try Lifny. ' + URL + '#profile']
+        'I got The Cushion Builder. Try Lifny’s My Life with AI quiz. ' + URL + '#profile']
     expect(page.locator('#shareDone')).to_have_text('All set. Need the link again? Tap Copy quiz link.')
     assert page.evaluate("""() => { const d = document.querySelector('#cardShare').getBoundingClientRect(),
       r = document.querySelector('#shareDone').getBoundingClientRect(); return r.top >= d.top && r.bottom <= d.bottom && r.bottom <= innerHeight }""")

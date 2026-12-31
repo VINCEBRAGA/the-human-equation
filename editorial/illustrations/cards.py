@@ -18,7 +18,7 @@ h1{font:400 90px/1.02 Lora;letter-spacing:-.035em;margin:12px 0 16px;text-wrap:b
 with sync_playwright() as pw:
     b=pw.chromium.launch(); g=b.new_page(viewport={'width':1080,'height':1350})
     for i,(kick,name,quote) in enumerate(data):
-        g.set_content(f'<style>{CSS}</style><svg class="s" viewBox="0 0 1080 860">{scenes[i]}</svg><div class="b"><div class="k">{kick}</div><h1>{name}</h1><p>“{quote}”</p><div class="f"><svg viewBox="0 0 44 44">{MARK}</svg><span>The Human Equation · www.lifny.com</span><span>For reflection, not prediction</span></div></div>')
+        g.set_content(f'<style>{CSS}</style><svg class="s" viewBox="0 0 1080 860">{scenes[i]}</svg><div class="b"><div class="k">{kick}</div><h1>{name}</h1><p>“{quote}”</p><div class="f"><svg viewBox="0 0 44 44">{MARK}</svg><span>Lifny · My Life with AI · lifny.com</span><span>For reflection, not prediction</span></div></div>')
         g.evaluate('document.fonts.ready')
         over=g.evaluate("()=>{const p=document.querySelector('p').getBoundingClientRect(),f=document.querySelector('.f').getBoundingClientRect();return [Math.round(f.top-p.bottom),document.querySelector('h1').scrollWidth]}")
         if over[0]<14 or over[1]>940: print('tight',i,name,over)

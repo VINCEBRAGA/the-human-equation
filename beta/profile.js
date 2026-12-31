@@ -34,7 +34,7 @@ function draw(s){
  for(const e of document.querySelectorAll('header b,header button'))e.hidden=arriving;
  main.innerHTML=s;fillArt();let h=main.querySelector('h1');h.tabIndex=-1;if(frameElement&&frameElement.getBoundingClientRect().width&&!frameElement.closest('[hidden],[inert]')){h.focus({preventScroll:true});scrollTo(0,0);parent.scrollTo(0,0)}}
 const picture=(n,cls='scene')=>`<img class="${cls}" width="1080" height="${cls==='scene'?860:1350}" alt="${cls==='scene'?'':heProfiles[n].name+', illustrated card. '+heProfiles[n].caption}" data-art="${n}">`
-function home(){mode='home';draw(`<section><div><small>7 profiles · 21 blends</small><h1>What do you make time for?</h1><p>A free evening. A little extra cash. A day with no plans. Find out what you keep choosing when you can’t have it all.</p><button class=go onclick="quiz(0)">${answers.length?'Pick up where I left off':'Find my profile'} →</button></div>${picture(0)}</section><p>Seven choices, plus up to three more if it’s close. About two minutes. Go with what you’d really do, even if it’s staying in your pajamas.</p>`)}
+function home(){mode='home';draw(`<section><div><small>7 profiles · 21 blends</small><h1>Being better at being human.</h1><p>A free evening. A little extra cash. A day with no plans. Find out what you keep choosing when you can’t have it all.</p><button class=go onclick="quiz(0)">${answers.length?'Pick up where I left off':'Find my profile'} →</button></div>${picture(0)}</section><p>Seven choices, plus up to three more if it’s close. About two minutes. Go with what you’d really do, even if it’s staying in your pajamas.</p>`)}
 // Changing an answer clears the old result. Looking back at an answer keeps it.
 function pick(n,id){if(answers[n]!==undefined&&answers[n]!==id){second=null;extra.length=0;if(!first&&story){story=null;parent.forgetProfile?.()}}if(n===0 && !first && answers[n]===undefined)parent.heMilestone?.('profile-start');answers[n]=id;n===6?finish():quiz(n+1)}
 function quiz(n){mode='quiz';current=n;let [q,...opts]=questions[n];draw(`<article><small>${first?'Player two · ':''}Choice ${n+1} of 7</small><progress aria-label="Profile quiz progress" aria-valuetext="Question ${n+1} of 7" value="${n+1}" max="7"></progress><h1><span class="sr">Question ${n+1} of 7. </span>${q}</h1>${opts.map(([id,t],j)=>`<button class=option aria-pressed="${answers[n]===id}" onclick="pick(${n},${id})"><i aria-hidden="true">${'ABC'[j]}</i><span>${t}${answers[n]===id?'<span class="selected" aria-hidden="true">✓ Selected</span>':''}</span></button>`).join('')}${n||first?`<button class=plain onclick="${n?'quiz('+(n-1)+')':'handoff()'}">← Back</button>`:''}</article>`)}
@@ -227,7 +227,7 @@ function result(i,preview=false){
   <p class="limits">This profile is for reflection only.</p>${cardActions(n)}${boxes(x)}<nav>${nav}</nav>`);
  const past=first?null:parent.heReturn?.previous(answers,extra);
  // Two things to do: share the card, or try one small change. Everything else is a tap away.
- draw(`<div class="printbrand">${logo}Lifny · The Human Equation</div>${hero}
+ draw(`<div class="printbrand">${logo}Lifny · My Life with AI</div>${hero}
   ${past?'<p class="past">'+past+'</p>':''}
   <div class="box week"><small>One small change</small><h2>${heProfiles[n].step}</h2>${first?'':'<div id="keep" tabindex="-1"></div>'}</div>
   ${first?toolsPanel():''}
@@ -241,7 +241,7 @@ function result(i,preview=false){
    <p id="notice" role="status">Sharing sends the picture, its name and a link to the quiz. Your answers stay here.</p><div id=message role=status></div>${toolsPanel()}</details>`}
   <div class="printanswers"><h2>My seven answers</h2><ol>${r.rows.map(row=>'<li>'+row.question+' “'+row.answer+'” ('+dimension(row.id)+')</li>').join('')}</ol>${extra.length?'<p>Tie-breakers: '+listOf(extra.map(dimension))+'.</p>':''}<p>Related research is listed at www.lifny.com under The Science. It does not validate this profile.</p></div>
   <p class="limits">This profile is for reflection only. A few choices can’t tell us your reasons or predict what you’ll do.</p>
-  <nav>${nav}</nav><div class="printfoot"><strong>One life. A thousand possibilities.</strong>Explore, reflect and discover.</div>`);
+  <nav>${nav}</nav><div class="printfoot"><strong>Being better at being human.</strong>For reflection, not prediction.</div>`);
  if(!first)keepPanel(n);
  // Have the picture ready before someone taps Share card.
  parent.needCard?.(n);
@@ -360,7 +360,7 @@ window.retake=()=>{first=null;story=null;second=null;answers.length=extra.length
 // A printed copy includes the folded reading.
 addEventListener('beforeprint',()=>document.querySelectorAll('.fold:not(.ways):not([open])').forEach(d=>{d.open=true;d.dataset.shut=''}))
 addEventListener('afterprint',()=>document.querySelectorAll('[data-shut]').forEach(d=>{d.open=false;delete d.dataset.shut}))
-async function shareText(){let x=heProfiles[cardID(last,second)],s='My Lifny profile today: '+x.name+'. '+x.quote+' What will you make time for this week? https://www.lifny.com/#profile';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied. '+s}catch{m.textContent='Copy this to share it. '+s}}
+async function shareText(){let x=heProfiles[cardID(last,second)],s='My Lifny profile today: '+x.name+'. '+x.quote+' My Life with AI. Being better at being human. https://www.lifny.com/#profile';let m=document.querySelector('#message');try{await navigator.clipboard.writeText(s);m.textContent='Copied. '+s}catch{m.textContent='Copy this to share it. '+s}}
 const waiting=()=>parent.document.documentElement.dataset.ready?'This card did not load. Save My Story before reloading the page.':'The card is still loading. Try again in a moment.'
 function keepCard(n){if(!parent.saveCard?.(n))document.querySelector('#notice').textContent=waiting()}
 

@@ -3,8 +3,8 @@
 // A section is {kicker, title, rows: [[label, value, tone]]}. Rows without a value are skipped.
 const brand = (() => {
   const C = {forest: '#183C34', sage: '#8DAB98', ivory: '#F5F1E8', gold: '#C1A16D', charcoal: '#252C2A', white: '#FFFDF8', line: '#D5DDD2', muted: '#4A5F57', gain: '#E3EAE1', cost: '#EFE6D6'};
-  const tagline = 'One life. A thousand possibilities.';
-  const disclaimer = 'Explore, reflect and discover. Not a prediction of your future.';
+  const tagline = 'Being better at being human.';
+  const disclaimer = 'For reflection, not prediction.';
   const site = 'www.lifny.com';
   const serif = 'Georgia, "Times New Roman", serif', sans = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
   const clean = sections => sections.map(s => ({...s, rows: s.rows.filter(r => r[1])})).filter(s => s.rows.length);
@@ -28,7 +28,7 @@ const brand = (() => {
 
   function text(heading, sections) {
     const body = clean(sections).map(s => [s.kicker.toUpperCase(), s.title, '', ...s.rows.map(r => r[0] + '\n' + r[1] + '\n')].join('\n'));
-    return ['THE HUMAN EQUATION', tagline, '', heading, '', body.join('\n'), disclaimer, 'https://' + site].join('\n') + '\n';
+    return ['Lifny · My Life with AI', tagline, '', heading, '', body.join('\n'), disclaimer, 'https://' + site].join('\n') + '\n';
   }
 
   function wrap(ctx, value, width) {
@@ -77,7 +77,7 @@ const brand = (() => {
       ctx.font = 'normal 76px ' + serif;
       const headHeight = 250 + wrap(ctx, heading, W - 2 * M).length * 86;
       rect(0, 0, W, headHeight, C.forest);
-      if (draw) { mark(ctx, M, 60, 76); ctx.fillStyle = C.ivory; ctx.font = 'normal 40px ' + serif; ctx.fillText('The Human Equation', M + 98, 112); }
+      if (draw) { mark(ctx, M, 60, 76); ctx.fillStyle = C.ivory; ctx.font = 'normal 40px ' + serif; ctx.fillText('Lifny · My Life with AI', M + 98, 112); }
       y = 178; write(heading, M, W - 2 * M, 'normal 76px ' + serif, 86, C.ivory);
       y = headHeight + 48;
       for (const s of clean(sections)) {

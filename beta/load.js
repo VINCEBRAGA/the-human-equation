@@ -44,8 +44,8 @@ if(!hosted){
  return;
 }
 
-window.deckURL=n=>'./deck/'+String(Number(n)+1).padStart(2,'0')+'.png';
-window.cardURL=n=>new URL('cards/'+String(Number(n)+1).padStart(2,'0')+'.png',location.href).href;
+window.deckURL=n=>'./deck/'+String(Number(n)+1).padStart(2,'0')+'.png?v=3';
+window.cardURL=n=>new URL('cards/'+String(Number(n)+1).padStart(2,'0')+'.png?v=3',location.href).href;
 fillArt=(scope=document)=>scope.querySelectorAll('[data-art]:not([src])').forEach(image=>{
  image.loading='lazy';image.src=cardURL(image.dataset.art);
 });
