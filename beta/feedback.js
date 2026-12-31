@@ -58,7 +58,7 @@
       const ack = await response.json();
       if (ack.received !== true || ack.receipt !== receipt) throw new Error();
       draft.value = previous = receipt = '';
-      status.textContent = 'Feedback received. Thank you for helping shape The Human Equation.';
+      status.textContent = 'Feedback received. Thank you for helping shape Lifny.';
       status.focus();
       onReceived?.();
     } catch {

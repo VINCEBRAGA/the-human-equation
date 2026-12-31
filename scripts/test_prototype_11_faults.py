@@ -17,32 +17,32 @@ from playwright.sync_api import sync_playwright
 BETA = Path(__file__).resolve().parents[1] / 'beta'
 VERSIONS = {
     'app.js': 'v=15',
-    'assets/cards-0.js': 'v=17',
-    'assets/cards-1.js': 'v=17',
-    'assets/cards-2.js': 'v=17',
-    'assets/cards-3.js': 'v=17',
+    'assets/cards-0.js': 'v=18',
+    'assets/cards-1.js': 'v=18',
+    'assets/cards-2.js': 'v=18',
+    'assets/cards-3.js': 'v=18',
     'base.css': 'v=14',
-    'brand.css': 'v=23',
-    'brand.js': 'v=15',
+    'brand.css': 'v=24',
+    'brand.js': 'v=16',
     'choices.js': 'v=15',
     'data/observations.js': 'v=14',
     'data/people.js': 'v=14',
     'data/population.js': 'v=14',
     'discovery.css': 'v=19',
     'engagement.js': 'v=7',
-    'feedback.js': 'v=17',
-    'load.js': 'v=2',
+    'feedback.js': 'v=18',
+    'load.js': 'v=3',
     'life-chart.css': 'v=22',
     'life-chart.js': 'v=22',
     'profile-browser.js': 'v=22',
     'profile-research.css': 'v=22',
     'profile-research.js': 'v=22',
     'profile.css': 'v=26',
-    'profile.js': 'v=31',
+    'profile.js': 'v=32',
     'profiles-data.js': 'v=22',
-    'return.js': 'v=4',
+    'return.js': 'v=5',
     'science-notes.js': 'v=1',
-    'share.js': 'v=6',
+    'share.js': 'v=7',
 }
 CARDS = [base64.b64encode((BETA / f'deck/{i:02d}.png').read_bytes()).decode() for i in range(1, 29)]
 
@@ -63,7 +63,7 @@ def fixture(browser, missing='', slow=''):
         url = urlsplit(route.request.url)
         name = url.path.lstrip('/') or 'index.html'
         path = (BETA / name).resolve()
-        version = VERSIONS.get(name)
+        version = 'v=3' if name.startswith(('cards/', 'deck/')) else VERSIONS.get(name)
         if (url.netloc != 'fixture.test' or url.query not in ('', version) or route.request.method != 'GET'
                 or BETA not in path.parents or not path.is_file()):
             errors.append('Unexpected request')
@@ -141,13 +141,13 @@ def check_on_demand(browser):
     assert 'extra shift' in page.locator('#sharePreview').get_attribute('alt')
     alt = page.locator('#sharePreview').get_attribute('alt')
     assert 'For reflection' in alt and 'A question worth asking.' in alt
-    assert 'One life. A thousand possibilities.' in alt and 'Try this week' not in alt
+    assert 'Being better at being human.' in alt and 'Try this week' not in alt
     assert page.inner_text('#viewCard') == 'Read the full card'
     page.click('#viewCard')
     assert page.inner_text('#viewCard') == 'Back to save options'
     page.click('#viewCard')
     assert page.inner_text('#viewCard') == 'Read the full card'
-    assert page.locator('#saveImage').get_attribute('href') == './deck/16.png'
+    assert page.locator('#saveImage').get_attribute('href') == './deck/16.png?v=3'
     assert page.locator('#sharePreview').get_attribute('src') == 'data:image/png;base64,' + CARDS[15]
     assert not errors, errors
     page.close()
@@ -174,7 +174,7 @@ def check_http_downloads(browser):
                     sleep(0.2)
                     page.evaluate('i => openCardShare(i - 1)', i)
                     page.locator('#sharePreview').wait_for()
-                assert page.locator('#saveImage').get_attribute('href') == f'./deck/{i:02d}.png'
+                assert page.locator('#saveImage').get_attribute('href') == f'./deck/{i:02d}.png?v=3'
                 data = download(page, page.locator('#saveImage'))
                 assert data == (BETA / f'deck/{i:02d}.png').read_bytes()
                 page.click('#closeShare')
@@ -200,7 +200,7 @@ def check_card_faults(browser):
     page.locator('#cardShare').wait_for()
     assert 'did not load' in page.inner_text('#shareStatus')
     page.click('#closeShare')
-    page.route('**/deck/02.png', lambda r: r.fulfill(path=BETA / 'deck/02.png'))
+    page.route('**/deck/02.png?v=3', lambda r: r.fulfill(path=BETA / 'deck/02.png'))
     quiz.get_by_role('button', name='Share card').click()
     page.locator('#sharePreview').wait_for()
     assert not errors, errors

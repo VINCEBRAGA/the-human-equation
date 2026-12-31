@@ -31,6 +31,19 @@ def render(output, use_staged=False):
     assert staged.replace(section, '', 1).replace(NEW_NAV, '', 1) == original
     assert section.count('<tr>') == 8 and section.count('<th scope="col">') == 6
     staged = public_notes(staged)
+    # Apply consumer branding only to the public copy, keeping the archived
+    # dashboard, models and research manifests reproducible.
+    branding = {
+        'Research dashboard | The Human Equation': 'Research dashboard | Lifny · My Life with AI',
+        '</svg>The Human Equation</a>': '</svg>Lifny · My Life with AI</a>',
+        'What makes a good life<br><em>in the age of AI?</em>': 'Being better<br> at being <em>human.</em>',
+        'One life. <em>A thousand possibilities.</em>': 'Being better at being human.',
+        'Explore, reflect and discover. Not a prediction of your future.': 'For reflection, not prediction.',
+        'Return to The Human Equation': 'Return to Lifny',
+    }
+    for old, new in branding.items():
+        assert staged.count(old) == 1, old
+        staged = staged.replace(old, new, 1)
     output.mkdir(parents=True, exist_ok=True)
     (output / 'index.html').write_text(staged, encoding='utf-8')
     print('Conceptual framework staged; original dashboard data and calculations unchanged.')

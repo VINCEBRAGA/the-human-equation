@@ -113,7 +113,7 @@ def check(browser, engine, width, touch):
                reader.querySelector('#readerStory').textContent!==data.story ||
                reader.querySelector('#readerReading').textContent!==data.reading ||
                reader.querySelector('#readerQuestion').textContent!==data.reflect ||
-               reader.querySelector('img').src!==new URL('cards/'+String(id+1).padStart(2,'0')+'.png',location.origin).href ||
+               reader.querySelector('img').src!==new URL('cards/'+String(id+1).padStart(2,'0')+'.png?v=3',location.origin).href ||
                reader.scrollWidth>reader.clientWidth+1) throw Error('Profile mismatch '+id);
             const sources=reader.querySelector('.profileSources');
             if(!reader.querySelector('#readerAlternative').textContent.includes(data.alternative))

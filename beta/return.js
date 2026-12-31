@@ -65,7 +65,7 @@ function calendar(){
  const fold=s=>{let out='',size=0;for(const c of s){const n=new TextEncoder().encode(c).length;if(size+n>74){out+='\r\n ';size=1}out+=c;size+=n}return out};
  const online=location.hostname==='www.lifny.com';
  const back=online?' Check in at https://www.lifny.com/ in the same browser.':' Reopen the same Lifny preview file in this browser to check in.';
- const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Human Equation//Weekly check-in//EN','BEGIN:VEVENT',
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lifny - My Life with AI//Weekly check-in//EN','BEGIN:VEVENT',
   'UID:'+r.at+'@www.lifny.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),
   'DTSTART:'+date+'T090000','DTEND:'+date+'T091500','SUMMARY:How did my small change go?',
   'DESCRIPTION:'+safe(stepOf(r)+back),

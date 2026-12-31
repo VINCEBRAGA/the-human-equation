@@ -33,7 +33,7 @@ const deckStories=[
   ["The Morning Ritual", "Before the house wakes up, you sit by the window with your cup. Those ten minutes make the day feel like yours. Today the house woke first. It’s noon and the cup is still empty.", "What part of that quiet morning could come with you into a busy afternoon?"],
   ["The Local Legend", "On Saturday you mend the bench under the tree your neighbor planted. Someone you’ll never meet will sit in its shade. Lately, you’re the only one who brings tools.", "Who might care about this bench for a reason you’ve never heard?"]
 ];
-const words=n=>(myStory()?.card===n?'I got '+heProfiles[n].name+'.':'Meet '+heProfiles[n].name+', one of 28 profiles.')+' What will you make time for this week? Try Lifny. '+link;
+const words=n=>(myStory()?.card===n?'I got '+heProfiles[n].name+'.':'Meet '+heProfiles[n].name+', one of 28 profiles.')+' Try Lifny’s My Life with AI quiz. '+link;
 const show=n=>{
  if($('cardShare').hasAttribute('open'))return;
  open(n);
@@ -42,7 +42,7 @@ const show=n=>{
  if(!profile||!dialog.hasAttribute('open'))return;
  if(art){
   const [title,story,question]=deckStories[n];
-  if(title===profile.name)$('sharePreview').alt=[title,profile.picks.join(' + '),'“'+profile.caption+'”',story,'A question worth asking. '+question,'One life. A thousand possibilities.','For reflection'].join(' · ');
+  if(title===profile.name)$('sharePreview').alt=[title,profile.picks.join(' + '),'“'+profile.caption+'”',story,'A question worth asking. '+question,'Lifny · My Life with AI','Being better at being human.','For reflection'].join(' · ');
   const enlarge=$('viewCard'),toggle=enlarge.onclick;
   const label=()=>{if(enlarge.getAttribute('aria-expanded')==='false')enlarge.textContent='Read the full card'};
   enlarge.onclick=()=>{toggle();label()};label();
