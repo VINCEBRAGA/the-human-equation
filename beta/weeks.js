@@ -140,12 +140,151 @@ function list(){
  }
  box.querySelectorAll('.filters>*').forEach((el,k)=>el.oninput=()=>{filters[k]=el.value;find()});find()
 }
+// Local plan cards. No remote fonts, scripts, document services or storage writes.
+const forest='#183C34',ivory='#F5F1E8',gold='#C1A16D',plum='#694678'
+const stateNames=['Planning','Tried it','Keep it','Change it','Stop']
+function drawPlan(j,d){
+ const s=S[j], scale=2.25, cv=document.createElement('canvas'),ctx=cv.getContext('2d')
+ const day=d.day?new Date(d.day+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'Day open'
+ const data=[],src=s.url
+ let height=0,linkTop=0
+ const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ const line=(a,x,y,size,face='sans',color=forest,width=354,leading=size*1.28)=>{
+  ctx.font=(face==='italic'?'italic ':face==='bold'?'bold ':'')+size+'px '+(face==='serif'||face==='italic'?'Georgia, "Times New Roman", serif':'Arial, sans-serif')
+  ctx.fillStyle=color
+  for(const t of brand.wrap(ctx,String(a).replace(/\n{3,}/g,'\n\n'),width)){
+   if(t&&height){ctx.fillText(t,x,y);data.push({t,x,y,size,tw:ctx.measureText(t).width})}
+   y+=leading
+  }
+  return y
+ }
+ const label=(t,y,x=28,c=plum)=>line(t.toUpperCase(),x,y,10.5,'bold',c)
+ function draw(){
+  rect(0,0,410,height,ivory);rect(0,0,410,95,forest)
+  ctx.save()
+  ctx.beginPath();ctx.rect(191,0,219,95);ctx.clip()
+  ctx.fillStyle=gold;ctx.beginPath();ctx.arc(344,39,14,0,7);ctx.fill()
+  ctx.lineWidth=1
+  for(let a=0;a<6;a++){
+   ctx.strokeStyle=a===0?gold:'#8DAB98'
+   ctx.beginPath();ctx.moveTo(186,105+a*6);ctx.bezierCurveTo(253,30+a*8,290,112+a*6,365,60+a*9);ctx.quadraticCurveTo(394,40+a*9,426,44+a*8);ctx.stroke()
+  }
+  ctx.restore()
+  line('Lifny',27,47,34,'serif',ivory);brand.mark(ctx,36+ctx.measureText('Lifny').width,20,30)
+  line('My Life with AI',29,70,13,'bold',ivory)
+  rect(0,95,410,2,gold)
+  label('My weekly plan',126,28,forest)
+  label('Week '+num(j)+'   /   '+date(j)+' 2027',126,257,forest)
+  let y=line(s.title,27,166,32,'serif',forest,356,35)
+  y=line(s.dim+'   /   '+heProfiles[d.p].name,28,y-9,14,'sans',forest,354,19)+6
+  rect(28,y,354,1,gold)
+  y+=27
+  label('My approach',y)
+  y=line(modes[d.m]+'  ·  '+['I do it myself','I lead, AI helps','AI drafts, I check','AI acts, I supervise','We divide the work'][d.m],28,y+22,15,'bold',plum,354,20)
+  y+=7
+  const actionY=y
+  const measure=()=>line(d.step,45,actionY+52,21,'serif',forest,320,26)
+  let end
+  if(height){
+   ctx.font='21px Georgia, "Times New Roman", serif'
+   const n=brand.wrap(ctx,d.step.replace(/\n{3,}/g,'\n\n'),320).length
+   rect(28,y,354,49+n*26,'#FFFDF8');rect(28,y,3,49+n*26,gold)
+  }
+  label('One thing I’ll try',y+22,45,forest)
+  end=measure()
+  y=end+24
+  label('When',y,28,forest);label('My check-in',y,238,forest)
+  y=line(day,28,y+21,15,'bold',forest,200,20)
+  line(stateNames[d.state],238,y-20,15,'bold',forest,140,20)
+  y+=4
+  rect(28,y,354,1,'#D6CFC0')
+  y+=25
+  label('A question for me',y)
+  y=line(prompts[d.p],28,y+24,18,'italic',forest,354,23)
+  if(d.review.trim()){
+   y+=10;label('What changed for me',y)
+   y=line(d.review,28,y+22,15,'sans',forest,354,20)
+  }
+  y+=11;linkTop=y-10
+  label('Related study',y,28,forest)
+  y=line(s.paper,28,y+19,13,'sans',plum,350,17)
+  line('Read the study',28,y+3,12,'bold',plum)
+  rect(28,y+7,80,1,plum)
+  y+=26
+  rect(0,y,410,48,forest)
+  line('Being human in the age of AI.',28,y+29,15,'italic',ivory)
+  line('lifny.com',322,y+29,13,'bold',ivory)
+  return Math.ceil(y+48)
+ }
+ height=draw();cv.width=410*scale;cv.height=Math.ceil(height*scale);ctx.scale(scale,scale);draw()
+ cv.setAttribute('role','img');cv.setAttribute('aria-label',data.map(v=>v.t).join(' '))
+ return {cv,height,data,linkTop,src}
+}
+// Produce the PDF in small page-sized pieces. Render one canvas at a time.
+// A Unicode text layer accompanies the exact browser rendering for copy and search.
+function planPDF(keys){
+ const parts=[],offsets=[0],enc=new TextEncoder()
+ let length=0
+ const push=x=>{const bytes=typeof x==='string'?enc.encode(x):x;parts.push(bytes);length+=bytes.length}
+ const obj=(id,value)=>{offsets[id]=length;push(id+' 0 obj\n'+value+'\nendobj\n')}
+ const stream=(id,opt,bytes)=>{offsets[id]=length;push(id+' 0 obj\n<< '+opt+' /Length '+bytes.length+' >>\nstream\n');push(bytes);push('\nendstream\nendobj\n')}
+ const utf=t=>{let r='feff';for(let k=0;k<t.length;k++)r+=t.charCodeAt(k).toString(16).padStart(4,'0');return r}
+ push('%PDF-1.7\n%Lifny\n')
+ obj(1,'<< /Type /Catalog /Pages 2 0 R /Lang (en) >>')
+ obj(2,'<< /Type /Pages /Count '+keys.length+' /Kids ['+keys.map((_,z)=>(4+4*z)+' 0 R').join(' ')+'] >>')
+ obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>')
+ keys.forEach((j,z)=>{
+  const {cv,height:h,data,linkTop,src}=drawPlan(j,plans.get(j)),id=4+4*z
+  const jpg=Uint8Array.from(atob(cv.toDataURL('image/jpeg',0.92).split(',')[1]),v=>v.charCodeAt(0))
+  obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 410 '+h+'] /Resources << /Font << /F 3 0 R >> /XObject << /Plan '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R /Annots ['+(id+3)+' 0 R] >>')
+  stream(id+1,'/Type /XObject /Subtype /Image /Width '+cv.width+' /Height '+cv.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',jpg)
+  cv.width=cv.height=0
+  let cmd='q 410 0 0 '+h+' 0 0 cm /Plan Do Q\nBT 3 Tr\n'
+  for(const {x,y,t,size,tw} of data){
+   const ascii='x'
+   cmd+='/Span << /ActualText <'+utf(t)+'> >> BDC /F '+size+' Tf '+(2*tw/size).toFixed(3)+' 0 0 1 '+x+' '+(h-y)+' Tm ('+ascii+') Tj EMC\n'
+  }
+  stream(id+2,'',enc.encode(cmd+'ET'))
+  obj(id+3,'<< /Type /Annot /Subtype /Link /Rect [26 49 385 '+(h-linkTop)+'] /Border [0 0 0] /A << /S /URI /URI ('+src.replace(/[()\\]/g,'\\$&')+') >> >>')
+ })
+ const start=length
+ push('xref\n0 '+offsets.length+'\n0000000000 65535 f \n')
+ for(const n of offsets.slice(1))push(String(n).padStart(10,'0')+' 00000 n \n')
+ push('trailer\n<< /Root 1 0 R /Size '+offsets.length+' >>\nstartxref\n'+start+'\n%%EOF\n')
+ return new Blob(parts,{type:'application/pdf'})
+}
+let previewIndex
+function previewPlan(j){
+ previewIndex=j
+ const keys=[...plans.keys()].sort((a,b)=>a-b),ix=keys.indexOf(j)
+ const buttons=btn('pdf','Save PDF','solid')+(keys.length>1?btn('pdfAll','All '+keys.length+' as PDF','plain'):'')+btn('download','Text for Notes','plain')
+ box.innerHTML='<div class="wbar">'+btn('close','← Planner')+'<b>Lifny <i>Plans</i></b>'+btn('close','Close ×')+'</div><section class="planProof"><div class="proofActions">'+buttons+'</div><div id="proofError" role="alert"></div><div id="planPaper"></div><div class="proofActions">'+(ix>0?btn('proof'+keys[ix-1],'← Previous','plain'):'')+'<small>Plan '+(ix+1)+' of '+keys.length+'</small>'+(ix+1<keys.length?btn('proof'+keys[ix+1],'Next →','plain'):'')+'</div><small>Downloads include your notes. Text for Notes includes all plans. Keep your copies private.</small></section>'
+ box.setAttribute('aria-label','My weekly plan preview')
+ box.removeAttribute('aria-labelledby')
+ box.onclose=()=>{box.setAttribute('aria-labelledby','wTitle');box.removeAttribute('aria-label')}
+ if(!box.open)box.showModal()
+ box.scrollTop=0
+ try{
+  const doc=drawPlan(j,plans.get(j)),a=document.createElement('a')
+  a.href=doc.src;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Read the study (opens a new tab)')
+  a.style.top=(100*doc.linkTop/doc.height)+'%';a.style.bottom=(4800/doc.height)+'%'
+  $('planPaper').replaceChildren(doc.cv,a)
+ }catch{$('proofError').textContent='This browser cannot display the plan. Try Text for Notes.'}
+}
+function savePlans(keys){
+ try{
+  const a=document.createElement('a'),u=URL.createObjectURL(planPDF(keys))
+  a.href=u;a.download=keys.length===1?'Lifny-Week-'+num(keys[0])+'.pdf':'Lifny-Plans.pdf'
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)
+ }catch{$('proofError').textContent='Could not create the PDF. Try one week at a time or use Text for Notes.'}
+}
+
 function planner(){
  let goal=$('goal08').value
  let keys=[...plans.keys()].sort((a,b)=>a-b).filter(j=>S[j].dim===goal)
  if(!keys.includes(active))active=keys.at(-1)
  let d=plans.get(active)
- panel.innerHTML='<div class="wk">Lifny Sundays · Personal planner</div><p role="status">'+esc(notice)+'</p>'+(plans.size?'<label>My weekly plans<select id="wSaved">'+(!d?'<option value="">Choose a saved week</option>':'')+[...plans.keys()].sort((a,b)=>a-b).map(j=>'<option value="'+j+'" '+(j===active?'selected':'')+'>'+num(j)+' · '+S[j].dim+' · '+esc(S[j].title)+'</option>').join('')+'</select></label>':'')+(d?'<div class="keepstatus">'+(saved.has(active)?'✓ Saved in this browser':'This tab only · Clears on refresh')+'</div><h3>'+esc(S[active].title)+'</h3><b>'+modes[d.m]+' · '+(d.day||'Day open')+' · '+['Planning','Tried it','Keep it','Change it','Stop'][d.state]+'</b><p>'+esc(d.step)+'</p><p>'+heProfiles[d.p].name+' · '+prompts[d.p]+'</p><p>'+esc(d.review)+'</p>'+btn('review','Edit or check in','solid')+btn('remove','Remove','plain'):'<p>Choose a story and bring one action back here.</p>')+'<div>'+btn('shelf','Sunday stories','plain')+(plans.size?' · '+btn('download','Download my plans','plain'):'')+'</div><small>Only plans you choose to save stay in this browser. Downloads are separate copies.</small>'
+ panel.innerHTML='<div class="wk">Lifny Sundays · Personal planner</div><p role="status">'+esc(notice)+'</p>'+(plans.size?'<label>My weekly plans<select id="wSaved">'+(!d?'<option value="">Choose a saved week</option>':'')+[...plans.keys()].sort((a,b)=>a-b).map(j=>'<option value="'+j+'" '+(j===active?'selected':'')+'>'+num(j)+' · '+S[j].dim+' · '+esc(S[j].title)+'</option>').join('')+'</select></label>':'')+(d?'<div class="keepstatus">'+(saved.has(active)?'✓ Saved in this browser':'This tab only · Clears on refresh')+'</div><h3>'+esc(S[active].title)+'</h3><b>'+modes[d.m]+' · '+(d.day||'Day open')+' · '+['Planning','Tried it','Keep it','Change it','Stop'][d.state]+'</b><p>'+esc(d.step)+'</p><p>'+heProfiles[d.p].name+' · '+prompts[d.p]+'</p><p>'+esc(d.review)+'</p>'+btn('review','Edit or check in','solid')+btn('remove','Remove','plain'):'<p>Choose a story and bring one action back here.</p>')+'<div>'+btn('shelf','Sunday stories','plain')+(plans.size?' · '+btn('proof'+(d?active:recent()),'Preview &amp; save PDF','solid'):'')+'</div><small>Only plans you choose to save stay in this browser. Downloads are separate copies.</small>'
  if($('wSaved'))$('wSaved').onchange=e=>{if(e.target.value!=='')go(+e.target.value)}
 }
 function go(j){
@@ -159,7 +298,10 @@ function click(e){
  let k=e.target.closest('[data-w]')?.dataset.w;if(!k)return
  if(/^s\d+$/.test(k))return read(+k.slice(1))
  if(/^m\d+$/.test(k)){m=+k.slice(1);return plan()}
+ if(/^proof\d+$/.test(k))return previewPlan(+k.slice(5))
  switch(k){
+ case 'pdf':savePlans([previewIndex]);break
+ case 'pdfAll':savePlans([...plans.keys()].sort((a,b)=>a-b));break
  case 'shelf':shelf();break
  case 'resume':i=recent();plan(true);break
  case 'close':box.close();break
