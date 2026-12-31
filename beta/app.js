@@ -24,7 +24,7 @@ function load(){
  const k=key(),g=guide[k],s=state()
  $('goal08').value=k;$('goal08').disabled=demo
  $('demo08').textContent=demo?'Back to my week':'See an example'
- $('from08').textContent=demo?'This is an example. Your own entries are safe.':picks.length?'Your priorities: '+picks.join(' and ')+'. Plan one at a time.':'More AI, less AI or none at all. Refreshing clears your entries.'
+ $('from08').textContent=demo?'This is an example. Your own entries are safe.':picks.length?'Your priorities: '+picks.join(' and ')+'. Plan one at a time.':'Choose how much AI to use. Unsaved entries clear on refresh.'
  $('form08').hidden=demo;$('save08').hidden=demo;$('note08').hidden=demo
  $('entry08').innerHTML=g.slice(0,2).map((t,r)=>'<fieldset><legend>'+t+'</legend><div class="trio">'+periods.map((p,j)=>'<label>'+p+'<select id="day08'+(r*3+j)+'"><option value="">Unsure</option>'+Array.from({length:8},(_,d)=>'<option value="'+d+'">'+d+(d===1?' day':' days')+'</option>').join('')+'</select></label>').join('')+'</div></fieldset>').join('')
  s.slice(0,6).forEach((v,i)=>$('day08'+i).value=v)

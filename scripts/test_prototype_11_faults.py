@@ -16,7 +16,9 @@ from playwright.sync_api import sync_playwright
 
 BETA = Path(__file__).resolve().parents[1] / 'beta'
 VERSIONS = {
-    'app.js': 'v=15',
+    'app.js': 'v=16',
+    'weeks.css': 'v=1',
+    'weeks.js': 'v=1',
     'assets/cards-0.js': 'v=18',
     'assets/cards-1.js': 'v=18',
     'assets/cards-2.js': 'v=18',
