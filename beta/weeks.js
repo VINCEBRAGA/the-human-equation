@@ -195,6 +195,14 @@ function click(e){
  }
 }
 $('readWeek').onclick=()=>{shelf(true)}
+// Keep the original quiz and research bundle intact. Only qualify its generic refresh hint.
+const hintNode=$('from08')
+function clarifyRefresh(){
+ if(hintNode.textContent==='More AI, less AI or none at all. Refreshing clears your entries.')
+  hintNode.textContent='Choose how much AI to use. Unsaved entries clear on refresh.'
+}
+new MutationObserver(clarifyRefresh).observe(hintNode,{childList:true})
+clarifyRefresh()
 box.onclick=panel.onclick=click
 $('goal08').addEventListener('change',planner)
 addEventListener('hashchange',()=>{if(!location.hash.startsWith('#experiment-'))$('wReturn')?.remove();if(location.hash==='#ai')planner()})
