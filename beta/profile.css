@@ -105,3 +105,12 @@ header .welcome{margin:0;color:#4A5F57}.welcome strong{color:#183C34;display:blo
 #keep [role=status]:empty{margin:0}
 #keep select:focus-visible,#keep textarea:focus-visible{outline:3px solid #805c2a;outline-offset:2px}
 @media(max-width:560px){.dateRow select{width:100%}.week h2{font-size:25px;line-height:1.2}}
+
+/* Keep main actions forest on light paper and gold on dark panels. */
+@media screen {
+ .go{color:#F5F1E8;background:#183C34}
+ .go:hover{background:#254e44;color:#F5F1E8}
+ section .go{background:#C1A16D;color:#183C34}
+ section .go:hover{background:#E6D6B8;color:#183C34}
+ .weekTools .planTime{color:#694678}
+}

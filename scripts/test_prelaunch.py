@@ -7,13 +7,28 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_palette(page):
+    forest, ivory = "rgb(24, 60, 52)", "rgb(245, 241, 232)"
+    plum, gold = "rgb(105, 70, 120)", "rgb(193, 161, 109)"
+    expect(page.locator(".landscape .wrap")).to_have_css("background-color", ivory)
+    expect(page.locator("header")).to_have_css("background-color", forest)
+    expect(page.locator(".nameRow svg")).to_have_css("color", gold)
+    expect(page.locator(".landscape h1")).to_have_text("Being better at being human.")
+    expect(page.locator(".landscape h1 em")).to_have_css("color", forest)
+    expect(page.locator(".landscape .aiPrompt")).to_have_css("color", plum)
+    expect(page.locator(".landscape .begin")).to_have_css("background-color", forest)
+    expect(page.locator(".landscape .begin")).to_have_css("color", ivory)
+    expect(page.locator("#findMinutes")).to_have_css("color", plum)
+    expect(page.locator("#fiveWays summary").first).to_have_css("color", plum)
+
+
 def check(browser, width):
     page = browser.new_page(offline=True, viewport={"width": width, "height": 844})
     page.set_default_timeout(5000)
     requests = []
     page.on("request", lambda r: requests.append(r.url) if r.url.startswith("http") else None)
     page.goto((ROOT / "beta/index.html").as_uri())
-    expect(page.locator(".landscape .wrap")).to_have_css("background-color", "rgb(24, 60, 52)")
+    check_palette(page)
     # Measure the text itself so centering inside a left-aligned box fails.
     assert page.evaluate("""() => {
         const rect = selector => document.querySelector(selector).getBoundingClientRect();
