@@ -142,6 +142,8 @@ function list(){
 }
 // Local plan cards. No remote fonts, scripts, document services or storage writes.
 const forest='#183C34',ivory='#F5F1E8',gold='#C1A16D',plum='#694678'
+// Prefer installed Brand Key fonts. Keep the existing offline fallbacks.
+const planSerif='"Lora", Georgia, "Times New Roman", serif',planSans='"DM Sans", Arial, sans-serif'
 const stateNames=['Planning','Tried it','Keep it','Change it','Stop']
 function drawPlan(j,d){
  const s=S[j], scale=2.25, cv=document.createElement('canvas'),ctx=cv.getContext('2d')
@@ -150,7 +152,7 @@ function drawPlan(j,d){
  let height=0,linkTop=0
  const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
  const line=(a,x,y,size,face='sans',color=forest,width=354,leading=size*1.28)=>{
-  ctx.font=(face==='italic'?'italic ':face==='bold'?'bold ':'')+size+'px '+(face==='serif'||face==='italic'?'Georgia, "Times New Roman", serif':'Arial, sans-serif')
+  ctx.font=(face==='italic'?'italic ':face==='bold'?'bold ':'')+size+'px '+(face==='serif'||face==='italic'?planSerif:planSans)
   ctx.fillStyle=color
   for(const t of brand.wrap(ctx,String(a).replace(/\n{3,}/g,'\n\n'),width)){
    if(t&&height){ctx.fillText(t,x,y);data.push({t,x,y,size,tw:ctx.measureText(t).width})}
@@ -186,7 +188,7 @@ function drawPlan(j,d){
   const measure=()=>line(d.step,45,actionY+52,21,'serif',forest,320,26)
   let end
   if(height){
-   ctx.font='21px Georgia, "Times New Roman", serif'
+   ctx.font='21px '+planSerif
    const n=brand.wrap(ctx,d.step.replace(/\n{3,}/g,'\n\n'),320).length
    rect(28,y,354,49+n*26,'#FFFDF8');rect(28,y,3,49+n*26,gold)
   }
@@ -212,7 +214,7 @@ function drawPlan(j,d){
   rect(28,y+7,80,1,plum)
   y+=26
   rect(0,y,410,48,forest)
-  line('Being human in the age of AI.',28,y+29,15,'italic',ivory)
+  line(brand.tagline,28,y+29,15,'italic',ivory)
   line('lifny.com',322,y+29,13,'bold',ivory)
   return Math.ceil(y+48)
  }
