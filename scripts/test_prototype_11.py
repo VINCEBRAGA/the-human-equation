@@ -81,8 +81,56 @@ def png(data):
     return data[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>I', data[16:20])[0] == 1080
 
 
+def check_plan_downloads(browser, url, downloads=True):
+    """Use the real planner, synthetic actions only. Never send or persist an entry."""
+    site = Site(browser, url)
+    p = site.page
+    assert not p.evaluate('Boolean(window.lifnyPlanType)')
+    p.click('#readWeek')
+    def act(name):
+        p.locator(f'#weekly [data-w="{name}"]:visible').first.click()
+
+    for i, mode in enumerate(['m2', 'm0']):
+        if i:
+            p.locator('#weekPlans [data-w=shelf]').click()
+        act('list')
+        p.locator(f'#results [data-w=s{i}]').click()
+        act('pick')
+        act(mode)
+        assert not p.is_checked('#wKeep')
+        p.select_option('#wProfile', '0')
+        act('add')
+        p.locator('#weekPlans [data-w^=proof]').click()
+        p.wait_for_function('document.querySelector("#planPaper canvas") && !document.querySelector("[data-w=pdf]").disabled')
+        label = p.locator('#planPaper canvas').get_attribute('aria-label')
+        assert 'Being better at being human.' in label
+        assert ('2 of 2' in label) == bool(i)
+        assert ('Human Only' if i else 'AI First') in label
+        assert p.locator('#planPaper a').get_attribute('href') == [
+            'https://pubmed.ncbi.nlm.nih.gov/37440646/', 'https://pubmed.ncbi.nlm.nih.gov/37015964/'][i]
+        assert p.evaluate('Array.from(document.fonts).filter(f => f.family.includes("LifnyPlan") && f.status === "loaded").length') == 4
+        for width in [375, 390, 428, 430]:
+            p.set_viewport_size({'width': width, 'height': 844})
+            assert p.evaluate('document.querySelector("#weekly").scrollWidth <= document.querySelector("#weekly").clientWidth + 1')
+        if downloads:
+            for action, count in ([('pdf', 1), ('pdfAll', 2)] if i else [('pdf', 1)]):
+                filename, blob = site.save(p.locator(f'#weekly [data-w="{action}"]'))
+                assert filename == ('Lifny-Plans.pdf' if count == 2 else f'Lifny-Week-0{i+1}.pdf')
+                assert blob.startswith(b'%PDF-1.7') and blob.rstrip().endswith(b'%%EOF')
+                assert blob.count(b'/Type /Page ') == blob.count(b'/Subtype /Link') == count
+                assert blob.count(b'/FontFile2 ') == 4 and blob.count(b'/MediaBox [0 0 410 699]') == count
+                assert (b'37440646' in blob) == (not i or count == 2)
+                assert (b'37015964' in blob) == bool(i)
+        act('close')
+    assert not site.requests and not site.errors, (site.requests, site.errors)
+    p.close()
+
+
 def suite(browser, url, label):
     say = lambda name, ok, detail='': check(label + ' · ' + name, ok, detail)
+
+    check_plan_downloads(browser, url)
+    print(f"PASS {label} weekly and multiweek PDF downloads")
 
     # Layout, menu and touch targets
     s = Site(browser, url)
@@ -505,6 +553,8 @@ def main():
                         page.set_viewport_size({'width': width, 'height': height})
                         check_palette(page)
                         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    if name != 'chromium':
+                        check_plan_downloads(engine, pages['beta'].as_uri(), downloads=False)
                     print(f'PASS {name} palette, tagline and width at four sizes')
         browser = playwright.chromium.launch()
         matrix = [suite(browser, page.as_uri(), label) for label, page in pages.items()][0]
