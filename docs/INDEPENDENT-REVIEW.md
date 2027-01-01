@@ -1,6 +1,6 @@
 # Independent review brief
 
-Status on 24 December 2026: **neither review has been done.** The founder chose to launch the public beta without them. Automated checks and AI-assisted review do not count as independent review.
+Status on 24 December 2026: **neither review has been done.** Vincent Braga chose to launch the public beta without them. Automated checks and AI-assisted review do not count as independent review.
 
 Site: https://vincebraga.github.io/the-human-equation/ · Dashboard: https://vincebraga.github.io/the-human-equation/research/
 

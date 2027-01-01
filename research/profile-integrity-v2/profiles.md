@@ -1,6 +1,8 @@
 # HE-V2 · Review of the 28 profile stories
 
-**Draft for Vincent Braga, founder and release owner.** The review covers the seven lead profiles and 21 blends in [the profile data](../../beta/profiles-data.js), using baseline `fcc8ff4`. A05 and A13 reviewed how the stories interpret choices and wrote the additional questions. All rows await independent human review. No visitor data or scientific model changed.
+**AI orchestration by Vincent Braga**
+
+Draft for review. Vincent Braga retains final release authority. The review covers the seven lead profiles and 21 blends in [the profile data](../../beta/profiles-data.js), using baseline `fcc8ff4`. A05 and A13 reviewed how the stories interpret choices and wrote the additional questions. All rows await independent human review. No visitor data or scientific model changed.
 
 The quiz records a selection among three options in each of seven situations. The one-point rule is a design decision. An option can fit several motives, and the visitor may have chosen it for a reason the story does not cover. A tie-break adds no evidence about the strength of a preference. A zero means the other options were selected each time that dimension appeared.
 

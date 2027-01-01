@@ -85,15 +85,15 @@ The [editorial source](../../editorial/review.csv) contains the revised finding,
 
 ## Recording a decision
 
-1. Review the exact draft, evidence, code and limitations. Copy the experiment's `review_digest` from [the generated register](../experiment_register.csv). Record independent scientific review and founder sign-off separately. The two-role sequence follows the project's independent review practice.
+1. Review the exact draft, evidence, code and limitations. Copy the experiment's `review_digest` from [the generated register](../experiment_register.csv). Record independent scientific review and Vincent Braga’s final sign-off separately. The two-role sequence follows the project's independent review practice.
 2. In a review branch append one object to that experiment's list in [register.json](register.json). Preserve earlier events. Use the seven fields below and only public evidence suitable for this repository. Check the prior ledger with `python research/review/check_history.py BASE_COMMIT` before accepting any register change.
-3. Rebuild the release and dashboard, run the tests and inspect the diff. The stored register is an input. No generator writes it. A hold or revocation clears the approval sequence. Changed evidence marks a past decision stale until reviewed again. Shared changes can invalidate all decisions. A founder approval requires a preceding scientific approval for the same digest. No status change publishes a post or deploys a site.
+3. Rebuild the release and dashboard, run the tests and inspect the diff. The stored register is an input. No generator writes it. A hold or revocation clears the approval sequence. Changed evidence marks a past decision stale until reviewed again. Shared changes can invalidate all decisions. Vincent Braga can approve only after an independent scientist has approved the same digest. No status change publishes a post or deploys a site.
 4. Verify reviewer identity, independence and the referenced decision in GitHub before accepting a change. The offline parser checks structure and sequence only. Anyone with write access could type a username. Git history and human review are essential controls.
 
 | Field | Contents |
 |---|---|
-| role | scientist or founder |
-| person | Independent GitHub username for scientist, VINCEBRAGA for founder |
+| role | `scientist` or `release_approver` |
+| person | Independent GitHub username for `scientist`, VINCEBRAGA for `release_approver` |
 | decision | approve, hold or revoke |
 | utc | UTC timestamp YYYY-MM-DDTHH:MM:SSZ, strictly increasing within one history |
 | digest | 64 lowercase hexadecimal digits copied from the reviewed row |

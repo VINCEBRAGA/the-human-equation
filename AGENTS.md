@@ -1,6 +1,8 @@
 # Instructions for AI coding assistants
 
-Founder Vincent Braga retains final authority over scope, risk acceptance and release approval.
+**AI orchestration by Vincent Braga**
+
+Vincent Braga retains final authority over scope, risk acceptance and release approval.
 
 ## Rules
 
