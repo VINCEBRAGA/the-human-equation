@@ -123,5 +123,5 @@ const brand = (() => {
     try { blob = image(heading, sections); } catch { return saveText(name, heading, sections); }
     download(blob, name + '.png');
   }
-  return {mark, wrap, show, saveText, saveImage, download, image, text};
+  return {tagline, mark, wrap, show, saveText, saveImage, download, image, text};
 })();
