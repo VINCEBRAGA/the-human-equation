@@ -86,6 +86,7 @@ function suggest(j,lens,used){
  return -1
 }
 function shelf(fresh=false){
+ preparePlans()
  let j=now(),last=recent(),quiz=profile()
  if(fresh&&quiz>=0||selected===-1){
   selected=quiz>=0?quiz:plans.get(last)?.p??-1
@@ -140,120 +141,19 @@ function list(){
  }
  box.querySelectorAll('.filters>*').forEach((el,k)=>el.oninput=()=>{filters[k]=el.value;find()});find()
 }
-// Local plan cards. No remote fonts, scripts, document services or storage writes.
-const forest='#183C34',ivory='#F5F1E8',gold='#C1A16D',plum='#694678'
-// Prefer installed Brand Key fonts. Keep the existing offline fallbacks.
-const planSerif='"Lora", Georgia, "Times New Roman", serif',planSans='"DM Sans", Arial, sans-serif'
-const stateNames=['Planning','Tried it','Keep it','Change it','Stop']
-function drawPlan(j,d){
- const s=S[j], scale=2.25, cv=document.createElement('canvas'),ctx=cv.getContext('2d')
+// Weekly and multiweek exports use the same records and drawing instructions.
+function planData(j){
+ const s=S[j],d=plans.get(j)
  const day=d.day?new Date(d.day+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'Day open'
- const data=[],src=s.url
- let height=0,linkTop=0
- const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
- const line=(a,x,y,size,face='sans',color=forest,width=354,leading=size*1.28)=>{
-  ctx.font=(face==='italic'?'italic ':face==='bold'?'bold ':'')+size+'px '+(face==='serif'||face==='italic'?planSerif:planSans)
-  ctx.fillStyle=color
-  for(const t of brand.wrap(ctx,String(a).replace(/\n{3,}/g,'\n\n'),width)){
-   if(t&&height){ctx.fillText(t,x,y);data.push({t,x,y,size,tw:ctx.measureText(t).width})}
-   y+=leading
-  }
-  return y
+ return {
+  week:num(j),date:date(j),title:s.title,profile:s.dim+'  /  '+heProfiles[d.p].name,
+  method:modes[d.m]+'  ·  '+['I do it myself','I lead, AI helps','AI drafts, I check','AI acts, I supervise','We divide the work'][d.m],
+  ai:d.m!==0,step:d.step,day,state:['Planning','Tried it','Keep it','Change it','Stop'][d.state],
+  question:prompts[d.p],review:d.review,paper:s.paper,src:s.url
  }
- const label=(t,y,x=28,c=plum)=>line(t.toUpperCase(),x,y,10.5,'bold',c)
- function draw(){
-  rect(0,0,410,height,ivory);rect(0,0,410,95,forest)
-  ctx.save()
-  ctx.beginPath();ctx.rect(191,0,219,95);ctx.clip()
-  ctx.fillStyle=gold;ctx.beginPath();ctx.arc(344,39,14,0,7);ctx.fill()
-  ctx.lineWidth=1
-  for(let a=0;a<6;a++){
-   ctx.strokeStyle=a===0?gold:'#8DAB98'
-   ctx.beginPath();ctx.moveTo(186,105+a*6);ctx.bezierCurveTo(253,30+a*8,290,112+a*6,365,60+a*9);ctx.quadraticCurveTo(394,40+a*9,426,44+a*8);ctx.stroke()
-  }
-  ctx.restore()
-  line('Lifny',27,47,34,'serif',ivory);brand.mark(ctx,36+ctx.measureText('Lifny').width,20,30)
-  line('My Life with AI',29,70,13,'bold',ivory)
-  rect(0,95,410,2,gold)
-  label('My weekly plan',126,28,forest)
-  label('Week '+num(j)+'   /   '+date(j)+' 2027',126,257,forest)
-  let y=line(s.title,27,166,32,'serif',forest,356,35)
-  y=line(s.dim+'   /   '+heProfiles[d.p].name,28,y-9,14,'sans',forest,354,19)+6
-  rect(28,y,354,1,gold)
-  y+=27
-  label('My approach',y)
-  y=line(modes[d.m]+'  ·  '+['I do it myself','I lead, AI helps','AI drafts, I check','AI acts, I supervise','We divide the work'][d.m],28,y+22,15,'bold',plum,354,20)
-  y+=7
-  const actionY=y
-  const measure=()=>line(d.step,45,actionY+52,21,'serif',forest,320,26)
-  let end
-  if(height){
-   ctx.font='21px '+planSerif
-   const n=brand.wrap(ctx,d.step.replace(/\n{3,}/g,'\n\n'),320).length
-   rect(28,y,354,49+n*26,'#FFFDF8');rect(28,y,3,49+n*26,gold)
-  }
-  label('One thing I’ll try',y+22,45,forest)
-  end=measure()
-  y=end+24
-  label('When',y,28,forest);label('My check-in',y,238,forest)
-  y=line(day,28,y+21,15,'bold',forest,200,20)
-  line(stateNames[d.state],238,y-20,15,'bold',forest,140,20)
-  y+=4
-  rect(28,y,354,1,'#D6CFC0')
-  y+=25
-  label('A question for me',y)
-  y=line(prompts[d.p],28,y+24,18,'italic',forest,354,23)
-  if(d.review.trim()){
-   y+=10;label('What changed for me',y)
-   y=line(d.review,28,y+22,15,'sans',forest,354,20)
-  }
-  y+=11;linkTop=y-10
-  label('Related study',y,28,forest)
-  y=line(s.paper,28,y+19,13,'sans',plum,350,17)
-  line('Read the study',28,y+3,12,'bold',plum)
-  rect(28,y+7,80,1,plum)
-  y+=26
-  rect(0,y,410,48,forest)
-  line(brand.tagline,28,y+29,15,'italic',ivory)
-  line('lifny.com',322,y+29,13,'bold',ivory)
-  return Math.ceil(y+48)
- }
- height=draw();cv.width=410*scale;cv.height=Math.ceil(height*scale);ctx.scale(scale,scale);draw()
- cv.setAttribute('role','img');cv.setAttribute('aria-label',data.map(v=>v.t).join(' '))
- return {cv,height,data,linkTop,src}
 }
-// Produce the PDF in small page-sized pieces. Render one canvas at a time.
-// A Unicode text layer accompanies the exact browser rendering for copy and search.
-function planPDF(keys){
- const parts=[],offsets=[0],enc=new TextEncoder()
- let length=0
- const push=x=>{const bytes=typeof x==='string'?enc.encode(x):x;parts.push(bytes);length+=bytes.length}
- const obj=(id,value)=>{offsets[id]=length;push(id+' 0 obj\n'+value+'\nendobj\n')}
- const stream=(id,opt,bytes)=>{offsets[id]=length;push(id+' 0 obj\n<< '+opt+' /Length '+bytes.length+' >>\nstream\n');push(bytes);push('\nendstream\nendobj\n')}
- const utf=t=>{let r='feff';for(let k=0;k<t.length;k++)r+=t.charCodeAt(k).toString(16).padStart(4,'0');return r}
- push('%PDF-1.7\n%Lifny\n')
- obj(1,'<< /Type /Catalog /Pages 2 0 R /Lang (en) >>')
- obj(2,'<< /Type /Pages /Count '+keys.length+' /Kids ['+keys.map((_,z)=>(4+4*z)+' 0 R').join(' ')+'] >>')
- obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>')
- keys.forEach((j,z)=>{
-  const {cv,height:h,data,linkTop,src}=drawPlan(j,plans.get(j)),id=4+4*z
-  const jpg=Uint8Array.from(atob(cv.toDataURL('image/jpeg',0.92).split(',')[1]),v=>v.charCodeAt(0))
-  obj(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 410 '+h+'] /Resources << /Font << /F 3 0 R >> /XObject << /Plan '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R /Annots ['+(id+3)+' 0 R] >>')
-  stream(id+1,'/Type /XObject /Subtype /Image /Width '+cv.width+' /Height '+cv.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',jpg)
-  cv.width=cv.height=0
-  let cmd='q 410 0 0 '+h+' 0 0 cm /Plan Do Q\nBT 3 Tr\n'
-  for(const {x,y,t,size,tw} of data){
-   const ascii='x'
-   cmd+='/Span << /ActualText <'+utf(t)+'> >> BDC /F '+size+' Tf '+(2*tw/size).toFixed(3)+' 0 0 1 '+x+' '+(h-y)+' Tm ('+ascii+') Tj EMC\n'
-  }
-  stream(id+2,'',enc.encode(cmd+'ET'))
-  obj(id+3,'<< /Type /Annot /Subtype /Link /Rect [26 49 385 '+(h-linkTop)+'] /Border [0 0 0] /A << /S /URI /URI ('+src.replace(/[()\\]/g,'\\$&')+') >> >>')
- })
- const start=length
- push('xref\n0 '+offsets.length+'\n0000000000 65535 f \n')
- for(const n of offsets.slice(1))push(String(n).padStart(10,'0')+' 00000 n \n')
- push('trailer\n<< /Root 1 0 R /Size '+offsets.length+' >>\nstartxref\n'+start+'\n%%EOF\n')
- return new Blob(parts,{type:'application/pdf'})
+function preparePlans(){
+ if(typeof lifnyPlan!=='undefined') lifnyPlan.prepare()
 }
 let previewIndex
 function previewPlan(j){
@@ -266,16 +166,30 @@ function previewPlan(j){
  box.onclose=()=>{box.setAttribute('aria-labelledby','wTitle');box.removeAttribute('aria-label')}
  if(!box.open)box.showModal()
  box.scrollTop=0
- try{
-  const doc=drawPlan(j,plans.get(j)),a=document.createElement('a')
-  a.href=doc.src;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Read the study (opens a new tab)')
-  a.style.top=(100*doc.linkTop/doc.height)+'%';a.style.bottom=(4800/doc.height)+'%'
-  $('planPaper').replaceChildren(doc.cv,a)
- }catch{$('proofError').textContent='This browser cannot display the plan. Try Text for Notes.'}
+ const paper=$('planPaper')
+ function render(){
+  if(!box.open||paper!==$('planPaper')||!plans.has(j))return
+  try{
+   const doc=lifnyPlan.preview(planData(j),ix,keys.length),a=document.createElement('a')
+   a.href=doc.src;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Read the study (opens a new tab)')
+   a.style.top=(100*doc.linkTop/doc.height)+'%';a.style.bottom=(4800/doc.height)+'%'
+   paper.replaceChildren(doc.cv,a)
+   $('proofError').textContent=''
+  }catch{$('proofError').textContent='This browser cannot display the plan. Try Text for Notes.'}
+ }
+ render()
+ if(typeof lifnyPlan!=='undefined'){
+  const pending=paper.parentElement?.querySelectorAll('[data-w=pdf],[data-w=pdfAll]')||[]
+  pending.forEach(b=>b.disabled=true)
+  // Preserve a synchronous user tap for downloads. Never strand the export on a failed asset.
+  const enable=()=>pending.forEach(b=>b.disabled=false)
+  const timer=setTimeout(enable,2500)
+  lifnyPlan.prepare().then(()=>{clearTimeout(timer);render();enable()})
+ }
 }
 function savePlans(keys){
  try{
-  const a=document.createElement('a'),u=URL.createObjectURL(planPDF(keys))
+  const a=document.createElement('a'),u=URL.createObjectURL(lifnyPlan.pdf(keys.map(planData)))
   a.href=u;a.download=keys.length===1?'Lifny-Week-'+num(keys[0])+'.pdf':'Lifny-Plans.pdf'
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)
  }catch{$('proofError').textContent='Could not create the PDF. Try one week at a time or use Text for Notes.'}
@@ -290,6 +204,7 @@ function planner(){
  if($('wSaved'))$('wSaved').onchange=e=>{if(e.target.value!=='')go(+e.target.value)}
 }
 function go(j){
+ preparePlans()
  if(box.open)box.close()
  if($('goal08').disabled)$('demo08').click()
  active=j
