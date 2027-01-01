@@ -1,6 +1,6 @@
 # Case study: building Lifny
 
-**Founder:** Vincent Braga · **Built:** December 2026 · **Status:** public beta at [lifny.com](https://www.lifny.com)
+**AI orchestration by Vincent Braga** · **Built:** December 2026 · **Status:** public beta at [lifny.com](https://www.lifny.com)
 
 ## The problem
 

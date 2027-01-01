@@ -6,11 +6,11 @@ Gates come from [RELEASE-GATES.md](RELEASE-GATES.md). Assessed 24 December 2026 
 **Overall: no gate passes in full. Release as a finished product is blocked.**
 
 ## Exception on record
-The public beta went live on 24 December 2026 without the scientific or accessibility review. [INDEPENDENT-REVIEW.md](INDEPENDENT-REVIEW.md) says the founder chose this. The gates have no exception process, so the founder should either confirm this as a time-limited exception with an end date, or pause the beta.
+The public beta went live on 24 December 2026 without the scientific or accessibility review. [INDEPENDENT-REVIEW.md](INDEPENDENT-REVIEW.md) records Vincent Braga’s decision. The gates have no exception process, so Vincent should either confirm this as a time-limited exception with an end date, or pause the beta.
 
 | Gate | Requirement | Status | Evidence | Reviewer | Date |
 |---|---|---|---|---|---|
-| **Scope** | Approved issue | Not run | Founder approved the work in conversation; no issue filed | None | |
+| **Scope** | Approved issue | Not run | Vincent Braga approved the work in conversation. No issue filed. | None | |
 | | Baseline, bounded diff, rollback plan | Pass | Recorded in PRs #35 and #37 | Claude (author) | 2026-12-24 |
 | | Independent review | Not run | v2 and v3 were written and checked by the same AI. PR #43 combined work prepared separately, also with AI help | Not assigned | |
 | **Research** | Frozen inputs and checksums | Pass | `publication_verify.py`. `SHA256SUMS` does not list the US, v2 or v3 folders | Automated | 2026-12-24 |
@@ -30,7 +30,7 @@ The public beta went live on 24 December 2026 without the scientific or accessib
 | | Qualified review | Not run | None found | Not assigned | |
 | **Deployment** | Isolated routes, same-revision CI | Pass | The publish workflow runs the checks first | Automated | 2026-12-24 |
 | | Rollback rehearsal | Not run | None found | Not assigned | |
-| | Founder approval | Not run | Given for the beta, not for a finished product | Vincent Braga | |
+| | Final release approval | Not run | Given for the beta, not for a finished product | Vincent Braga | |
 | **Commercial** | Customer evidence | Not run | None found | Not assigned | |
 | | Pricing hypotheses tested | Not run | None found | Not assigned | |
 | | Support, legal, IP and privacy review | Not run | License scopes are documented; no qualified review found | Not assigned | |
@@ -41,9 +41,9 @@ The public beta went live on 24 December 2026 without the scientific or accessib
 ## Who can unblock what
 | Needed | Who | What to do next |
 |---|---|---|
-| Claim changes | Founder | Approve or edit the wording in the claims review |
+| Claim changes | Vincent Braga | Approve or edit the wording in the claims review |
 | Scientific review | Simulation or quantitative social science expert who did not build the models | Send the reviewer pack |
 | Accessibility review | Accessibility specialist, ideally with disabled testers | Use the brief in INDEPENDENT-REVIEW.md |
 | Privacy, legal and IP review | Qualified professional for the places you will operate | Before any pilot or sale |
-| Customer and pricing evidence | Founder, with consenting participants | After the privacy review |
+| Customer and pricing evidence | Vincent Braga, with consenting participants | After the privacy review |
 | Performance, negative-case and rollback evidence | Engineering | Can start now |

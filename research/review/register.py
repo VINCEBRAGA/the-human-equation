@@ -8,7 +8,7 @@ import re
 
 IDS = {str(i) for i in range(1,53)}
 FIELDS = {'role','decision','person','utc','evidence','digest','reason'}
-FOUNDER = 'vincebraga'
+RELEASE_APPROVER = 'vincebraga'
 SHARED = [
     'science-v4/people.csv','science-v4/relationships.csv','science-v4/build.py',
     'science-v5/extensions.sqlite.gz','science-v5/extend.py',
@@ -53,10 +53,10 @@ def resolve(history, digest, now):
             not all(type(x) is str and x.strip()==x and x for x in item.values())):
             raise ValueError('Incomplete decision')
         role, person, decision = item['role'], item['person'].casefold(), item['decision']
-        if role not in ('scientist','founder') or decision not in ('approve','hold','revoke'):
+        if role not in ('scientist','release_approver') or decision not in ('approve','hold','revoke'):
             raise ValueError('Unknown role or disposition')
-        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,38}',person) or (role=='founder')!=(person==FOUNDER):
-            raise ValueError('Reviewer and founder must be distinct')
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,38}',person) or (role=='release_approver')!=(person==RELEASE_APPROVER):
+            raise ValueError('The independent reviewer and release approver must be distinct')
         if not re.fullmatch('[0-9a-f]{64}',item['digest']) or not re.fullmatch(r'https://[^\s/]+/\S+',item['evidence']):
             raise ValueError('Evidence URL and reviewed SHA-256 are required')
         stamp = datetime.strptime(item['utc'],'%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
@@ -73,7 +73,7 @@ def resolve(history, digest, now):
         elif scientist and state=='scientific_reviewed':
             state = 'approved'
         else:
-            raise ValueError('Founder approval requires prior independent review of this evidence')
+            raise ValueError('Final approval requires prior independent review of this evidence')
     if current and current!=digest:
         return 'stale'
     return state

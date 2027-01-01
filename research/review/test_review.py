@@ -54,18 +54,19 @@ class Register(unittest.TestCase):
     def test_invalid_records(self):
         with self.assertRaises(ValueError):
             unique([('1',[]),('1',[])])
-        for case in [[event(1,'founder')],[event(1),event(1,'founder')],
+        for case in [[event(1,'release_approver')],[event(1),event(1,'release_approver')],
+                     [event(1),dict(event(2,'release_approver'),person='other-user')],
                      [dict(event(1),person='vincebraga')],[event(1,decision='pass')],
                      [dict(event(1),reason='')],[dict(event(1),evidence='')],
                      [dict(event(1),utc='2999-01-01T00:00:00Z')],
-                     [event(1),event(2,'founder',digest='b'*64)],
-                     [event(1),event(2,decision='hold'),event(3,'founder')]]:
+                     [event(1),event(2,'release_approver',digest='b'*64)],
+                     [event(1),event(2,decision='hold'),event(3,'release_approver')]]:
             with self.subTest(case=case), self.assertRaises(ValueError):
                 resolve(case,HASH,NOW)
 
     def test_append_only(self):
         prior={'1':[event(1)]}
-        check(prior,{'1':[event(1),event(2,'founder')]})
+        check(prior,{'1':[event(1),event(2,'release_approver')]})
         for updated in [{},{'1':[]},{'1':[event(1,decision='hold')]}]:
             with self.assertRaises(ValueError):
                 check(prior,updated)
@@ -73,9 +74,9 @@ class Register(unittest.TestCase):
     def test_transitions(self):
         history = []
         for item,state in [(None,'pending'),(event(1),'scientific_reviewed'),
-                           (event(2,'founder'),'approved'),(event(3,decision='hold'),'hold'),
-                           (event(4),'scientific_reviewed'),(event(5,'founder'),'approved'),
-                           (event(6,'founder','revoke'),'revoke')]:
+                           (event(2,'release_approver'),'approved'),(event(3,decision='hold'),'hold'),
+                           (event(4),'scientific_reviewed'),(event(5,'release_approver'),'approved'),
+                           (event(6,'release_approver','revoke'),'revoke')]:
             if item:
                 history.append(item)
             self.assertEqual(resolve(history,HASH,NOW),state)
@@ -96,7 +97,7 @@ class Register(unittest.TestCase):
             self.assertTrue(all(r['review_state']=='pending' for r in build(root)))
             for r in build(root)[:2]:
                 ledger[str(r['week'])]=[event(1,digest=r['review_digest']),
-                                        event(2,'founder',digest=r['review_digest'])]
+                                        event(2,'release_approver',digest=r['review_digest'])]
             path.write_text(json.dumps(ledger))
             before=path.read_bytes()
             for expected in [2,2,1]:

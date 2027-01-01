@@ -65,7 +65,9 @@ The `science-*` folders keep their original names because the reproducibility ch
 
 ## How AI was used
 
-Vincent Braga is the founder. He sets the scope and approves releases. AI coding assistants, including Claude, contributed code, tests, documentation and review, and some commits carry Claude's name. The rules they work under are in [`AGENTS.md`](AGENTS.md).
+**AI orchestration by Vincent Braga**
+
+Vincent sets the scope and approves releases. AI coding assistants, including Claude, contributed code, tests, documentation and review, and some commits carry Claude's name. The rules they work under are in [`AGENTS.md`](AGENTS.md).
 
 ## Limits
 
