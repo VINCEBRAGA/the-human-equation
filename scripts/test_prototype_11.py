@@ -536,6 +536,8 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     out = sys.argv[sys.argv.index('--json') + 1] if '--json' in sys.argv else None
     pages = {'page': Path(args[0]).resolve()} if args and args[0] != out else {'beta': ROOT / 'beta/index.html'}
+    if 'beta' in pages:
+        subprocess.run([sys.executable, 'scripts/test_story_navigation.py'], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
         if 'beta' in pages:
             single = Path(tmp) / 'index.html'
