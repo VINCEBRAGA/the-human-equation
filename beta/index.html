@@ -60,7 +60,12 @@ if(!/^(#home)?$/.test(location.hash)){
 <link rel="stylesheet" href="brand.css?v=26">
 <link rel="stylesheet" href="profile-research.css?v=22">
 <link rel="stylesheet" href="life-chart.css?v=22">
-<link rel="stylesheet" href="weeks.css?v=2"></head><body><a class="skip" href="#main">Skip to content</a><header>
+<link rel="stylesheet" href="weeks.css?v=2"><style>
+#home .storyRoutes{display:flex;flex-wrap:wrap;gap:0 18px;max-width:470px}
+#home .storyRoutes a{display:flex;align-items:center;min-height:48px;color:var(--forest);font:600 16px/1.4 system-ui;text-underline-offset:4px}
+#home .landscape .weekActions :is(a,button){white-space:normal;text-align:center;text-wrap:balance}
+@media(max-width:760px){#home .storyRoutes{max-width:400px;justify-content:center}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header>
 <nav aria-label="Primary">
 <a class="wordmark" aria-label="Lifny · My Life with AI" href="#home"><span class="lifnyName"><span class="nameRow">Lifny<svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45">
 <circle cx="22" cy="22" r="20"/><circle cx="22" cy="13" r="4" fill="currentColor" stroke="none"/>
@@ -85,11 +90,13 @@ if(!/^(#home)?$/.test(location.hash)){
 <div class="kicker">A free two-minute quiz</div>
 <h1>Being better<br> at being <em>human.</em></h1>
 <p class="intro"><span class="aiPrompt">If AI gave you an hour back, how would you spend it?</span> Discover your priorities and try one small change this week.</p>
-<div class="weekActions"><a href="#profile" class="begin">Find my profile <span aria-hidden="true">→</span></a>
-<button id="readWeek" type="button">Weekly stories <span aria-hidden="true">→</span></button></div>
+<div class="weekActions"><a href="#profile" class="begin">Discover my profile <span aria-hidden="true">→</span></a>
+<button id="readWeek" type="button">Explore Lifny Sundays <span aria-hidden="true">→</span></button></div>
 <p class="promise">7–10 questions · No sign-up</p>
 <a href="#profiles" class="also">Explore all 28 illustrated profiles</a>
-<div><a class="storyCollection" style="display:inline-block;color:var(--forest);font-size:16px;line-height:1.5;padding:10px 0;text-underline-offset:4px" href="https://www.lifny.com/stories/">Read all 105 stories by Vincent Braga →</a></div>
+<div class="storyRoutes">
+<a class="storyCollection" href="https://www.lifny.com/stories/">Read Vincent’s stories (105) →</a>
+<a href="#ai">My weekly planner →</a></div>
 </div></div>
 <div class="wrap">
 <aside id="usageIntro" aria-label="Optional analytics" hidden>
