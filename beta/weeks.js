@@ -96,6 +96,7 @@ function shelf(fresh=false){
  const card=(a,tag,sub,cls)=>btn('s'+a,'<span class="simg"><img data-art="'+art[S[a].dim]+'" alt=""></span><span class="scopy"><span class="wk">'+tag+'</span><b>'+esc(S[a].title)+'</b><small>'+esc(sub)+'</small></span><span class="arr">→</span>','scard '+cls)
  show('shelf','<div class="wk">'+date(j)+' 2027　·　Week '+num(j)+' of 52</div>'+head('Your Sunday stories')+
  card(j,'This week · '+S[j].dim,S[j].skill,'featured')+
+ '<p><a href="https://www.lifny.com/stories/">Explore all 105 Orchestrator and Lifny stories →</a></p>'+
  '<div class="ssection"><label for="sProfile">Choose your profile</label><select id="sProfile"><option value="-1">Choose one of 28 profiles</option>'+options(heProfiles.map(x=>x.name),selected)+'</select><div class="small">'+(selected<0?'Choose a profile for a suggestion. No quiz needed.':source+' · '+heProfiles[selected].picks.join(' + ')+'. Your quiz result stays the same.')+'</div></div>'+
  (k>=0?card(k,'For you · '+S[k].dim,'Week '+num(k)+' · '+S[k].skill,'personal'):selected>=0?'<div class="wcall"><div class="wk">For you · '+heProfiles[selected].name+'</div><p>'+prompts[selected]+'</p>'+btn('s'+j,'Try this with the weekly story →','plain')+'<small>No earlier match left. You can also browse the full year.</small>'+btn('related','Explore '+heProfiles[selected].picks[0]+' stories →','plain')+'</div>':'')+
  (last!=null?'<div class="resume"><div class="wk">Your latest plan · '+(saved.has(last)?'Saved here':'This tab')+'</div><b>'+esc(S[last].title)+'</b>'+btn('resume','Check in →','plain')+'</div>':'')+
@@ -115,7 +116,7 @@ function read(j){
  i=j;seen.add(j);p=selected>=0?selected:profile();let s=S[i];m=modes.indexOf(s.mode);if(p<0)p=profile()
  if(p<0)p=art[s.dim]
  draft=null
- show('read',(plans.has(i-1)?btn('prior','How did last week go? Check in →','plain'):'')+meta()+'<div class="wgrid"><div>'+head(esc(s.title))+'<div class="wskill">'+themes[Math.floor(i/13)]+'</div><p class="prose">'+esc(s.lead)+'</p><p class="prose">'+esc(s.end)+'</p></div><div><div class="wphoto"><img alt="" data-art="'+(i===51?0:art[s.dim])+'"></div><div class="wcall"><div class="wk">'+esc(s.skill)+'</div><p>'+esc(s.q)+'</p>'+btn('pick','Try the five paths →','solid')+(plans.has(i)?btn('edit','Review my plan','plain'):'')+'</div></div></div><section class="paper"><div class="wk">Published research</div><p>'+esc(s.note)+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.paper)+' ↗</a><p class="small">The story is fictional. The study does not validate Lifny’s profiles or predictions.</p>'+btn('sim','Explore Lifny simulation '+s.n+' →','plain')+'</section>'+btn('list','Browse all 52 stories','plain')+'<footer>'+(i?btn('s'+(i-1),'← Previous','plain'):'')+next()+'</footer>')
+ show('read',(plans.has(i-1)?btn('prior','How did last week go? Check in →','plain'):'')+meta()+'<div class="wgrid"><div>'+head(esc(s.title))+'<div class="wskill">'+themes[Math.floor(i/13)]+'</div><p class="prose">'+esc(s.lead)+'</p><p class="prose">'+esc(s.end)+'</p></div><div><div class="wphoto"><img alt="" data-art="'+(i===51?0:art[s.dim])+'"></div><div class="wcall"><div class="wk">'+esc(s.skill)+'</div><p>'+esc(s.q)+'</p>'+btn('pick','Try the five paths →','solid')+(plans.has(i)?btn('edit','Review my plan','plain'):'')+'</div></div></div><section class="paper"><div class="wk">Published research</div><p>'+esc(s.note)+'</p><a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.paper)+' ↗</a><p class="small">The story is fictional. The study does not validate Lifny’s profiles or predictions.</p>'+btn('sim','Explore Lifny simulation '+s.n+' →','plain')+'</section><p><a href="https://www.lifny.com/stories/#week-'+num(i)+'">Read Vincent’s two stories for Week '+num(i)+' →</a></p>'+btn('list','Browse all 52 stories','plain')+'<footer>'+(i?btn('s'+(i-1),'← Previous','plain'):'')+next()+'</footer>')
 }
 function pick(){
  let s=S[i]
@@ -266,4 +267,9 @@ box.onclick=panel.onclick=click
 $('goal08').addEventListener('change',planner)
 addEventListener('hashchange',()=>{if(!location.hash.startsWith('#experiment-'))$('wReturn')?.remove();if(location.hash==='#ai')planner()})
 planner()
+const sunday = new URLSearchParams(location.search).get('sunday')
+if (/^(0[1-9]|[1-4][0-9]|5[0-2])$/.test(sunday)) {
+ preparePlans()
+ read(Number(sunday)-1)
+}
 })()
