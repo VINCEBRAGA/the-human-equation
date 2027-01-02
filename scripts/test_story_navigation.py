@@ -77,7 +77,7 @@ with sync_playwright() as pw:
         page.locator('#week-02 summary').click()
         assert page.url.endswith('#week-02')
         assert page.evaluate("""()=>{
-           const heights=[...document.querySelectorAll('#week-02 .links>*')].map(el=>el.offsetHeight);
+           const heights=[...document.querySelectorAll('#week-02 .links>*')].map(el=>el.getBoundingClientRect().height);
            return new Set(heights).size===1 && heights[0]>=48 && document.documentElement.scrollWidth<=innerWidth;
         }""")
         page.locator('#week-02 .links button').nth(1).click()
@@ -85,6 +85,12 @@ with sync_playwright() as pw:
         page.locator('#lifny-02 .shareStory').click()
         page.get_by_text('Story link copied.').wait_for()
         assert page.evaluate('navigator.clipboard.readText()') == base+'stories/lifny-02.html'
+        page.evaluate("""() => {
+            Object.defineProperty(navigator,'share',{value:async data=>{window.payload=data}});
+        }""")
+        page.locator('#lifny-02 .shareStory').click()
+        assert page.evaluate('window.payload.url') == base+'stories/lifny-02.html'
+        assert page.evaluate('Object.keys(window.payload).sort()') == ['title','url']
         page.goto(base+'stories/lifny-02.html')
         page.locator('#lifny-02:focus').wait_for()
         page.locator('#kind').select_option('lifny')
